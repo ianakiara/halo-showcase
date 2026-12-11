@@ -1,5 +1,15 @@
 'use strict';
 
+// The same two pages can also be served as a self-contained Closeby site.
+if(location.pathname.includes('/ft-gemma/')){
+  const back=document.createElement('a');
+  back.href='../index.html#writeups';
+  back.textContent='← Field notes';
+  back.className='collection-link';
+  document.querySelector('#nav').prepend(back);
+  document.querySelector('.masthead').classList.add('in-collection');
+}
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const signed = (number, plus = false) => (plus && number > 0 ? '+' : '') + number.toFixed(3).replace('-', '−');

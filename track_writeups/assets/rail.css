@@ -1,0 +1,69 @@
+:root{--paper:#fffcf0;--tint:#e1f0e5;--ink:#113e36;--soft:#3f5c54;--tone:#006350;--sun:#ffcd5f;--max:1240px}
+.rail .platform{max-width:1550px;margin:auto;display:grid;grid-template-columns:43% 57%;background:#103c36;color:#fffbea;align-items:center}
+.platform-type{padding:clamp(35px,4.7vw,80px) 26px clamp(35px,4.7vw,80px) max(5vw,calc((min(100vw,1550px) - 1240px)/2))}
+.platform-type .byline{color:#ffda83;font-weight:600}
+.platform h1{font-size:clamp(70px,8.5vw,130px);line-height:.89;font-weight:700}
+.platform h1 span{color:#ffb245}
+.platform .lead{color:#e6f3eb;max-width:32ch;font-size:clamp(17px,1.4vw,21px)}
+.platform .text-link:hover{color:#ffda83}
+.platform .cta{background:var(--sun);color:#18392e;border-radius:6px}
+.platform .cta:hover{background:#ffe6ac}
+.platform figure{position:relative;height:100%}
+.platform figure>div{height:100%}
+.platform figure img{height:100%;object-fit:cover;position:absolute;inset:0}
+.platform figcaption{position:absolute;bottom:20px;right:20px}
+.platform .choices{background:#fffdf2de;backdrop-filter:blur(12px)}
+.timetable{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;padding:31px 0;gap:20px}
+.timetable span{display:flex;gap:17px;align-items:center;font-size:15px;font-weight:550;line-height:1.33}
+.timetable b{font:650 clamp(29px,2.7vw,42px) var(--head);letter-spacing:-.055em}
+#dispatch{background:#fff0ca}
+.route-title{display:flex;justify-content:space-between;align-items:center;gap:5%}
+.route-title p{max-width:44ch}
+.desk{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid #d9cfae;margin-top:36px;border-radius:18px}
+.ticket,.routes{padding:clamp(24px,3.6vw,50px)}
+.ticket{border-right:2px dashed #dcd5bf}
+.routes svg{width:100%;max-height:151px;margin-bottom:26px}
+.routes svg text{font:560 18px var(--sans);fill:var(--ink)}
+.routes .allow,.routes .deny{stroke:#dce3db}
+.routes circle:is(.allow,.deny){fill:#dce3db}
+.routes[data-route=allow] .allow{stroke:#178264}
+.routes[data-route=deny] .deny{stroke:#cd5228}
+.routes[data-route=allow] circle.allow{fill:#178264}
+.routes[data-route=deny] circle.deny{fill:#cd5228}
+#decision{font:650 clamp(23px,2.2vw,33px)/1.1 var(--head);letter-spacing:-.03em}
+.routes p{margin-top:10px}
+.legend{font:600 14px var(--sans);margin-bottom:10px}
+.ticket h3{font:600 clamp(22px,2.2vw,30px)/1.25 var(--serif);letter-spacing:-.025em;margin:27px 0;min-height:2.6em}
+#benchmark{grid-template-columns:.94fr 1.06fr}
+.board{border-block:3px solid var(--ink);padding-block:22px}
+#suite{margin:28px 0 12px}
+#refModel button{border:none;border-radius:4px}
+#refModel [aria-pressed=true]{color:#194a37;background:#e4eddd}
+.read-test,.takeaway{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.read-test span,.takeaway span{font-size:14px}
+.takeaway{margin:10px 0 15px;justify-content:start}
+.takeaway b{font:600 30px var(--head);letter-spacing:-.05em;background:#ffe3a1;padding:3px 7px}
+.test-view .pair{grid-template-columns:32% 1fr}
+.more{border-top:1px solid var(--edge);padding-top:20px}
+.more p{margin-top:15px;max-width:79ch}
+@media(max-width:1050px){.platform-type{padding-left:5vw}.platform h1{font-size:8vw}.timetable span{display:block}.timetable b{display:block;margin-bottom:6px}.route-title{display:grid;gap:15px}.route-title p{max-width:65ch}}
+@media(max-width:730px){
+ .rail .platform,.desk,#benchmark{grid-template-columns:1fr}
+ .platform-type{padding:36px 5.5vw}
+ .platform h1{font-size:13vw}
+ .platform h1 br{display:none}
+ .platform h1 br+span{margin:0}
+ .platform figure{aspect-ratio:1.72}
+ .platform figcaption{right:13px;bottom:13px}
+ .platform .lead{max-width:none}
+ .timetable{gap:13px;padding:21px 0;grid-template-columns:repeat(3,1fr)}
+ .timetable span{font-size:13px}
+ .timetable b{font-size:clamp(21px,5vw,29px)}
+ .ticket{border:0;border-bottom:2px dashed #dcd5bf}
+ .ticket h3{min-height:0;margin:20px 0}
+ .desk{margin-top:22px}
+ .routes svg{margin-bottom:15px}
+ .test-view .pair{grid-template-columns:1fr}
+ .takeaway,.read-test{gap:6px 13px}
+}
+

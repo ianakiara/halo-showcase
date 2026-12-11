@@ -580,3 +580,8 @@ html{scroll-padding-top:var(--header)}
  .header-inner .mobile-view{font-size:12px;padding:7px 10px}
  .header-inner .mobile-view .icon{display:none}
 }
+
+.in-collection .collection-link{color:var(--blue)}
+@media(min-width:781px){.in-collection .header-inner nav{gap:clamp(12px,1.8vw,34px)}}
+@media(min-width:781px) and (max-width:1120px){.in-collection .header-inner nav a{font-size:14px}.in-collection .header-inner{gap:10px}}
+@media(min-width:781px) and (max-width:945px){.in-collection nav a[href$="#roadmap"]{display:none}}

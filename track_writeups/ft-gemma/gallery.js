@@ -1,5 +1,15 @@
 'use strict';
 
+// The same two pages can also be served as a self-contained Closeby site.
+if(location.pathname.includes('/ft-gemma/')){
+  const back=document.createElement('a');
+  back.href='../index.html#writeups';
+  back.textContent='← Field notes';
+  back.className='collection-link';
+  document.querySelector('#nav').prepend(back);
+  document.querySelector('.masthead').classList.add('in-collection');
+}
+
 const $ = (s, root=document) => root.querySelector(s);
 const all = (s, root=document) => Array.from(root.querySelectorAll(s));
 const icon = name => '<svg aria-hidden="true" class="icon"><use href="#'+name+'"/></svg>';
@@ -66,7 +76,8 @@ function overlay(canvas,clip) {
   };
 }
 
-// A light trace is a recorded score. Gold dots mark the actual rule transitions.
+// Scale the score plot to each clip. Draw the alert dots in the parent SVG
+// so they keep the same round shape on a narrow tile and a full-width replay.
 function graph(holder,c,arm,from,to) {
   const series=c[arm];
   const limit=arm==='adapter'?rules.rule.thr:rules.rule_base.thr;
@@ -76,13 +87,17 @@ function graph(holder,c,arm,from,to) {
   const max=Math.max(limit+.2,...samples.map(r=>r[1])), min=Math.min(limit-.2,...samples.map(r=>r[1]));
   const y=score=>5+(max-score)/(max-min)*40;
   const d=samples.map(([t,v],i)=>(i?'H'+x(t)+'V':'M'+x(t)+' ')+y(v)).join('');
-  const span=c.span.length?'<rect x="'+x(c.span[0])+'" y="0" width="'+(x(c.span[1])-x(c.span[0]))+'" height="50" fill="#41ddc7" opacity=".19"/>':'';
-  const dots=series.events.filter(t=>t>=from&&t<=to).map(t=>'<circle cx="'+x(t)+'" cy="'+y(limit)+'" r="4.3" fill="#ffcb54"/>').join('');
-  holder.innerHTML=`<svg viewBox="0 0 500 50" preserveAspectRatio="none" class="graph" aria-hidden="true">
-    ${span}
-    <line x1="0" x2="500" y1="${y(limit)}" y2="${y(limit)}" stroke="#ffd477" stroke-width="1.6" stroke-dasharray="6 5"/>
-    <path d="${d}" stroke="#97c8ff" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    ${dots}<path class="needle" d="M0 0V50" stroke="#fff" stroke-width="2.3"/>
+  const span=c.span.length?`<rect class="fall" x="${x(c.span[0])}" width="${x(c.span[1])-x(c.span[0])}" height="${height}"/>`:'';
+  const dots=series.events.filter(t=>t>=from&&t<=to).map(t=>
+    `<circle class="alert" cx="${100*x(t)/width}%" cy="${100*y(limit)/height}%" r="3.4"/>`).join('');
+  holder.innerHTML=`<svg class="graph" aria-hidden="true">
+    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+      ${span}
+      <line class="level" x1="0" x2="${width}" y1="${y(limit)}" y2="${y(limit)}"/>
+      <path class="score" d="${d}"/>
+      <path class="needle" d="M0 0V${height}"/>
+    </svg>
+    ${dots}
   </svg>`;
   const cursor=$('.needle',holder);
   return time=>cursor.setAttribute('transform','translate('+x(time)+' 0)');
@@ -249,6 +264,7 @@ window.addEventListener('pagehide',stopWall);
 
 // Full recordings keep their original clocks. The two base offsets are separate replays.
 const dialog=$('#inspector'), film=$('#mainFilm'), timeInput=$('#caseTime');
+$('#truth').after($('.events .trace-key').cloneNode(true));
 let selected,compare=[],paintPose,inspectingPose=true,loopId,initialTime;
 const spanTime = seconds => String(Number(seconds.toFixed(3)))+' s';
 function renderCase(t=film.currentTime){
