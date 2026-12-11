@@ -1,0 +1,63 @@
+{
+  "source": "windows_W2_F4_dense_dev.jsonl",
+  "source_sha256": "c1d26a57629b0dd4221b014ea7927ae0f1b288af846285878c66659ddcefd4ec",
+  "note": "Frame times for each alert from the recorded windows. Source frame indices follow the pinned eval_stream.py base_src_idx rule. These preview frames were independently decoded for display only.",
+  "replays": {
+    "fall": {
+      "clip_id": "gmdcsa24-fo__data__19-2",
+      "start": 7.75,
+      "end": 9.75,
+      "avg_frame_rate": "4630000/155213",
+      "points": [
+        {
+          "time": 8,
+          "frame_idx": 239,
+          "image": "media/preview-fall-1.jpg"
+        },
+        {
+          "time": 8.5,
+          "frame_idx": 254,
+          "image": "media/preview-fall-2.jpg"
+        },
+        {
+          "time": 9,
+          "frame_idx": 268,
+          "image": "media/preview-fall-3.jpg"
+        },
+        {
+          "time": 9.5,
+          "frame_idx": 283,
+          "image": "media/preview-fall-4.jpg"
+        }
+      ]
+    },
+    "no_fall": {
+      "clip_id": "gmdcsa24-fo__data__19",
+      "start": 0,
+      "end": 2,
+      "avg_frame_rate": "850000/56647",
+      "points": [
+        {
+          "time": 0.25,
+          "frame_idx": 4,
+          "image": "media/preview-no_fall-1.jpg"
+        },
+        {
+          "time": 0.75,
+          "frame_idx": 11,
+          "image": "media/preview-no_fall-2.jpg"
+        },
+        {
+          "time": 1.25,
+          "frame_idx": 19,
+          "image": "media/preview-no_fall-3.jpg"
+        },
+        {
+          "time": 1.75,
+          "frame_idx": 26,
+          "image": "media/preview-no_fall-4.jpg"
+        }
+      ]
+    }
+  }
+}

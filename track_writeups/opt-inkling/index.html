@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkling 2 Small data preparation · Halo research writeups</title>
+  <meta name="description" content="Native CPU text preparation on Inkling 2 Small, with a matched reference benchmark and receipt.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="cpu orchid ">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html">All writeups</a><a class="wide-link" href="#method">Method</a><a href="#evidence">Evidence</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero"><div class="wrap hero-line"><div class="hero-copy"><p class="kicker">opt-inkling · Dataset preparation</p>
+      <h1>Text prep for Inkling 2 Small.</h1><p class="lede">Native CPU tokenization and packing, measured on the model’s pinned text sample.</p><p class="model-id mono">thinkingmachines/Inkling-2-Small</p>
+      <div class="button-row"><a class="button primary" href="#benchmark">Inspect the comparison <span aria-hidden="true">↗</span></a><a class="button" href="#use">Reproduce <span aria-hidden="true">↗</span></a></div></div><div class="panel pad cpu-ticket"><div class="stat-line"><span class="stat gain">27.73×</span></div>
+      <p class="tagline">Data-preparation throughput over stock Halo</p><div class="chart"><div class="bar"><div class="bar-label"><span>Stock</span><strong>2,719.8 rows/s</strong></div><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.7198%"></span></div></div><div class="bar"><div class="bar-label"><span>Native engine</span><strong>75,414.8 rows/s</strong></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:75.4148%"></span></div></div></div>
+      <p class="run-id mono">inkling2-small-data-processing-cpu16</p></div></div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>Whole-sample comparison</h2><p class="muted">16 pinned CPUs, local temporary storage and a cold run of the full reference sample.</p></div><div class="measurements "><div class="metric"><b>54.4 s → 19.1 s</b><span>Median launch-to-exit</span></div><div class="metric"><b>5 per arm</b><span>Interleaved cold samples</span></div><div class="metric"><b>Matched</b><span>Input and packed-batch digests</span></div></div><p class="caption mini-profile">Rows/s measures dataset preparation. Launch-to-exit includes setup and teardown.</p><div class="button-row mini-profile"><a class="button" href="../cpu/index.html#benchmark">Compare the six models <span aria-hidden="true">↗</span></a></div></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>The data path</h2></div><ol class="steps"><li><h3>Read</h3><p>Project only the text columns from local Parquet files.</p></li><li><h3>Tokenize</h3><p>A C99 worker pool applies the supported Hugging Face BPE tokenizer.</p></li><li><h3>Pack</h3><p>Best-fit-decreasing packing groups retained tokens into rows.</p></li><li><h3>Write</h3><p>Arrow IPC writes the dataset and lengths for Halo to consume.</p></li></ol><p class="note mini-profile">The fused path is for supported Hugging Face BPE tokenizers, single-rank text preparation and local Parquet. The reference runs matched packed-batch digests. The locked writeups document fallback behavior and tokenizer caveats.</p></div></section><section class="block " id="use"><div class="wrap"><div class="section-head"><h2>Reproduce the run</h2></div><div class="deck"><div class="code-box">
+      <div class="code-head"><span>From the locked Halo checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16</code></pre>
+    </div><p class="caption">Reference seed None. Both arms use the same pinned data and CPUs. See the receipt for versions and timing intervals.</p></div></div></section><section class="block " id="evidence"><div class="wrap"><div class="section-head"><h2>Evidence and receipts</h2></div><div class="split">
+        <div class="panel pad"><h3>Read the source</h3><p class="caption" style="margin-bottom:.75rem">Files from the locked revision carry their SHA-256 prefixes.</p>
+          <ul class="source-list"><li class="src"><a href="evidence/submission.yaml">Submission manifest</a>
+        <span class="mono" title="b41bdf354536ba4c5ef0bda689e034f4886011ac2f64a3ed7cf0a4f1df74bb6b">SHA-256 b41bdf354536…</span></li><li class="src"><a href="evidence/SUBMISSION.md">Locked writeup</a>
+        <span class="mono" title="132e70af1e52583d132f76073363f08a6dc85226913044ddef25fb667641c253">SHA-256 132e70af1e52…</span></li><li class="src"><a href="evidence/result.json">Raw reference run</a>
+        <span class="mono" title="c5d5bd4a284000245589c0c5dcf4c215cb83b02e08735b2205472820beff0892">SHA-256 c5d5bd4a2840…</span></li><li class="src"><a href="evidence/ab_vs_lock_3e646ae8.json">Incremental comparison against the prior lock</a>
+        <span class="mono" title="59d70b6b9245149a18714c5880c7423e9ee4f1a3241491a513c10186357885ab">SHA-256 59d70b6b9245…</span></li></ul></div>
+        <div class="panel pad"><h3>Locked revision</h3>
+          <p class="mono caption" style="overflow-wrap:anywhere;margin-top:.55rem">submit/opt-inkling</p>
+          <p class="mono caption" style="overflow-wrap:anywhere">f4a681f4508f2c9706a60eec80d634bcecf521b0</p>
+          <p>Local companion to the locked competition entry.</p></div>
+      </div></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

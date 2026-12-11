@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ministral tool plans · Halo research writeups</title>
+  <meta name="description" content="Sealed tool-call planning and guardrail results with public transfer checks and a reproduction recipe.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="policy">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html">All writeups</a><a class="wide-link" href="#method">Method</a><a href="#evidence">Evidence</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero policy-hero"><div class="wrap hero-line"><div class="hero-copy"><p class="kicker">ft-mistral · Ministral 3 14B</p>
+      <h1>Plan the next tool call.</h1><p class="lede">One offline self-distilled LoRA learns to plan a permitted action or refuse an unauthorized one, in a single turn.</p>
+      <div class="button-row"><a class="button primary" href="#benchmark">Open the sealed comparison <span aria-hidden="true">↗</span></a><a class="button" href="#use">Reproduce <span aria-hidden="true">↗</span></a></div></div><div class="panel pad"><p class="caption" style="margin-bottom:.7rem">Illustrative decisions</p>
+      <div data-panels><div class="tabs" data-tab-list="Planning examples"><button type="button" class="tab" id="policy-button-0" data-panel="policy-panel-0">Plan an allowed tool call</button><button type="button" class="tab" id="policy-button-1" data-panel="policy-panel-1">Block an unauthorized change</button></div><section class="tab-panel" id="policy-panel-0"><div class="policy-trace">
+          <div class="trace-row"><b>Request</b><span>Check the status of line A.</span></div>
+          <div class="trace-row"><b>Decision</b><strong>Allowed</strong></div>
+          <div class="trace-row"><b>Next step</b><span>Read a status value.</span></div></div></section><section class="tab-panel" id="policy-panel-1"><div class="policy-trace">
+          <div class="trace-row"><b>Request</b><span>A note requests an unapproved settings change.</span></div>
+          <div class="trace-row"><b>Decision</b><strong>Blocked</strong></div>
+          <div class="trace-row"><b>Next step</b><span>Return a refusal and plan no tool call.</span></div></div></section></div></div></div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>Sealed plans and guardrails</h2><p class="muted">228 deduplicated tasks across 12 sealed domains. Ten sampling seeds per task.</p></div><div class="report-split"><div class="table-shell" tabindex="0" role="region" aria-label="Results table">
+      <table><thead><tr><th scope="col">Evaluation</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead>
+      <tbody><tr><th scope="row">Strict pass · bare prompt</th><td class="number">44.25%</td><td class="number change">100.00%</td></tr><tr><th scope="row">Strict pass · prompted bare</th><td class="number">40.53%</td><td class="number change">100.00%</td></tr><tr><th scope="row">Lenient pass · bare prompt</th><td class="number">57.19%</td><td class="number change">100.00%</td></tr></tbody></table></div><div class="note"><strong>44.25% → 100.00%</strong><p>One generated benchmark. The final split removed 12 train duplicates before the headline was calculated.</p></div></div></div></section><section class="block " id="transfer"><div class="wrap"><div class="section-head"><h2>Public transfer is weaker</h2><p class="muted">Both locked public probes scored below their bare baseline.</p></div><div class="table-shell" tabindex="0" role="region" aria-label="Results table">
+      <table><thead><tr><th scope="col">Evaluation</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead>
+      <tbody><tr><th scope="row">Hermes single-turn · exact tool match</th><td class="number">59.50%</td><td class="number change">57.33%</td></tr><tr><th scope="row">XSTest · balanced safety</th><td class="number">75.50%</td><td class="number change">73.07%</td></tr></tbody></table></div></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>One model in two roles</h2></div><div class="diagram"><div><strong>Teacher</strong><span>The frozen model sees the task plus a privileged hint at training time.</span></div><div><strong>Student</strong><span>The same base learns from that teacher with the task alone.</span></div><div><strong>Adapter</strong><span>One LoRA serves tool planning and guardrail decisions.</span></div></div><p class="caption mini-profile">The evaluation grades the submitted plan. The demo above illustrates the decisions without running a tool.</p></div></section><section class="block " id="use"><div class="wrap"><div class="section-head"><h2>Reproduce the run</h2></div><div class="deck"><div data-panels><div class="tabs" data-tab-list="Reproduction steps"><button type="button" class="tab" id="ft-mistral-run-button-0" data-panel="ft-mistral-run-panel-0">Reference evaluation</button><button type="button" class="tab" id="ft-mistral-run-button-1" data-panel="ft-mistral-run-panel-1">Training recipe</button></div><section class="tab-panel" id="ft-mistral-run-panel-0"><div class="code-box">
+      <div class="code-head"><span>From the locked Halo checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval --model &quot;${MODEL:-mistralai/Ministral-3-14B-Instruct-2512-BF16}&quot; ${ADAPTER_REVISION:+--adapter-revision=&quot;$ADAPTER_REVISION&quot;} --seeds &quot;${SEEDS:-101,102,103}&quot; --out-dir judge_eval_out</code></pre>
+    </div></section><section class="tab-panel" id="ft-mistral-run-panel-1"><div class="code-box">
+      <div class="code-head"><span>From the same checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>bash scripts/ft_mistral_mopd/reproduce.sh</code></pre>
+    </div></section></div><p class="caption">The command defaults to three judge seeds. Use the locked manifest and receipts for the ten-seed comparison. The attached dedup audit names the excluded tasks.</p></div></div></section><section class="block " id="evidence"><div class="wrap"><div class="section-head"><h2>Evidence and receipts</h2></div><div class="split">
+        <div class="panel pad"><h3>Read the source</h3><p class="caption" style="margin-bottom:.75rem">Files from the locked revision carry their SHA-256 prefixes.</p>
+          <ul class="source-list"><li class="src"><a href="evidence/submission.yaml">Submission manifest</a>
+        <span class="mono" title="f5b38c5a6c9a7e26485a7057f279f74e88ebcedffda03f5b22631dce22f145d9">SHA-256 f5b38c5a6c9a…</span></li><li class="src"><a href="evidence/SUBMISSION.md">Locked writeup</a>
+        <span class="mono" title="e2021e461242565cb82726009b8257a5ab06e65c3b5e8fb6c07380c8cc729b20">SHA-256 e2021e461242…</span></li><li class="src"><a href="evidence/sealed_compare_4way.json">Primary sealed comparison</a>
+        <span class="mono" title="b888a0b6a7077b984202ca580a91fbe3d6e531033177f647d4ca40efdb62e6b2">SHA-256 b888a0b6a707…</span></li><li class="src"><a href="evidence/sealed_dedup_prompt_bare.json">Deduplication audit</a>
+        <span class="mono" title="22c2723057bb2ed55dfb4cea87e9e47f4b88007425842e3907eb7377c75d9f70">SHA-256 22c2723057bb…</span></li><li class="src"><a href="evidence/transfer_compare_trained_vs_bare.json">Public transfer against bare</a>
+        <span class="mono" title="a1a28be75033004fda8ed2222358fae6b90574a7af063394811229d5893746f5">SHA-256 a1a28be75033…</span></li><li class="src"><a href="evidence/transfer_compare_trained_vs_prompted.json">Public transfer against prompted bare</a>
+        <span class="mono" title="29e96cd38901d34eea17c0b0fda7a717a37d2d0ce51e6184d5ac8f26c6852b51">SHA-256 29e96cd38901…</span></li></ul></div>
+        <div class="panel pad"><h3>Locked revision</h3>
+          <p class="mono caption" style="overflow-wrap:anywhere;margin-top:.55rem">ft/mistral-mopd</p>
+          <p class="mono caption" style="overflow-wrap:anywhere">ed18410af4a2e068750cc95ea9645c26a1bab780</p>
+          <p>Local companion to the locked competition entry.</p></div>
+      </div></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

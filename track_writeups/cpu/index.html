@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU benchmark atlas · Halo research writeups</title>
+  <meta name="description" content="Compare native C99 text preparation on six locked Halo model tracks.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="atlas">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html#writeups">Writeups</a><a href="../cpu/index.html#benchmark">CPU benchmarks</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero atlas-hero"><div class="wrap hero-line">
+        <div class="hero-copy"><p class="kicker">CPU benchmark atlas</p><h1>Text prep across six models.</h1>
+        <p class="lede">Compare the native data-preparation engine with stock Halo on each model's pinned reference row.</p>
+        <div class="button-row"><a class="button primary" href="#benchmark">Open benchmark explorer <span aria-hidden="true">↗</span></a></div></div><div class="hostmark"><p class="caption">Measured workload</p><p class="stat-sm">16 pinned CPUs</p>
+        <div class="pinned" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p>Cold launches on a Colab x86 host. Five interleaved repeats per side after a discarded warm-up.</p></div>
+      </div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>Benchmark explorer</h2><p class="muted">Median data-preparation throughput. Open a model for its run receipt and command.</p></div><div class="panel" data-benchmark data-mode="ratio"><fieldset class="bench-control"><legend>Chart scale</legend>
+      <label><input type="radio" name="cpu-scale" value="ratio" checked>Speedup</label>
+      <label><input type="radio" name="cpu-scale" value="throughput">Rows per second</label></fieldset>
+        <div class="table-shell" tabindex="0" role="region" aria-label="Six model benchmarks">
+          <table><thead><tr><th scope="col">Model</th><th scope="col">Stock rows/s</th><th scope="col">Optimized rows/s</th><th scope="col">Comparison</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="../opt-nemotron/index.html">Nemotron 3.5 Lightning</a></th>
+          <td class="number">3,007.4</td><td class="number change">84,817.6</td>
+          <td class="bench-cell"><div class="bench-ratio"><b>28.20×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:94.0090%"></span></div></div>
+          <div class="bench-alt"><div class="double-track"><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:3.0074%"></span></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:84.8176%"></span></div></div></div></td></tr><tr><th scope="row"><a href="../opt-gpt-oss/index.html">gpt-oss-20b</a></th>
+          <td class="number">2,874.6</td><td class="number change">82,987.6</td>
+          <td class="bench-cell"><div class="bench-ratio"><b>28.87×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:96.2323%"></span></div></div>
+          <div class="bench-alt"><div class="double-track"><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.8746%"></span></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:82.9876%"></span></div></div></div></td></tr><tr><th scope="row"><a href="../opt-gemma/index.html">Gemma 4 26B-A4B</a></th>
+          <td class="number">2,514.6</td><td class="number change">59,347.2</td>
+          <td class="bench-cell"><div class="bench-ratio"><b>23.60×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:78.6707%"></span></div></div>
+          <div class="bench-alt"><div class="double-track"><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.5146%"></span></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:59.3472%"></span></div></div></div></td></tr><tr><th scope="row"><a href="../opt-mistral/index.html">Mistral Small 4</a></th>
+          <td class="number">2,906.2</td><td class="number change">83,822.3</td>
+          <td class="bench-cell"><div class="bench-ratio"><b>28.84×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:96.1413%"></span></div></div>
+          <div class="bench-alt"><div class="double-track"><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.9062%"></span></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:83.8223%"></span></div></div></div></td></tr><tr><th scope="row"><a href="../opt-inkling/index.html">Inkling 2 Small</a></th>
+          <td class="number">2,719.8</td><td class="number change">75,414.8</td>
+          <td class="bench-cell"><div class="bench-ratio"><b>27.73×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:92.4260%"></span></div></div>
+          <div class="bench-alt"><div class="double-track"><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.7198%"></span></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:75.4148%"></span></div></div></div></td></tr><tr><th scope="row"><a href="../opt-hf/index.html">Qwen3 4B Instruct</a></th>
+          <td class="number">2,584.0</td><td class="number change">54,200.5</td>
+          <td class="bench-cell"><div class="bench-ratio"><b>20.98×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:69.9187%"></span></div></div>
+          <div class="bench-alt"><div class="double-track"><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.5840%"></span></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:54.2005%"></span></div></div></div></td></tr></tbody></table>
+        </div>
+        <p class="caption pad">Each row is a separate model run. Speedup bars share a 30× scale. Throughput bars share a 100,000 rows/s scale.</p>
+      </div></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>From Parquet to packed rows</h2></div><ol class="steps"><li><h3>Read</h3><p>Project only the text columns from local Parquet files.</p></li><li><h3>Tokenize</h3><p>A C99 worker pool applies the supported Hugging Face BPE tokenizer.</p></li><li><h3>Pack</h3><p>Best-fit-decreasing packing groups retained tokens into rows.</p></li><li><h3>Write</h3><p>Arrow IPC writes the dataset and lengths for Halo to consume.</p></li></ol><p class="caption mini-profile">The fused path is for supported Hugging Face BPE tokenizers, single-rank text preparation and local Parquet. The reference runs matched packed-batch digests. The locked writeups document fallback behavior and tokenizer caveats.</p></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

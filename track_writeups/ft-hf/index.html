@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LFM3-VL frame reports · Halo research writeups</title>
+  <meta name="description" content="Strict JSON from one frame, held-out results and a preregistered target comparison. Publication hold.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="frame">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html">All writeups</a><a class="wide-link" href="#method">Method</a><a href="#evidence">Evidence</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero"><div class="wrap hero-line frame-hero"><div class="hero-copy"><p class="kicker">ft-hf · LFM3-VL 2B</p>
+      <h1 class="title-serif">One frame. Four fields.</h1><p class="lede">A Halo LoRA produces a strict structured fall report from a camera frame. The locked draft records the gain and the missed research target.</p><p class="flag" style="margin-top:1rem">Publication hold</p>
+      <div class="button-row"><a class="button primary" href="#benchmark">Compare with the target <span aria-hidden="true">↗</span></a><a class="button" href="#use">Reproduce <span aria-hidden="true">↗</span></a></div></div><div class="panel frame-json">
+        <div class="code-head"><strong>Output schema</strong><span>One frame per request</span></div>
+        <pre><code>{
+  &quot;fall_detected&quot;: boolean,
+  &quot;posture&quot;: string,
+  &quot;alert_level&quot;: string,
+  &quot;confidence&quot;: number
+}</code></pre></div></div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>The locked result and the bar</h2><p class="muted">534 sealed frames with ten sampled outputs per frame. A strict pass requires valid four-key JSON and the correct fall label.</p></div><div class="split"><div class="panel pad"><div class="stat-line"><span class="stat gain">+9.21</span><span>percentage points over bare</span></div>
+      <div class="goal" style="--target:75%"><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:46.0675%"></span></div><span class="goal-line" aria-hidden="true"></span></div>
+      <div class="goal-labels"><span>0 pp</span><strong>Target ≥ +15 pp</strong><span>+20 pp</span></div>
+      <p class="caption" style="margin-top:.65rem">The preregistered ship rule also requires a strict fall-F1 gain of at least 0.15.</p></div><div class="table-shell" tabindex="0" role="region" aria-label="Results table">
+      <table><thead><tr><th scope="col">Evaluation</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead>
+      <tbody><tr><th scope="row">Strict accuracy · baseline</th><td class="number">72.53%</td><td class="number change">81.74%</td></tr><tr><th scope="row">Strict accuracy · prompted bare</th><td class="number">67.70%</td><td class="number change">81.74%</td></tr><tr><th scope="row">Strict fall-F1 · baseline</th><td class="number">0.850</td><td class="number change">0.927</td></tr></tbody></table></div></div><p class="note caution mini-profile"><strong>Missed the preregistered ship rule.</strong> The gain over bare was +9.21 pp, with a paired 95% interval of +6.25 to +12.23 pp.</p></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>From frame to strict report</h2></div><div class="diagram"><div><strong>Input</strong><span>Pass a single image to LiquidAI LFM3-VL-2B.</span></div><div><strong>Fine-tune</strong><span>Use stock Halo SFT on 688 labeled training frames from two public datasets.</span></div><div><strong>Score</strong><span>Apply the locked parser and compare the fall decision with the label on the sealed split.</span></div></div></div></section><section class="block " id="use"><div class="wrap"><div class="section-head"><h2>Reproduce the run</h2></div><div class="deck"><div data-panels><div class="tabs" data-tab-list="Reproduction steps"><button type="button" class="tab" id="ft-hf-run-button-0" data-panel="ft-hf-run-panel-0">Reference evaluation</button><button type="button" class="tab" id="ft-hf-run-button-1" data-panel="ft-hf-run-panel-1">Training recipe</button></div><section class="tab-panel" id="ft-hf-run-panel-0"><div class="code-box">
+      <div class="code-head"><span>From the locked Halo checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>PYTHONPATH=scripts/ft_hf_vlm python scripts/ft_hf_vlm/run_torch_conv.py scripts/ft_hf_vlm/eval_ft_hf_vlm.py --tasks &quot;${SEALED:-data/ft_hf_vlm/sealed.jsonl}&quot; --data-root &quot;${DATA_ROOT:-data/ft_hf_vlm}&quot; --model-id &quot;${MODEL_DIR:-models/lfm3_vl_native}&quot; --model-revision 2c4698d322e04fd09df81e41d9a21dbe88b438ea --arm &quot;${ARM:-trained}&quot; --adapter-path &quot;${ADAPTER-models/ft_hf_vlm_adapter}&quot; --seeds 101 102 103 --max-new-tokens 256 --temperature 0.2 --top-p 0.95 --top-k 0 --out-receipt &quot;${OUT_DIR:-out/ft_hf_eval}/sealed_${ARM:-trained}.json&quot; --out-graded &quot;${OUT_DIR:-out/ft_hf_eval}/sealed_${ARM:-trained}_graded.jsonl&quot;</code></pre>
+    </div></section><section class="tab-panel" id="ft-hf-run-panel-1"><div class="code-box">
+      <div class="code-head"><span>From the same checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>bash scripts/ft_hf_vlm/reproduce.sh</code></pre>
+    </div></section></div><p class="caption">Evaluation sampling uses seeds 101–110, temperature 0.2, top-p 0.95 and up to 256 new tokens. See the locked writeup for the model and dataset setup.</p></div></div></section><section class="block " id="evidence"><div class="wrap"><div class="section-head"><h2>Evidence and receipts</h2></div><div class="split">
+        <div class="panel pad"><h3>Read the source</h3><p class="caption" style="margin-bottom:.75rem">Files from the locked revision carry their SHA-256 prefixes.</p>
+          <ul class="source-list"><li class="src"><a href="evidence/submission.yaml">Submission manifest</a>
+        <span class="mono" title="3aa4e5b61a320a24f223a15f255cba8f5448a0fd750cd0ba2792dbef42fc2e38">SHA-256 3aa4e5b61a32…</span></li><li class="src"><a href="evidence/SUBMISSION.md">Locked writeup</a>
+        <span class="mono" title="bbdc2795e4c5208a46050708dc23b6b63db0ce09ca48478a1fd9f4b223edc535">SHA-256 bbdc2795e4c5…</span></li><li class="src"><a href="evidence/sealed_compare.json">Single-frame sealed results</a>
+        <span class="mono" title="3934e57657c599626de535b2e48c81ac9c42d33b3ba04489bd945354786c6e35">SHA-256 3934e57657c5…</span></li><li class="src"><a href="evidence/sealed_cis.json">Paired confidence intervals</a>
+        <span class="mono" title="cbf1da2ec557b2eda3869387e2c2e26af34ea3eb51d6f4f1346ebf411286cb7b">SHA-256 cbf1da2ec557…</span></li><li class="src"><a href="evidence/ship_rule_verdict.txt">Preregistered verdict</a>
+        <span class="mono" title="091d28d67cd2287c50a2c1d84c382fc8175d055bfb9c45605d4a67963264e4f2">SHA-256 091d28d67cd2…</span></li><li class="src"><a href="evidence/general_compare_checkpoint-120.json">General capability comparison</a>
+        <span class="mono" title="af30b09f69db8d09cc31d2ab01a6af18ebf89f7f39d7922d628db3554d0ac5fb">SHA-256 af30b09f69db…</span></li></ul></div>
+        <div class="panel pad"><h3>Locked revision</h3>
+          <p class="mono caption" style="overflow-wrap:anywhere;margin-top:.55rem">release/ft-hf-vlm-v2</p>
+          <p class="mono caption" style="overflow-wrap:anywhere">fd49bafafe361e0939f6a3a6391571a5447c7136</p>
+          <p>Research draft on publication hold.</p></div>
+      </div></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

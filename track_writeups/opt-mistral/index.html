@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mistral Small 4 data preparation · Halo research writeups</title>
+  <meta name="description" content="Native CPU text preparation on Mistral Small 4, with a matched reference benchmark and receipt.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="cpu lake left-chart">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html">All writeups</a><a class="wide-link" href="#method">Method</a><a href="#evidence">Evidence</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero"><div class="wrap hero-line"><div class="hero-copy"><p class="kicker">opt-mistral · Dataset preparation</p>
+      <h1>Text prep for Mistral Small 4.</h1><p class="lede">Native CPU tokenization and packing, measured on the model’s pinned text sample.</p><p class="model-id mono">mistralai/Mistral-Small-4-119B-2603</p>
+      <div class="button-row"><a class="button primary" href="#benchmark">Inspect the comparison <span aria-hidden="true">↗</span></a><a class="button" href="#use">Reproduce <span aria-hidden="true">↗</span></a></div></div><div class="panel pad cpu-ticket"><div class="stat-line"><span class="stat gain">28.84×</span></div>
+      <p class="tagline">Data-preparation throughput over stock Halo</p><div class="chart"><div class="bar"><div class="bar-label"><span>Stock</span><strong>2,906.2 rows/s</strong></div><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:2.9062%"></span></div></div><div class="bar"><div class="bar-label"><span>Native engine</span><strong>83,822.3 rows/s</strong></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:83.8223%"></span></div></div></div>
+      <p class="run-id mono">mistral-small-4-data-processing-cpu16</p></div></div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>Whole-sample comparison</h2><p class="muted">16 pinned CPUs, local temporary storage and a cold run of the full reference sample.</p></div><div class="measurements "><div class="metric"><b>51.9 s → 18.7 s</b><span>Median launch-to-exit</span></div><div class="metric"><b>5 per arm</b><span>Interleaved cold samples</span></div><div class="metric"><b>Matched</b><span>Input and packed-batch digests</span></div></div><p class="caption mini-profile">Rows/s measures dataset preparation. Launch-to-exit includes setup and teardown.</p><div class="button-row mini-profile"><a class="button" href="../cpu/index.html#benchmark">Compare the six models <span aria-hidden="true">↗</span></a></div></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>The data path</h2></div><ol class="steps"><li><h3>Read</h3><p>Project only the text columns from local Parquet files.</p></li><li><h3>Tokenize</h3><p>A C99 worker pool applies the supported Hugging Face BPE tokenizer.</p></li><li><h3>Pack</h3><p>Best-fit-decreasing packing groups retained tokens into rows.</p></li><li><h3>Write</h3><p>Arrow IPC writes the dataset and lengths for Halo to consume.</p></li></ol><p class="note mini-profile">The fused path is for supported Hugging Face BPE tokenizers, single-rank text preparation and local Parquet. The reference runs matched packed-batch digests. The locked writeups document fallback behavior and tokenizer caveats.</p></div></section><section class="block " id="use"><div class="wrap"><div class="section-head"><h2>Reproduce the run</h2></div><div class="deck"><div class="code-box">
+      <div class="code-head"><span>From the locked Halo checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16</code></pre>
+    </div><p class="caption">Reference seed None. Both arms use the same pinned data and CPUs. See the receipt for versions and timing intervals.</p></div></div></section><section class="block " id="evidence"><div class="wrap"><div class="section-head"><h2>Evidence and receipts</h2></div><div class="split">
+        <div class="panel pad"><h3>Read the source</h3><p class="caption" style="margin-bottom:.75rem">Files from the locked revision carry their SHA-256 prefixes.</p>
+          <ul class="source-list"><li class="src"><a href="evidence/submission.yaml">Submission manifest</a>
+        <span class="mono" title="71bd8b002da741eda03a4d73f64b3bedde32c4ad18010ecb02c8393c64a7110b">SHA-256 71bd8b002da7…</span></li><li class="src"><a href="evidence/SUBMISSION.md">Locked writeup</a>
+        <span class="mono" title="a8bccfc1384c0a54ed54b588ceb3d027f9887f4a6a725c661b97bc931f0435fc">SHA-256 a8bccfc1384c…</span></li><li class="src"><a href="evidence/result.json">Raw reference run</a>
+        <span class="mono" title="233123cd9db874a51a4405435f348125bf3079c0c1ec547a29186d084baeb4b0">SHA-256 233123cd9db8…</span></li><li class="src"><a href="evidence/ab_vs_lock_3e646ae8.json">Incremental comparison against the prior lock</a>
+        <span class="mono" title="72d9f60131b22a4611470806f63616287a007f5fc6c36e02e7113624e745f83a">SHA-256 72d9f60131b2…</span></li></ul></div>
+        <div class="panel pad"><h3>Locked revision</h3>
+          <p class="mono caption" style="overflow-wrap:anywhere;margin-top:.55rem">submit/opt-mistral</p>
+          <p class="mono caption" style="overflow-wrap:anywhere">fb1c59f377808641c921f40de1a0118c071b8562</p>
+          <p>Local companion to the locked competition entry.</p></div>
+      </div></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

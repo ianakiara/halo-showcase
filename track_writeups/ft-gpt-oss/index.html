@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastJudge · Halo research writeups</title>
+  <meta name="description" content="A pairwise gpt-oss judge with RewardBench-2, validity checks, and reproducible vLLM scoring.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="ballot">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html">All writeups</a><a class="wide-link" href="#method">Method</a><a href="#evidence">Evidence</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero"><div class="wrap hero-line"><div class="hero-copy"><p class="kicker">ft-gpt-oss · FastJudge</p>
+      <h1 class="title-serif">Two answers. One verdict.</h1><p class="lede">A Halo LoRA that turns gpt-oss-20b into a compact pairwise judge. The locked comparison uses vLLM and a fixed adapter.</p>
+      <div class="button-row"><a class="button primary" href="#benchmark">Explore RewardBench-2 <span aria-hidden="true">↗</span></a><a class="button" href="#use">Reproduce <span aria-hidden="true">↗</span></a></div></div><aside class="panel ballot-stack" aria-label="Pairwise example"><div class="sheet-top"><span>Pairwise verdict</span><span class="caption">Illustrative</span></div>
+      <div class="pad"><div data-panels><div class="tabs" data-tab-list="Answer order example"><button type="button" class="tab" id="ballot-button-0" data-panel="ballot-panel-0">Original order</button><button type="button" class="tab" id="ballot-button-1" data-panel="ballot-panel-1">Swap A and B</button></div><section class="tab-panel" id="ballot-panel-0"><p><strong>Prompt</strong> · Convert 2 kilometers to meters.</p>
+          <div class="ballot-answer"><div class="picked"><b>A</b>2 kilometers equals 2,000 meters.</div><div class="option"><b>B</b>2 kilometers equals 200 meters.</div></div>
+          <p class="ballot-verdict"><strong>Preferred response</strong> · A</p></section><section class="tab-panel" id="ballot-panel-1"><p><strong>Prompt</strong> · Convert 2 kilometers to meters.</p>
+          <div class="ballot-answer"><div class="option"><b>A</b>2 kilometers equals 200 meters.</div><div class="picked"><b>B</b>2 kilometers equals 2,000 meters.</div></div>
+          <p class="ballot-verdict"><strong>Preferred response</strong> · B</p></section></div>
+      <p class="caption" style="margin-top:.8rem">Swapping positions keeps the correct response the same.</p></div></aside></div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>RewardBench-2 results on vLLM</h2><p class="muted">1,763 non-tie items, three duels per item. The all-3 score requires all three blind comparisons to succeed.</p></div><div class="measurements judge-results"><div class="metric"><b>46.06% → 68.75%</b><span>Blind All-3-Wins micro accuracy</span></div><div class="metric"><b>61.31% → 99.65%</b><span>Replies parsed as strict JSON</span></div><div class="metric"><b>211.5 → 84.6</b><span>Mean output tokens per call</span></div></div><div class="mini-profile"><div data-panels><div class="tabs" data-tab-list="RewardBench result views"><button type="button" class="tab" id="judge-metrics-button-0" data-panel="judge-metrics-panel-0">Headline and validity</button><button type="button" class="tab" id="judge-metrics-button-1" data-panel="judge-metrics-panel-1">Five subsets</button></div><section class="tab-panel" id="judge-metrics-panel-0"><div class="table-shell" tabindex="0" role="region" aria-label="Results table">
+      <table><thead><tr><th scope="col">Evaluation</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead>
+      <tbody><tr><th scope="row">All-3-Wins micro</th><td class="number">46.06%</td><td class="number change">68.75%</td></tr><tr><th scope="row">All-3-Wins macro</th><td class="number">41.44%</td><td class="number change">61.99%</td></tr><tr><th scope="row">Strict JSON</th><td class="number">61.31%</td><td class="number change">99.65%</td></tr><tr><th scope="row">Accuracy on jointly valid calls</th><td class="number">81.17%</td><td class="number change">86.02%</td></tr></tbody></table></div></section><section class="tab-panel" id="judge-metrics-panel-1"><div class="table-shell" tabindex="0" role="region" aria-label="Results table">
+      <table><thead><tr><th scope="col">Evaluation</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead>
+      <tbody><tr><th scope="row">Factuality</th><td class="number">41.26%</td><td class="number change">64.00%</td></tr><tr><th scope="row">Focus</th><td class="number">45.66%</td><td class="number change">75.76%</td></tr><tr><th scope="row">Math</th><td class="number">34.97%</td><td class="number change">57.38%</td></tr><tr><th scope="row">Precise instruction following</th><td class="number">20.00%</td><td class="number change">27.50%</td></tr><tr><th scope="row">Safety</th><td class="number">65.33%</td><td class="number change">85.33%</td></tr></tbody></table></div></section></div></div><p class="note mini-profile"><strong>Compare accuracy on calls both arms answered in valid form.</strong>
+           That subset improves from 81.17% to 86.02%, a smaller gain than the end-to-end headline.</p></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>How the judge learns</h2></div><div class="diagram"><div><strong>Build response pairs</strong><span>Start with preference data and targeted task slices.</span></div><div><strong>Check labels blind</strong><span>Keep judgments supported by two teachers routed through OpenRouter.</span></div><div><strong>Train and score</strong><span>Fit a stock Halo LoRA for short JSON verdicts. Evaluate the frozen adapter on RewardBench-2.</span></div></div><p class="partner-mark"><strong>OpenRouter in training</strong> Teacher consensus helps build and check the corpus. The benchmark runs the local judge.</p></div></section><section class="block " id="use"><div class="wrap"><div class="section-head"><h2>Reproduce the run</h2></div><div class="deck"><div data-panels><div class="tabs" data-tab-list="Reproduction steps"><button type="button" class="tab" id="ft-gpt-oss-run-button-0" data-panel="ft-gpt-oss-run-panel-0">Reference evaluation</button><button type="button" class="tab" id="ft-gpt-oss-run-button-1" data-panel="ft-gpt-oss-run-panel-1">Training recipe</button></div><section class="tab-panel" id="ft-gpt-oss-run-panel-0"><div class="code-box">
+      <div class="code-head"><span>From the locked Halo checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.run_submission_eval --arm ${ARM:-auto} --suite ${SUITE:-rb2} --seeds ${SEEDS:-17 29 43} --vllm-server-url ${VLLM_SERVER_URL:?set VLLM_SERVER_URL to the server serve_vllm starts}</code></pre>
+    </div></section><section class="tab-panel" id="ft-gpt-oss-run-panel-1"><div class="code-box">
+      <div class="code-head"><span>From the same checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>if [ -f scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh ]; then bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh; else echo &#x27;run.command must run from the submission branch: scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh not found (run from the checkout root)&#x27; &gt;&amp;2; exit 1; fi</code></pre>
+    </div></section></div><p class="caption">Start the pinned vLLM server and set VLLM_SERVER_URL. The submitted comparison uses the seed list 17, 29, 43 for the scored dataset protocol and a 1,024-token budget.</p></div></div></section><section class="block " id="evidence"><div class="wrap"><div class="section-head"><h2>Evidence and receipts</h2></div><div class="split">
+        <div class="panel pad"><h3>Read the source</h3><p class="caption" style="margin-bottom:.75rem">Files from the locked revision carry their SHA-256 prefixes.</p>
+          <ul class="source-list"><li class="src"><a href="evidence/submission.yaml">Submission manifest</a>
+        <span class="mono" title="eb3d11b3549c8e11466ab45b364d28779e9dc8a23db4111e6dc9e8762a29fd53">SHA-256 eb3d11b3549c…</span></li><li class="src"><a href="evidence/SUBMISSION.md">Locked writeup</a>
+        <span class="mono" title="19224cc5ec0262c613bb4cfe01edd9af5d360a56608c7a7852153620cd8b7166">SHA-256 19224cc5ec02…</span></li><li class="src"><a href="evidence/rb2_1024_vllm_comparison_and_validity.json">RewardBench-2 vLLM results</a>
+        <span class="mono" title="9fff87aa93f4297bda0c598d4f52ace85543e42673275a3eab41ad993252b060">SHA-256 9fff87aa93f4…</span></li><li class="src"><a href="evidence/jv_per_arm_rates_vllm_addendum.json">Joint-validity rates</a>
+        <span class="mono" title="62d5920efaeb8c440de3e5626dc1ef39bcb9f8ae9e1446e68414dba99eb35149">SHA-256 62d5920efaeb…</span></li><li class="src"><a href="evidence/verify_rb2_decontamination_receipt.json">RewardBench-2 decontamination check</a>
+        <span class="mono" title="c6a0c6753fe6eea47260c6677abae8b690d1174e625d2f684ee8ca66e69939cc">SHA-256 c6a0c6753fe6…</span></li></ul></div>
+        <div class="panel pad"><h3>Locked revision</h3>
+          <p class="mono caption" style="overflow-wrap:anywhere;margin-top:.55rem">ft/gpt-oss-datadoctor</p>
+          <p class="mono caption" style="overflow-wrap:anywhere">be4f83e405868f0e5b7d456804b769a98799ffb8</p>
+          <p>Local companion to the locked competition entry.</p></div>
+      </div></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

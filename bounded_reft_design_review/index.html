@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare the recommended Bounded ReFT homepage and five other light finalist layouts.">
+  <title>Six Bounded ReFT homepage finalists · Bounded ReFT</title>
+  <style>
+    @font-face{font-family:Roboto;src:url("./assets/roboto-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+    :root{color-scheme:light;--ink:#182330;--muted:#485a6c;--blue:#184f9f;--rule:#d5dfe9;--wash:#f5f8fc}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:#fff;color:var(--ink);font:1rem/1.48 Roboto,Arial,sans-serif}
+    h1,h2,p,figure{margin:0}
+    h1,h2{line-height:1.13}
+    h1{font-size:clamp(2rem,4.9vw,3.55rem);font-weight:610;letter-spacing:-.035em}
+    a{color:var(--blue);text-underline-offset:.18em}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .shell{width:min(1340px,calc(100% - 48px));margin-inline:auto}
+    .top{border-bottom:1px solid var(--rule)}
+    .top div{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:54px;padding-block:6px}
+    .brand{font-weight:690;letter-spacing:.07em}
+    .top a{font-size:.87rem}
+    .title{padding-block:clamp(18px,4vw,43px) 16px;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px 14px}
+    .title p{margin-top:6px;color:var(--muted);font-size:.96rem}
+    .views{display:flex;align-items:center;gap:3px;padding:2px;border:1px solid var(--rule);border-radius:6px}
+    .views button{border:0;background:#fff;color:var(--muted);padding:6px 9px;border-radius:4px;font:inherit;font-size:.84rem;cursor:pointer}
+    .views [aria-pressed="true"]{background:#e7effb;color:var(--blue);font-weight:650}
+    .variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .variant{min-width:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff}
+    .preview{display:grid;place-items:center;min-width:0;border-bottom:1px solid var(--rule);background:var(--wash)}
+    .preview img,.compare-preview img{display:block;width:100%;height:auto;aspect-ratio:1280/860;object-fit:cover;object-position:top}
+    .card-caption{padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:5px 10px}
+    .card-caption h2{font-size:1.03rem;font-weight:650}
+    .card-caption h2 a{color:var(--ink);text-decoration:none}
+    .card-caption h2 a:hover{text-decoration:underline}
+    .card-caption p{color:var(--muted);font-size:.82rem;margin-top:2px}
+    .open{font-size:.84rem;font-weight:620}
+    .pick{display:inline-block;background:#e7effb;color:var(--blue);padding:2px 5px;margin-top:3px;border-radius:4px;font-size:.68rem;font-weight:650}
+    .decision{margin-top:18px;padding:7px 0;border-block:1px solid var(--rule)}
+    .decision summary{cursor:pointer;font-weight:640;color:var(--blue);padding:4px 0}
+    .decision p{color:var(--muted);font-size:.89rem;max-width:78ch}
+    .decision dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 3px}
+    .decision dt{font-size:.88rem;font-weight:660}
+    .decision dd{margin:2px 0 0;color:var(--muted);font-size:.83rem}
+    .compare{margin-block:25px;padding-top:13px;border-top:1px solid var(--rule)}
+    .compare h2{font-size:1.52rem;font-weight:620}
+    .compare-intro{margin:4px 0 9px;font-size:.89rem;color:var(--muted)}
+    .compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .compare-grid figure{min-width:0;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+    .compare-head{display:flex;align-items:center;gap:5px 8px;padding:7px 8px;flex-wrap:wrap;color:var(--muted);font-size:.84rem}
+    .compare-head label{font-weight:620}
+    .compare-head select{max-width:100%;font:inherit;color:var(--ink);background:#fff;padding:4px;border:1px solid var(--rule);border-radius:3px}
+    .compare-preview{display:grid;place-items:center;border-top:1px solid var(--rule);background:var(--wash)}
+    [data-device="phone"] .preview img,[data-device="phone"] .compare-preview img{height:357px;width:auto;max-width:100%;aspect-ratio:390/844;object-fit:contain}
+    .footer{margin-top:16px;padding:9px 0 18px;border-top:1px solid var(--rule);color:var(--muted);font-size:.84rem}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-width:900px){.variants{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){
+      .shell{width:calc(100% - 22px)}
+      .variants,.compare-grid,.decision dl{grid-template-columns:1fr}
+      [data-device="phone"] .preview img,[data-device="phone"] .compare-preview img{height:320px}
+    }
+  </style>
+</head>
+<body data-device="desktop">
+  <header class="top"><div class="shell"><span class="brand">Bounded ReFT</span><a href="./evidence.html#matrix">Shared evidence matrix</a></div></header>
+  <main class="shell">
+    <div class="title">
+      <div><h1>Six Bounded ReFT homepage finalists</h1><p>Benchmark Explorer is the recommended base. Open any finalist for the full page.</p></div>
+      <div class="views" role="group" aria-label="Preview size" hidden>
+        <button type="button" data-size="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-size="phone" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+    <section class="variants" aria-label="Six design previews">
+              <article class="variant">
+          <a class="preview" href="./google-research/index.html" aria-label="Open Benchmark explorer">
+            <img src="./previews/google-research-desktop.png" data-preview="google-research" width="1280" height="860" alt="" loading="lazy">
+          </a>
+          <div class="card-caption">
+            <div><h2><a href="./google-research/index.html">Benchmark explorer</a></h2><span class="pick">Recommended</span><p>The recommended homepage combines the explorer, setup, repair walkthrough and journey.</p></div>
+            <a class="open" href="./google-research/index.html">Open<span class="sr-only"> Benchmark explorer</span></a>
+          </div>
+        </article>
+        <article class="variant">
+          <a class="preview" href="./editorial/index.html" aria-label="Open Research brief">
+            <img src="./previews/editorial-desktop.png" data-preview="editorial" width="1280" height="860" alt="" loading="lazy">
+          </a>
+          <div class="card-caption">
+            <div><h2><a href="./editorial/index.html">Research brief</a></h2><p>Enter through the main findings and a figure-led explanation.</p></div>
+            <a class="open" href="./editorial/index.html">Open<span class="sr-only"> Research brief</span></a>
+          </div>
+        </article>
+        <article class="variant">
+          <a class="preview" href="./notebook/index.html" aria-label="Open Repair walkthrough">
+            <img src="./previews/notebook-desktop.png" data-preview="notebook" width="1280" height="860" alt="" loading="lazy">
+          </a>
+          <div class="card-caption">
+            <div><h2><a href="./notebook/index.html">Repair walkthrough</a></h2><p>Start with a recorded SQL repair and compare model outputs.</p></div>
+            <a class="open" href="./notebook/index.html">Open<span class="sr-only"> Repair walkthrough</span></a>
+          </div>
+        </article>
+        <article class="variant">
+          <a class="preview" href="./model-card/index.html" aria-label="Open Adapter setup">
+            <img src="./previews/model-card-desktop.png" data-preview="model-card" width="1280" height="860" alt="" loading="lazy">
+          </a>
+          <div class="card-caption">
+            <div><h2><a href="./model-card/index.html">Adapter setup</a></h2><p>Start with requirements and follow the dedicated evaluation guide.</p></div>
+            <a class="open" href="./model-card/index.html">Open<span class="sr-only"> Adapter setup</span></a>
+          </div>
+        </article>
+        <article class="variant">
+          <a class="preview" href="./experiment-timeline/index.html" aria-label="Open Experiment journey">
+            <img src="./previews/experiment-timeline-desktop.png" data-preview="experiment-timeline" width="1280" height="860" alt="" loading="lazy">
+          </a>
+          <div class="card-caption">
+            <div><h2><a href="./experiment-timeline/index.html">Experiment journey</a></h2><p>Follow the decisions that led from Full LoRA to the locked adapter.</p></div>
+            <a class="open" href="./experiment-timeline/index.html">Open<span class="sr-only"> Experiment journey</span></a>
+          </div>
+        </article>
+        <article class="variant">
+          <a class="preview" href="./method-map/index.html" aria-label="Open Method map">
+            <img src="./previews/method-map-desktop.png" data-preview="method-map" width="1280" height="860" alt="" loading="lazy">
+          </a>
+          <div class="card-caption">
+            <div><h2><a href="./method-map/index.html">Method map</a></h2><p>Trace teacher repairs through SQLite, Guard and bounded decoding.</p></div>
+            <a class="open" href="./method-map/index.html">Open<span class="sr-only"> Method map</span></a>
+          </div>
+        </article>
+    </section>
+
+    <details class="decision">
+      <summary>Why the Benchmark Explorer leads</summary>
+      <p>It gives researchers and judges a direct route to the sealed result, the Full LoRA comparison, and White Circle’s measured contribution. The recommended rebuild adds the useful pieces from the other layouts.</p>
+      <dl>
+        <div><dt>Benchmark explorer</dt><dd>Lead with the sealed result and keep LoRA and Guard one click away.</dd></div>
+        <div><dt>Research brief</dt><dd>Keep claims close to the conditions and receipts that support them.</dd></div>
+        <div><dt>Repair walkthrough</dt><dd>Show what changes in an actual SQL query.</dd></div>
+        <div><dt>Adapter setup</dt><dd>Use a dedicated guide for the pinned evaluation command and required files.</dd></div>
+        <div><dt>Experiment journey</dt><dd>Show how LoRA’s transfer gap and Guard curation shaped Bounded ReFT.</dd></div>
+        <div><dt>Method map</dt><dd>Show where Guard enters training and where the adapter acts during inference.</dd></div>
+      </dl>
+    </details>
+    <section class="compare" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">Compare two versions</h2>
+      <p class="compare-intro">Choose a design for each side.</p>
+      <div class="compare-grid">
+        <figure>
+          <div class="compare-head"><label for="left">Left</label><select id="left">
+                          <option value="google-research">Benchmark explorer</option>
+              <option value="editorial">Research brief</option>
+              <option value="notebook">Repair walkthrough</option>
+              <option value="model-card">Adapter setup</option>
+              <option value="experiment-timeline">Experiment journey</option>
+              <option value="method-map">Method map</option>
+          </select><a data-open href="./google-research/index.html">Open</a></div>
+          <div class="compare-preview"><img src="./previews/google-research-desktop.png" data-preview="google-research" width="1280" height="860" alt="" loading="lazy"></div>
+        </figure>
+        <figure>
+          <div class="compare-head"><label for="right">Right</label><select id="right">
+                          <option value="google-research">Benchmark explorer</option>
+              <option value="editorial">Research brief</option>
+              <option value="notebook">Repair walkthrough</option>
+              <option value="model-card">Adapter setup</option>
+              <option value="experiment-timeline">Experiment journey</option>
+              <option value="method-map">Method map</option>
+          </select><a data-open href="./editorial/index.html">Open</a></div>
+          <div class="compare-preview"><img src="./previews/editorial-desktop.png" data-preview="editorial" width="1280" height="860" alt="" loading="lazy"></div>
+        </figure>
+      </div>
+    </section>
+    <p class="footer">The six designs share the same model card, judge commands, and 25 run receipts. <a href="./evidence.html">Inspect the proof</a></p>
+  </main>
+  <script>
+    (() => {
+      const sizes = [...document.querySelectorAll('[data-size]')];
+      const images = [...document.querySelectorAll('[data-preview]')];
+      const comparators = [...document.querySelectorAll('.compare select')];
+      let size = 'desktop';
+
+      function update(image) {
+        image.src = './previews/' + image.dataset.preview + '-' + size + '.png';
+        image.width = size === 'phone' ? 390 : 1280;
+        image.height = size === 'phone' ? 844 : 860;
+      }
+
+      sizes.forEach(button => button.addEventListener('click', () => {
+        size = button.dataset.size;
+        document.body.dataset.device = size;
+        sizes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        images.forEach(update);
+      }));
+
+      comparators[1].value = 'editorial';
+      comparators.forEach(select => select.addEventListener('change', () => {
+        const frame = select.closest('figure');
+        const image = frame.querySelector('img');
+        image.dataset.preview = select.value;
+        frame.querySelector('[data-open]').href = './' + select.value + '/index.html';
+        update(image);
+      }));
+
+      document.querySelector('.views').hidden = false;
+      document.querySelector('.compare').hidden = false;
+    })();
+  </script>
+</body>
+</html>

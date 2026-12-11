@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read the work · Halo research writeups</title>
+  <meta name="description" content="Local writeups, evidence and benchmarks for our Halo research entries.">
+  <link rel="stylesheet" href="assets/design.css">
+  <script src="assets/interaction.js" defer></script>
+</head>
+<body class="hub">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-icon"><img src="assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="index.html#writeups">Writeups</a><a href="cpu/index.html#benchmark">CPU benchmarks</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero"><div class="hub-hero wrap">
+        <div><p class="kicker">White Circle Halo competition</p>
+          <h1 class="title-serif">Read the work.</h1>
+          <p class="lede">Explore the methods, benchmark receipts and reproduction steps behind our Halo entries.</p>
+          <div class="button-row" style="margin-top:1.25rem"><a class="button primary" href="#writeups">Choose a writeup <span aria-hidden="true">↗</span></a><a class="button" href="cpu/index.html">Compare CPU benchmarks <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hub-leaf" aria-label="Six CPU data-processing results">
+          <div class="leaf-head"><h2>One text engine</h2><span class="caption">Stock = 1×</span></div>
+          <div class="leaf-row"><a href="opt-nemotron/index.html">Nemotron</a>
+        <div class="track-bar" aria-hidden="true"><span class="fill" style="--value:94.009%;background:#2c6546"></span></div>
+        <b>28.20×</b></div><div class="leaf-row"><a href="opt-gpt-oss/index.html">gpt-oss</a>
+        <div class="track-bar" aria-hidden="true"><span class="fill" style="--value:96.232%;background:#5741a0"></span></div>
+        <b>28.87×</b></div><div class="leaf-row"><a href="opt-gemma/index.html">Gemma</a>
+        <div class="track-bar" aria-hidden="true"><span class="fill" style="--value:78.671%;background:#8a482d"></span></div>
+        <b>23.60×</b></div><div class="leaf-row"><a href="opt-mistral/index.html">Mistral</a>
+        <div class="track-bar" aria-hidden="true"><span class="fill" style="--value:96.141%;background:#11626c"></span></div>
+        <b>28.84×</b></div><div class="leaf-row"><a href="opt-inkling/index.html">Inkling</a>
+        <div class="track-bar" aria-hidden="true"><span class="fill" style="--value:92.426%;background:#833d72"></span></div>
+        <b>27.73×</b></div><div class="leaf-row"><a href="opt-hf/index.html">Qwen</a>
+        <div class="track-bar" aria-hidden="true"><span class="fill" style="--value:69.919%;background:#64551a"></span></div>
+        <b>20.98×</b></div><p class="caption" style="margin-top:.75rem">Rows per second on a pinned 16-CPU workload. Team reference runs.</p>
+        </div>
+      </div></section>
+      <section class="block" id="writeups"><div class="wrap library">
+        <section><h2>Models and methods</h2><ul class="listing"><li><a href="ft-gemma/index.html"><span class="dot" aria-hidden="true" style="--dot:#11626c"></span>
+        <span><strong>Fall alerts with Gemma 4 E2B</strong><small>Playable dev clips and the sealed false-alarm tradeoff</small></span></a></li><li><a href="ft-gpt-oss/index.html"><span class="dot" aria-hidden="true" style="--dot:#733a63"></span>
+        <span><strong>FastJudge</strong><small>Pairwise verdicts, format validity and RewardBench-2</small></span></a></li><li><a href="ft-mistral/index.html"><span class="dot" aria-hidden="true" style="--dot:#3f6634"></span>
+        <span><strong>Ministral tool plans</strong><small>Self-distillation, sealed decisions and public transfer</small></span></a></li><li><a href="opt-meta/index.html"><span class="dot" aria-hidden="true" style="--dot:#515c9b"></span>
+        <span><strong>Muse Glimmer training</strong><small>Single-GPU LoRA throughput · Publication hold</small></span></a></li><li><a href="ft-hf/index.html"><span class="dot" aria-hidden="true" style="--dot:#8a416b"></span>
+        <span><strong>LFM3-VL frame reports</strong><small>Strict JSON and the preregistered target · Publication hold</small></span></a></li><li><a href="../hf_space_bounded_reft_writeup/index.html"><span class="dot" aria-hidden="true" style="--dot:#315b9b"></span>
+        <span><strong>Bounded ReFT</strong><small>SQLite repair on frozen Nemotron</small></span></a></li></ul></section>
+        <section><h2>CPU optimization</h2><ul class="listing"><li><a href="opt-nemotron/index.html"><span class="dot" aria-hidden="true" style="--dot:#2c6546"></span>
+        <span><strong>Nemotron 3.5 Lightning</strong><small>28.20× text-prep throughput · 16 CPUs</small></span></a></li><li><a href="opt-gpt-oss/index.html"><span class="dot" aria-hidden="true" style="--dot:#5741a0"></span>
+        <span><strong>gpt-oss-20b</strong><small>28.87× text-prep throughput · 16 CPUs</small></span></a></li><li><a href="opt-gemma/index.html"><span class="dot" aria-hidden="true" style="--dot:#8a482d"></span>
+        <span><strong>Gemma 4 26B-A4B</strong><small>23.60× text-prep throughput · 16 CPUs</small></span></a></li><li><a href="opt-mistral/index.html"><span class="dot" aria-hidden="true" style="--dot:#11626c"></span>
+        <span><strong>Mistral Small 4</strong><small>28.84× text-prep throughput · 16 CPUs</small></span></a></li><li><a href="opt-inkling/index.html"><span class="dot" aria-hidden="true" style="--dot:#833d72"></span>
+        <span><strong>Inkling 2 Small</strong><small>27.73× text-prep throughput · 16 CPUs</small></span></a></li><li><a href="opt-hf/index.html"><span class="dot" aria-hidden="true" style="--dot:#64551a"></span>
+        <span><strong>Qwen3 4B Instruct</strong><small>20.98× text-prep throughput · 16 CPUs</small></span></a></li></ul></section>
+      </div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>

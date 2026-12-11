@@ -1,0 +1,39 @@
+{
+  "brier": {
+    "bare": 0.341691,
+    "prompted_bare": 0.345331,
+    "trained": 0.076657
+  },
+  "delta_pp": {
+    "vs_bare": 9.21,
+    "vs_prompted_bare": 14.05
+  },
+  "errors": [],
+  "fall_f1": {
+    "bare": 0.859432,
+    "prompted_bare": 0.791458,
+    "trained": 0.927249
+  },
+  "paired_vs_bare": {
+    "lenient_gains": 444,
+    "lenient_losses": 112,
+    "lenient_mcnemar_p": 9.764750313389802e-48,
+    "strict_gains": 664,
+    "strict_losses": 172,
+    "strict_mcnemar_p": 6.861814321051606e-69
+  },
+  "paired_vs_prompted": {
+    "lenient_gains": 754,
+    "lenient_losses": 110,
+    "lenient_mcnemar_p": 8.820706270443449e-119,
+    "strict_gains": 920,
+    "strict_losses": 170,
+    "strict_mcnemar_p": 5.2826409286796e-125
+  },
+  "strict_acc": {
+    "bare": 0.725281,
+    "prompted_bare": 0.676966,
+    "trained": 0.817416
+  },
+  "verdict": "NO_SHIP"
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse Glimmer on one GPU · Halo research writeups</title>
+  <meta name="description" content="Locked single-GPU benchmark points, memory and the recompute planner. Publication hold.">
+  <link rel="stylesheet" href="../assets/design.css">
+  <script src="../assets/interaction.js" defer></script>
+</head>
+<body class="gpu">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="brand-icon"><img src="../assets/white-circle.svg" alt="White Circle" width="145" height="32"></span>Halo writeups</a>
+      <nav aria-label="Site navigation"><a href="../index.html">All writeups</a><a class="wide-link" href="#method">Method</a><a href="#evidence">Evidence</a></nav>
+    </div>
+  </header>
+  <main id="main"><section class="hero"><div class="wrap hero-line"><div class="hero-copy"><p class="kicker">opt-meta · Muse Glimmer 30B</p>
+      <h1>More LoRA training throughput.</h1><p class="lede">The single-GPU draft combines a recompute planner, packed projections, fused decoder operations and row splitting.</p><p class="flag" style="margin-top:1rem">Publication hold</p>
+      <div class="button-row"><a class="button primary" href="#benchmark">Inspect fit points <span aria-hidden="true">↗</span></a><a class="button" href="#use">Reproduce <span aria-hidden="true">↗</span></a></div></div><aside class="panel pad console-readout"><p class="mono caption">Matched reference points</p>
+      <p class="stat gain">2.11×</p><p>Geometric mean across 7 points that fit on both arms.</p>
+      <div class="chart"><div class="bar"><div class="bar-label"><span>Stock</span><strong>1,371.5 tokens/s</strong></div><div class="track-bar" aria-hidden="true"><span class="fill base" style="--value:39.1857%"></span></div></div>
+      <div class="bar"><div class="bar-label"><span>Optimized</span><strong>2,895.7 tokens/s</strong></div><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:82.7343%"></span></div></div></div></aside></div></section><section class="block " id="benchmark"><div class="wrap"><div class="section-head"><h2>Data from one RTX PRO 6000</h2><p class="muted">Tokens/s per GPU. Peak allocated GiB compares stock to optimized. The 8k largest-fitting row coincides with 8k batch 1.</p></div><div class="table-shell" tabindex="0" role="region" aria-label="Matched Muse Glimmer fit points">
+        <table><thead><tr><th scope="col">Sequence × batch</th><th scope="col">Stock tokens/s</th>
+        <th scope="col">Optimized tokens/s</th><th scope="col">Peak GiB</th><th scope="col">Speedup</th></tr></thead>
+        <tbody><tr><th scope="row">1024 × 1</th><td class="number">1,433.8</td>
+          <td class="number change">2,867.7</td><td class="number">61.0 → 64.0</td>
+          <td class="bench-cell"><b>2.00×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:66.6679%"></span></div></td></tr><tr><th scope="row">1024 × 8</th><td class="number">1,361.3</td>
+          <td class="number change">2,992.4</td><td class="number">84.7 → 77.0</td>
+          <td class="bench-cell"><b>2.20×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:73.2713%"></span></div></td></tr><tr><th scope="row">2048 × 1</th><td class="number">1,511.7</td>
+          <td class="number change">2,933.3</td><td class="number">64.4 → 76.3</td>
+          <td class="bench-cell"><b>1.94×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:64.6795%"></span></div></td></tr><tr><th scope="row">2048 × 5</th><td class="number">1,321.8</td>
+          <td class="number change">2,940.6</td><td class="number">91.5 → 77.0</td>
+          <td class="bench-cell"><b>2.22×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:74.1550%"></span></div></td></tr><tr><th scope="row">4096 × 1</th><td class="number">1,347.7</td>
+          <td class="number change">2,904.8</td><td class="number">71.2 → 79.5</td>
+          <td class="bench-cell"><b>2.16×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:71.8477%"></span></div></td></tr><tr><th scope="row">4096 × 2</th><td class="number">1,332.9</td>
+          <td class="number change">2,911.5</td><td class="number">84.7 → 79.1</td>
+          <td class="bench-cell"><b>2.18×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:72.8116%"></span></div></td></tr><tr><th scope="row">8192 × 1</th><td class="number">1,303.1</td>
+          <td class="number change">2,727.2</td><td class="number">84.7 → 85.8</td>
+          <td class="bench-cell"><b>2.09×</b><div class="track-bar" aria-hidden="true"><span class="fill" style="--value:69.7628%"></span></div></td></tr></tbody></table></div><p class="note caution mini-profile">The locked entry is held while the FlashAttention-4 path is verified. These are the locked reference measurements.</p></div></section><section class="block " id="method"><div class="wrap"><div class="section-head"><h2>How a training step changes</h2></div><div class="diagram"><div><strong>Profile the shape</strong><span>Run a reference step and record its memory and execution cost.</span></div><div><strong>Plan recompute</strong><span>Choose checkpointing and offload based on shape, residency and memory headroom.</span></div><div><strong>Run the step</strong><span>Pack frozen projections, apply eligible fused operations, and split long rows when needed.</span></div></div></div></section><section class="block " id="use"><div class="wrap"><div class="section-head"><h2>Reproduce the run</h2></div><div class="deck"><div class="code-box">
+      <div class="code-head"><span>From the locked Halo checkout</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <pre><code>python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-sft-lora-1gpu --point 2048x1</code></pre>
+    </div><p class="caption">The command selects the 2,048 × 1 point. The reference receipt logs 25 steps, seed 42, and 3 interleaved repetitions per side.</p></div></div></section><section class="block " id="evidence"><div class="wrap"><div class="section-head"><h2>Evidence and receipts</h2></div><div class="split">
+        <div class="panel pad"><h3>Read the source</h3><p class="caption" style="margin-bottom:.75rem">Files from the locked revision carry their SHA-256 prefixes.</p>
+          <ul class="source-list"><li class="src"><a href="evidence/submission.yaml">Submission manifest</a>
+        <span class="mono" title="20a7580cf4bf9ad4571d8ad441bd9fec0ba9c4d86c8c29411b980af3468d9ea7">SHA-256 20a7580cf4bf…</span></li><li class="src"><a href="evidence/SUBMISSION.md">Locked writeup</a>
+        <span class="mono" title="ccc84982b9069476583066f36c376b99f835e431d0ad7bcdfe7be3be907724f7">SHA-256 ccc84982b906…</span></li><li class="src"><a href="evidence/result.json">Raw reference run</a>
+        <span class="mono" title="9aba484c6d7b59d358173e92bf79939a783ebb7320d5b3b63d3361c7741c5856">SHA-256 9aba484c6d7b…</span></li></ul></div>
+        <div class="panel pad"><h3>Locked revision</h3>
+          <p class="mono caption" style="overflow-wrap:anywhere;margin-top:.55rem">submit/opt-meta</p>
+          <p class="mono caption" style="overflow-wrap:anywhere">f611485855aea06cbef2027ace9cdd254d8bde1b</p>
+          <p>Research draft on publication hold.</p></div>
+      </div></div></section></main>
+  <footer class="foot"><div class="wrap"><p>Local research drafts for the White Circle Halo competition. Benchmark figures are our measurements from the linked evidence.</p></div></footer>
+</body>
+</html>
