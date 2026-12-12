@@ -81,6 +81,21 @@
   </table>
   <p id="reuse-note">Main run shows which Python version produced each speedup against stock Halo. The ratios here compare the two Python versions directly. We round ratios down to four decimal places and noise margins up to two decimal places.</p>
  </section>
+ <section class="reuse" id="muse" aria-labelledby="muse-title">
+  <div>
+   <h3 id="muse-title">The same engine on two Muse tokenizers</h3>
+   <p>We ran both tokenizers on the same 100,000 input rows without changing the engine. For each tokenizer, the packed token IDs and sequence lengths matched stock Halo in all 85 output blocks.</p>
+   <a class="review-link" href="muse-checks.json">View the Muse timings and fingerprints</a>
+  </div>
+  <table aria-labelledby="muse-title" aria-describedby="muse-note">
+   <thead><tr><th scope="col">Muse model</th><th scope="col">Stock</th><th scope="col">Engine</th><th scope="col">Speedup</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Glimmer 30B</th><td>4,744</td><td>201,208</td><td>42.4095×</td></tr>
+    <tr><th scope="row">Spark Open</th><td>5,069</td><td>202,430</td><td>39.9323×</td></tr>
+   </tbody>
+  </table>
+  <p id="muse-note">Median input rows per second for data preparation over ten cold launches per side on 16 pinned CPUs. These supplementary runs compare stock Halo (db5cca3f) with the shared engine (3cfa2fc4) on an AMD EPYC 9B45. The six entries above used an EPYC 7B13. Speedups use unrounded rates.</p>
+ </section>
 </div></section>
 <section class="shell block" id="packing"><div class="split demo">
 <div><div class="byline">02 &nbsp; / &nbsp; Packing table</div><h2>How many rows do we need?</h2><p class="lead">Each strip is a sentence, measured in tokens. Try fitting the longest ones first. Place each remaining strip in the tightest space it fits.</p>

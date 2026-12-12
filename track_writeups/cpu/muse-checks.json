@@ -1,0 +1,170 @@
+{
+  "method": "Supplementary data preparation measurements. The two arms used 16 pinned logical CPUs on one AMD EPYC 9B45 host. Each arm discarded a warm-up, then ran ten interleaved cold launches. Throughput is the median of 100,000 divided by each preparation time in seconds. Speedup is the ratio of unrounded median throughputs. Full launch times include startup. Each row has its own tokenizer revision.",
+  "engine": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+  "stock": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "engine_halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+  "reference_kit_tree": "09c8f4c1b06a672e3583e3a4d0c115b70b0c533e",
+  "versions": {
+    "datasets": "5.0.1",
+    "pyarrow": "24.0.0",
+    "python": "3.12.3",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "measurements": [
+    {
+      "label": "Glimmer 30B",
+      "reference_row": "muse-glimmer-30b-data-processing-cpu16",
+      "model": {
+        "id": "meta-models/Muse-Glimmer-30B",
+        "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7"
+      },
+      "result_sha256": "0b7dc3def9645e3c165b2852b58ae6f532082b1f63547f5a86f1fbe90fa60b16",
+      "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+      "tokenizer_sha256": "7ca7bd18015536698dfdf8bc372502d1d9325071ecd18613b9dae533277d328e",
+      "input_rows": 100000,
+      "output_rows": 21713,
+      "tokens": 88599483,
+      "output_sha256": "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8",
+      "matching_blocks": 85,
+      "matching_launches_including_warmups": 22,
+      "median_rows_per_second": {
+        "stock": 4744.399743406475,
+        "engine": 201208.05803860602
+      },
+      "throughput_ratio": 42.40959213401753,
+      "noise_margin_fraction": 0.01760429950843833,
+      "runs": {
+        "stock": {
+          "preparation_seconds": [
+            21.315,
+            21.024,
+            21.16,
+            21.115,
+            20.977,
+            21.141,
+            21.097,
+            21.013,
+            21.058,
+            20.924
+          ],
+          "launch_seconds": [
+            33.4,
+            33.1,
+            33.2,
+            33.2,
+            33.0,
+            33.2,
+            33.1,
+            33.0,
+            33.0,
+            32.9
+          ]
+        },
+        "engine": {
+          "preparation_seconds": [
+            0.498,
+            0.499,
+            0.491,
+            0.496,
+            0.514,
+            0.513,
+            0.512,
+            0.49,
+            0.492,
+            0.491
+          ],
+          "launch_seconds": [
+            12.8,
+            12.8,
+            12.9,
+            12.6,
+            12.9,
+            12.9,
+            12.6,
+            12.8,
+            12.9,
+            12.8
+          ]
+        }
+      }
+    },
+    {
+      "label": "Spark Open",
+      "reference_row": "muse-spark-open-data-processing-cpu16",
+      "model": {
+        "id": "unsloth/Muse-Spark-Open-816B-A42B",
+        "revision": "49cade7b0c6ed297f0434229ac67eea5f9ae1220"
+      },
+      "result_sha256": "bbab277e5dceaee3b8c97fff82206da79f806f8478d8382d4888a018526422b7",
+      "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+      "tokenizer_sha256": "9c9e0040f1343ae29ef59a81b94b614d3c7b89308c84b56a8fc762dd05e8878c",
+      "input_rows": 100000,
+      "output_rows": 21713,
+      "tokens": 88599483,
+      "output_sha256": "31a052ca37adf2422b670c8509ae50aa040d0d1109d2050bc57689f2ee1f77f8",
+      "matching_blocks": 85,
+      "matching_launches_including_warmups": 22,
+      "median_rows_per_second": {
+        "stock": 5069.3237246925255,
+        "engine": 202429.97930624709
+      },
+      "throughput_ratio": 39.93234409556775,
+      "noise_margin_fraction": 0.021044140398146897,
+      "runs": {
+        "stock": {
+          "preparation_seconds": [
+            19.861,
+            19.719,
+            19.814,
+            19.413,
+            19.734,
+            19.703,
+            19.59,
+            20.207,
+            19.659,
+            19.743
+          ],
+          "launch_seconds": [
+            31.7,
+            31.6,
+            31.7,
+            31.2,
+            31.5,
+            31.5,
+            31.4,
+            32.0,
+            31.4,
+            31.5
+          ]
+        },
+        "engine": {
+          "preparation_seconds": [
+            0.495,
+            0.496,
+            0.5,
+            0.499,
+            0.499,
+            0.492,
+            0.488,
+            0.493,
+            0.491,
+            0.489
+          ],
+          "launch_seconds": [
+            12.3,
+            12.3,
+            12.2,
+            12.3,
+            12.3,
+            12.4,
+            12.3,
+            12.3,
+            12.3,
+            12.3
+          ]
+        }
+      }
+    }
+  ]
+}

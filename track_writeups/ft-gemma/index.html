@@ -46,7 +46,7 @@
       <h1 id="hero-title">A nudge to<br> <em>check in.<svg viewBox="0 0 350 24" aria-hidden="true"><path d="M3 20C87-2 242-5 345 12Q352 16 341 16C205 8 110 12 6 23Q-4 23 3 20Z"/></svg></em></h1>
       <p>Closeby uses <strong>Gemma 4 E2B</strong> to flag a possible fall from four video frames and body poses. The idea is to help families decide when to check in. A proposed app would keep video on the device and share only an alert.</p>
       <div class="actions">
-        <a class="primary" href="gallery.html"><svg class="icon"><use href="#play"/></svg>Watch five wins</a>
+        <a class="primary" href="gallery.html"><svg class="icon"><use href="#play"/></svg>Watch eight replays</a>
         <a class="text-action" id="watch" href="#demo">Replay the fall <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -68,7 +68,7 @@
     <div class="player">
       <div class="footage">
         <div class="screen">
-          <video id="film" playsinline muted preload="none" controls poster="media/gallery/19-2.jpg" data-src="media/clip-19-2.mp4" aria-label="Public staged fall. The fall starts at 8.18 seconds and the alert fires at 9.75 seconds."></video>
+          <video id="film" playsinline muted preload="none" controls poster="media/replay-19-2-alert-poster.jpg" data-src="media/clip-19-2.mp4" aria-label="Public staged fall. The fall starts at 8.18 seconds and the alert fires at 9.75 seconds."></video>
           <button type="button" id="cover" aria-label="Play replay"><svg class="icon"><use href="#play"/></svg></button>
           <span class="clip-name" id="clipName">GMDCSA24 &nbsp; / &nbsp; 19-2</span>
           <span id="fired" hidden><svg class="icon"><use href="#bell"/></svg>Alert triggered</span>
@@ -96,7 +96,7 @@
       <p>Choose a frame to jump to that point. We decoded these previews from the public video using the <a href="evidence/replay_windows.json" target="_blank" rel="noopener">recorded sample times</a>. Scoring used the original Linux decode.</p>
     </details>
     <div class="footnote-row"><p>Base Gemma alerted at 4.00 s or 4.25 s, before the fall at 8.18 s, and did not alert again during the scoring window. With LoRA, the alert came at 9.75 s. This staged clip is not part of the separate 83-clip test. The replay sends no alerts.</p>
-      <a class="gallery-link" href="gallery.html">Compare five clips <svg class="icon"><use href="#arrow"/></svg></a></div>
+      <a class="gallery-link" href="gallery.html">Compare eight clips <svg class="icon"><use href="#arrow"/></svg></a></div>
     <noscript><p>For the synchronized chart, enable JavaScript, or <a href="media/demo_fall_19-2.mp4">watch the annotated fall</a>.</p></noscript>
   </section>
   <section id="method" class="method">
@@ -205,6 +205,31 @@
         </div>
       </details>
     </div>
+    <details id="development-results">
+      <summary>All 14 development replays and outcomes <svg class="icon"><use href="#chevron"/></svg></summary>
+      <div class="detail-content">
+        <p>These development clips are separate from the 83-clip test above. Open a clip to watch it. “Missed” includes alerts that fired too early to count.</p>
+        <div class="refs"><a href="evidence/gallery.json">Full scores, events, and source revisions (JSON)</a><a href="evidence/split-audit.json">Split check</a></div>
+        <div class="table-wrap" role="region" aria-label="All development clip outcomes" tabindex="0">
+          <table><thead><tr><th scope="col">Clip</th><th scope="col">Labeled fall</th><th scope="col">Base · phase 0</th><th scope="col">Base · phase 1</th><th scope="col">LoRA</th></tr></thead><tbody>
+            <tr><th scope="row"><a href="media/gallery/19.mp4">19 · Sitting down to write</a></th><td>No fall</td><td>False alarm<small> · alerts at 4.00 s</small></td><td>False alarm<small> · alerts at 4.25 s</small></td><td>False alarm<small> · alerts at 2.00 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/19-2.mp4">19-2 · Forward fall by the bed</a></th><td>8.180–14.985 s</td><td>Missed<small> · alerts at 4.00 s</small></td><td>Missed<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 9.75 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/20.mp4">20 · Sitting and drinking</a></th><td>No fall</td><td>False alarm<small> · alerts at 4.00 s</small></td><td>False alarm<small> · alerts at 4.25 s</small></td><td>False alarm<small> · alerts at 2.00 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/20-2.mp4">20-2 · Forward fall after eating</a></th><td>7.873–10.989 s</td><td>Missed<small> · alerts at 4.00 s</small></td><td>Missed<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 9.25 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/21.mp4">21 · Standing and walking</a></th><td>No fall</td><td>False alarm<small> · alerts at 4.00 s</small></td><td>False alarm<small> · alerts at 4.25 s</small></td><td>False alarm<small> · alerts at 2.75 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/21-2.mp4">21-2 · Sideways fall while walking</a></th><td>6.170–8.987 s</td><td>Missed<small> · alerts at 4.00 s</small></td><td>Missed<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 7.75 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/22.mp4">22 · Seated exercise</a></th><td>No fall</td><td>False alarm<small> · alerts at 4.00 s</small></td><td>False alarm<small> · alerts at 4.25 s</small></td><td>False alarm<small> · alerts at 2.00 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/22-2.mp4">22-2 · Forward fall while walking</a></th><td>1.275–5.000 s</td><td>Caught<small> · alerts at 4.00 s</small></td><td>Caught<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 2.50 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/23.mp4">23 · Sitting and eating</a></th><td>No fall</td><td>False alarm<small> · alerts at 4.00 s</small></td><td>False alarm<small> · alerts at 4.25 s</small></td><td>Quiet</td></tr>
+            <tr><th scope="row"><a href="media/gallery/23-2.mp4">23-2 · Sideways fall from standing</a></th><td>3.585–7.002 s</td><td>Caught<small> · alerts at 4.00 s</small></td><td>Caught<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 5.00 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/24.mp4">24 · From sitting to a sideways fall</a></th><td>3.284–6.400 s</td><td>Caught<small> · alerts at 4.00 s</small></td><td>Caught<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 5.00 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/25.mp4">25 · Backward fall</a></th><td>2.979–6.997 s</td><td>Caught<small> · alerts at 4.00 s</small></td><td>Caught<small> · alerts at 4.25 s</small></td><td>Caught<small> · alerts at 4.75 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/p6.mp4">P6 · A fall after posture changes</a></th><td>83.000–87.000 s</td><td>Missed<small> · alerts at 4.00 s</small></td><td>Missed<small> · alerts at 4.25 s</small></td><td>Missed<small> · alerts at 29.50 s, 74.50 s</small></td></tr>
+            <tr><th scope="row"><a href="media/gallery/p7.mp4">P7 · A fall late in a long recording</a></th><td>134.000–137.000 s</td><td>Missed<small> · alerts at 4.00 s</small></td><td>Missed<small> · alerts at 4.25 s</small></td><td>Missed</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </details>
   </section>
   <section id="limitations" class="wrap chapter" aria-labelledby="limits-title">
     <div class="label"><span class="chapter-mark"></span>Limitations</div>
@@ -215,7 +240,7 @@
       <div><h3>False alarms</h3><p>20 of 45 no-fall clips still triggered alerts, about 81 false-alarm episodes per monitored hour of staged video. That is not a home-use rate.</p></div>
       <div><h3>Why not raise the threshold?</h3><p>Two <a href="evidence/dev_screen_low_fa.json">stricter settings</a> each caught none of 9 development falls or 6 falls in a separate ten-clip check.</p></div>
     </div>
-    <div class="limit-links"><a class="text-action" href="media/demo_no_fall_19.mp4">Watch a false alarm <svg class="icon"><use href="#arrow"/></svg></a><a class="text-action" href="gallery.html?view=all">Browse the full 14-clip gallery <svg class="icon"><use href="#arrow"/></svg></a></div>
+    <div class="limit-links"><a class="text-action" href="media/demo_no_fall_19.mp4">Watch a false alarm <svg class="icon"><use href="#arrow"/></svg></a><a class="text-action" href="#development-results">Inspect all 14 development cases <svg class="icon"><use href="#arrow"/></svg></a></div>
   </section>
   <section id="training-gemma" class="wrap" aria-labelledby="train-gemma-title">
     <div class="label"><span class="chapter-mark"></span>Supervised fine-tuning</div>

@@ -295,3 +295,26 @@ body:has(dialog[open]){overflow:hidden}
   margin-top: .4rem;
   line-height: 1.35;
 }
+
+
+/* Keep the eight selected replays in full rows. */
+.gallery-highlights{margin-bottom:20px}
+.tiles.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1180px){.tiles.showcase-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Quiet replay captions. The media is the focal point; model details live in the replay. */
+.showcase-grid .tile{display:flex;flex-direction:column;box-shadow:0 0 0 1px #dfe5e1;background:#fff;transition:box-shadow .15s}
+.showcase-grid .tile:hover,.showcase-grid .tile:focus-visible{box-shadow:0 0 0 2px #88aca1;transform:none}
+.showcase-grid .tile .image{width:100%;flex:none;background:#e5e8e4}
+.showcase-grid .tile .bigger{color:#24463e;box-shadow:none;background:#fffef4ed}
+.showcase-grid .tile .code{font-size:11px;font-weight:550;box-shadow:none;background:#fffef4ed}
+.showcase-grid .tile-body{width:100%;padding:11px 13px 13px}
+.showcase-grid .tile-body .name{white-space:normal;line-height:1.25;font-size:clamp(.91rem,1.38vw,1.05rem);font-weight:650;letter-spacing:-.015em}
+.tile-evidence{display:grid;gap:4px;margin-top:7px;font-size:.76rem;line-height:1.28}
+.evidence-mark{display:flex;align-items:baseline;gap:5px;font-weight:650;color:#285f4e}
+.evidence-mark::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;flex:none;align-self:center}
+.evidence-mark.tradeoff{color:#4d6383}
+.evidence-clock{color:#526362;font-size:.7rem;font-variant-numeric:tabular-nums;padding-left:10px}
+.gallery-note p{margin:0}
+@media(max-width:420px){.showcase-grid .tile-body{padding:9px}.tile-evidence{font-size:.71rem}.evidence-clock{font-size:.65rem}}

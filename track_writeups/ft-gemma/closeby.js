@@ -154,7 +154,7 @@ function replay() {
     if(video.dataset.src!==file){
       video.removeAttribute('src');video.load();video.dataset.src=file;
     }
-    video.poster=fall?'media/gallery/19-2.jpg':'media/gallery/19.jpg';
+    video.poster=fall?'media/replay-19-2-alert-poster.jpg':'media/gallery/19.jpg';
     video.setAttribute('aria-label',fall ?
       'Staged fall starting at 8.18 seconds. Alert at 9.75 seconds.' :
       'Staged activity without a labeled fall. False alarm at 2 seconds.');

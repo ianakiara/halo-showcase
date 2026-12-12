@@ -22,7 +22,7 @@ const types = {
   miss:{title:'Missed',icon:'miss',feed:'Fall missed'},
   quiet:{title:'Quiet',icon:'quiet',feed:'No alert'}
 };
-const order=['19-2','20-2','21-2','23','22-2','19','20','21','22','23-2','24','25','p6','p7'];
+const showcaseKeys=["19-2", "20-2", "21-2", "23", "22-2", "23-2", "24", "25"];
 // Feature only gains that hold at both baseline sampling offsets.
 function comparison(c) {
   const baseline=[c.base0,c.base1], t=c.adapter;
@@ -37,9 +37,7 @@ function comparison(c) {
   }
   return '';
 }
-const matches=(c,k)=>k==='all'||(k==='wins'?Boolean(comparison(c)):c.adapter.status===k);
-
-const library=order.map(key=>clips.find(c=>c.key===key));
+const showcase=showcaseKeys.map(key=>clips.find(c=>c.key===key));
 const statusBadge = status => '<span class="outcome '+status+'">'+icon(types[status].icon)+types[status].title+'</span>';
 const code = c => c.key.toUpperCase();
 const secs = (value,digits=2) => value.toFixed(digits)+' s';
@@ -109,7 +107,7 @@ function overlay(canvas,clip) {
 
 // Scale the score plot to each clip. Draw the alert dots in the parent SVG
 // so they keep the same round shape on a narrow tile and a full-width replay.
-function graph(holder,c,arm,from,to) {
+function graph(holder,c,arm,from,to,showBaseAlerts=false) {
   const series=c[arm];
   const limit=arm==='adapter'?rules.rule.thr:rules.rule_base.thr;
   const width=500, height=50;
@@ -121,6 +119,9 @@ function graph(holder,c,arm,from,to) {
   const span=c.span.length?`<rect class="fall" x="${x(c.span[0])}" width="${x(c.span[1])-x(c.span[0])}" height="${height}"/>`:'';
   const dots=series.events.filter(t=>t>=from&&t<=to).map(t=>
     `<circle class="alert" cx="${100*x(t)/width}%" cy="${100*y(limit)/height}%" r="3.4"/>`).join('');
+  const baseMarks=(showBaseAlerts?[...new Set([...c.base0.events,...c.base1.events])]:[])
+    .filter(t=>t>=from&&t<=to)
+    .map(t=>`<line class="base-alert-mark" x1="${100*x(t)/width}%" x2="${100*x(t)/width}%" y1="0" y2="100%"/>`).join('');
   holder.innerHTML=`<svg class="graph" aria-hidden="true">
     <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
       ${span}
@@ -128,55 +129,61 @@ function graph(holder,c,arm,from,to) {
       <path class="score" d="${d}"/>
       <path class="needle" d="M0 0V${height}"/>
     </svg>
-    ${dots}
+    ${baseMarks}${dots}
   </svg>`;
   const cursor=$('.needle',holder);
   return time=>cursor.setAttribute('transform','translate('+x(time)+' 0)');
 }
 
-const take=6;
-let filter=new URLSearchParams(location.search).get('view')==='all'?'all':'wins',subset=library.filter(c=>matches(c,filter)),page=0,tiles=[],events=[],elapsed=0,end=1,playing=false,poses=true,rate=1,epoch=0,animation,started,fromTime;
+let tiles=[],events=[],elapsed=0,end=1,playing=false,poses=true,rate=1,epoch=0,animation,started,fromTime;
 const scrub=$('#scrub');
-const selectFilter=key=>{
-  filter=key;
-  subset=library.filter(c=>matches(c,filter));
-  page=0;
-  all('#filters button').forEach(b=>mark(b,b.dataset.outcome===key));
-  buildWall(false);
-};
-for (const k of ['wins','all','caught','miss','false','quiet']) {
-  const button=document.createElement('button');
-  const n=library.filter(c=>matches(c,k)).length;
-  button.innerHTML=(k==='wins'?'Featured wins':k==='all'?'All clips':types[k].title)+' <b>'+n+'</b>';
-  mark(button,k===filter);
-  button.dataset.outcome=k;
-  button.onclick=()=>selectFilter(k);
-  $('#filters').append(button);
+
+function cardEvidence(c) {
+  const base=[c.base0,c.base1], tuned=c.adapter;
+  const times=values=>{
+    const t=values.filter(Number.isFinite).map(v=>v.toFixed(2)).sort((a,b)=>Number(a)-Number(b));
+    return !t.length?'':t[0]===t.at(-1)?t[0]+' s':t[0]+'–'+t.at(-1)+' s';
+  };
+  const result=streams=>{
+    const st=streams[0].status;
+    if(!streams.every(s=>s.status===st)) return {tone:'neutral',label:'Mixed outcomes',clock:'See both runs'};
+    if(st==='caught') return {tone:'good',label:'Caught',clock:times(streams.map(s=>c.span[0]+s.delay))};
+    if(st==='quiet') return {tone:'good',label:'No alert',clock:'No labeled fall'};
+    const fired=streams.map(s=>s.events[0]);
+    if(st==='false') return {tone:'warning',label:'False alarm',clock:times(fired)};
+    if(c.span.length && streams.every(s=>s.events.length && s.events.every(t=>t<c.span[0])))
+      return {tone:'warning',label:'Alerted too early',clock:times(fired)};
+    return {tone:'warning',label:'Missed',clock:'No timely alert'};
+  };
+  const gain=comparison(c);
+  const note=gain||(tuned.status==='caught' && base.every(b=>b.status==='caught'&&b.delay<tuned.delay)
+    ?'Base alerted '+times(base.map(b=>tuned.delay-b.delay))+' earlier':'Compare both runs');
+  return {base:result(base),tuned:result([tuned]),note,adapterWins:Boolean(gain)};
 }
 function card(c) {
   const start=c.duration>20?Math.max(0,c.span[0]-10):0;
   const stop=Math.min(lengthOf(c),start+16);
-  const {status,events:alerts,delay}=c.adapter;
-  const text=delay!=null?'+'+secs(delay):status==='false'?secs(alerts[0]):status==='quiet'?'No fall':'Labeled fall';
-  const win=comparison(c);
+  const alerts=c.adapter.events;
+  const {base,tuned,note,adapterWins}=cardEvidence(c);
+
+  const summary=base.label==='Alerted too early'&&tuned.label==='Caught'?'LoRA caught · base too early'
+    :base.label==='False alarm'&&tuned.label==='No alert'?'LoRA avoided the false alarm':note;
+  const timing=base.clock+' base · '+(tuned.label==='No alert'?'no LoRA alert':tuned.clock+' LoRA');
   const tile=document.createElement('button');
   tile.className='tile';
-  tile.setAttribute('aria-label','Inspect '+code(c)+', '+c.title+', '+types[status].title+(win?', '+win:''));
+  tile.setAttribute('aria-label','Inspect '+code(c)+', '+c.title+'. Base Gemma: '+base.label+', '+base.clock+'. Gemma + LoRA: '+tuned.label+', '+tuned.clock+'. '+note+'.');
   tile.innerHTML=`<span class="image">
     <video playsinline muted preload="none" poster="media/gallery/${c.key}.jpg" data-src="media/gallery/${c.key}.mp4" aria-hidden="true"></video>
     <canvas width="704" height="396" aria-hidden="true"></canvas>
     <span class="code">${code(c)}${start?' · Excerpt':''}</span><span class="bigger">${icon('expand')}</span>
     <span class="tag"></span><span class="moment" hidden>${icon('bell')} Alert</span>
     </span>
-    <span class="trace"></span>
-    <span class="tile-body"><span class="name">${c.title}</span><span class="row">${statusBadge(status)}<span class="when">${text}</span></span>${win?`<span class="comparison-note">${win}</span>`:''}</span>`;
+    <span class="tile-body"><span class="name">${c.title}</span><span class="tile-evidence"><span class="evidence-mark ${adapterWins?'gain':'tradeoff'}">${summary}</span><span class="evidence-clock">${timing}</span></span></span>`;
   const video=$('video',tile);
   const skeleton=overlay($('canvas',tile),c);
-  const trace=graph($('.trace',tile),c,'adapter',start,stop);
   const moment=$('.moment',tile),tag=$('.tag',tile);
   const paint=(time)=>{
     const t=Math.min(stop,start+time);
-    trace(t);
     skeleton(video.currentTime,poses&&video.readyState>=2&&!video.seeking);
     moment.hidden=!alerts.some(a=>a<=t&&t<a+1.7);
     tag.textContent=secs(t,1);
@@ -266,16 +273,11 @@ function buildWall(auto){
   stopWall();
   tiles.forEach(({video})=>{video.removeAttribute('src');video.load()});
   $('#tiles').replaceChildren();
-  const begin=page*take,visible=subset.slice(begin,begin+take);
   elapsed=0;
-  tiles=visible.map(card);
+  tiles=showcase.map(card);
   end=Math.max(...tiles.map(t=>t.stop-t.start));
   scrub.max=end;
   $('#maxTime').textContent=secs(end,1);
-  $('#count').textContent=subset.length===1?'1 clip':(begin+1)+'–'+(begin+visible.length)+' of '+subset.length;
-  $('#prev').hidden=$('#next').hidden=subset.length<=take;
-  $('#prev').disabled=!page;
-  $('#next').disabled=begin+visible.length>=subset.length;
   makeEvents();renderWall(0,true);buttons();
   if (auto&&!pref.matches&&!document.hidden) playWall();
 }
@@ -288,8 +290,6 @@ $('#speed').onclick=()=>{
   fromTime=elapsed;started=performance.now();
   tiles.forEach(({video})=>video.playbackRate=rate);
 };
-$('#prev').onclick=()=>{page--;buildWall(false)};
-$('#next').onclick=()=>{page++;buildWall(false)};
 scrub.oninput=()=>{stopWall();tiles.forEach(prepareTile);renderWall(+scrub.value,true);buttons()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopWall();$('#mainFilm').pause()}});
 window.addEventListener('pagehide',stopWall);
@@ -357,7 +357,7 @@ function openCase(c,t){
   stopWall();film.pause();cancelAnimationFrame(loopId);
   if(!dialog.open) inspectingPose=poses;
   selected=c;if(inspectingPose)requestPose(c);
-  $('#casePrev').hidden=$('#caseNext').hidden=subset.length<2;
+  $('#casePrev').hidden=$('#caseNext').hidden=showcase.length<2;
   $('#caseTitle').textContent=c.title;
   $('#source').textContent=(c.key.startsWith('p')?'Essex posture':'GMDCSA24')+' · Clip '+code(c)+' · '+c.video.repo;
   $('#truth').textContent=c.span.length?'Labeled fall from '+spanTime(c.span[0])+' to '+spanTime(c.span[1])+'.':'No labeled fall in this video.';
@@ -375,8 +375,8 @@ function openCase(c,t){
   dialog.scrollTop=0;
 }
 function cycle(delta){
-  const index=subset.indexOf(selected);
-  const c=subset[(index+delta+subset.length)%subset.length];
+  const index=showcase.indexOf(selected);
+  const c=showcase[(index+delta+showcase.length)%showcase.length];
   openCase(c,c.span.length?c.span[0]:c.adapter.events[0]??0);
 }
 film.onloadedmetadata=()=>jumpCase(initialTime);
