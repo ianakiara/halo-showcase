@@ -7,13 +7,9 @@
 .opt-gpt-oss .cover h1 em,.opt-mistral .cover h1 em{font-family:"Courier New",var(--mono);font-style:normal;letter-spacing:-.095em;font-weight:bold}
 .opt-hf .cover h1{font-size:clamp(45px,5.7vw,84px)}
 .opt-inkling .cover h1{font-weight:520}
-.piece{position:relative}
-.piece .instrument{width:min(95%,455px);margin:auto;display:block;position:relative}
-.piece.drawing .instrument{background-image:url(instruments.png)}
-.catalog-number{position:absolute;color:var(--tint);inset:5% auto auto 50%;transform:translateX(-50%);font:700 min(31vw,440px)/.88 var(--head);letter-spacing:-.1em;padding-right:.09em;opacity:.8;pointer-events:none}
-.piece .choices{margin:auto}
-.piece .choices button{padding:6px 15px;font-size:13px;background:var(--paper)}
-.piece .choices button[aria-pressed=true]{background:var(--tone)}
+.piece{position:relative;display:grid;place-items:center}
+.piece:before{content:"";position:absolute;inset:-3%;pointer-events:none;background:radial-gradient(color-mix(in srgb,var(--tone) 19%,transparent) 1px,transparent 1.2px) 0 0 / 18px 18px;mask-image:radial-gradient(ellipse,#000 39%,transparent 73%)}
+.piece .model-mark{width:min(88%,416px);position:relative}
 .tally{background:var(--tint)}
 .tally .shell{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:38px}
 .tally b,.tally span{display:block}
@@ -84,8 +80,7 @@ tbody tr+tr{color:var(--tone);font-weight:650}
 @media(max-width:730px){
 .cover-grid,#lens{grid-template-columns:1fr;gap:28px}
 .cover h1,.opt-hf .cover h1{font-size:clamp(42px,11vw,70px)}
-.piece .instrument{width:min(75%,310px)}
-.catalog-number{font-size:min(63vw,320px)}
+.piece .model-mark{width:min(60%,260px)}
 .cover-grid>div{min-width:0}.tally .shell{gap:23px 18px;padding-block:28px}
 .tally span{font-size:14px}
 .legend{align-items:start;flex-direction:column;gap:15px}

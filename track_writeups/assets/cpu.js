@@ -2,7 +2,6 @@
 const {i:chapter,stock,native,launch,clock,prep,median,prior,sample,tok}=dataset;
 const display=$('#display'),note=$('#explanation'),numRun=$('#run-num');
 const engines=['Stock','Native'];
-select('#style',i=>$('.piece').classList.toggle('drawing',i===1));
 const unit=(value,d=1)=>nfmt(value,d)+' s';
 const bars=(values,d)=>values.map((v,k)=>`<div class="measurement"><div><span>${engines[k]}</span><b>${unit(v,d)}</b></div><div class="track"><i style="width:${100*v/Math.max(...values)}%"></i></div></div>`).join('');
 let selected=0;

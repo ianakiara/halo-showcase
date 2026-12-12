@@ -183,9 +183,22 @@ details[open]>summary:after{content:'−'}
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
 
-.instrument{background-image:url(objects.png);background-size:300% 200%;background-position:var(--x) var(--y);background-repeat:no-repeat;display:block;width:100%;aspect-ratio:1;mix-blend-mode:multiply}
+/* Two shared enamel sheets. Family identity follows the track through sorting and filtering. */
+.model-mark{background-image:url(objects.png);background-size:300% 200%;background-position:var(--mx) var(--my);background-repeat:no-repeat;display:inline-block;vertical-align:middle;flex:none;align-self:center;width:32px;aspect-ratio:1;mix-blend-mode:multiply;pointer-events:none}
+.model-mark[data-family=nemotron]{--mx:0%;--my:0%}
+.model-mark[data-family=gpt-oss]{--mx:50%;--my:0%}
+.model-mark[data-family=gemma]{--mx:100%;--my:0%}
+.model-mark[data-family=mistral]{--mx:1.6%;--my:97%;background-size:324% 216%}
+.model-mark[data-family=inkling]{--mx:47.85%;--my:96%}
+.model-mark[data-family=qwen]{--mx:100%;--my:100%}
+.model-mark:is([data-family=liquid],[data-family=meta]){background-image:url(instruments.png);background-size:200% 100%;--my:50%;--mx:0%}
+.model-mark[data-family=meta]{--mx:100%}
+.matches strong{display:flex;align-items:center;gap:11px}
+.matches .model-mark{width:30px}
+.searchbar{z-index:1}
+@media(max-width:430px){.matches strong{gap:7px}.matches .model-mark{width:25px}}
 .anchor{display:block;height:0;scroll-margin-top:var(--space)}
 @media(prefers-reduced-motion:no-preference){
- [data-views] img:not([hidden]),.piece.drawing .instrument,.test-view:not([hidden]),.benchpanel:not([hidden]),.dbs:not([hidden]),.gates:not([hidden]){animation:reveal .25s ease-out}
+ [data-views] img:not([hidden]),.test-view:not([hidden]),.benchpanel:not([hidden]),.dbs:not([hidden]),.gates:not([hidden]){animation:reveal .25s ease-out}
  @keyframes reveal{from{opacity:.48}to{opacity:1}}
 }

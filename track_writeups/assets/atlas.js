@@ -1,4 +1,10 @@
 'use strict';
+select('#speeds',i=>{
+ const model=dataset[i];
+ $('#modelName').textContent=model.name;
+ $('#stockRate').textContent=nfmt(model.stock);
+ $('#nativeRate').textContent=nfmt(model.native);
+});
 let metric=0;
 const table=$('#rankings'),order=$('#sort'),ranks=many('a',table);
 function showModels(){
