@@ -10,48 +10,55 @@
 
 ## What changed and why
 
-**FastJudge-gpt-oss-20b** turns `unsloth/gpt-oss-20b-BF16` into a fast pairwise judge: given a prompt and two responses, it is trained to answer with one short strict-JSON verdict instead of a long reasoning trace.
+**FastJudge-gpt-oss-20b** ranks two replies to a prompt. We trained `unsloth/gpt-oss-20b-BF16` to give a short JSON verdict.
 
-It is stock Halo LoRA SFT (`scripts/training/sft.py`, zero edits to `halo/`) on 1x RTX PRO 6000 Blackwell (13.4 min / 803.7 s, 264 steps, adapter sha256 `360f459d`) on a 2,224-row corpus balanced in both A/B orders: decontaminated `Anthropic/hh-rlhf` pairs and targeted slice pairs, each verified by blind 2-teacher unanimous consensus (`deepseek/deepseek-v4.1-flash-1017` + `openai/gpt-6-luna` via OpenRouter). Decontamination and corpus: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md).
+Stock Halo LoRA SFT (`scripts/training/sft.py`, unchanged `halo/`) took 13.4 min (803.7 s, 264 steps, adapter `360f459d`) on one RTX PRO 6000 Blackwell with data ready. DeepSeek and OpenAI judged 1,236 retained pairs via OpenRouter and generated 784 of them. We reversed 145 HH-RLHF preferences by model agreement. Halo trained on 2,112 of 2,224 rows.
 
 ## Result
 
-Primary endpoint: unseen `allenai/reward-bench-2`, 1,763 non-Ties items (5,289 duels, 10,578 calls), greedy decoding, `max_new_tokens=1024`, read once on HF, 3 passes on vLLM, same frozen adapter; the numbers are vLLM (r1 receipt `rb2_1024_vllm_comparison_and_validity.json`, `9fff87aa`). Headline: Best-of-4 All-3-Wins blind micro accuracy, higher is better, pooled over the 3 passes: base **46.21%**, trained **68.10%** (+21.89 pp); PREREG §5.3 `claim_verdict=better_judge` (r1).
+On `allenai/reward-bench-2` the preferred reply must win three duels per item (blind order, seed 17). We ran each duel both ways on the same 1,763 items (5,289 duels, 10,578 calls per model per pass). We omitted the planned diagnostic for the 102 excluded Ties items. Both models used greedy decoding, reasoning off and 1,600/2,000 character caps. vLLM Best-of-4 All-3-Wins blind micro accuracy pooled over the 3 passes: base **46.21%**, trained **68.10%** (+21.89 pp); r1 `claim_verdict=better_judge` (`9fff87aa`).
+
+The original Hugging Face (HF) run gained 21.10 pp. Base hit 1,024 tokens on 2.22% of calls, above our preregistered 1% no-rerun threshold. The three later vLLM measurements used the same frozen adapter and went beyond that plan.
 
 - per pass r1/r2/r3: base 46.06/46.86/45.72%, trained 68.74/67.66/67.89%, gain +20.81 to +22.68 pp; greedy vLLM at concurrency 128 is not bit-identical across passes, so each is separately measured; intervals, p-values and rows below: r1, +22.68 pp [+20.13, +25.13], McNemar 517:117, p=6.95e-61
 - swap 50.32% -> 67.72% (+17.41 pp [+14.86, +19.85]); swap-strict 31.37% -> 57.68% (+26.31 pp); macro 41.45% -> 61.99%; all 5 subsets up
-- format controlled (PREREG §5, item-clustered, calls both arms answer validly): 81.18% -> 86.01% (+4.84 pp [+3.85, +5.82], 9,348 calls / 1,746 items); subset-reweighted +4.67 pp [+3.70, +5.57]; Math -0.64 pp and Precise IF -1.03 pp
-- strict JSON 61.31% -> 99.65%; at-cap 1.95% -> 0.05%; A/B position consistency 61.51% -> 82.69%
+- both choices readable, clustered by item (9,348 calls / 1,746 items) 81.18% -> 86.01% (+4.84 pp [+3.85, +5.82]), subset-reweighted +4.67 pp [+3.70, +5.57]
+- strict JSON 61.31% -> 99.65%, at-cap 1.95% -> 0.05%, position consistency 61.51% -> 82.69%, runaway loops 194 -> 5
 - 1.90x faster (11.1 -> 5.9 min; 211.4 -> 84.7 mean tokens)
-- Randomness: the training seed sets LoRA initialization, dropout and row order, and a fixed split seed holds out the internal eval rows; corpus-build seeds fix which source pairs are sampled, the teachers' A/B flips and the train/val split, and a seed drew the 160 teacher-selection items excluded from RewardBench v1; decoding is greedy (no sampling seed); each orientation seed only fixes each duel's blind A/B order over the same two replies within a pass; RewardBench-2 is a fixed public set (no exam generator); bootstrap seeds and draw counts fix the intervals. Values and sources (file:line): [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#randomness-sources). All results are measured outputs: the rates in result come from receipts at `scripts/competition/ft_gpt_oss_datadoctor/receipts/`; gains and ratios are derived from them (labelled in the detail file); rounding is against the entry.
+- [Seeds](SUBMISSION_DETAILS.md#randomness-sources), [receipts and conservative rounding](SUBMISSION_DETAILS.md).
+
+On RewardBench v1, Swap Vote improved by [**at least 6.84 pp**](SUBMISSION_DETAILS.md#rb1-swap-vote-bounds) (base ≤78.96%, trained ≥85.79%).
 
 ## How to reproduce
 
 ```bash
-# evaluation (finetune.eval_command), against a vLLM server on the adapter:
-ADAPTER="$MODEL" PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.serve_vllm
-PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.run_submission_eval --arm ${ARM:-auto} --suite ${SUITE:-rb2} --seeds ${SEEDS:-17 29 43} --work-dir "${WORK_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/datadoctor_gptoss}" --out-dir "${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/datadoctor_gptoss/eval_out}" ${VLLM_SERVER_URL:+--vllm-server-url="$VLLM_SERVER_URL"}
-# training (run.command):
+# Evaluation on both arms against the vLLM server
+ARM=both bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh eval
+# Training via run.command or finetune.command
 bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh
 ```
 
-`run.command` fetches the pinned corpus and trains on 1x RTX PRO 6000 (under 17 minutes cold, model download included; corpus pre-staged, fetch untimed). The Hugging Face path, fresh judge items, per-step commands, defaults and digests: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md).
+Start `serve_vllm`. Export `MODEL` (adapter directory) and `VLLM_SERVER_URL`. Run both arms three times with identical settings and fresh external `OUT_DIR` paths. For each arm, pool Blind All-3-Wins hits from `derive_rb2_arm_receipts.py` over 5,289 item observations.
+
+Keep output paths outside the checkout. Checks exclude hard links and bind mounts.
+
+Training requires `DATASET_REPO`. Public model and corpus IDs are pending. The prior launcher took 993 seconds cold with a pre-staged corpus. See [serving and scoring](SUBMISSION_DETAILS.md).
 
 ## What it builds on
 
 - `https://github.com/whitecircle/halo` (`db5cca3f2f529557a50dc9c76d116469dfbbdb32`)
-- `https://huggingface.co/unsloth/gpt-oss-20b-BF16` (rev `cc89b3e7fd423253264883a80a4fa5abc619649f`, Apache-2.0)
+- `https://huggingface.co/unsloth/gpt-oss-20b-BF16` (rev `cc89b3e7fd423253264883a80a4fa5abc619649f`)
 - `https://huggingface.co/datasets/Anthropic/hh-rlhf` (MIT)
 - `https://huggingface.co/datasets/allenai/reward-bench` (ODC-BY, eval-only)
-- `https://huggingface.co/datasets/allenai/reward-bench-2` (ODC-BY, unseen eval, read once on HF, 3 passes on vLLM, same frozen adapter)
+- `https://huggingface.co/datasets/allenai/reward-bench-2` (ODC-BY, unseen eval, one HF read and three vLLM passes, same frozen adapter)
 - Platforms and agents used: OpenRouter (`deepseek/deepseek-v4.1-flash-1017`, `openai/gpt-6-luna`), Antigravity (Gemini), Claude Code (Claude), and Codex (GPT)
 
 ## Limits
 
-- RewardBench v1 is method-informed (earlier recipe tuning on a 0.6B model; 160 items picked the teachers and are excluded), so RewardBench-2 is the unseen primary.
-- On jointly-valid calls RB2 Math (-0.64 pp) and Precise IF (-1.03 pp) and RB1 math-prm (-3.56 pp) do not improve: long chain-of-thought math is not its target.
-- Both arms run reasoning off with 1,600/2,000 character caps: paired deltas compare like with like, absolute scores are not comparable to uncapped leaderboards.
-- The vLLM passes re-read the frozen adapter after the HF read; a single-purpose judge with no general-capability check; training targets came from OpenRouter teachers (PREREG section 4).
+- The 1,112 exported training pairs appear in both orders. A reconstructed validation split placed 104 of 112 held-out rows opposite their reversed copies in training. We used the fixed two-epoch checkpoint. The separate validation file held 124 other pairs.
+- The historical parser accepted two capped base replies in pass 3. Rejecting them in a sensitivity check left all three headline scores unchanged. New runs reject capped replies.
+- These scores cannot be compared directly with uncapped leaderboards. On jointly readable calls RB2 Math fell 0.64 pp and Precise IF 1.03 pp in r1. RB1 losses included math-prm (3.56 pp), alpacaeval-easy (2.21 pp) and mt-bench-med (1.70 pp).
+- RewardBench v1 informed development. We excluded the 160 teacher-selection items and a duplicate. We did not establish general assistant performance on a formal benchmark.
 
 ## Acknowledgment
 

@@ -12,13 +12,13 @@ tags:
 ---
 # FastJudge · gpt-oss-20b
 
-A rank-16 LoRA adapter for choosing between two replies. We trained it with Halo for the `ft-gpt-oss` track of the **White Circle Halo Competition**. Each verdict names the preferred answer and gives a short critique. This is a specialist judge. We did not evaluate general chat ability.
+A rank-16 LoRA adapter for choosing between two replies. We trained it with Halo for the `ft-gpt-oss` track of the **White Circle Halo Competition**. The target is a short critique and a choice in JSON. On the first pass 10,541 of 10,578 calls met the strict format. We did not establish general chat performance on a formal benchmark.
 
 ## How we trained it
 
 We kept `unsloth/gpt-oss-20b-BF16` frozen at `cc89b3e7fd423253264883a80a4fa5abc619649f`. Two teachers reviewed each candidate pair independently through OpenRouter. Their agreement is a model label. We presented the 1,112 retained training pairs in both orders, giving 2,224 rows.
 
-Halo split those rows into 2,112 training rows and 112 internal validation rows. The same pair could appear in both orders across that split. The separate 248-row validation file in the dataset was outside that split. We used the final checkpoint, step 264, after two epochs. The trainer ran for 803.7 seconds on one RTX PRO 6000 with data staged.
+Halo split those rows into 2,112 training rows and 112 internal validation rows. When we reconstructed the split with seed 42, 104 of 112 internal validation rows had a reversed copy in training. The separate 248-row validation file in the dataset was outside that split. We used the final checkpoint, step 264, after two epochs. The trainer ran for 803.7 seconds on one RTX PRO 6000 with data staged.
 
 - LoRA rank 16, alpha 32, dropout 0.05 on `q_proj`, `k_proj`, `v_proj` and `o_proj`
 - Stock Halo SFT, learning rate 0.0001, cosine schedule, 4,096-token sequences, seed 17
@@ -47,10 +47,14 @@ The primary gain was 21.89 percentage points across three passes. On pass one Fa
 
 **Reasoning enabled on the base.** A separate Hugging Face run reused 300 RewardBench 2 items. The prespecified parser recovered 783 additional base verdicts. FastJudge with reasoning off still won 199 items against 177 for the base with reasoning on (+7.33 points, paired 95% interval +1.33 to +13.67). Mean output was 85.15 tokens against 246.39.
 
+## Protocol changes
+
+The original Hugging Face test improved by 21.10 points. The base model hit the token limit on 2.22% of calls, above our planned 1% threshold for stopping. We went beyond that plan to measure three passes in vLLM with the same adapter. The old parser accepted two capped base outputs in pass three. Treating them as invalid leaves the all-three-wins totals unchanged. The current code invalidates capped outputs.
+
 ## Reproduction and limits
 
-Use `ft/gpt-oss-datadoctor` and the pairwise prompt, parser and template in `scripts/competition/ft_gpt_oss_datadoctor/` and `jinja-templates/gpt-oss/gpt-oss-multiturn.jinja`. Load the adapter alongside the pinned base with `serve_vllm`. Use `run_submission_eval --arm both --suite rb2` with the adapter path, server URL and seeds 17, 29 and 43. See `competition/SUBMISSION_DETAILS.md` for exact commands, registered controls, sources and rounding. Figures follow the conservative competition convention. Gains use underlying counts and can differ from subtraction of the displayed rates.
+Use `ft/gpt-oss-datadoctor` at `9b402a9fbf5b4a60fafafb44bf2b84952675665e` and the pairwise prompt, parser and template in `scripts/competition/ft_gpt_oss_datadoctor/` and `jinja-templates/gpt-oss/gpt-oss-multiturn.jinja`. Load the adapter alongside the pinned base with `serve_vllm`. Use `run_submission_eval --arm both --suite rb2` with the adapter path, server URL and seeds 17, 29 and 43. See `competition/SUBMISSION_DETAILS.md` for exact commands, registered controls, sources and rounding. Figures follow the conservative competition convention. Gains use underlying counts and can differ from subtraction of the displayed rates.
 
-RewardBench v1 informed development. A response-inclusive overlap scan flagged 36 scored RewardBench 2 items. The first-pass gain was 22.92 points after excluding them. Character limits and reasoning settings limit comparison with other evaluations. Use for preference research only. The teachers were `deepseek/deepseek-v4.1-flash-1017` and `openai/gpt-6-luna` via OpenRouter.
+RewardBench v1 informed development. A response-inclusive overlap scan flagged 36 scored RewardBench 2 items. The first-pass gain was 22.92 points after excluding them. Including critiques flagged 37 items, leaving a gain of 22.88 points on pass one. The input limits affected 1,040 of 1,763 items. In an exploratory analysis, the pooled gain on the remaining 723 was 15.58 points. Use for preference research only. The teachers were `deepseek/deepseek-v4.1-flash-1017` and `openai/gpt-6-luna` via OpenRouter.
 
 The base and adapter use Apache-2.0. Halo has its own license.

@@ -1,7 +1,7 @@
 {
   "track": "ft-gpt-oss",
   "branch": "ft/gpt-oss-datadoctor",
-  "revision": "3af9366f23d8167f1031b32641cc490b9d010ce5",
+  "revision": "9b402a9fbf5b4a60fafafb44bf2b84952675665e",
   "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
   "result": {
     "gain_pp_range": [
@@ -61,7 +61,6 @@
       "trained_pct": "68.10"
     }
   },
-  "reproduction_minutes": 17,
   "inputs": [
     "https://github.com/whitecircle/halo",
     "https://huggingface.co/unsloth/gpt-oss-20b-BF16",
@@ -70,7 +69,36 @@
     "https://huggingface.co/datasets/allenai/reward-bench-2"
   ],
   "source_sha256": {
-    "submission.yaml": "8c3f8b2820dc20fffd06c539bdffafb9c60acfc45a0467703f904678e76b1238",
-    "SUBMISSION.md": "857972beaaf437acea90b6ec9c994e0cdad721e5a087fff4b0be60ce48d96f2d"
-  }
+    "submission.yaml": "5c6f314909caa67a203a2243c6a0c04dae44fffd745c66187454066243b0d3d7",
+    "SUBMISSION.md": "41ffab16b094e6be1dfd2774e1105b6761bac28b873b5858e24cd80edc301b72",
+    "SUBMISSION_DETAILS.md": "e53f84a608fb83b4607375f2bf798f8ab737b6a3a67821492113d5fc55f0c7fd"
+  },
+  "preregistration_copy": {
+    "path": "scripts/competition/ft_gpt_oss_datadoctor/docs/PREREG_FT_GPT_OSS_DATADOCTOR.md",
+    "original_sha256": "ce5e46927925799d25bcb19fa188d487db3a88e0ba14f2807f8c1c92a4b8c6cf",
+    "public_sha256": "13e48de648e161e7f6b99ffc64f55d8fb16b99d23ff4ec39c421ef24ca098c2f",
+    "changes": "Reader note added. Markdown trailing whitespace removed."
+  },
+  "public_receipt_copies": {
+    "evidence/rb2_1024_vllm_comparison_and_validity.json": {
+      "omitted": "generation_engine.served_root only",
+      "original_sha256": "9fff87aa93f4297bda0c598d4f52ace85543e42673275a3eab41ad993252b060",
+      "public_sha256": "5b008ce7203c7a35aa222350586f760211b46d4c95d58b06a1dac8f6734ad288"
+    },
+    "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb1_1024_vllm_comparison_and_validity.json": {
+      "omitted": "generation_engine.served_root only",
+      "original_sha256": "72e39692bac02d67b486187cc7aaefdf145c8c9a94bc9623d4d2ecdd6fc7db3a",
+      "public_sha256": "db0ab45d94e60ffaa7f0dd697515d688b3a3407e129e88453817523cbef83a87"
+    }
+  },
+  "original_study": {
+    "record": "study-original.json",
+    "revision": "3af9366f23d8167f1031b32641cc490b9d010ce5",
+    "sha256": "b44c5cc24760b1ea94b1d9f15b99543b14f200d723622745ba103079599d5592"
+  },
+  "audit": {
+    "path": "scripts/competition/ft_gpt_oss_datadoctor/receipts/audit_sensitivity.json",
+    "sha256": "49d804aedf56fa035cc766c4125fb89ad6520460d31663063931b6db6ea54eab"
+  },
+  "scope": "Revision identifies the reproduction code and accompanying documents. Model outputs are historical. The audit re-scores saved outputs on CPU."
 }
