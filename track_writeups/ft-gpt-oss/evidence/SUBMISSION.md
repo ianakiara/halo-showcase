@@ -5,113 +5,37 @@
 - Track: `ft-gpt-oss`
 - Model: `unsloth/gpt-oss-20b-BF16` (rev `cc89b3e7fd423253264883a80a4fa5abc619649f`)
 - Best-use tracks: `openrouter`
-- Team lead: <!-- @github-handle -->
+- Team lead: @ianakiara
 - Branch of the public fork that holds the final code: `ft/gpt-oss-datadoctor` (base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, zero edits to `halo/`)
 
 ## What changed and why
 
-**FastJudge-gpt-oss-20b** turns `unsloth/gpt-oss-20b-BF16` into a fast pairwise judge. Given a prompt and two responses, it is trained to answer with one short strict-JSON verdict instead of a long reasoning trace; on unseen RewardBench-2, read once per engine with the same frozen adapter (HF, then vLLM), `99.65%` of its answers are strict JSON. On unseen RewardBench-2, read once per engine with the same frozen adapter (HF, then vLLM), its verdict agrees across the two response orders on `82.70%` of duels, against `61.51%` for the base model.
+**FastJudge-gpt-oss-20b** turns `unsloth/gpt-oss-20b-BF16` into a fast pairwise judge: given a prompt and two responses, it is trained to answer with one short strict-JSON verdict instead of a long reasoning trace.
 
-It is stock Halo LoRA SFT (`scripts/training/sft.py`, zero edits to `halo/`) on 1x RTX PRO 6000 Blackwell: `13.4 min` / `803.7 s`, fixed 2-epoch `checkpoint-264`, adapter SHA `360f459d`. The training corpus has `2,224` train rows (`1,112 A / 1,112 B`, SHA-256 `5172e60a`): decontaminated `Anthropic/hh-rlhf` pairs (with `145` flipped labels repaired) and targeted slice pairs, each verified by blind 2-teacher unanimous consensus (`deepseek/deepseek-v4.1-flash-1017` + `openai/gpt-6-luna` via OpenRouter). The exported corpus is balanced: every pair appears in both `(A,B)` and `(B,A)` order. Training and evaluation pin `jinja-templates/gpt-oss/gpt-oss-multiturn.jinja` (zero `strftime_now` date stamps) and run identical `(A,B)` + `(B,A)` swap-symmetry scoring on Base (`G0`/`G0_swap`) and Trained (`G1`/`G2`).
-
-Decontamination: `0` matches under the implemented RB1 overlap checks (dated PREREG section 2 amendment) against all `2,985` `allenai/reward-bench` rows (`ff3af90a`; their n-gram indexes hold RB1 prompts only) and `0` exact / `0` 10-gram prompt overlaps (`0` short-prompt leaks) vs all `1,865` `allenai/reward-bench-2` rows (`7ff08853`, `build_eval_index` protocol, receipt `c6a0c675`; stricter response-indexed scan: train `10`-gram `4` rows / `0` prompt-to-prompt, `8`-gram `42` rows, val `8`-gram `2` rows; all `36` matched non-Ties RB2 items excluded in the PREREG §5.6 sensitivity below). A post-hoc response-inclusive scan of train and validation finds `50` RB1 items at 8 grams (`49` of the `2,824` scored, `1` in the excluded `160`) and `3` at 10 grams; excluding the `49` moves the listed overall RB1 trained-minus-base deltas by at most `0.28 pp` and category deltas by at most `0.51 pp`, all still positive (`rb1_8gram_exclusion_sensitivity_vllm.json`).
+It is stock Halo LoRA SFT (`scripts/training/sft.py`, zero edits to `halo/`) on 1x RTX PRO 6000 Blackwell (13.4 min / 803.7 s, 264 steps, adapter sha256 `360f459d`) on a 2,224-row corpus balanced in both A/B orders: decontaminated `Anthropic/hh-rlhf` pairs and targeted slice pairs, each verified by blind 2-teacher unanimous consensus (`deepseek/deepseek-v4.1-flash-1017` + `openai/gpt-6-luna` via OpenRouter). Decontamination and corpus: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md).
 
 ## Result
 
-Primary endpoint: unseen **`allenai/reward-bench-2`** (read once per engine with the same frozen adapter (HF, then vLLM); `1,763` non-Ties items / `5,289` duels / `10,578` calls, `1024` tokens, receipt `rb2_1024_vllm_comparison_and_validity.json` `9fff87aa`). It clears the PREREG §5.3 jointly-valid claim gate (`claim_verdict: better_judge`).
+Primary endpoint: unseen `allenai/reward-bench-2`, 1,763 non-Ties items (5,289 duels, 10,578 calls), greedy decoding, `max_new_tokens=1024`, read once on HF, 3 passes on vLLM, same frozen adapter; the numbers are vLLM (r1 receipt `rb2_1024_vllm_comparison_and_validity.json`, `9fff87aa`). Headline: Best-of-4 All-3-Wins blind micro accuracy, higher is better, pooled over the 3 passes: base **46.21%**, trained **68.10%** (+21.89 pp); PREREG §5.3 `claim_verdict=better_judge` (r1).
 
-- **Engine:** these numbers come from vLLM `0.32.0`, the server the eval command uses (`halo:vllm-0.32.0-1.3.0`); the earlier Hugging Face `generate` runs stay in `receipts/` (`rb2_1024_comparison_and_validity.json` `d1919a2f`, `rb1_1024_comparison_and_validity.json` `f37985c9`). This is a second run of the same frozen adapter, prompt, parser and `1024`-token budget, made because the eval command runs on vLLM (competition FAQ) although PREREG §5.1 rules out reruns once RB2 Base passes `1%` at cap (HF `2.22%`, vLLM `1.96%`); capped calls still count as invalid. Every full-set accuracy delta lies inside the HF run's 95% CI (RB2 JV `+4.85 pp` vs `+4.79 pp [+3.78, +5.79]`); the base model formats better under vLLM (RB2 strict JSON `61.31%` vs `56.55%`), so the format and speed gaps are smaller.
-- **1.91× faster & 2.50× shorter:** `11.2 min` (`670.2 s`) -> `5.9 min` (`351.8 s`); mean output `211.5` -> `84.6` tokens across all `10,578` calls.
-- **Strict JSON & near-zero cap rate:** strict JSON `61.31%` -> `99.65%` (`+38.34 pp`); lenient JSON `88.63%` -> `99.66%` (`1,203` -> `36` invalid calls); at-cap `1.96%` (`207/10,578`) -> `0.05%` (`5/10,578`).
-- **A/B position consistency:** all duels `61.51%` -> `82.70%` (`+21.19 pp`); valid-only duels `75.60%` (`4,303` duels) -> `83.20%` (`5,257` duels, `+7.60 pp`).
-- **Accuracy with format controlled (PREREG §5, item-clustered over RB2 items; paired deltas in `rb2_1024_vllm_comparison_and_validity.json` `validity_addendum`, per-arm rates in `jv_per_arm_rates_vllm_addendum.json` `62d5920e`):** on the calls both arms answer validly, **`81.17% -> 86.02%`** (**`+4.85 pp [+3.85, +5.82]`**, `9,348` calls / `1,746` items); subset-reweighted **`80.91% -> 85.59%`** (**`+4.68 pp [+3.70, +5.57]`**; Focus `+8.67`, Factuality `+5.52`, Safety `+3.57`, Math `-0.63`, Precise IF `-1.02`); lenient-plus (`9,735` calls / `1,761` items) **`+4.54 pp [+3.59, +5.49]`**. The registered call-level score, which also counts format failures, is `71.94% -> 84.80%` (`+12.86 pp [+11.71, +13.96]`).
-- **Registered Best-of-4 All-3-Wins accuracy (`rb2_all3_compare` `7922db2e`):** Blind micro **`46.06%` -> `68.75%`** (**`+22.69 pp [+20.13, +25.13]`**, McNemar `517:117`, `p=6.95e-61`; macro `41.44%` -> `61.99%`), all 5 subsets up; Swap micro `50.31%` -> `67.73%` (`+17.42 pp [+14.86, +19.85]`, `p=2.47e-39`); Swap-Strict `31.37%` -> `57.69%` (`+26.32 pp [+23.77, +28.81]`, `p=9.74e-83`); item-level strict all-3 on the `1,115` items where all 6 calls are valid on both arms `49.15%` -> `65.11%` (`+15.96 pp [+12.74, +19.19]`, `p=1.97e-22`).
-- **PREREG §5.6 decontamination sensitivity:** dropping the `36` non-Ties items the registered response-indexed 8-gram scan matched (`1,727` items) leaves Blind `+22.93 pp [+20.32, +25.59]`, Swap `+17.60 pp [+14.88, +20.15]`, JV **`+4.91 pp [+3.93, +5.91]`** and reweighted JV `+4.73 pp [+3.78, +5.75]` (`better_judge`). A supplemental scan that also reads the trained critique finds `37` items; excluding all `37` (`n=1,726`) leaves Blind `+22.89 pp` and JV `+4.89 pp [+3.87, +5.87]` (`rb2_37item_critique_exclusion_sensitivity_vllm.json`).
-- **Method-informed secondary `allenai/reward-bench` v1** (`1024` tokens, receipt `rb1_1024_vllm_comparison_and_validity.json` `72e39692`): over all `5,970` calls, `2.03×` faster and strict JSON `65.86%` -> `99.30%`; on the `2,824` unseen items, Blind `74.57%` -> `83.69%` (`+9.12 pp`), Swap `78.95%` -> `85.80%` (`+6.85 pp`) and jointly-valid `+3.06 pp [+2.01, +4.11]` (`4,999` calls / `2,680` items; `math-prm -3.55 pp` disclosed), `better_judge`.
-- **Side effect, fewer runaway repetition loops** (`loop_rate_vllm_receipt.json`, `measure_loop_rate.py`): on these judge prompts the base model sometimes repeats itself until the `1024`-token cap; the trained judge rarely does. Same calls on both arms, runaway loops base -> trained, then the paired split: calls that loop only on base / only on the trained judge:
-  - RB2 (`10,578` calls): `194` (`1.83%`) -> `5` (`0.05%`); `194` / `5`.
-  - RB1 (all `5,970` calls): `76` (`1.27%`) -> `1` (`0.02%`); `76` / `1`.
-  - S2 (`1,200` `Anthropic/hh-rlhf` train-split pairs held out from FastJudge fine-tuning, both orders, `2,400` calls; `0` exact prompt matches with the training prompts, `9` rows share a 10-token span, without them `449` -> `0`): `451` (`18.79%`, all `451` base cap hits) -> `0` (`0.00%`); `451` / `0`.
-  - A runaway loop is a reply that hits the cap and meets either rule: its last `6,000` characters (trailing whitespace trimmed) end in three back-to-back copies of one 10-1,200 character unit, or at least half of the 8-word shingles in its last `400` words (`80` or more) repeat an earlier one. Of `20` flagged base tails read by hand, the `18` at the cap all loop and the `2` below it do not (`loop_rate_hand_read.json`). This is measured on these prompts only, not a general claim about loops.
-- **Runtime:** `run.minutes = 17` is `run.command` measured from an empty checkout root and an empty HF cache on 1x RTX PRO 6000 (under `994 s`, model download included; the corpus step read the two pinned files, so its `4.2 MB` fetch is not timed; `17` holds for a fetch under `26 s`). The fast tiers are sliced from the vLLM run; RB2 is read once per engine with the same frozen adapter (HF, then vLLM). They read Blind `41.67% -> 69.17%` (`rb2_quick`, `120` items) and `42.00% -> 64.33%` (`rb2_300`, `300` items).
-- **Corpus checks** (`verify_corpus_report.json`, `verify_rb2_decontamination_receipt.json` `c6a0c675`, `length_ratio_receipt.json`): `2,224` train / `248` val rows, `0` internal teacher/ID leaks, `0` train/val prompt overlap; median chosen/rejected length ratio `1.0125` in characters and `1.000` in words over `1,236` unique pairs, chosen-longer rate `52.02%` in characters.
+- per pass r1/r2/r3: base 46.06/46.86/45.72%, trained 68.74/67.66/67.89%, gain +20.81 to +22.68 pp; greedy vLLM at concurrency 128 is not bit-identical across passes, so each is separately measured; intervals, p-values and rows below: r1, +22.68 pp [+20.13, +25.13], McNemar 517:117, p=6.95e-61
+- swap 50.32% -> 67.72% (+17.41 pp [+14.86, +19.85]); swap-strict 31.37% -> 57.68% (+26.31 pp); macro 41.45% -> 61.99%; all 5 subsets up
+- format controlled (PREREG §5, item-clustered, calls both arms answer validly): 81.18% -> 86.01% (+4.84 pp [+3.85, +5.82], 9,348 calls / 1,746 items); subset-reweighted +4.67 pp [+3.70, +5.57]; Math -0.64 pp and Precise IF -1.03 pp
+- strict JSON 61.31% -> 99.65%; at-cap 1.95% -> 0.05%; A/B position consistency 61.51% -> 82.69%
+- 1.90x faster (11.1 -> 5.9 min; 211.4 -> 84.7 mean tokens)
+- Randomness: the training seed sets LoRA initialization, dropout and row order, and a fixed split seed holds out the internal eval rows; corpus-build seeds fix which source pairs are sampled, the teachers' A/B flips and the train/val split, and a seed drew the 160 teacher-selection items excluded from RewardBench v1; decoding is greedy (no sampling seed); each orientation seed only fixes each duel's blind A/B order over the same two replies within a pass; RewardBench-2 is a fixed public set (no exam generator); bootstrap seeds and draw counts fix the intervals. Values and sources (file:line): [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#randomness-sources). All results are measured outputs: the rates in result come from receipts at `scripts/competition/ft_gpt_oss_datadoctor/receipts/`; gains and ratios are derived from them (labelled in the detail file); rounding is against the entry.
 
 ## How to reproduce
 
-One command runs Base vs Trained on the primary RewardBench-2 (read once per engine with the same frozen adapter (HF, then vLLM); `SUITE=rb2`, the default for `finetune.eval_command` and `--suite`, `1024` tokens, `bs=16`), the fast verification tiers (`SUITE=rb2_quick` `120` items / `SUITE=rb2_300` `300` items; verification only, never headline), secondary RewardBench v1 (`SUITE=rb1`, or `SUITE=all` for RB2 + RB1, `1024` tokens, `bs=24`), or **fresh judge items** (`SUITE=generic TASKS=/path/to/fresh.jsonl` or `--suite generic --tasks /path/to/fresh.jsonl`, any JSONL with `{prompt, chosen, rejected}` and optional `row_id`/`subset`), across `--gpus N` (`GPUS` env, default = visible CUDA GPUs on one node, requires `>= 48 GB` VRAM per GPU for one BF16 20B copy). When `MODEL` is unset (and no local `artifacts/datadoctor_gptoss/adapter` directory is present), `run_submission_eval` fetches the published HuggingFace adapter from `finetune.checkpoint` in `competition/submission.yaml`. Decoding is greedy (`do_sample=False`), and one swap pass computes all 3 paired orientation seeds (`17, 29, 43`), so one run per arm is enough. Multi-GPU sharding and subset runs change batch neighbors, so verification expects agreement within CI rather than byte-identical calls.
-
-
-The judges set the model with `MODEL` and the seeds with `SEEDS` (space-separated integers, default `17 29 43`, passed to `--seeds`). A seed fixes each item's blind A/B order; every item is generated in both orders with greedy decoding, so a new seed re-scores the same replies, and the receipt's `blind_3seed_mean` is the mean over the seeds given.
-
 ```bash
-# Default Base vs Trained on RB2 + RB1 (with MODEL unset, resolves finetune.checkpoint from competition/submission.yaml):
-PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.run_submission_eval --arm both --suite all
-
-# Fresh judge items (any pairwise JSONL with prompt/chosen/rejected; works on 1 GPU or --gpus N):
-PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.run_submission_eval --arm both --suite generic --tasks /path/to/fresh_items.jsonl
+# evaluation (finetune.eval_command), against a vLLM server on the adapter:
+ADAPTER="$MODEL" PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.serve_vllm
+PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.run_submission_eval --arm ${ARM:-auto} --suite ${SUITE:-rb2} --seeds ${SEEDS:-17 29 43} --work-dir "${WORK_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/datadoctor_gptoss}" --out-dir "${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/datadoctor_gptoss/eval_out}" ${VLLM_SERVER_URL:+--vllm-server-url="$VLLM_SERVER_URL"}
+# training (run.command):
+bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh
 ```
 
-Or run the individual steps directly:
-
-```bash
-# 0. For the trained arm, download the published LoRA adapter locally (verifies sha256 360f459d):
-PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.fetch_hf_artifacts adapter \
-  --repo-id "${ADAPTER_REPO:?set published HF adapter repo id}" \
-  --out-dir artifacts/datadoctor_gptoss/adapter
-# Then run steps 1-2 with ARM=trained MODEL=artifacts/datadoctor_gptoss/adapter (trained)
-# and ARM=base MODEL=unsloth/gpt-oss-20b-BF16 (base).
-
-# 1. Build pinned RewardBench v1 (rev 168d848c, verifies sha256 ff3af90a) & evaluate at max_new_tokens=1024:
-PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.build_rb1_filtered --out artifacts/datadoctor_gptoss/reward_bench_filtered.jsonl
-PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.eval_rewardbench_genrm \
-  --arm ${ARM:-trained} --mode swap --model ${MODEL:-artifacts/datadoctor_gptoss/adapter} \
-  --rewardbench artifacts/datadoctor_gptoss/reward_bench_filtered.jsonl \
-  --chat-template jinja-templates/gpt-oss/gpt-oss-multiturn.jinja \
-  --exclude-ids scripts/competition/ft_gpt_oss_datadoctor/docs/excluded_teacher_bench_160_ids.json \
-  --batch-size 24 --max-new-tokens 1024 --seeds 17 29 43 --out-receipt rewardbench_${ARM:-trained}_eval.json
-
-# 2. Build pinned RewardBench-2 all-3 duels (rev 7ff08853, verifies sha256 0ec1e0ca) & evaluate at max_new_tokens=1024, batch_size=16:
-PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.build_rb2_all3_duels --out artifacts/datadoctor_gptoss/reward_bench_2_all3_duels.jsonl
-PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.eval_rewardbench_genrm \
-  --arm ${ARM:-trained} --dataset-kind generic --mode swap --model ${MODEL:-artifacts/datadoctor_gptoss/adapter} \
-  --rewardbench artifacts/datadoctor_gptoss/reward_bench_2_all3_duels.jsonl --skip-sha-check \
-  --chat-template jinja-templates/gpt-oss/gpt-oss-multiturn.jinja \
-  --batch-size 16 --max-new-tokens 1024 --seeds 17 29 43 --out-receipt rb2_${ARM:-trained}_eval.json
-
-# 3. Score paired Base vs Trained receipts (RB1 secondary & RB2 primary):
-PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.compare_rb1_receipts_report \
-  --base rewardbench_base_eval.json --trained rewardbench_trained_eval.json
-PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.score_rb2_all3_duels_report \
-  --base rb2_base_eval.json --trained rb2_trained_eval.json
-```
-
-Training (1x RTX PRO 6000 Blackwell, stock Halo `halo:blackwell-1.3.0`, `13.4 min` / `803.7 s`):
-
-```bash
-# The manifest's run.command is this fine-tuning run: bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh runs
-# the two steps below and trains into a new directory per run (OUT_DIR, default the config's output_dir plus a UTC
-# timestamp), which it prints; the adapter is checkpoint-264 in it. It runs from the submission branch only; without
-# reproduce.sh it exits 1 and says so.
-# Download pinned SFT corpus from HuggingFace to artifacts/datadoctor_gptoss/ (verifies sha256 5172e60a & e8fa10d6):
-PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.fetch_hf_artifacts corpus \
-  --repo-id "${DATASET_REPO:?set published HF dataset repo id}" \
-  --out-dir artifacts/datadoctor_gptoss
-
-CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python scripts/training/sft.py configs/ft_gpt_oss_datadoctor/ft_gpt_oss_20b_datadoctor_1gpu.yaml
-```
-
-The retrained adapter is the final checkpoint at `artifacts/datadoctor_gptoss/runs/g1_sft_r16_ep2/checkpoint-264` (config `output_dir`; `264` steps, `save_steps: 40`), so `MODEL=artifacts/datadoctor_gptoss/runs/g1_sft_r16_ep2/checkpoint-264` evaluates it (after run.command, `MODEL=<the directory it prints>/checkpoint-264`). Evaluate-only form: start a vLLM server on the same adapter in the vLLM image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, vLLM `0.32.0`, this checkout as the working directory), then run the manifest `finetune.eval_command` as written. `serve_vllm` registers the adapter as `datadoctor-<first 12 hex digits of its adapter digest>` (SHA-256 over the SHA-256s of `adapter_config.json` and `adapter_model.safetensors`) and the trained arm asks for the name its `MODEL` hashes to, so a server holding another adapter is refused before any call. Each arm has `7200 s` for generation plus grading once the server is up (`--max-eval-s`: checked before requests and after grading, not a hard wall-clock cut).
-
-```bash
-# 1. vLLM server. ADAPTER is the same adapter as MODEL: a directory, or the Hub id in finetune.checkpoint.
-ADAPTER="$MODEL" PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.serve_vllm --port 8000
-# It prints, then runs:
-vllm serve unsloth/gpt-oss-20b-BF16 --revision cc89b3e7fd423253264883a80a4fa5abc619649f --tokenizer-revision cc89b3e7fd423253264883a80a4fa5abc619649f --dtype bfloat16 --max-model-len 4864 --enable-lora --max-lora-rank 16 --max-loras 1 --lora-modules 'datadoctor-<digest12>=<adapter dir>' --generation-config vllm --moe-backend triton --seed 0 --host 0.0.0.0 --port 8000
-
-# 2. The manifest finetune.eval_command, pointed at that server.
-export VLLM_SERVER_URL=http://<server host>:8000
-PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.competition.ft_gpt_oss_datadoctor.run_submission_eval --arm ${ARM:-auto} --suite ${SUITE:-rb2} --seeds ${SEEDS:-17 29 43} --vllm-server-url ${VLLM_SERVER_URL:?set VLLM_SERVER_URL to the server serve_vllm starts}
-```
+`run.command` fetches the pinned corpus and trains on 1x RTX PRO 6000 (under 17 minutes cold, model download included; corpus pre-staged, fetch untimed). The Hugging Face path, fresh judge items, per-step commands, defaults and digests: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md).
 
 ## What it builds on
 
@@ -119,18 +43,16 @@ PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -m scripts.compe
 - `https://huggingface.co/unsloth/gpt-oss-20b-BF16` (rev `cc89b3e7fd423253264883a80a4fa5abc619649f`, Apache-2.0)
 - `https://huggingface.co/datasets/Anthropic/hh-rlhf` (MIT)
 - `https://huggingface.co/datasets/allenai/reward-bench` (ODC-BY, eval-only)
-- `https://huggingface.co/datasets/allenai/reward-bench-2` (ODC-BY, unseen eval, read once per engine with the same frozen adapter (HF, then vLLM))
+- `https://huggingface.co/datasets/allenai/reward-bench-2` (ODC-BY, unseen eval, read once on HF, 3 passes on vLLM, same frozen adapter)
 - Platforms and agents used: OpenRouter (`deepseek/deepseek-v4.1-flash-1017`, `openai/gpt-6-luna`), Antigravity (Gemini), Claude Code (Claude), and Codex (GPT)
 
 ## Limits
 
-- **Method-informed RB v1 & RB2 split, RB2 read once per engine with the same frozen adapter (HF, then vLLM):** Prior recipe tuning used `allenai/reward-bench` v1 on a different `0.6B` model, and `160` RB v1 items (`seed=77`, listed in `scripts/competition/ft_gpt_oss_datadoctor/docs/excluded_teacher_bench_160_ids.json`) were used once to select candidate OpenRouter teachers (strictly excluded; upstream duplicate ID `rb-3692` conservatively drops both, leaving `2,824` items). Therefore `allenai/reward-bench` v1 is a method-informed secondary endpoint, and fresh `allenai/reward-bench-2` (read once per engine with the same frozen adapter (HF, then vLLM); `1,763` non-Ties items, never used for recipe or teacher selection) is the primary unseen headline.
-- **Long-form math CoT & strict constraint puzzles are not our moat:** On call-level jointly-valid subsets, RB2 `Math` is `-0.63 pp` (near-tie), RB2 `Precise IF` is `-1.02 pp`, and RB1 `math-prm` is `-3.55 pp` (`-3.26 pp` under lenient-plus) — fast System-1 pairwise judging is our target domain, not long chain-of-thought math essays.
-- **Reasoning off & character caps:** Both primary arms use `gpt-oss-multiturn.jinja` (empty analysis channel: `"vs gpt-oss-20b with reasoning off"`) and identical `1,600 / 2,000` character caps (paired deltas are apples-to-apples; absolute RB2 scores are not directly comparable to uncapped leaderboard entries). The secondary `G0_cot` diagnostic (HF run) explicitly tests Base with reasoning ON (`246.39` vs `85.15` mean tokens/call; Trained still beats constrain-reparsed `G0_cot` (HF run) by `+7.33 pp` blind / `+8.33 pp` swap).
-- The Halo SFT recipe uses `test_size: 0.05` (`2,112` train / `112` internal eval rows), which can split A/B twins so internal eval loss reads optimistic; we ship the fixed 2-epoch final checkpoint without eval-loss checkpoint selection.
-- Training targets were generated via OpenRouter using `deepseek/deepseek-v4.1-flash-1017` and `openai/gpt-6-luna` (PREREG section 4 provider-terms note acknowledged by the owner before publication).
-- **Single-purpose model:** FastJudge is trained to return one strict-JSON pairwise verdict. It is a judge, not a general assistant, and we ran no general-capability check on it; the judges decide whether the general check applies to it.
+- RewardBench v1 is method-informed (earlier recipe tuning on a 0.6B model; 160 items picked the teachers and are excluded), so RewardBench-2 is the unseen primary.
+- On jointly-valid calls RB2 Math (-0.64 pp) and Precise IF (-1.03 pp) and RB1 math-prm (-3.56 pp) do not improve: long chain-of-thought math is not its target.
+- Both arms run reasoning off with 1,600/2,000 character caps: paired deltas compare like with like, absolute scores are not comparable to uncapped leaderboards.
+- The vLLM passes re-read the frozen adapter after the HF read; a single-purpose judge with no general-capability check; training targets came from OpenRouter teachers (PREREG section 4).
 
 ## Acknowledgment
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @anispiderman, 2026-12-12 (team lead @ianakiara to add handle/date)

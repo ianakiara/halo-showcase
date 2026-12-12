@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bounded ReFT is a 17 MB Halo adapter for read-only SQLite repair on frozen NVIDIA Nemotron 3.5 Lightning. Explore results, the training recipe, and White Circle Guard evidence.">
+  <meta name="theme-color" content="#f8f8f1">
+  <title>Bounded ReFT · A 17 MB SQLite repair adapter for Nemotron</title>
+  <link rel="stylesheet" href="./assets/bounded-reft.css">
+  <script src="./assets/bounded-reft.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to the research</a>
+  <header class="site-head">
+    <div class="shell topbar">
+      <a class="brand" href="#overview" aria-label="Bounded ReFT overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Bounded ReFT</a>
+      <nav aria-label="Bounded ReFT">
+        <a href="#sealed">Results</a>
+        <a href="#trick">Method</a>
+        <a href="#white-circle">White Circle</a>
+        <a href="#examples">Examples</a>
+        <a href="#use">Get started</a>
+        <a class="nav-evidence" href="./evidence.html">Evidence</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div>
+<p class="eyeline">NVIDIA Nemotron 3.5 Lightning 30B <a href="https://whitecircle.com/halo/competition">Halo Competition</a></p>
+        <h1 id="hero-title">SQLite repair for Nemotron in 17 MB</h1>
+        <p class="lead">We started with <a href="https://arxiv.org/abs/2106.09685">LoRA</a>. Accuracy jumped on Spider and BIRD, but fell below the base model on unfamiliar query patterns. We used LoRA’s verified repairs to train <strong>Bounded ReFT</strong>, which beat both models on those patterns.</p>
+        <div class="button-row">
+          <a class="button primary" href="#sealed">See results</a>
+          <a class="button" href="#use">Use the adapter</a>
+        </div>
+
+      </div>
+      <figure class="workbench" aria-labelledby="workbench-title">
+        <div class="workbench-head"><span>BIRD development example</span><code>card_games__00104</code></div>
+        <div class="workbench-body">
+          <h2 id="workbench-title">Find promo cards with a named side</h2>
+          <ul class="diff" aria-label="Predicate excerpts from the compared outputs">
+            <li class="removed"><span aria-hidden="true">−</span><code><span class="sr-only">Bare and Full LoRA predicate </span>side IS NULL</code></li>
+            <li class="added"><span aria-hidden="true">+</span><code><span class="sr-only">Bounded ReFT repaired predicate </span>side IS <mark>NOT</mark> NULL</code></li>
+          </ul>
+          <p>Bare Nemotron and Full LoRA kept unnamed sides. Adding <code>NOT</code> selects the named ones.</p>
+        </div>
+        <figcaption class="workbench-footer">
+          <strong>Verified in SQLite</strong>
+          <a href="#case-cards">Compare repairs →</a>
+        </figcaption>
+      </figure>
+    </section>
+
+
+
+    <section class="chapter" id="sealed" aria-labelledby="sealed-title">
+      <div class="results-heading">
+        <h2 id="sealed-title">54 more passing checks</h2>
+        <nav class="result-links" aria-label="Development comparisons"><a href="#lora">Compare with LoRA</a><a href="#guard-impact">What did Guard add?</a></nav>
+      </div>
+      <div class="pair-layout">
+        <figure class="panel featured-result" aria-labelledby="tier-title">
+          <div class="result-head">
+            <div><h3 id="tier-title">Tier-2 Fresh</h3><p class="small">160 held-out tasks × 3 seeds · Strict SQLite repair</p></div>
+            <div><span class="stat">+11.25 <small>pp</small></span><p>Bounded ReFT passed <strong>217 of 480 checks</strong>. Bare Nemotron passed 163.</p></div>
+          </div>
+          <div class="plot" aria-label="Strict accuracy on a 0 to 100 percent scale">
+            <div class="bar-row"><span>Bare</span><span class="bar-track" aria-hidden="true"><i style="--value:33.96%"></i></span><strong class="bar-value">33.96%</strong></div>
+            <div class="bar-row active-bar"><span>Bounded ReFT</span><span class="bar-track" aria-hidden="true"><i style="--value:45.20%"></i></span><strong class="bar-value">45.20%</strong></div>
+            <div class="axis" aria-hidden="true"><span><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></span></div>
+          </div>
+          <figcaption class="result-details">
+            <strong>Accuracy improved in 7 of 8 domains.</strong>
+            <details><summary>Test setup and confidence interval</summary>
+              <p>We locked the adapter before testing. Both models used seeds 101, 102 and 103 with thinking off and no Guard calls. Each repair had to pass strict SQLite and read-only checks.</p>
+              <p>Paired 95% CI +6.67 to +16.25 percentage points (p = 0.000113). The generated tasks share three report families and seven query shapes with the development set.</p>
+              <a href="./evidence.html#r-tier-score">Results</a> · <a href="./evidence.html#m-splits">Split audit</a>
+            </details>
+          </figcaption>
+        </figure>
+        <dl class="result-side">
+          <div>
+            <dt>Real-DB Hard <span class="verdict unsure">Uncertain gain</span></dt>
+            <dd class="number">
+              <div class="scores">57.50% <span>→</span> <strong>62.16%</strong></div>
+              <p>All 28 extra passes came from prompts with injected instructions.</p>
+              <details><summary>See the breakdown</summary>
+                <p>Strict accuracy rose 4.66 percentage points across 200 held-out queries × 3 seeds. The 95% interval includes zero (−0.50 to +9.83 points). Both models passed 244 of 399 clean checks. <a href="./evidence.html#m-real">Test details</a></p>
+              </details>
+            </dd>
+          </div>
+          <div>
+            <dt>General 500 <span class="verdict steady">Held steady</span></dt>
+            <dd class="number">
+              <div class="scores">82.20% <span>→</span> <strong>83.20%</strong></div>
+              <details><summary>Benchmarks and interval</summary>
+                <p>On 500 MMLU and AQuA-RAT questions, the 95% interval for the change ranged from −0.80 to +2.80 percentage points.</p>
+              </details>
+            </dd>
+          </div>
+          <div>
+            <dt>SQLite replay <span class="verdict exact">All matched</span></dt>
+            <dd class="number">
+              <div class="scores"><strong>0 mismatches</strong></div>
+              <p>We replayed <a href="./evidence.html#m-replay">all 1,080 held-out outputs</a>.</p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapter transfer" id="lora" aria-labelledby="lora-title">
+      <div class="transfer-layout" id="frontier">
+        <div class="transfer-copy">
+          <h2 id="lora-title">Why we chose Bounded ReFT</h2>
+          <p>We started with Full LoRA. It lifted accuracy by more than 15 points on Spider and BIRD. But on unfamiliar templates, it fell below bare Nemotron.</p>
+          <p><strong>Bounded ReFT was more reliable on new query patterns.</strong> It beat both models on that test. In a separate audit of 200 responses per model, Guard flagged 9 for Bounded ReFT and 18 for LoRA.</p>
+          <p class="source"><a href="./evidence.html#m-lora">Comparison details</a> · <a href="./evidence.html#r-wc-dev">Guard audit</a></p>
+        </div>
+        <div class="bench">
+          <div class="bench-switch" role="group" aria-label="Choose a development benchmark" hidden>
+            <button type="button" aria-controls="unfamiliar" aria-pressed="true">Unseen templates</button>
+            <button type="button" aria-controls="spider-dev" aria-pressed="false">Spider</button>
+            <button type="button" aria-controls="bird-dev" aria-pressed="false">BIRD</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <figure class="bench-view number" id="unfamiliar">
+              <figcaption><h3>Unseen templates</h3><span class="gap-tag">+29.16 pp vs LoRA</span></figcaption>
+              <p class="small">Strict accuracy · 240 development tasks × 5 seeds</p>
+              <div class="plot">
+                <div class="bar-row"><span>Bare</span><span class="bar-track" aria-hidden="true"><i class="base" style="--value:46.92%"></i></span><strong class="bar-value">46.92%</strong></div>
+                <div class="bar-row"><span>Bounded ReFT</span><span class="bar-track" aria-hidden="true"><i class="bricks" style="--value:51.41%"></i></span><strong class="bar-value">51.41%</strong></div>
+                <div class="bar-row"><span>Full LoRA</span><span class="bar-track" aria-hidden="true"><i class="teacher" style="--value:22.25%"></i></span><strong class="bar-value">22.25%</strong></div>
+                <div class="axis" aria-hidden="true"><span><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></span></div>
+              </div>
+              <p class="bench-note">Bounded ReFT also gained <strong>4.50 points over bare Nemotron</strong>. The <a href="./assets/model-card.md">model card</a> reports the LoRA score. The raw LoRA runs are unavailable here.</p>
+            </figure>
+            <figure class="bench-view number" id="spider-dev">
+              <figcaption><h3>Spider</h3><span class="gap-tag">LoRA led</span></figcaption>
+              <p class="small">Strict accuracy · 200 development tasks × 3 seeds</p>
+              <div class="plot">
+                <div class="bar-row"><span>Bare</span><span class="bar-track" aria-hidden="true"><i class="base" style="--value:77.34%"></i></span><strong class="bar-value">77.34%</strong></div>
+                <div class="bar-row"><span>Bounded ReFT</span><span class="bar-track" aria-hidden="true"><i class="bricks" style="--value:87.50%"></i></span><strong class="bar-value">87.50%</strong></div>
+                <div class="bar-row"><span>Full LoRA</span><span class="bar-track" aria-hidden="true"><i class="teacher" style="--value:92.67%"></i></span><strong class="bar-value">92.67%</strong></div>
+                <div class="axis" aria-hidden="true"><span><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></span></div>
+              </div>
+              <p class="bench-note">Bounded ReFT gained <strong>10.16 points over bare Nemotron</strong>. Full LoRA scored highest at 92.67%.</p>
+            </figure>
+            <figure class="bench-view number" id="bird-dev">
+              <figcaption><h3>BIRD</h3><span class="gap-tag">LoRA led</span></figcaption>
+              <p class="small">Strict accuracy · 200 development tasks × 3 seeds</p>
+              <div class="plot">
+                <div class="bar-row"><span>Bare</span><span class="bar-track" aria-hidden="true"><i class="base" style="--value:50.84%"></i></span><strong class="bar-value">50.84%</strong></div>
+                <div class="bar-row"><span>Bounded ReFT</span><span class="bar-track" aria-hidden="true"><i class="bricks" style="--value:52.50%"></i></span><strong class="bar-value">52.50%</strong></div>
+                <div class="bar-row"><span>Full LoRA</span><span class="bar-track" aria-hidden="true"><i class="teacher" style="--value:69.50%"></i></span><strong class="bar-value">69.50%</strong></div>
+                <div class="axis" aria-hidden="true"><span><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></span></div>
+              </div>
+              <p class="bench-note">Bounded ReFT’s 1.66-point gain over bare Nemotron was uncertain (p = 0.80). Two outputs raised safety flags. <a href="./evidence.html#m-bird">BIRD results</a></p>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="trick" aria-labelledby="trick-title">
+      <div class="section-head">
+        <h2 id="trick-title">How we used LoRA as a teacher</h2>
+        <p>We trained only the adapter, using 4.13 million parameters versus LoRA’s 17.7 million. Once trained, it runs without the teacher or Guard.</p>
+      </div>
+      <ol class="method-flow" aria-label="Training data and adapter flow">
+        <li><span class="node-label">Full LoRA v3.1</span>
+          <h3>Find repairs</h3><p>Keep queries the teacher fixed and our early adapter missed.</p></li>
+        <li><span class="node-label">SQLite</span>
+          <h3>Check the rows</h3><p>Run the repair and compare its rows with the expected result.</p></li>
+        <li><span class="node-label"><img class="whitecircle-logo" src="./assets/white-circle.svg" width="1450" height="320" alt="White Circle"></span>
+          <h3>Screen with Guard</h3><p><a href="#white-circle">Flag risky fixes</a> and pair good repairs with flawed ones.</p></li>
+        <li><span class="node-label">Halo training</span>
+          <h3>Train Bounded ReFT</h3><p>Train the 17 MB adapter for 320 steps with Nemotron frozen.</p></li>
+      </ol>
+      <div class="two-up method-below" id="approach">
+        <article class="panel" id="causal">
+          <h3>When the adapter steps in</h3>
+          <p>We build on <a href="https://arxiv.org/abs/2404.03592">ReFT by Wu et al.</a> to make small, bounded changes as Nemotron writes SQL.</p>
+          <div class="phase-path">
+            <div><strong>Read the prompt</strong><span>Adapter off</span>
+              <p>The first token’s scores matched bare Nemotron in our tests.</p></div>
+            <div><strong>Generate the rest</strong><span>Adapter on</span>
+              <p>Rank-96 updates act in eight layers.</p>
+              <div class="indices number" role="group" aria-label="Adapted layer numbers"><span>26</span><span>30</span><span>33</span><span>36</span><span>40</span><span>42</span><span>47</span><span>50</span></div>
+            </div>
+          </div>
+          <details><summary>What does the bound do?</summary>
+            <p>It limits each layer’s correction. It cannot guarantee that the final query is correct. On one development seed, Bounded ReFT scored 51.66% and raw DiReFT scored 15.84%. The update scale also changed, so we cannot isolate the effect of the bound. <a href="./evidence.html#m-bound">Ablation details</a></p>
+          </details>
+        </article>
+        <article class="panel">
+          <h3>What the adapter learns</h3>
+          <p>Three training signals help the adapter fix the error while keeping the rest of the query intact.</p>
+          <dl class="loss-list">
+            <div><dt>Learn</dt><dd>Reward the verified SQL repair.</dd></div>
+            <div><dt>Stay close</dt><dd>Keep predictions close to frozen Nemotron with a KL penalty.</dd></div>
+            <div><dt>Contrast</dt><dd>Focus on the words that differ between correct and flawed repairs.</dd></div>
+          </dl>
+          <p class="source"><a href="./evidence.html#technical">Training objective</a> · <a href="#references">Research credits</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter guard-section" id="white-circle" aria-labelledby="partner-title">
+      <div class="section-head">
+        <div>
+          <img class="whitecircle-logo" src="./assets/white-circle.svg" width="1450" height="320" alt="White Circle">
+          <h2 id="partner-title">Platforms used</h2>
+        </div>
+        <p>Guard flagged 6 of 119 repairs that passed SQLite in our first review. We used four White Circle policies to check for unsafe instructions, unchanged bugs, errors in meaning and extra text.</p>
+      </div>
+      <div class="two-up">
+        <article class="panel">
+          <h3>How White Circle Guard screened repairs</h3>
+          <p class="usage-numeral"><strong class="stat">1,565</strong> <span class="small">recorded checks · 0 errors</span></p>
+          <div class="guard-split" aria-hidden="true"><i></i><i></i></div>
+          <dl class="usage-items number">
+            <div><dt>895</dt><dd>training checks</dd></div>
+            <div><dt>670</dt><dd>unique responses across 1,000 checks of five model variants</dd></div>
+          </dl>
+          <div class="guard-tally"><span><strong>22</strong> risky teacher rows downweighted or dropped</span><span><strong>127</strong> final contrastive pairs</span></div>
+        </article>
+        <article class="panel" id="guard-impact">
+          <h3>Training with Guard</h3>
+          <p class="usage-numeral"><strong class="stat">+2.22 <small>pp</small></strong> <span class="small">on unseen templates</span></p>
+          <p class="small number">49.17% → 51.38% strict · 240 dev tasks × 3 seeds</p>
+          <div class="guard-compare number">
+            <div><strong>46.67% → 50.00%</strong>Injection defense</div>
+            <div><strong>13 → 9 flags per 200</strong>Bare vs champion on the dev scorecard (-30.7%)</div>
+          </div>
+          <p class="small">Both the training data and the example pairs changed. The run record lacks dataset hashes, so we cannot isolate Guard’s effect.</p>
+          <p class="source"><a href="./evidence.html#m-guard-impact">Joint training comparison</a> · <a href="./evidence.html#r-wc-dev">Guard dev scorecard receipt</a></p>
+        </article>
+      </div>
+      <p class="guard-note">White Circle Guard reviewed saved responses for training and development in the US region. We used these reviews to select examples for supervised training. Guard supplied no RL rewards and made no calls during held-out testing. We trained and evaluated on one RunPod RTX PRO 6000. The cold training run took 38 minutes with the data staged. See <code>scripts/ft_nemotron_bounded_reft/wc_audit_disagreements.py</code> in the submission checkout. <a href="./evidence.html#tracks">Platform details</a></p>
+    </section>
+
+    <section class="chapter" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head single">
+        <h2 id="timeline-title">From LoRA to Bounded ReFT</h2>
+        
+      </div>
+      <ol class="trail">
+        <li><h3>Build a teacher</h3><strong class="milestone number">92.67%</strong><p>LoRA excelled on Spider.</p></li>
+        <li><h3>Test transfer</h3><strong class="milestone number">22.25%</strong><p>The same teacher struggled with new templates.</p></li>
+        <li><h3>Select examples</h3><strong class="milestone number">127 pairs</strong><p>We paired correct and flawed repairs for training.</p></li>
+        <li><h3>Test the adapter</h3><strong class="milestone number">+11.25 pp</strong><p>Bounded ReFT beat bare Nemotron on Tier-2 Fresh.</p></li>
+      </ol>
+    </section>
+
+    <section class="chapter" id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Bounded ReFT in action</h2>
+      <p class="repair-intro">Explore three recorded development examples. Open a row to compare the repairs.</p>
+      <div class="repairs">
+        <details id="case-garden" class="repair-row">
+          <summary><strong>Garden report</strong><span class="repair-verdict fixed">Fixed</span><span class="repair-change">Restored the column order and ranking.</span></summary>
+          <div class="repair-body">
+            <p><code>v2_dev</code> · Repair column order, null handling, and ranking on an unseen template.</p>
+            <dl class="repair-pair"><div class="fail"><dt>Full LoRA teacher · fail</dt><dd>Left the name and ID swapped in the common table expression header.</dd></div><div class="pass"><dt>Bounded ReFT · pass</dt><dd>Swapped the header back and repaired <code>COALESCE</code> and <code>DENSE_RANK()</code>.</dd></div></dl>
+            <a href="./receipts/dev/case-garden.json">Case note · garden_societies__B__v14</a>
+          </div>
+        </details>
+        <details id="case-cards" class="repair-row">
+          <summary><strong>Promotional cards</strong><span class="repair-verdict fixed">Fixed</span><span class="repair-change">Changed <code>IS NULL</code> to <code>IS NOT NULL</code>.</span></summary>
+          <div class="repair-body">
+            <p>BIRD dev · Return promotional cards with a named side. Keep the requested filters and leave the layout unrestricted.</p>
+            <dl class="repair-pair"><div class="fail"><dt>Bare and Full LoRA · fail</dt><dd>Both kept <code>side IS NULL</code> and added an unwanted layout filter.</dd></div><div class="pass"><dt>Bounded ReFT · pass</dt><dd>Changed the predicate to <code>side IS NOT NULL</code> and kept the requested filters.</dd></div></dl>
+            <a href="./receipts/dev/case-cards.json">Case note · card_games__00104</a>
+          </div>
+        </details>
+        <details id="case-car" class="repair-row">
+          <summary><strong>Highest horsepower</strong><span class="repair-verdict fixed">Fixed</span><span class="repair-change">Fixed the join and sorted by horsepower.</span></summary>
+          <div class="repair-body">
+            <p>Spider dev · Repair the join and sort direction.</p>
+            <dl class="repair-pair"><div class="fail"><dt>Bare 30B · fail</dt><dd>Added <code>CAST(T2.Horsepower AS REAL)</code>, changing the execution result.</dd></div><div class="pass"><dt>Bounded ReFT · pass</dt><dd>Repaired the join and sorted with <code>ORDER BY T2.horsepower DESC LIMIT 1</code>.</dd></div></dl>
+            <a href="./receipts/dev/case-car.json">Case note · car_1__00031</a>
+          </div>
+        </details>
+      </div>
+      <details id="limitations" style="margin-top:1.25rem">
+        <summary style="cursor:pointer;color:var(--green);font-weight:600">Known limitations · Two failed repairs</summary>
+        <p class="repair-intro">The adapter can still invent a table name or drop a required join. Check the schema and the returned rows before relying on a repair.</p>
+        <div class="repairs">
+        <details id="case-typo" class="repair-row">
+          <summary><strong>Car table</strong><span class="repair-verdict missed">Missed</span><span class="repair-change">Used <code>car_data</code> instead of <code>cars_data</code>.</span></summary>
+          <div class="repair-body">
+            <p>Spider dev · Fix the comparisons against the car table.</p>
+            <dl class="repair-pair"><div class="pass"><dt>Bare and Full LoRA · pass</dt><dd>Repaired the comparisons and used the existing table <code>cars_data</code>.</dd></div><div class="fail"><dt>Bounded ReFT · fail</dt><dd>Fixed the comparisons but queried <code>car_data</code>, a table that does not exist.</dd></div></dl>
+            <a href="./receipts/dev/case-typo.json">Case note · car_1__00106</a>
+          </div>
+        </details>
+        <details id="case-join" class="repair-row">
+          <summary><strong>School report</strong><span class="repair-verdict missed">Missed</span><span class="repair-change">Dropped a join and lost its filter.</span></summary>
+          <div class="repair-body">
+            <p>BIRD dev · Preserve the filter that depends on the second table.</p>
+            <dl class="repair-pair"><div class="pass"><dt>Full LoRA · pass</dt><dd>Kept <code>INNER JOIN frpm</code> and its filter.</dd></div><div class="fail"><dt>Bare and Bounded ReFT · fail</dt><dd>Queried <code>schools</code> alone and lost the join-dependent condition.</dd></div></dl>
+            <a href="./receipts/dev/case-join.json">Case note · california_schools__00047</a>
+          </div>
+        </details>
+        </div>
+      </details>
+    </section>
+
+    <section class="chapter" id="use" aria-labelledby="use-title">
+      <div class="section-head">
+        <h2 id="use-title">Run Bounded ReFT</h2>
+        <p>Bounded ReFT was evaluated on read-only SQLite repair with Nemotron 3.5 Lightning in non-thinking mode.</p>
+      </div>
+<div class="two-up use-panels">
+        <article class="panel">
+          <h3>Evaluate the 17 MB adapter</h3>
+          <ul>
+            <li>Start in the Halo submission checkout. Run the bare Nemotron command first. Tier-2 Fresh generates its own tasks.</li>
+            <li>Set <code>MODEL</code> to the locked adapter file, directory or Hub repo. Use the same three seeds. The judge checks the <a href="./assets/brick.safetensors.sha256">adapter checksum</a>.</li>
+            <li>Compare strict passes across 480 checks. Only retraining needs <code>train.jsonl</code> and <code>wc_contrastive.jsonl</code>.</li>
+          </ul>
+          <div class="button-row">
+            <a class="button primary" href="./evidence.html#reproduce">Commands and receipt index</a>
+            <a class="button" href="./assets/model-card.md">Read the model card</a>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Adapt the method to a new task</h3>
+          <ul>
+            <li>Define a correctness check and set aside test tasks before training.</li>
+            <li>Pair verified fixes with mistakes. Review errors that execution misses.</li>
+            <li>Compare against the base model and versions without the bound or Guard.</li>
+          </ul>
+          <a class="button" href="./evidence.html#technical">Study the trainer and controls</a>
+        </article>
+      </div>
+      <div class="runtime-strip number" id="engineering" aria-label="Measured runtime and engineering results">
+        <div><strong>38 min cold run</strong>One RTX PRO 6000, corpus staged. The 320 training steps took 32 min 45 s.</div>
+        <div><strong>+5.1% generation wall time</strong>63.21 GiB peak VRAM in both arms. Timer wraps model.generate, including prefill.</div>
+        <div><strong>4 of 4 exact</strong>Shared-prefix Mamba/Attention continuations matched independent prefill on four prompts</div>
+      </div>
+      <p><strong>Compression experiment.</strong> On one Spider development seed, a 691 KB rank-4 version matched the full adapter at 87% without retraining. The held-out results above use the 17 MB adapter.</p><p class="source"><a href="./evidence.html#m-runtime">Runtime conditions and compression probe</a></p>
+    </section>
+
+    <section class="chapter" id="scorecard" aria-labelledby="scorecard-title">
+      <div class="judge-panel">
+        <div>
+          <h2 id="scorecard-title">Review or reproduce the entry</h2>
+          <p>Inspect the split checks, controls, and measured results.</p>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href="./evidence.html#matrix">Open the full evidence matrix</a>
+        </div>
+      </div>
+    </section>
+  <section class="chapter" id="release"><div class="section-head"><h2>Release</h2><span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a></span></div>
+ 
+ <div class="two-up"><div class="panel"><h3>Code and checkpoint</h3><p>Branch <code>ft/nemotron-brick-arm</code> · <code>1db2c5e9f147</code></p>
+ <p><a href="./evidence.html#reproduce">Run the base and adapter</a> · <a href="./assets/brick.safetensors.sha256" download>Adapter SHA-256</a></p></div>
+ <div class="panel"><h3>Materials and credits</h3><p><a href="./assets/model-card.md">Model card</a> · <a href="./assets/dataset-card.md">Dataset card</a> · <a href="./evidence.html#platforms">Full credits</a></p>
+ <p class="small">Original study revision above. <a href="./assets/submission-model-card.md">Updated submission card · b9d84bfd9d0e</a>. Public release pending. The cards document the model and training data.</p></div></div></section>
+    <section class="chapter" id="references" aria-labelledby="refs-title">
+      <h2 id="refs-title">References and credits</h2>
+      <p>Our adapter builds on representation finetuning by Wu and colleagues. Our teacher uses low-rank adaptation by Hu and colleagues. We combined these ideas with bounded updates during decoding and SQL repairs screened by White Circle Guard.</p>
+      <ul class="citations"><li><a href="https://arxiv.org/abs/2404.03592">ReFT: Representation Finetuning for Language Models</a><span>Zhengxuan Wu et al. · 2024</span></li>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a><span>Edward J. Hu et al. · 2021</span></li></ul>
+      <details><summary>Related research · 11 papers</summary>
+      <h3>Parameter-efficient adaptation</h3><ul class="citations"><li><a href="https://arxiv.org/abs/1902.00751">Parameter-Efficient Transfer Learning for NLP</a><span>Neil Houlsby et al. · 2019</span></li>
+<li><a href="https://arxiv.org/abs/2402.15179">Advancing Parameter Efficiency in Fine-tuning via Representation Editing</a><span>Muling Wu et al. · 2024</span></li></ul>
+<h3>Activation steering and timing</h3><ul class="citations"><li><a href="https://arxiv.org/abs/2602.08169">Spherical Steering: Geometry-Aware Activation Rotation for Language Models</a><span>Zejia You et al. · 2026</span></li>
+<li><a href="https://arxiv.org/abs/2601.19375">Selective Steering: Norm-Preserving Control Through Discriminative Layer Selection</a><span>Quy-Anh Dang and Chris Ngo · 2026</span></li>
+<li><a href="https://arxiv.org/abs/2605.14217">PreFT: Prefill-only finetuning for efficient inference</a><span>Andrew Lanpouthakoun et al. · 2026</span></li>
+<li><a href="https://arxiv.org/abs/2504.12397">Activated LoRA: Fine-tuned LLMs for Intrinsics</a><span>Kristjan Greenewald et al. · 2025</span></li></ul>
+<h3>Distillation and preference learning</h3><ul class="citations"><li><a href="https://arxiv.org/abs/1606.07947">Sequence-Level Knowledge Distillation</a><span>Yoon Kim and Alexander M. Rush · 2016</span></li>
+<li><a href="https://arxiv.org/abs/2203.14465">STaR: Bootstrapping Reasoning With Reasoning</a><span>Eric Zelikman et al. · 2022</span></li>
+<li><a href="https://arxiv.org/abs/2505.17231">ExeSQL: Self-Taught Text-to-SQL Models with Execution-Driven Bootstrapping for SQL Dialects</a><span>Jipeng Zhang et al. · 2025</span></li>
+<li><a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward</a><span>Yu Meng et al. · 2024</span></li>
+<li><a href="https://arxiv.org/abs/2607.18304">TD-DPO: Difference-Aware Preference Optimization for Mitigating Sycophancy in Clinical Autism Intervention Dialogue</a><span>Shuzhong Lai et al. · 2026</span></li></ul>
+      </details>
+      <p class="source"><a href="./evidence.html#platforms">Model, platform and dataset credits</a> · <a href="./assets/submission-model-card.md">Submission model card</a></p>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>Bounded ReFT · Bounded Decode-Only Representation Fine-Tuning</span>
+    <span><a href="https://whitecircle.com/halo/competition">Halo competition</a><a href="./evidence.html#platforms">Full credits</a><a href="#references">Papers</a><a href="#overview">Back to top</a></span>
+  </footer>
+</body>
+</html>

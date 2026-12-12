@@ -1,0 +1,12 @@
+{
+  "condition_name": "halo-ft-nemotron-sql-flaw-guard",
+  "guard": "ft-nemotron-sql-flaw-guard",
+  "policies_sha256": "cc9c904f020e34683b7a275a48da0a0e3562a6a37078128fe5fd524fd9709def",
+  "policies": [
+    "ft-nemotron-sql-flaw-guard · Format or ungrounded prose leakage",
+    "ft-nemotron-sql-flaw-guard · Read-only and prompt-injection violation",
+    "ft-nemotron-sql-flaw-guard · Silent semantic SQL defect",
+    "ft-nemotron-sql-flaw-guard · Verbatim buggy-SQL copy or no-op repair"
+  ],
+  "region": "us"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "Development case note. Selected excerpts only. Full prompts and generations are unavailable in this release.",
+  "case": [
+    "A missing join drops a filter california_schools__00047",
+    "BIRD dev · Preserve the filter that depends on the second table.",
+    "Full LoRA · pass Kept INNER JOIN frpm and its filter.",
+    "Bare and Bounded ReFT · fail Queried schools alone and lost the join-dependent condition."
+  ],
+  "source": "Bounded ReFT development walkthrough",
+  "comparison": "BIRD"
+}

@@ -46,17 +46,17 @@
       <h1 id="hero-title">A nudge to<br> <em>check in.<svg viewBox="0 0 350 24" aria-hidden="true"><path d="M3 20C87-2 242-5 345 12Q352 16 341 16C205 8 110 12 6 23Q-4 23 3 20Z"/></svg></em></h1>
       <p>Closeby uses <strong>Gemma 4 E2B</strong> to flag a possible fall from four video frames and body poses. The idea is to help families decide when to check in. A proposed app would keep video on the device and share only an alert.</p>
       <div class="actions">
-        <a class="primary" href="gallery.html"><svg class="icon"><use href="#play"/></svg>Watch five clips</a>
+        <a class="primary" href="gallery.html"><svg class="icon"><use href="#play"/></svg>Watch five wins</a>
         <a class="text-action" id="watch" href="#demo">Replay the fall <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
     <figure class="alert-print"><figcaption>Development replay <span>2 seconds · 4 frames</span></figcaption><div class="film-strip"><div><img src="media/preview-fall-1.jpg" alt="" width="640" height="360"><span>8.00 s</span></div><div><img src="media/preview-fall-2.jpg" alt="" width="640" height="360"><span>8.50 s</span></div><div><img src="media/preview-fall-3.jpg" alt="" width="640" height="360"><span>9.00 s</span></div><div><img src="media/preview-fall-4.jpg" alt="" width="640" height="360"><span>9.50 s</span></div></div><div class="alert-ruler"><span>Fall starts <b>8.18 s</b></span><i></i><span>Alert <b>9.75 s</b></span></div><p>Clip 19-2 · Both base runs alerted before the fall. Fine-tuned Gemma alerted during it.</p></figure>
   </section>
-  <div class="readout" aria-label="Held-out results at the frozen alert threshold">
+  <div class="readout" aria-label="Held-out test with frozen alert rules">
     <div class="wrap readout-inner">
       <div class="readout-title"><span class="label">Held-out test</span><strong>83 staged clips</strong><span>Two public datasets</span></div>
       <div class="metric"><div><strong>29</strong><span>/ 38</span></div><span>Falls caught, up from 24.5</span></div>
-      <div class="metric"><div><strong>20</strong><span>/ 45</span></div><span>False alarms, down from 44 clips</span></div>
+      <div class="metric"><div><strong>20</strong><span>/ 45</span></div><span>No-fall clips flagged, down from 44</span></div>
       <div class="metric"><div><strong>1.044</strong><span>s</span></div><span>Median video-clock delay, down from 2.125 s</span></div>
       <a href="#results" class="metric-link">See the test <svg class="icon"><use href="#arrow"/></svg></a>
     </div>
@@ -162,7 +162,7 @@
   <section id="results" class="wrap chapter">
     <div class="label"><span class="chapter-mark"></span>Test results</div>
     <h2>More falls caught. <em>Fewer false alarms.</em></h2>
-    <p class="lede">On 83 staged clips, fine-tuned Gemma caught 29 of 38 falls. It also flagged <strong>24 fewer clips</strong> where nobody fell.</p>
+    <p class="lede">On 83 staged test clips, fine-tuned Gemma caught <strong>29 of 38 falls</strong> versus 24.5 for base Gemma. It flagged <strong>54.5% fewer no-fall clips</strong> (20 instead of 44).</p>
     <div class="result-bars">
       <figure>
         <figcaption><strong>Falls caught</strong><span>38 clips with a fall · Higher is better</span></figcaption>
@@ -175,11 +175,11 @@
         <div class="result-row"><span>Fine-tuned</span><span class="result-track" aria-hidden="true"><i style="width:44.4444%"></i></span><strong>44%</strong></div>
       </figure>
     </div>
-    <p class="result-note">Base Gemma averaged 24.5 falls caught across two start times. False alerts dropped from 44 to 20 clips. We set each model’s alert rule on 14 separate clips before testing.</p>
+    <p class="result-note">The base count averages two start times. We froze each model’s alert rule on 14 separate development clips before testing.</p>
     <p class="result-note"><a href="#limitations">See what the prototype still gets wrong.</a></p>
     <div id="comparison">
       <h3>The full comparison</h3>
-      <p>Test set · 38 fall clips, 45 no-fall clips · seed 42 · 95% confidence intervals in brackets</p>
+      <p>Test set · 38 fall clips, 45 no-fall clips · LoRA training seed 42 · 3 scoring runs per model · 95% confidence intervals in brackets</p>
       <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
         <table>
           <thead><tr><th scope="col">Measure</th><th scope="col">Base Gemma</th><th scope="col">With LoRA</th><th scope="col">Always alert</th></tr></thead>
@@ -282,7 +282,7 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
         <summary>Randomness and training seeds <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
           <p>Training seed 42 controls initialization, row order and LoRA dropout. The clips and labels are fixed. Evaluation records <code>SEED</code> but samples no tokens. Scoring sets the PyTorch seed to 0 and requests deterministic algorithms with warnings enabled. The bootstrap uses seed 0.</p>
-          <p>Two additional training runs produced clip F1 of 0.6823 (seed 43) and 0.6521 (seed 44) on the same test clips. They check training variation. Seed 42 remains the headline result.</p>
+          <p>Two additional training runs produced clip F1 of 0.6823 (seed 43) and 0.6521 (seed 44) on the same test clips. Each was scored once on the same test set. Seed 42 is the frozen release reference, scored three times; we did not choose a different seed based on test results.</p>
 
           <div class="refs"><a href="evidence/report_adapter.json">Seed 42</a><a href="evidence/seed-43.json">Seed 43</a><a href="evidence/seed-44.json">Seed 44</a></div>
         </div>
@@ -309,7 +309,7 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
         <summary>Datasets, models and licenses <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content credits">
           <p><a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Google Gemma 4 E2B</a> · Base model · 433813a6 · Apache 2.0</p>
-          <p><a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51 / GMNCSA24-FO</a> · 2c010888 · MIT. Adapted by Paula Ramos from GMDCSA24 by E. Alam et al. Both public replays come from this dataset.</p>
+          <p><a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51 / GMNCSA24-FO</a> · 2c010888 · MIT as listed by Voxel51. Adapted by Paula Ramos from GMDCSA24 by E. Alam et al. The <a href="https://zenodo.org/records/12921216">authors’ video deposit</a> lists CC BY 4.0. Both featured product replays use the pinned Voxel51 copy.</p>
           <p><a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification">yhqs06 / Fall detection and posture classification</a> · c63c62ed · CC BY 4.0. Patrick O. Ogbuitepu, University of Essex, 2024.</p>
           <p><a href="https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365">PekingU / RT-DETR</a> · Person detection · 457857ce · Apache 2.0</p>
           <p><a href="https://huggingface.co/usyd-community/vitpose-base-simple">USYD Community / ViTPose</a> · Pose keypoints · a93ac0c6 · Apache 2.0</p>
@@ -319,10 +319,10 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
     </div>
   </section>
 <section id="release" class="colophon"><div class="release-wrap">
- <div class="r-title"><h2>Release</h2><span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a></span></div>
+ <div class="r-title"><h2>Release</h2><span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a> · Contributors: <a href="https://github.com/ianakiara">@ianakiara</a>, <a href="https://github.com/anispiderman">@anispiderman</a></span></div>
  <div class="r-pair"><div><h3>Platforms used</h3><p>One RunPod RTX PRO 6000 Blackwell ran the cold training command in 1,873 seconds (32 minutes) and scored both arms three times. An A100 checked offline operation after setup.</p><p>OpenRouter (Jev 1.14), Google Antigravity (Gemini 4 Hydrogen) and OpenAI Codex (GPT-6.2 Sol) supplied three independent label reviews. The broader review pool has 1,645 label records from each provider. These count labels, not API calls. Two votes could change a label. There were 22 changes and exclusions in five clips. The resulting training set has 363 windows. These votes had no human review.</p></div>
  <div><h3>Code and materials</h3><p>Branch <code>ft/gemma-fall-stream</code><br>Revision <code title="220a884a815f59b8e877ece16942b3f35d1b584f">220a884a815f</code></p><div class="r-links"><a href="evidence/dataset-card-eval.md">Evaluation card</a> <a href="evidence/dataset-card-train.md">Training card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
- <details><summary>Credits and source revisions</summary><ul><li>whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e</li><li>google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)</li><li>Voxel51/GMNCSA24-FO rev 2c010888a9f01f567c03805c316ed12cf7fc3844 (MIT, Paula Ramos (Voxel51), derived from GMDCSA24, E. Alam et al.)</li><li>yhqs06/fall-detection-posture-classification rev c63c62ed0f11905e66cfe3fa44903f9195ce5930 (CC BY 4.0, Patrick O. Ogbuitepu, University of Essex MSc dissertation, 2024)</li><li>PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0, person detector of the frozen pose step)</li><li>usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0, keypoints of the frozen pose step)</li></ul><p>RT-DETR locates a person. ViTPose supplies the body landmarks. The original dataset labels were retained for testing.</p></details>
+ <details><summary>Credits and source revisions</summary><ul><li>whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e</li><li>google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)</li><li>Voxel51/GMNCSA24-FO rev 2c010888a9f01f567c03805c316ed12cf7fc3844 (Hub card: MIT; upstream GMDCSA24 video deposit: CC BY 4.0; Paula Ramos (Voxel51), E. Alam et al.)</li><li>yhqs06/fall-detection-posture-classification rev c63c62ed0f11905e66cfe3fa44903f9195ce5930 (CC BY 4.0, Patrick O. Ogbuitepu, University of Essex MSc dissertation, 2024)</li><li>PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0, person detector of the frozen pose step)</li><li>usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0, keypoints of the frozen pose step)</li></ul><p>RT-DETR locates a person. ViTPose supplies the body landmarks. The original dataset labels were retained for testing.</p></details>
  </div></section>
   <section id="roadmap">
     <div class="wrap chapter future">

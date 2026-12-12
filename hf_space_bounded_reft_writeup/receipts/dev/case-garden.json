@@ -1,0 +1,11 @@
+{
+  "type": "Development case note. Selected excerpts only. Full prompts and generations are unavailable in this release.",
+  "case": [
+    "Restore the garden report’s ranking garden_societies__B__v14",
+    "v2_dev · Repair column order, null handling, and ranking on an unseen template.",
+    "Full LoRA teacher · fail Left the name and ID swapped in the common table expression header.",
+    "Bounded ReFT · pass Swapped the header back and repaired COALESCE and DENSE_RANK() ."
+  ],
+  "source": "Bounded ReFT development walkthrough",
+  "comparison": "v2_dev"
+}

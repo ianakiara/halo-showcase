@@ -1,0 +1,167 @@
+{
+  "revision": "1db2c5e9f147654bcc04d5465a9cf8aa5849b485",
+  "files": {
+    "ablations/direft_spider_dev_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/ablations/direft_spider_dev_compare_vs_bare.json",
+      "original_sha256": "81188fac835bac79a6757f8d5be4706bf2880feeb19e9a12272a1b44f6a93d68",
+      "download_sha256": "81188fac835bac79a6757f8d5be4706bf2880feeb19e9a12272a1b44f6a93d68",
+      "redacted": false
+    },
+    "ablations/direft_v2_dev_s101_compare_bricks_vs_direft.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/ablations/direft_v2_dev_s101_compare_bricks_vs_direft.json",
+      "original_sha256": "f2457baee212912336c712dfe51733a685868edfe6d409e24dcc875e914d8baa",
+      "download_sha256": "f2457baee212912336c712dfe51733a685868edfe6d409e24dcc875e914d8baa",
+      "redacted": false
+    },
+    "ablations/nowc_spider_dev_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/ablations/nowc_spider_dev_compare_vs_bare.json",
+      "original_sha256": "d91dce39d1905718ad26bee81816de21349d75c5012dc5bdd5d131457f9e83db",
+      "download_sha256": "d91dce39d1905718ad26bee81816de21349d75c5012dc5bdd5d131457f9e83db",
+      "redacted": false
+    },
+    "ablations/nowc_v2_dev_3seed_compare_champion_vs_nowc.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/ablations/nowc_v2_dev_3seed_compare_champion_vs_nowc.json",
+      "original_sha256": "199b91c97c63ab00cb256afc5e66ce7d5820aecee4aac059d8e0b869d70e37fe",
+      "download_sha256": "199b91c97c63ab00cb256afc5e66ce7d5820aecee4aac059d8e0b869d70e37fe",
+      "redacted": false
+    },
+    "dev/bird_dev_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/bird_dev_compare_vs_bare.json",
+      "original_sha256": "b06cff8bff599a0f09557907d1ddc2125e67ac2fed273d07f1f7a21b637e58d3",
+      "download_sha256": "b06cff8bff599a0f09557907d1ddc2125e67ac2fed273d07f1f7a21b637e58d3",
+      "redacted": false
+    },
+    "dev/champion_selection_lock.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/champion_selection_lock.json",
+      "original_sha256": "2e5ea6ea5f42dc0540b4029bef3e2ff259eec23871b91ab25cbef3dec2b18444",
+      "download_sha256": "9090e59f8d725a3ed2538db20bb7db5aeae2d6cf3e70b2dc60b40393fc67b950",
+      "redacted": true
+    },
+    "dev/decontamination_audit.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/decontamination_audit.json",
+      "original_sha256": "16bf4408a8fec8f8a20d26e41339a958cb5a10a3f01183670ca7f101079170c4",
+      "download_sha256": "16bf4408a8fec8f8a20d26e41339a958cb5a10a3f01183670ca7f101079170c4",
+      "redacted": false
+    },
+    "dev/general_500_2048_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/general_500_2048_compare_vs_bare.json",
+      "original_sha256": "cf6ceeed008315bc261c83d04a507daa385a145e74fc3d8b8c87cd73ccbf8aac",
+      "download_sha256": "e2dbb1c4259f2b04809da28c449d624e4cdc82e71e2035cd502a22d2ddfe9ff3",
+      "redacted": true
+    },
+    "dev/geometry_and_cache_probe.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/geometry_and_cache_probe.json",
+      "original_sha256": "b8aed79448bb6576195c375208feb9f56c42aea11ef4a6b95aea961edf63fb53",
+      "download_sha256": "fa80d8686de867b18aef276c8a1149b76a8f11b482204289b53e889fab6b3e6a",
+      "redacted": true
+    },
+    "dev/latency_vram.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/latency_vram.json",
+      "original_sha256": "eff274d89e2a8d6f2735c6356bd71195ec5ec84fd73c0d84b85954c64a6db4b4",
+      "download_sha256": "eff274d89e2a8d6f2735c6356bd71195ec5ec84fd73c0d84b85954c64a6db4b4",
+      "redacted": false
+    },
+    "dev/pairwise_split_overlap_audit.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/pairwise_split_overlap_audit.json",
+      "original_sha256": "e78397d82486bfd46e24ee1adb2ce426a911a776c20618625908a63848a27193",
+      "download_sha256": "e78397d82486bfd46e24ee1adb2ce426a911a776c20618625908a63848a27193",
+      "redacted": false
+    },
+    "dev/spider_dev_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/spider_dev_compare_vs_bare.json",
+      "original_sha256": "45cb7dba7885d954adf7b7bd64aa31d5f2936ae23193f670d1522219ca36a041",
+      "download_sha256": "45cb7dba7885d954adf7b7bd64aa31d5f2936ae23193f670d1522219ca36a041",
+      "redacted": false
+    },
+    "dev/svd_compression_summary.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/svd_compression_summary.json",
+      "original_sha256": "53df41c57638cc693b0e6a0ed60c4ede4c79e0eff4e637020616cb06786fd1ab",
+      "download_sha256": "53df41c57638cc693b0e6a0ed60c4ede4c79e0eff4e637020616cb06786fd1ab",
+      "redacted": false
+    },
+    "dev/teacher_full_lora_bird_dev_compare_input.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/teacher_full_lora_bird_dev_compare_input.json",
+      "original_sha256": "655598339d8457f022177ccd0b3c41c1f0e20e1bf300b8d9f2e8e8c82b58ed2d",
+      "download_sha256": "fbff97b755258e4e0564761266119e5b91374899e1c9048088202caff55af1e2",
+      "redacted": true
+    },
+    "dev/teacher_full_lora_spider_dev_compare_input.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/teacher_full_lora_spider_dev_compare_input.json",
+      "original_sha256": "6bf030ac1dc8b2be73499706d8d259b19f7c0432166e9c5f45477e7bd4e6620c",
+      "download_sha256": "cc08c9d4027666cb7efd4683ef78214146ee14884ea40ae1787b8de0f661e406",
+      "redacted": true
+    },
+    "dev/v2_dev_5seed_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/dev/v2_dev_5seed_compare_vs_bare.json",
+      "original_sha256": "0d4b9ce6a06e9efe3900d9d55bfdd1fe8f5b94f24d95afc25972765d1536129d",
+      "download_sha256": "0d4b9ce6a06e9efe3900d9d55bfdd1fe8f5b94f24d95afc25972765d1536129d",
+      "redacted": false
+    },
+    "sealed/sealed_realdb_hard_arms_metadata.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/sealed/sealed_realdb_hard_arms_metadata.json",
+      "original_sha256": "46293624e330e1224b3bc8197187da4557eecedb32d6c1b980e58996f8592776",
+      "download_sha256": "ee1098efcadf86fd5928569eab92882874ef0142d6dc8a5114a117ec66c230a0",
+      "redacted": true
+    },
+    "sealed/sealed_realdb_hard_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/sealed/sealed_realdb_hard_compare_vs_bare.json",
+      "original_sha256": "99661b18bdbd49e4b4aaeb44c6fcbbccfe7f9d0a1568ddc3599ff3cec64d0c1d",
+      "download_sha256": "99661b18bdbd49e4b4aaeb44c6fcbbccfe7f9d0a1568ddc3599ff3cec64d0c1d",
+      "redacted": false
+    },
+    "sealed/sealed_realdb_hard_sqlite_reexec_audit.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/sealed/sealed_realdb_hard_sqlite_reexec_audit.json",
+      "original_sha256": "c65db4d281e0b0de840bcac96dd064b292ad8224be1aa5ab47a62e67d4cf11c1",
+      "download_sha256": "c65db4d281e0b0de840bcac96dd064b292ad8224be1aa5ab47a62e67d4cf11c1",
+      "redacted": false
+    },
+    "sealed/sealed_tier2_fresh_arms_metadata.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/sealed/sealed_tier2_fresh_arms_metadata.json",
+      "original_sha256": "c70d42d7798455b1a2b8081c54eab4aecee305cfa4bea4177d4430e7305ce195",
+      "download_sha256": "c04089484898d07625411c40c96fc6e51eb3399c50baec22358762b3c5ce3e02",
+      "redacted": true
+    },
+    "sealed/sealed_tier2_fresh_compare_vs_bare.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/sealed/sealed_tier2_fresh_compare_vs_bare.json",
+      "original_sha256": "ac60a383907dbd2cf0ed80e03c1d7fca306f576d60ada9f19b22e295d3f2d2f8",
+      "download_sha256": "ac60a383907dbd2cf0ed80e03c1d7fca306f576d60ada9f19b22e295d3f2d2f8",
+      "redacted": false
+    },
+    "sealed/sealed_tier2_fresh_sqlite_reexec_audit.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/sealed/sealed_tier2_fresh_sqlite_reexec_audit.json",
+      "original_sha256": "e387eafbaf0b66348c8e6adffa61322c639dbfd60742810717a10f047f45a89f",
+      "download_sha256": "e387eafbaf0b66348c8e6adffa61322c639dbfd60742810717a10f047f45a89f",
+      "redacted": false
+    },
+    "white_circle/wc_dev_scorecard_receipt.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/white_circle/wc_dev_scorecard_receipt.json",
+      "original_sha256": "f0712f9aa4cf9c55ccf69c759ab662ef6cf4baeeb5376d01cc47d4b14a2c52ff",
+      "download_sha256": "f0712f9aa4cf9c55ccf69c759ab662ef6cf4baeeb5376d01cc47d4b14a2c52ff",
+      "redacted": false
+    },
+    "white_circle/wc_guard_policies.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/white_circle/wc_guard_ids.json",
+      "original_sha256": "5602ea0412029113a8fcdc79d7ff5049e8cbd024facd588ac1e9a9956a247285",
+      "download_sha256": "77253cbc376152749f3bb9414bfbaca8071cab27d308ec2d577416ede87f0047",
+      "redacted": true
+    },
+    "white_circle/wc_stage1_scan_summary.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/white_circle/wc_stage1_scan_summary.json",
+      "original_sha256": "829f34c74f847ab77cf76dc3772487ed9ba103d0d6dd6aaae4c6bc0b7ae24f00",
+      "download_sha256": "3d602ad449804eeeae3d8a4788d02e213e308304c4d123e9b55112f3992aaa79",
+      "redacted": true
+    },
+    "white_circle/wc_stage2_train750_audit_receipt.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/white_circle/wc_stage2_train750_audit_receipt.json",
+      "original_sha256": "ea7adff28bed7722a4b3b628b6ab5e4b478a1dbfc7fc45aa999395a4cddac28d",
+      "download_sha256": "ea7adff28bed7722a4b3b628b6ab5e4b478a1dbfc7fc45aa999395a4cddac28d",
+      "redacted": false
+    },
+    "white_circle/wc_stage3_bird306_audit_receipt.json": {
+      "original": "competition/receipts/ft_nemotron_bricks/white_circle/wc_stage3_bird306_audit_receipt.json",
+      "original_sha256": "1504908f6353a6d44896122eacfc1c9ec1518ea8805b253f17b2e74327725c24",
+      "download_sha256": "1504908f6353a6d44896122eacfc1c9ec1518ea8805b253f17b2e74327725c24",
+      "redacted": false
+    }
+  }
+}

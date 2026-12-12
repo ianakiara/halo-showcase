@@ -1,0 +1,11 @@
+{
+  "type": "Development case note. Selected excerpts only. Full prompts and generations are unavailable in this release.",
+  "case": [
+    "Pick the car with the most horsepower car_1__00031",
+    "Spider dev · Repair the join and sort direction.",
+    "Bare 30B · fail Added CAST(T2.Horsepower AS REAL) , changing the execution result.",
+    "Bounded ReFT · pass Repaired the join and sorted with ORDER BY T2.horsepower DESC LIMIT 1 ."
+  ],
+  "source": "Bounded ReFT development walkthrough",
+  "comparison": "Spider"
+}

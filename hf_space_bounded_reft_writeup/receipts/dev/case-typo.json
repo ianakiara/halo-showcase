@@ -1,0 +1,11 @@
+{
+  "type": "Development case note. Selected excerpts only. Full prompts and generations are unavailable in this release.",
+  "case": [
+    "A table-name typo breaks the repair car_1__00106",
+    "Spider dev · Fix the comparisons against the car table.",
+    "Bare and Full LoRA · pass Repaired the comparisons and used the existing table cars_data .",
+    "Bounded ReFT · fail Fixed the comparisons but queried car_data , a table that does not exist."
+  ],
+  "source": "Bounded ReFT development walkthrough",
+  "comparison": "Spider"
+}

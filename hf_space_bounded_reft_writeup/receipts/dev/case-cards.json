@@ -1,0 +1,11 @@
+{
+  "type": "Development case note. Selected excerpts only. Full prompts and generations are unavailable in this release.",
+  "case": [
+    "Find multi-face promotional cards card_games__00104",
+    "BIRD dev · Fix the predicate that selects card faces.",
+    "Bare and Full LoRA · fail Both kept side IS NULL and added an unwanted layout filter.",
+    "Bounded ReFT · pass Changed the predicate to side IS NOT NULL and kept the requested filters."
+  ],
+  "source": "Bounded ReFT development walkthrough",
+  "comparison": "BIRD"
+}
