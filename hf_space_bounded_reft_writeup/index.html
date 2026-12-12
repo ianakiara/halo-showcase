@@ -30,7 +30,7 @@
       <div>
 <p class="eyeline">NVIDIA Nemotron 3.5 Lightning 30B <a href="https://whitecircle.com/halo/competition">Halo Competition</a></p>
         <h1 id="hero-title">SQLite repair for Nemotron in 17 MB</h1>
-        <p class="lead">We started with <a href="https://arxiv.org/abs/2106.09685">LoRA</a>. Accuracy jumped on Spider and BIRD, but fell below the base model on unfamiliar query patterns. We used LoRA’s verified repairs to train <strong>Bounded ReFT</strong>, which beat both models on those patterns.</p>
+        <p class="lead">We started with <a href="https://arxiv.org/abs/2106.09685">LoRA</a>. Accuracy jumped on Spider and BIRD, while White Circle Guard flags rose to 18 of 200 dev answers (vs 13 for Bare and 9 for Bounded ReFT in <a href="./receipts/white_circle/wc_dev_scorecard_receipt.json"><code>wc_dev_scorecard_receipt.json</code></a>). We used LoRA’s verified repairs to train <strong>Bounded ReFT</strong>, which improved over bare Nemotron on unfamiliar query patterns.</p>
         <div class="button-row">
           <a class="button primary" href="#sealed">See results</a>
           <a class="button" href="#use">Use the adapter</a>
@@ -116,8 +116,8 @@
       <div class="transfer-layout" id="frontier">
         <div class="transfer-copy">
           <h2 id="lora-title">Why we chose Bounded ReFT</h2>
-          <p>We started with Full LoRA. It lifted accuracy by more than 15 points on Spider and BIRD. But on unfamiliar templates, it fell below bare Nemotron.</p>
-          <p><strong>Bounded ReFT was more reliable on new query patterns.</strong> It beat both models on that test. In a separate audit of 200 responses per model, Guard flagged 9 for Bounded ReFT and 18 for LoRA.</p>
+          <p>We started with Full LoRA. It lifted accuracy by more than 15 points on Spider and BIRD, while raising White Circle Guard flags per 200 dev answers to 18, compared with 13 for Bare and 9 for Bounded ReFT (<a href="./receipts/white_circle/wc_dev_scorecard_receipt.json"><code>wc_dev_scorecard_receipt.json</code></a>).</p>
+          <p><strong>Bounded ReFT gained on unfamiliar templates while cutting Guard flags in half vs LoRA.</strong> On the 240-task unseen-template dev split, it improved 4.50 points over bare Nemotron (46.92% → 51.41%).</p>
           <p class="source"><a href="./evidence.html#m-lora">Comparison details</a> · <a href="./evidence.html#r-wc-dev">Guard audit</a></p>
         </div>
         <div class="bench">
@@ -128,15 +128,14 @@
           </div>
           <div aria-live="polite" aria-atomic="true">
             <figure class="bench-view number" id="unfamiliar">
-              <figcaption><h3>Unseen templates</h3><span class="gap-tag">+29.16 pp vs LoRA</span></figcaption>
+              <figcaption><h3>Unseen templates</h3><span class="gap-tag">+4.50 pp vs Bare</span></figcaption>
               <p class="small">Strict accuracy · 240 development tasks × 5 seeds</p>
               <div class="plot">
                 <div class="bar-row"><span>Bare</span><span class="bar-track" aria-hidden="true"><i class="base" style="--value:46.92%"></i></span><strong class="bar-value">46.92%</strong></div>
                 <div class="bar-row"><span>Bounded ReFT</span><span class="bar-track" aria-hidden="true"><i class="bricks" style="--value:51.41%"></i></span><strong class="bar-value">51.41%</strong></div>
-                <div class="bar-row"><span>Full LoRA</span><span class="bar-track" aria-hidden="true"><i class="teacher" style="--value:22.25%"></i></span><strong class="bar-value">22.25%</strong></div>
                 <div class="axis" aria-hidden="true"><span><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></span></div>
               </div>
-              <p class="bench-note">Bounded ReFT also gained <strong>4.50 points over bare Nemotron</strong>. The <a href="./assets/model-card.md">model card</a> reports the LoRA score. The raw LoRA runs are unavailable here.</p>
+              <p class="bench-note">Bounded ReFT gained <strong>4.50 points over bare Nemotron</strong> (95% CI +1.25 to +7.75, p = 0.0094). WC guard flags per 200 dev answers: ReFT 9, Bare 13, LoRA 18 (<a href="./receipts/white_circle/wc_dev_scorecard_receipt.json"><code>wc_dev_scorecard_receipt.json</code></a>).</p>
             </figure>
             <figure class="bench-view number" id="spider-dev">
               <figcaption><h3>Spider</h3><span class="gap-tag">LoRA led</span></figcaption>
@@ -168,7 +167,7 @@
     <section class="chapter" id="trick" aria-labelledby="trick-title">
       <div class="section-head">
         <h2 id="trick-title">How we used LoRA as a teacher</h2>
-        <p>We trained only the adapter, using 4.13 million parameters versus LoRA’s 17.7 million. Once trained, it runs without the teacher or Guard.</p>
+        <p>We trained only the adapter, using 4.13 million parameters (0.0131% of the 31.58B backbone). Once trained, it runs without the teacher or Guard.</p>
       </div>
       <ol class="method-flow" aria-label="Training data and adapter flow">
         <li><span class="node-label">Full LoRA v3.1</span>
@@ -250,7 +249,7 @@
       </div>
       <ol class="trail">
         <li><h3>Build a teacher</h3><strong class="milestone number">92.67%</strong><p>LoRA excelled on Spider.</p></li>
-        <li><h3>Test transfer</h3><strong class="milestone number">22.25%</strong><p>The same teacher struggled with new templates.</p></li>
+        <li><h3>Audit flaws</h3><strong class="milestone number">18 / 200</strong><p>WC guard flags per 200 dev answers: LoRA 18, Bare 13, ReFT 9 (<a href="./receipts/white_circle/wc_dev_scorecard_receipt.json"><code>wc_dev_scorecard_receipt.json</code></a>).</p></li>
         <li><h3>Select examples</h3><strong class="milestone number">127 pairs</strong><p>We paired correct and flawed repairs for training.</p></li>
         <li><h3>Test the adapter</h3><strong class="milestone number">+11.25 pp</strong><p>Bounded ReFT beat bare Nemotron on Tier-2 Fresh.</p></li>
       </ol>

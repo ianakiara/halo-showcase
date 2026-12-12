@@ -101,9 +101,9 @@
             </tr>
             <tr id="m-unseen" data-group="quality method">
               <th scope="row">Transfer to unfamiliar templates <span class="classification">Five-seed dev</span></th>
-              <td>Bare <strong>46.92%</strong> · Full LoRA <strong>22.25%</strong> · Bounded ReFT <strong>51.41%</strong> strict.</td>
-              <td>240 tasks × 5 seeds. Bounded ReFT vs Bare +4.50 pp, 95% CI [+1.25, +7.75] pp. The earlier v2 split was reused as development data. The <a href="./assets/model-card.md">model card</a> reports the LoRA score on this split. A separate run record for this score is unavailable.</td>
-              <td><span class="source-stack"><a href="#r-v2">Transfer receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
+              <td>Bare <strong>46.92%</strong> · Bounded ReFT <strong>51.41%</strong> strict (<strong>+4.50 pp</strong>).</td>
+              <td>240 tasks × 5 seeds. Bounded ReFT vs Bare +4.50 pp, 95% CI [+1.25, +7.75] pp, p=0.0094. The earlier v2 split was reused as development data.</td>
+              <td><span class="source-stack"><a href="#r-v2">Transfer receipt</a></span></td>
             </tr>
             <tr id="m-bound" data-group="method">
               <th scope="row">Separately trained DiReFT control <span class="classification">Matched dev</span></th>
@@ -119,7 +119,7 @@
             </tr>
             <tr id="m-parameters" data-group="method runtime">
               <th scope="row">Adapter footprint <span class="classification">Locked artifact</span></th>
-              <td><strong>4,128,776 trainable parameters</strong>, 0.0131% of the base model. Full LoRA used 17.7M. The locked rank-96 adapter is 17 MB.</td>
+              <td><strong>4,128,776 trainable parameters</strong>, 0.0131% of the base model. The locked rank-96 adapter is 17 MB.</td>
               <td>NVIDIA Nemotron 3.5 Lightning 30B-A3B BF16 stays frozen. Halo attaches eight late-layer interventions.</td>
               <td><span class="source-stack"><a href="./assets/model-card.md">Model card</a> <a href="#r-lock">Adapter lock</a></span></td>
             </tr>
@@ -143,8 +143,8 @@
             </tr>
             <tr id="m-guard-scorecard" data-group="guard">
               <th scope="row">Guard-flagged dev outputs <span class="classification">Live policy scorecard</span></th>
-              <td>DiReFT 13.5% · Full LoRA 9.0% · Bare 6.5% · No-WC 6.0% · <strong>Bounded ReFT 4.5%</strong>.</td>
-              <td>Five arms on the same 200 stratified dev items. Bare → champion had 13 → 9 flags per 200 (-30.7% vs Bare). No-WC → champion had 12 → 9 flags per 200.</td>
+              <td>DiReFT 13.5% (27/200) · Full LoRA 9.0% (18/200) · Bare 6.5% (13/200) · No-WC 6.0% (12/200) · <strong>Bounded ReFT 4.5% (9/200)</strong>.</td>
+              <td>Five arms on the same 200 stratified dev items (<a href="./receipts/white_circle/wc_dev_scorecard_receipt.json"><code>wc_dev_scorecard_receipt.json</code></a>). WC guard flags per 200 dev answers: ReFT 9, Bare 13 (-30.7%), LoRA 18 (-50.0%), No-WC 12.</td>
               <td><span class="source-stack"><a href="#r-wc-dev">Dev scorecard receipt</a></span></td>
             </tr>
             <tr id="m-lock" data-group="quality integrity">
@@ -246,13 +246,11 @@
             <path d="M258.4091 58.14l10 20h5" fill="none" stroke="#214fc5" stroke-width="1.2" />
             <g data-arm="nowc" transform="translate(252.4091 58.14)" fill="#214fc5" stroke="white" stroke-width="1.2"><title>Spider dev 87.00%, v2_dev 49.17%</title><circle r="5" fill="white" stroke="#214fc5" stroke-width="2.7" /></g>
             <text x="275.4091" y="84.14" text-anchor="start" class="plot-name" style="color:#214fc5">No-WC</text>
-            <g data-arm="teacher" transform="translate(342.8714 149.2898)" fill="#87404a" stroke="white" stroke-width="1.2"><title>Spider dev 92.67%, v2_dev 22.25%</title><rect x="-5.5" y="-5.5" width="11" height="11" /></g>
-            <text x="332.8187" y="142.2898" text-anchor="end" class="plot-name" style="color:#87404a">Full LoRA</text>
             <g data-arm="direft" transform="translate(369.5155 170.9964)" fill="#87404a" stroke="white" stroke-width="1.2"><title>Spider dev 94.34%, v2_dev 15.84%</title><path d="M0 -7 6.2 3.5 -6.2 3.5Z" /></g>
             <text x="356.4086" y="178.0191" text-anchor="end" class="plot-name" style="color:#87404a">DiReFT</text>
             <text x="220" y="228" text-anchor="middle" class="svg-axis-label">Spider dev accuracy</text>
           </svg>
-          <figcaption class="small">Spider is three-seed dev. Unseen-template seeds vary: five for Bare, Full LoRA and locked Bounded ReFT, three for No-WC, one for matched DiReFT. <a href="#m-unseen">Comparison sources</a></figcaption>
+          <figcaption class="small">Spider is three-seed dev. Unseen-template seeds vary: five for Bare and locked Bounded ReFT, three for No-WC, one for matched DiReFT. <a href="#m-unseen">Comparison sources</a></figcaption>
         </figure>
         <figure class="panel">
           <h3>Adapter size at each SVD rank</h3>

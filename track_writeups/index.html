@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halo field notes · Model adapters and performance benchmarks</title><meta name="description" content="Compare five adapters, six tokenizer benchmarks and a single-GPU LoRA recipe for White Circle Halo. See example inputs, base model results and reproduction steps.">
 <link rel="stylesheet" href="assets/field.css"><link rel="stylesheet" href="assets/index.css">
-<script defer src="assets/field.js"></script><script defer src="assets/index.js"></script></head>
+<script defer src="assets/field.js"></script><script defer src="assets/index.js"></script><link rel="stylesheet" href="blog/menu.css"></head>
 <body id="top" class="index"><a class="skip" href="#writeups">Skip to the tracks</a><header class="header"><div class="shell top">
    <a class="home-mark" href="index.html" aria-label="HaloCompetition home"><b>Halo<span>Competition</span></b></a>
    
-   <nav aria-label="Collection"><a href="#writeups">Tracks</a><a href="#setup">Adapter setup</a><a href="#guide">How to verify</a></nav>
+   <nav aria-label="Collection"><a class="blog-menu" href="blog/index.html">Blog</a><a href="#writeups">Tracks</a><a href="#setup">Adapter setup</a><a href="#guide">How to verify</a></nav>
    <button type="button" class="browse" data-browse aria-haspopup="dialog" aria-expanded="false" aria-controls="finder" aria-keyshortcuts="/"><svg class="ic track-grid" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="8.5" height="8.5" rx="2.1" fill="#2b57ce"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2.1" fill="#f09236"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#edbc39"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#228773"/></svg><span>All tracks</span><svg class="ic track-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
  </div></header>
 <main id="main">
@@ -226,5 +226,5 @@
 <a href="opt-hf/index.html" data-track="opt-hf" data-words="parquet packing fineweb tokenizer data preparation opt-hf CPU preparation Pack text on 16 CPUs opt-hf cpu CPU optimization optimization speed"><span class="model-mark" aria-hidden="true" data-family="qwen">Qw</span><span class="track-label"><strong>Qwen3 4B Instruct</strong><small>opt-hf</small></span><svg class="ic track-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section></div></div>
 <p class="no-tracks" hidden>No matching tracks. Try “SQL”, “LoRA” or “CPU”.</p>
 <nav class="track-more" aria-label="Collection guides">
-<a href="#writeups">Tracks</a><a href="cpu/index.html">CPU atlas</a><a href="#setup">Adapter setup</a><a href="#guide">How to verify</a></nav>
+<a href="#writeups">Tracks</a><a href="cpu/index.html">CPU atlas</a><a href="#setup">Adapter setup</a><a href="#guide">How to verify</a><a href="blog/index.html">Blog</a></nav>
 </dialog><script type="application/json" id="dataset">{"opt-nemotron":{"full":{"stock":"42.95","native":"9.60","gain":"4.47"},"prep":{"stock":"34.0450","native":"0.7665","gain":"44.41"}},"opt-gpt-oss":{"full":{"stock":"50.30","native":"10.10","gain":"4.98"},"prep":{"stock":"40.7970","native":"0.8625","gain":"47.17"}},"opt-gemma":{"full":{"stock":"50.90","native":"11.70","gain":"4.35"},"prep":{"stock":"40.4385","native":"1.2935","gain":"31.26"}},"opt-mistral":{"full":{"stock":"44.34","native":"9.70","gain":"4.57"},"prep":{"stock":"35.3330","native":"0.7980","gain":"44.27"}},"opt-inkling":{"full":{"stock":"47.95","native":"10.30","gain":"4.65"},"prep":{"stock":"38.6415","native":"0.9975","gain":"38.73"}},"opt-hf":{"full":{"stock":"61.15","native":"10.40","gain":"5.87"},"prep":{"stock":"52.3950","native":"1.5790","gain":"33.15"}}}</script></body></html>

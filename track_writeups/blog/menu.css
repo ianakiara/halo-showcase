@@ -1,0 +1,6 @@
+/* Keep Blog reachable beside All tracks at the narrowest widths. */
+.index .top nav .blog-menu{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:860px){.index .top nav a:nth-child(n+4){display:none}}
+@media(max-width:590px){.index .top nav{display:flex;margin-left:auto}.index .top nav a.blog-menu{font-size:15px}.index .top .browse{margin-left:0}}
+@media(max-width:400px){.index .top .browse .track-chevron{display:none}.index .top{gap:10px}}
+@media(max-width:365px){.index .top .browse .track-grid{display:none}.index .top .browse{padding-inline:8px}.index .top .home-mark{font-size:16px}.index .top{gap:7px}}
