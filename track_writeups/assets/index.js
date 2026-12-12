@@ -19,7 +19,7 @@ revealStudy();
 select('.list-head .choices',i=>{
  many('.cpu-row').forEach((el,j)=>{
    const [gain,start,finish]=dataset[j],v=i?start/finish:gain;
-   $('.plot i',el).style.setProperty('--w',v*100/(i?3:30)+'%');
+   $('.plot i',el).style.setProperty('--w',Math.min(100,v*100/(i?6:50))+'%');
    $('.meter',el).textContent=v.toFixed(2)+'×';
  });
  $('#scale').textContent=i?'Stock launch time divided by native launch time, including startup and teardown. Longer bars mean greater speedup.':'Median preparation throughput relative to stock Halo. Longer bars mean more rows per second.';

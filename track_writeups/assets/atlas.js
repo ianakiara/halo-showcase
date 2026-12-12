@@ -13,18 +13,18 @@ function showModels(){
    return {i,name,a,b,g:metric?a/b:b/a};
  });
  rows.sort((a,b)=>({order:a.i-b.i,gain:b.g-a.g,native:metric?a.b-b.b:b.b-a.b,name:a.name.localeCompare(b.name)})[order.value]);
- const unit=metric?' s':'',d=metric===1?3:1,limit=metric===2?3:30;
+ const unit=metric?' s':'',d=metric===1?3:1,limit=metric===2?6:50;
  $('#explain').textContent=[
-  'Median input rows per second. Higher is faster. The bars show native throughput divided by stock on a 30× scale.',
-  'Median seconds inside data preparation. Lower is faster. The bars show stock time divided by native time on a 30× scale.',
-  'Median seconds from launch to exit, including setup and teardown. Lower is faster. Speedup bars use a 3× scale.'
+  'Median input rows per second. Higher is faster. The bars show native throughput divided by stock on a 50× scale.',
+  'Median seconds inside data preparation. Lower is faster. The bars show stock time divided by native time on a 50× scale.',
+  'Median seconds from launch to exit, including setup and teardown. Lower is faster. Speedup bars use a 6× scale.'
  ][metric];
  rows.forEach(({i,a,b,g})=>{
    const r=ranks[i];
    $('.stock',r).textContent=nfmt(a,d)+unit;
    $('.native',r).textContent=nfmt(b,d)+unit;
    $('.gain strong',r).textContent=nfmt(g,2)+'×';
-   $('i',r).style.setProperty('--value',100*g/limit+'%');
+   $('i',r).style.setProperty('--value',Math.min(100,100*g/limit)+'%');
    table.append(r);
  });
 }

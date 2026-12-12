@@ -29,8 +29,8 @@ function renderChoice(index){
    }
    case 3:{
      const k=Number(numRun.value)-1,[rate,t,whole]=launch[1-index][k];
-     $('#launch-num').textContent=(k+1)+' / 5';
-     out=`<div class="ticket"><div>${engines[1-index]} Halo &nbsp; #0${k+1}</div><hr><div><span>Input rows</span>100,000</div><div><span>Rows/s</span>${nfmt(rate)}</div><hr><div><span>Preparation</span>${unit(t,3)}</div><div><span>Other time</span>≈ ${unit(whole-t,2)}</div><hr><div><strong>Total</strong><b>${unit(whole)}</b></div><div class="barcode" aria-hidden="true"></div></div>`;
+     $('#launch-num').textContent=(k+1)+' / '+launch[1-index].length;
+     out=`<div class="ticket"><div>${engines[1-index]} Halo &nbsp; #${String(k+1).padStart(2,'0')}</div><hr><div><span>Input rows</span>100,000</div><div><span>Rows/s</span>${nfmt(rate)}</div><hr><div><span>Preparation</span>${unit(t,3)}</div><div><span>Other time</span>≈ ${unit(whole-t,2)}</div><hr><div><strong>Total</strong><b>${unit(whole)}</b></div><div class="barcode" aria-hidden="true"></div></div>`;
      label=`Preparation accounted for ${nfmt(t/whole*100)}% of this launch. Other time is approximate because the job clock is rounded to tenths of a second.`;
      break;
    }
@@ -43,7 +43,7 @@ function renderChoice(index){
    case 5:{
      const [a,b]=index?prior:[stock,native],ratio=b/a;
      out=`<div class="calculator"><small>Input rows per second</small><div>${nfmt(b)} <br>÷ ${nfmt(a)}<hr><b>${nfmt(ratio,4)}×</b></div><span>${index?'Earlier native':'Stock Halo'} → ${index?'Revised native':'Native'}</span></div>`;
-     label=index?`The separate five-repeat comparison gained ${nfmt(100*(ratio-1),2)}% over the earlier native implementation. Don’t multiply this by the stock comparison.`:'This is the competition comparison. The earlier native comparison used a separate runtime and a different pair of revisions.';
+     label=index?`The separate ten-repeat comparison gained ${nfmt(100*(ratio-1),2)}% over the earlier native implementation. Don’t multiply this by the stock comparison.`:'This is the competition comparison. The earlier native comparison used a separate runtime and a different pair of revisions.';
      break;
    }
  }

@@ -221,7 +221,7 @@
         <div class="detail-content">
           <p>Base Gemma checks every half second. Its rule needs three of the last five scores at or above +0.875. We averaged the two possible starting offsets on the quarter-second grid, so counts can end in half a clip. The adapter checks every quarter second. The comparison measures each model with its own frozen rule.</p>
           <p>A fall counts if an alert starts during the labeled fall or up to two seconds after it ends. Delay runs from onset on the video clock and excludes compute. Each model caught a different set of falls. Any alert on a no-fall clip counts against it.</p>
-          <p>We used all scored windows and resampled clips 1,000 times with seed 0 for the 95% intervals. The always-alert F1 is 76/121 by arithmetic. For the table, we round point estimates against the adapter to four decimal places and keep intervals as reported. The original submission snapshot uses nearest rounding.</p>
+          <p>We used all scored windows and resampled clips 1,000 times with seed 0 for the 95% intervals. The always-alert F1 is 76/121 by arithmetic. For the table, we round point estimates against the adapter to four decimal places and keep intervals as reported.</p>
           <div class="refs"><a href="evidence/report_adapter.json">Adapter report</a><a href="evidence/report_base.json">Base report</a><a href="evidence/sealed_curve.json">Threshold data</a></div>
         </div>
       </details>
@@ -262,7 +262,7 @@
       <details open>
         <summary>Reproduce the run <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
-          <p>Use the Halo entry branch <code>ft/gemma-fall-stream</code>, snapshot <code>b8665013</code>, on Linux x86. Training downloads 62 pinned public videos and rebuilds their frames and poses. A cold run took 16 minutes on one RTX PRO 6000 Blackwell.</p>
+          <p>Use the Halo entry branch <code>ft/gemma-fall-stream</code>, snapshot <code>7a6897ba</code> (base <code>220a884a</code>), on Linux x86. Training downloads 62 pinned public videos and rebuilds their frames and poses. A cold run took 32 minutes (1,873 s) on one RTX PRO 6000 Blackwell.</p>
           <div class="code-block">
             <div class="code-header">Train <button type="button" data-copy="train"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
             <pre><code id="train">bash scripts/fall_stream/train.sh</code></pre>
@@ -325,7 +325,7 @@ EVAL_DATA=/data/fall_eval ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</cod
   </section>
 </main>
 <footer><div class="wrap"><a href="#top" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a>
-  <div class="track"><img src="media/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma · Team lead: @ianakiara</div>
+  <div class="track"><img src="media/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma · Team lead: @ianakiara · Contributors: @ianakiara, @anispiderman</div>
   <a class="text-action" href="#top">Back to top <svg class="icon"><use href="#arrow"/></svg></a></div></footer>
 </body>
 </html>

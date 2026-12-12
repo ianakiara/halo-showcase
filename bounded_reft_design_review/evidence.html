@@ -65,19 +65,19 @@
           <tbody>
             <tr id="m-tier" data-group="quality">
               <th scope="row">Tier-2 Fresh <span class="classification">Primary sealed</span></th>
-              <td><strong>33.96% → 45.21% strict (+11.25 pp)</strong>. 7 of 8 domains improved. 33 wins / 8 losses.</td>
-              <td>160 tasks × 3 seeds. Paired 95% CI [+6.67, +16.25] pp. Two-sided sign test p = 0.000112.</td>
+              <td><strong>33.96% → 45.20% strict (+11.24 pp)</strong>. 7 of 8 domains improved. 33 wins / 8 losses.</td>
+              <td>160 tasks × 3 seeds. Paired 95% CI [+6.67, +16.25] pp. Two-sided sign test p = 0.000113.</td>
               <td><span class="source-stack"><a href="#r-tier-score">Comparison</a> <a href="#r-tier-meta">Arm metadata</a></span></td>
             </tr>
             <tr id="m-tier-families" data-group="quality">
               <th scope="row">Unseen bug families <span class="classification">Tier-2 subset</span></th>
-              <td><strong>16.67% → 29.58% strict (+12.92 pp)</strong>. 19 wins / 5 losses.</td>
+              <td><strong>16.67% → 29.58% strict (+12.91 pp)</strong>. 19 wins / 5 losses.</td>
               <td>80 of the sealed Tier-2 tasks. Paired 95% CI [+5.42, +20.42] pp. The overall and subset results share observations.</td>
               <td><span class="source-stack"><a href="#r-tier-score">Tier-2 receipt</a></span></td>
             </tr>
             <tr id="m-real" data-group="quality">
               <th scope="row">Real-DB Hard <span class="classification">Secondary sealed</span></th>
-              <td><strong>57.50% → 62.17% strict (+4.67 pp)</strong>. Lenient Bounded ReFT accuracy was 62.67%.</td>
+              <td><strong>57.50% → 62.16% strict (+4.66 pp)</strong>. Lenient Bounded ReFT accuracy was 62.66%.</td>
               <td>200 held-out Spider/BIRD queries × 3 seeds. Strict 95% CI [−0.50, +9.83] pp crosses zero. 34 wins / 21 losses.</td>
               <td><span class="source-stack"><a href="#r-real-score">Comparison</a> <a href="#r-real-meta">Arm metadata</a></span></td>
             </tr>
@@ -89,19 +89,19 @@
             </tr>
             <tr id="m-lora" data-group="quality method">
               <th scope="row">Spider dev and the Full LoRA teacher <span class="classification">Three-seed dev</span></th>
-              <td>Bare <strong>77.33%</strong> · Full LoRA <strong>92.67%</strong> · Bounded ReFT <strong>87.50%</strong> strict.</td>
+              <td>Bare <strong>77.34%</strong> · Full LoRA <strong>92.67%</strong> · Bounded ReFT <strong>87.50%</strong> strict.</td>
               <td>200 tasks × 3 seeds. Bounded ReFT vs Bare +10.17 pp, 95% CI [+5.67, +14.83] pp. The teacher’s score is recorded in the model card.</td>
               <td><span class="source-stack"><a href="#r-spider">Spider receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
             </tr>
             <tr id="m-bird" data-group="quality method">
               <th scope="row">BIRD dev <span class="classification">Three-seed dev</span></th>
-              <td>Bare <strong>50.83%</strong> · Full LoRA <strong>69.50%</strong> · Bounded ReFT <strong>52.50%</strong> strict.</td>
+              <td>Bare <strong>50.84%</strong> · Full LoRA <strong>69.50%</strong> · Bounded ReFT <strong>52.50%</strong> strict.</td>
               <td>200 tasks × 3 seeds. Bounded ReFT vs Bare +1.67 pp, p = 0.79. At seed 101 the no-Guard variant scored 54.50% vs 52.00% with Guard.</td>
               <td><span class="source-stack"><a href="#r-bird">BIRD receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
             </tr>
             <tr id="m-unseen" data-group="quality method">
               <th scope="row">Transfer to unfamiliar templates <span class="classification">Five-seed dev</span></th>
-              <td>Bare <strong>46.92%</strong> · Full LoRA <strong>22.25%</strong> · Bounded ReFT <strong>51.42%</strong> strict.</td>
+              <td>Bare <strong>46.92%</strong> · Full LoRA <strong>22.25%</strong> · Bounded ReFT <strong>51.41%</strong> strict.</td>
               <td>240 tasks × 5 seeds. Bounded ReFT vs Bare +4.50 pp, 95% CI [+1.25, +7.75] pp. The earlier v2 split was reused as development data.</td>
               <td><span class="source-stack"><a href="#r-v2">Transfer receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
             </tr>
@@ -185,13 +185,13 @@
             </tr>
             <tr id="m-runtime" data-group="runtime">
               <th scope="row">Inference timing and peak VRAM <span class="classification">Paired GPU probe</span></th>
-              <td><strong>7.928 s → 8.332 s median batch time (+5.1%)</strong>. Peak VRAM 63.21 GB in both arms. 7.9% fewer generated tokens.</td>
+              <td><strong>7.928 s → 8.332 s median batch time (+5.1%)</strong>. Peak VRAM 63.21 GiB in both arms. 7.9% fewer generated tokens.</td>
               <td>16 Spider prompts, cap of 128 new tokens, three alternating repeats on one RTX PRO 6000. The timing is a batch result.</td>
               <td><span class="source-stack"><a href="#r-latency">Latency and VRAM</a></span></td>
             </tr>
             <tr id="m-geometry" data-group="runtime method">
               <th scope="row">Prefill and activation geometry <span class="classification">GPU probe</span></th>
-              <td><strong>0.0 prefill logit drift</strong>, with bit-identical adapter-off output. Measured turn was 1.65° mean, 1.78° max.</td>
+              <td><strong>0.0 prefill logit drift</strong>, with bit-identical adapter-off output. Measured turn was 1.66° mean, 1.78° max.</td>
               <td>3,896 layer-token observations. The angular bound applies to one local intervention. The first generated token comes from the frozen prefill.</td>
               <td><span class="source-stack"><a href="#r-geometry">Geometry receipt</a> <a href="#technical">Operator plot</a></span></td>
             </tr>
@@ -324,7 +324,7 @@
             <text x="472" y="31.7524" text-anchor="middle" class="svg-small svg-blue">1.57°</text>
             <text x="472" y="130" text-anchor="middle" class="svg-tick">50</text>
           </svg>
-          <figcaption class="small">1.65° mean and 1.78° maximum over 3,896 layer-token observations. <a href="#r-geometry">Geometry and cache receipt</a></figcaption>
+          <figcaption class="small">1.66° mean and 1.78° maximum over 3,896 layer-token observations. <a href="#r-geometry">Geometry and cache receipt</a></figcaption>
         </figure>
         <aside class="panel formula" aria-labelledby="formula-title">
         <svg viewBox="0 0 175 124" role="img" aria-labelledby="angle-svg-title angle-svg-desc">
@@ -351,7 +351,7 @@
             <span>n(x) = x / √(‖x‖² + ε)</span>
             <span>α<sub>ℓ</sub> = 0.06 σ(λ<sub>ℓ</sub>)</span>
           </p>
-          <p class="small">The learned scales cap the idealized turn near 1.81°. The probe measured a 1.65° mean and 1.78° maximum over 3,896 layer-token observations.</p>
+          <p class="small">The learned scales cap the idealized turn near 1.81°. The probe measured a 1.66° mean and 1.78° maximum over 3,896 layer-token observations.</p>
         </div>
       </aside>
       </div>
@@ -373,7 +373,7 @@
       <div class="two-up">
         <article class="panel">
           <h3>NVIDIA Nemotron 3.5 Lightning</h3>
-          <p class="small">Frozen 30B-A3B BF16 backbone at revision <code>a9904d24bcc1d289a1950fa9d2b978c47cf903b9</code>. The Bounded ReFT adapter uses Apache-2.0 and the NVIDIA base uses OpenMDW-1.1.</p>
+          <p class="small">Frozen 30B-A3B BF16 backbone at revision <code>a9904d24bcc1d289a1950fa9d2b978c47cf903b9</code>. The Bounded ReFT adapter weights use OpenMDW-1.1 (following the NVIDIA base model license) and the training/eval code uses Apache-2.0.</p>
           <p class="source"><a href="./assets/model-card.md">Bounded ReFT model card</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Pinned base checkpoint</a></p>
         </article>
         <article class="panel">
@@ -395,12 +395,12 @@
             <h3>Judge evaluation</h3>
             <button type="button" class="button copy" hidden data-copy="judge-command">Copy command</button>
           </div>
-          <p class="small">Run with <code>MODEL</code> unset for Bare. Rerun with <code>MODEL</code> set to the locked adapter path or Hugging Face repo. <code>ADAPTER_REVISION</code> pins a Hub revision.</p>
+          <p class="small">Run with <code>MODEL</code> unset for Bare. Rerun with <code>MODEL</code> set to the locked adapter path or Hugging Face repo, and optionally set <code>EXPECTED_BRICK_SHA256=7a5b2688015302e878fa0dff40454d930f82cbf35b0d83a1c63149cd5ba64466</code> to pin the adapter digest. <code>ADAPTER_REVISION</code> pins a Hub revision.</p>
           <pre id="judge-command" tabindex="-1"><code>PYTHONPATH=. python -m scripts.ft_nemotron_bounded_reft.judge_eval_bounded_reft \
   --model "${MODEL:-nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16}" \
   --seeds "${SEEDS:-101,102,103}" \
-  ${MODEL:+--expected-brick-sha256 7a5b2688015302e878fa0dff40454d930f82cbf35b0d83a1c63149cd5ba64466} \
-  ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}</code></pre>
+  ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"} \
+  ${EXPECTED_BRICK_SHA256:+--expected-brick-sha256="$EXPECTED_BRICK_SHA256"}</code></pre>
           <p class="copy-note" role="status"></p>
           <p class="small">The default generates and verifies Tier-2 Fresh (<code>903a6cf0</code>). For Real-DB, set <code>REALDB_TASKS</code> to the sealed JSONL (<code>45a2c716</code>) and append <code>--mode realdb --tasks "$REALDB_TASKS"</code>.</p>
         </article>
@@ -472,7 +472,7 @@
     </section>
   </main>
   <footer class="shell footer">
-    <span>Bounded ReFT · Bounded Decode-Only Representation Fine-Tuning</span>
+    <span>Bounded ReFT · Team lead: @ianakiara · Contributors: @ianakiara, @anispiderman</span>
     <span><a href="./index.html">Homepage</a><a href="https://whitecircle.com/halo/competition">Competition rules</a><a href="#evidence">Back to top</a></span>
   </footer>
 </body>
