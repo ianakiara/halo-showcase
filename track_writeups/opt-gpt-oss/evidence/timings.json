@@ -1,0 +1,26 @@
+{
+  "entry": "opt-gpt-oss",
+  "revision": "77a6cf8a6002401d5580d2500b951a6affe80216",
+  "source_file": "results/gpt-oss-20b-data-processing-cpu16/receipts/derived_numbers.json",
+  "source_sha256": "995886d8cf6f43cb3a3f8d524e3a006f048ca549899a3c9b83312f2aa677739e",
+  "aggregate": {
+    "B": "2458.0",
+    "H": "115946.7",
+    "G": "47.1726",
+    "PCT": "4617.26",
+    "NZ": "32.85",
+    "BW": "50.3",
+    "HW": "10.1",
+    "LB": "79778.8",
+    "LH": "121882.3",
+    "LR": "1.5277",
+    "LP": "52.77",
+    "LN": "4.63",
+    "NI": "0.9928",
+    "NIN": "6.82",
+    "CW": "93.94",
+    "MIN": "2",
+    "XR": "0.9836",
+    "XN": "9.14"
+  }
+}

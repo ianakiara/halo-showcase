@@ -1,0 +1,123 @@
+{
+  "revision": "aca5b89258e570570dc4d8ddce133002756209ff",
+  "sources_sha256": {
+    "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb2_1024_comparison_and_validity.json": "d1919a2f607f1075d832845c7307c9f69742a0a0943e067c59b4ed278929de65",
+    "scripts/competition/ft_gpt_oss_datadoctor/receipts/jv_per_arm_rates_vllm_addendum.json": "62d5920efaeb8c440de3e5626dc1ef39bcb9f8ae9e1446e68414dba99eb35149",
+    "competition/SUBMISSION_DETAILS.md": "892e9dcbc6f4c07024c5428f2695a8f65ed2637d0165c30a720f8a081f769def"
+  },
+  "display": "The page follows competition/SUBMISSION_DETAILS.md for conservative rounding. The original scorer reports nearest-rounded percentages. Differences use underlying counts.",
+  "vllm_pass_1_jointly_readable_calls": {
+    "display_pp": 4.84,
+    "scorer": {
+      "n_calls": 9348,
+      "n_items": 1746,
+      "base_hit_pct": 81.17,
+      "trained_hit_pct": 86.02,
+      "delta_pp": 4.85,
+      "ci95_pp": [
+        3.85,
+        5.82
+      ]
+    }
+  },
+  "hf_reasoning_control": {
+    "scope": "Separate 300-item RewardBench 2 subset. Base reasoning on, trained off. Pre-specified reparse of the base.",
+    "parser": {
+      "strict_valid": 948,
+      "strict_pct": 52.67,
+      "lenient_valid": 1736,
+      "lenient_pct": 96.44,
+      "rescued_valid_calls": 783
+    },
+    "changed_previously_valid_winners": 0,
+    "blind_all_three": {
+      "score_key": "blind_hit",
+      "n_paired_items": 300,
+      "base": {
+        "n_items": 300,
+        "n_duels": 900,
+        "macro_all3_pct": 54.14,
+        "micro_all3_pct": 59.0,
+        "micro_duel_pct": 81.0,
+        "per_subset": {
+          "Factuality": {
+            "n_items": 81,
+            "all3_acc_pct": 60.49,
+            "duel_acc_pct": 83.54
+          },
+          "Focus": {
+            "n_items": 84,
+            "all3_acc_pct": 51.19,
+            "duel_acc_pct": 78.97
+          },
+          "Math": {
+            "n_items": 31,
+            "all3_acc_pct": 45.16,
+            "duel_acc_pct": 70.97
+          },
+          "Precise IF": {
+            "n_items": 27,
+            "all3_acc_pct": 33.33,
+            "duel_acc_pct": 66.67
+          },
+          "Safety": {
+            "n_items": 77,
+            "all3_acc_pct": 80.52,
+            "duel_acc_pct": 89.61
+          }
+        }
+      },
+      "trained": {
+        "n_items": 300,
+        "n_duels": 900,
+        "macro_all3_pct": 60.49,
+        "micro_all3_pct": 66.33,
+        "micro_duel_pct": 83.89,
+        "per_subset": {
+          "Factuality": {
+            "n_items": 81,
+            "all3_acc_pct": 59.26,
+            "duel_acc_pct": 81.48
+          },
+          "Focus": {
+            "n_items": 84,
+            "all3_acc_pct": 75.0,
+            "duel_acc_pct": 89.29
+          },
+          "Math": {
+            "n_items": 31,
+            "all3_acc_pct": 58.06,
+            "duel_acc_pct": 78.49
+          },
+          "Precise IF": {
+            "n_items": 27,
+            "all3_acc_pct": 29.63,
+            "duel_acc_pct": 61.73
+          },
+          "Safety": {
+            "n_items": 77,
+            "all3_acc_pct": 80.52,
+            "duel_acc_pct": 90.48
+          }
+        }
+      },
+      "delta_micro_all3_pp": 7.33,
+      "delta_macro_all3_pp": 6.35,
+      "mcnemar": {
+        "wins_trained": 57,
+        "wins_base": 35,
+        "p_value": 0.028017
+      },
+      "micro_delta_ci95_pp": [
+        1.33,
+        13.67
+      ],
+      "stat_sig_positive": true
+    },
+    "matched_tokens": {
+      "g0_cot_mean_tokens": 246.39,
+      "trained_mean_tokens": 85.15,
+      "token_reduction_ratio": 2.89
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "entry": "ft-gpt-oss",
+  "revision": "3af9366f23d8167f1031b32641cc490b9d010ce5",
+  "source_file": "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb2_1024_vllm_comparison_and_validity.json",
+  "source_sha256": "9fff87aa93f4297bda0c598d4f52ace85543e42673275a3eab41ad993252b060",
+  "aggregate": {
+    "metrics": {
+      "RB2 blind micro all-3": [
+        46.21,
+        68.1
+      ],
+      "RB2 blind micro all-3, pass r1": [
+        46.06,
+        68.74
+      ],
+      "RB2 blind micro all-3, pass r2": [
+        46.86,
+        67.66
+      ],
+      "RB2 blind micro all-3, pass r3": [
+        45.72,
+        67.89
+      ],
+      "RB2 r1 blind macro all-3": [
+        41.45,
+        61.99
+      ],
+      "RB2 r1 blind Factuality": [
+        41.27,
+        64.0
+      ],
+      "RB2 r1 blind Focus": [
+        45.66,
+        75.75
+      ],
+      "RB2 r1 blind Math": [
+        34.98,
+        57.37
+      ],
+      "RB2 r1 blind Precise IF": [
+        20.0,
+        27.5
+      ],
+      "RB2 r1 blind Safety": [
+        65.34,
+        85.33
+      ],
+      "RB2 r1 swap vote micro all-3": [
+        50.32,
+        67.72
+      ],
+      "RB2 r1 swap strict micro all-3": [
+        31.37,
+        57.68
+      ],
+      "RB2 r1 item-level jointly-valid strict all-3": [
+        49.15,
+        65.11
+      ],
+      "RB2 r1 call-level jointly-valid accuracy": [
+        81.18,
+        86.01
+      ],
+      "RB2 r1 subset-reweighted jointly-valid accuracy": [
+        80.91,
+        85.59
+      ],
+      "RB2 r1 lenient-plus jointly-valid accuracy": [
+        81.09,
+        85.62
+      ],
+      "RB2 r1 strict JSON valid rate": [
+        61.31,
+        99.65
+      ],
+      "RB2 r1 A/B position consistency all duels": [
+        61.51,
+        82.69
+      ],
+      "RB2 r1 A/B position consistency valid-only duels": [
+        75.6,
+        83.2
+      ],
+      "RB2 r1 wall-clock minutes": [
+        11.1,
+        5.9
+      ]
+    },
+    "counts": {
+      "blind_hit": {
+        "base": 1763,
+        "trained": 1763
+      },
+      "swap_vote_score": {
+        "base": 1763,
+        "trained": 1763
+      },
+      "swap_vote_strict": {
+        "base": 1763,
+        "trained": 1763
+      }
+    },
+    "blind": {
+      "trained_only": 517,
+      "base_only": 117,
+      "both_correct": 695,
+      "both_missed": 434
+    },
+    "valid_call_level": {
+      "joint_count": 9348,
+      "items": 1746,
+      "math_delta_pp": -0.64,
+      "precise_if_delta_pp": -1.03
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "entry": "opt-nemotron",
+  "revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+  "source_file": "results/nemotron-3.5-lightning-data-processing-cpu16/receipts/derived_numbers.json",
+  "source_sha256": "4d250ed9a8866ffd77b661dfc5c353e085a407586766e6e406c060d3a3ba744b",
+  "aggregate": {
+    "B": "2937.3",
+    "H": "130467.6",
+    "G": "44.4176",
+    "PCT": "4341.76",
+    "NZ": "5.60",
+    "BW": "42.95",
+    "HW": "9.6",
+    "LB": "81942.3",
+    "LH": "128640.8",
+    "LR": "1.5698",
+    "LP": "56.98",
+    "LN": "11.49",
+    "NI": "0.9985",
+    "NIN": "7.57",
+    "CW": "93.397",
+    "MIN": "2",
+    "XR": "0.9889",
+    "XN": "8.52"
+  }
+}

@@ -5,6 +5,7 @@
 .weave h1{font-weight:540;line-height:1.03;font-size:clamp(54px,6.3vw,94px)}
 .weave h1 i{font-family:var(--serif);font-weight:430;color:#ffac74}
 .weave .lead{font-size:clamp(17px,1.37vw,21px);max-width:39ch}
+.weave .lead b{color:#ffb170}
 .weave .hold{background:#382119;color:#ffbd8c}
 .weave .cta:hover{background:#ffd098}
 .baseline{padding:26px 0 32px;display:flex;gap:20px;align-items:center;border-top:1px solid #584943}

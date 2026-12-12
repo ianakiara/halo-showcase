@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffcf6">
 <title>Video gallery · Closeby | Gemma 4 E2B</title>
-<meta name="description" content="Replay all 14 public development clips with Gemma 4 E2B scores, pose tracks, alert times and side-by-side model results.">
+<meta name="description" content="See where tuned Gemma beats base Gemma, then inspect all 14 public development clips with scores, pose tracks and alert times.">
 <link rel="icon" href="./media/closeby.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./closeby.css">
 <link rel="stylesheet" href="./gallery.css">
@@ -48,14 +48,19 @@
 <main id="content" class="gallery-wrap">
   <div class="gallery-intro">
     <div><div class="label"><svg class="icon"><use href="#filmstrip"/></svg>Gemma 4 E2B · Development set</div>
-    <h1>Video <em>gallery.</em></h1></div>
+    <h1>Review the alerts.</h1></div>
     <div class="gallery-note">
-      <p>Play six clips together. Open any recording to compare the adapter with base Gemma, frame by frame.</p>
+      <p>The first five clips show where the adapter beat base Gemma at both start times. Select “All clips” to review all 14 development examples, including misses and false alarms.</p>
       <a href="./index.html#results">See the separate 83-clip test <svg class="icon"><use href="#arrow"/></svg></a>
     </div>
   </div>
+  <div class="gallery-highlights" aria-label="Development replay highlights">
+    <span><strong>3</strong> falls caught only after tuning</span>
+    <span><strong>1</strong> false alarm avoided</span>
+    <span><strong>1</strong> fall flagged <strong>1.50–1.75 s earlier</strong></span>
+  </div>
   <div class="view-controls">
-    <div role="group" id="filters" aria-label="Filter clips by adapter outcome"></div>
+    <div role="group" id="filters" aria-label="Filter clips by comparison or adapter outcome"></div>
     <div class="page-controls">
       <span id="count" aria-live="polite"></span>
       <button id="prev" class="square" aria-label="Previous clips"><svg class="icon"><use href="#arrow"/></svg></button>
@@ -83,20 +88,21 @@
       </div>
     </aside>
   </div>
-  <noscript>This interactive gallery needs JavaScript. <a href="index.html#demo">Watch the two example clips instead.</a></noscript>
-  <div class="wall-notes"><p>These public clips helped set the alert rule. Each outcome describes the full clip. The two longest replays start ten seconds before the fall. Open either one to watch from the beginning.</p><a href="evidence/gallery.json" target="_blank" rel="noopener">Scores and events <svg class="icon"><use href="#out"/></svg></a></div>
+  <noscript><p>Watch the featured clips directly. Synchronized playback and side-by-side scores require JavaScript.</p>
+  <div class="quick-clips"><a href="media/gallery/19-2.mp4">Fall by the bed</a><a href="media/gallery/20-2.mp4">Fall after eating</a><a href="media/gallery/21-2.mp4">Sideways fall</a><a href="media/gallery/23.mp4">Sitting and eating</a><a href="media/gallery/22-2.mp4">Forward fall while walking</a></div></noscript>
+  <div class="wall-notes"><p><a href="evidence/split-audit.json">Split check</a> · Zero clip ID or file-hash matches against training or test. Each outcome describes the full clip. The two longest replays start ten seconds before the fall. Open either one to watch from the beginning.</p><a href="evidence/gallery.json" target="_blank" rel="noopener">Scores and events <svg class="icon"><use href="#out"/></svg></a></div>
   <details class="guide">
     <summary>How to read the gallery <svg class="icon"><use href="#chevron"/></svg></summary>
     <div class="detail-content">
-      <p>The gallery uses all 14 development clips with the datasets’ original fall spans. Later label reviews can give different development counts. We grouped examples to show different outcomes. This is a replay of saved scores, with no live camera, model inference or outgoing notifications.</p>
+      <p>The gallery uses all 14 development clips with the datasets’ original fall spans. Later label reviews can give different development counts. Featured wins are selected examples, not a test score. “All clips” includes missed falls, false alarms, and cases where base Gemma alerted sooner. This is a replay of saved scores, with no live camera, model inference or outgoing notifications.</p>
       <p><strong>Caught</strong> means an alert started within the fall span or up to two seconds after it. <strong>Missed</strong> means no alert started inside that interval. An early alert can still be a miss. <strong>False alarm</strong> means an alert on a clip without a labeled fall. <strong>Quiet</strong> means a no-fall clip raised no alert.</p>
       <p><strong>Shared replay.</strong> Each tile starts at zero or at the start of its excerpt. The feed lists original video times and includes the end of a missed detection window. Shorter clips hold on their last frame. Camera angles vary across recordings. These scenes happened separately.</p>
       <p><strong>Pose.</strong> Video previews use the 8 fps development frame cache. The optional overlay uses cached ViTPose estimates. Low-confidence points and missing tracks stay blank. Turning the overlay off changes only the display. The Linux model run used frames and pose text.</p>
       <p><strong>Scores.</strong> Each gold dot marks the start of an alert. The vertical scale adapts to each score range. The adapter threshold is −1.125. Its first complete two-second window can trigger the alert. Base Gemma needs three of its last five samples above or at +0.875. An active alert clears after ten seconds without a qualifying score.</p>
-      <p><strong>Sources.</strong> Clips 19–25 come from GMDCSA24 as packaged by Voxel51. P6 and P7 come from the University of Essex posture dataset. <a href="index.html#research">Credits, licenses and evaluation details</a></p>
+      <p><strong>Research prototype.</strong> Closeby is not a medical or safety device. The held-out test produced false alerts on 20 of 45 no-fall clips. <a href="index.html#results">See the results</a></p><p><strong>Sources.</strong> Clips 19–25 come from GMDCSA24 as packaged by Voxel51. P6 and P7 come from the University of Essex posture dataset. <a href="index.html#research">Credits, licenses and evaluation details</a></p>
     </div>
   </details>
-</main>
+<details class="guide"><summary>Video credits and source revisions</summary><div><p><b>19 · Sitting down to write</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>19-2 · Forward fall by the bed</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>20 · Sitting and drinking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>20-2 · Forward fall after eating</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>21 · Standing and walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>21-2 · Sideways fall while walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>22 · Seated exercise</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>22-2 · Forward fall while walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>23 · Sitting and eating</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>23-2 · Sideways fall from standing</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>24 · From sitting to a sideways fall</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>25 · Backward fall</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO, MIT</p><p><b>P6 · A fall after posture changes</b> — <a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification/tree/c63c62ed0f11905e66cfe3fa44903f9195ce5930">yhqs06/fall-detection-posture-classification</a> · University of Essex, CC BY 4.0</p><p><b>P7 · A fall late in a long recording</b> — <a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification/tree/c63c62ed0f11905e66cfe3fa44903f9195ce5930">yhqs06/fall-detection-posture-classification</a> · University of Essex, CC BY 4.0</p></div></details><p class="credits-line" style="text-align:center;font-size:15px;padding:24px 12px"><a href="index.html#release">Release and platforms used</a></p></main>
 <dialog id="inspector" aria-labelledby="caseTitle">
   <div class="case-header">
     <div><div class="label" id="source"></div><h2 id="caseTitle"></h2></div>

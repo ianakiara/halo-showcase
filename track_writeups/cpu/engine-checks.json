@@ -1,0 +1,293 @@
+{
+  "method": "Three interleaved cold launches per version after warm-up on 16 pinned CPUs. Raw ratio equals median current input rows per second divided by median earlier input rows per second. The stock comparison is separate. Its measured commit determines the Main run column. The code and measurement mappings come from the source tree records and each study’s technical notes.",
+  "measurements": [
+    {
+      "track": "opt-nemotron",
+      "reference_row": "nemotron-3.5-lightning-data-processing-cpu16",
+      "branch_revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+      "model": {
+        "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+      },
+      "source_sha256": {
+        "results/nemotron-3.5-lightning-data-processing-cpu16/result.json": "e005e942e6d83c7c99d6d1d10e9e31c7a90479e81ae2e84464356cdc1a75b1ad",
+        "results/nemotron-3.5-lightning-data-processing-cpu16/receipts/final_tree_x3_result.json": "412db521a58d1133322223eb283e0903194e53cc99c6ccb466dfcbfb4bc7d928",
+        "results/nemotron-3.5-lightning-data-processing-cpu16/receipts/source_trees.json": "4341f4b85d3826903d2faa64d08707e1541275f428a521848dae248307d79f88"
+      },
+      "main_run": {
+        "version": "Earlier",
+        "commit": "4e06b6ec111c76bf292a851a1bb4546ce9761764",
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "stock_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+      },
+      "current": {
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "comparison_head": "b07d1d3dd4afd27b4a5b7d481d6a07c813b2164a",
+        "rows_per_second": [
+          121359.22330097089,
+          122850.12285012286,
+          124378.10945273632
+        ]
+      },
+      "earlier": {
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "comparison_base": "4e06b6ec111c76bf292a851a1bb4546ce9761764",
+        "rows_per_second": [
+          129533.67875647669,
+          124223.60248447204,
+          120481.92771084337
+        ]
+      },
+      "native_c_tree": "f579cfb86832198c3675fe24c964a6acc3764ae6",
+      "raw_median_ratio": 0.9889434889434892,
+      "noise_margin_fraction": 0.08511658574596853,
+      "within_noise": true,
+      "checked": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      }
+    },
+    {
+      "track": "opt-gpt-oss",
+      "reference_row": "gpt-oss-20b-data-processing-cpu16",
+      "branch_revision": "77a6cf8a6002401d5580d2500b951a6affe80216",
+      "model": {
+        "id": "openai/gpt-oss-20b",
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+      },
+      "source_sha256": {
+        "results/gpt-oss-20b-data-processing-cpu16/result.json": "35dfe4aa6d141fd394ea246b8fb30106b2bcdd3b56e74c16d8726e40c51232ed",
+        "results/gpt-oss-20b-data-processing-cpu16/receipts/final_tree_x3_result.json": "40d1ccbb077fc55eb888b5af1f58724f2190ab3a10c4ca509b6d5613562237c5",
+        "results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json": "c66f6ce66342b7b00493decd7b5b44fa62fe94dd9a48d1726947ea3c33467837"
+      },
+      "main_run": {
+        "version": "Earlier",
+        "commit": "bbac7971b3e69cd173be851288db22977d4c6d14",
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "stock_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+      },
+      "current": {
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "comparison_head": "9c68658d8b019ee746df84ff2dd0c548a6fc8204",
+        "rows_per_second": [
+          116822.42990654206,
+          118203.30969267139,
+          112866.8171557562
+        ]
+      },
+      "earlier": {
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "comparison_base": "bbac7971b3e69cd173be851288db22977d4c6d14",
+        "rows_per_second": [
+          118764.84560570071,
+          119617.22488038278,
+          111731.84357541898
+        ]
+      },
+      "native_c_tree": "f579cfb86832198c3675fe24c964a6acc3764ae6",
+      "raw_median_ratio": 0.9836448598130841,
+      "noise_margin_fraction": 0.09136075223198804,
+      "within_noise": true,
+      "checked": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      }
+    },
+    {
+      "track": "opt-gemma",
+      "reference_row": "gemma4-26b-a4b-data-processing-cpu16",
+      "branch_revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+      "model": {
+        "id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+      },
+      "source_sha256": {
+        "results/gemma4-26b-a4b-data-processing-cpu16/result.json": "78c054e59f7003e6e192491c8725bf5da618d07f9634b6925114e54caa230796",
+        "results/gemma4-26b-a4b-data-processing-cpu16/receipts/final_tree_x3_result.json": "25874b1ca3b87bda6c87f6d25c09b02fabce458b46a81e3d52cc0624aaa153de",
+        "results/gemma4-26b-a4b-data-processing-cpu16/receipts/source_trees.json": "89f3f9dec61478c21516eb318f2e19cf7bbfbe21d44b7b93340d9ae02b89e040"
+      },
+      "main_run": {
+        "version": "Earlier",
+        "commit": "c0bc3baac9cdb0cf3ae68d03e9a4a733711ef322",
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "stock_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+      },
+      "current": {
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "comparison_head": "70903b424781ab08fd51c87ec788de0b3ad787e1",
+        "rows_per_second": [
+          76982.29407236337,
+          75301.2048192771,
+          77399.38080495356
+        ]
+      },
+      "earlier": {
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "comparison_base": "c0bc3baac9cdb0cf3ae68d03e9a4a733711ef322",
+        "rows_per_second": [
+          73909.83000739098,
+          74682.59895444362,
+          74349.44237918216
+        ]
+      },
+      "native_c_tree": "f579cfb86832198c3675fe24c964a6acc3764ae6",
+      "raw_median_ratio": 1.0354118552732872,
+      "noise_margin_fraction": 0.022661486113876035,
+      "within_noise": false,
+      "checked": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      }
+    },
+    {
+      "track": "opt-mistral",
+      "reference_row": "mistral-small-4-data-processing-cpu16",
+      "branch_revision": "0b811effb0b0df2c9b265084010ecd997f241021",
+      "model": {
+        "id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d"
+      },
+      "source_sha256": {
+        "results/mistral-small-4-data-processing-cpu16/result.json": "806795db46bd5cc75be54b102ddf04f468361500e8b4a9b1ed87d08e3985aa58",
+        "results/mistral-small-4-data-processing-cpu16/receipts/final_tree_x3_result.json": "6f9c3041192d43d8f1358e5d96be5c8a5afe6a7deb2d68c58d0b2fa3629870e4",
+        "results/mistral-small-4-data-processing-cpu16/receipts/source_trees.json": "0909ae1b97c5605ebae1d42f7dc52d2ccd8ca06138de3ee46ca588efc5859512"
+      },
+      "main_run": {
+        "version": "Current",
+        "commit": "ca4914f39b208f0a7736b9da07c36e51fb9662a1",
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "stock_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+      },
+      "current": {
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "comparison_head": "0b4c4444fe1ea3d17e48a85fd23b97033b822d25",
+        "rows_per_second": [
+          120336.94344163658,
+          123304.56226880394,
+          121951.21951219512
+        ]
+      },
+      "earlier": {
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "comparison_base": "31368128de3d30a5156b16ea44fe44f7eee40fa6",
+        "rows_per_second": [
+          118906.06420927467,
+          116822.42990654206,
+          122249.38875305624
+        ]
+      },
+      "native_c_tree": "f579cfb86832198c3675fe24c964a6acc3764ae6",
+      "raw_median_ratio": 1.025609756097561,
+      "noise_margin_fraction": 0.061520856529122495,
+      "within_noise": true,
+      "checked": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      }
+    },
+    {
+      "track": "opt-inkling",
+      "reference_row": "inkling2-small-data-processing-cpu16",
+      "branch_revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+      "model": {
+        "id": "thinkingmachines/Inkling-2-Small",
+        "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
+      },
+      "source_sha256": {
+        "results/inkling2-small-data-processing-cpu16/result.json": "81c6990ce5494d180d18b298e3c5815063cd7ee4a19da95f1f3d12911fbfe03b",
+        "results/inkling2-small-data-processing-cpu16/receipts/final_tree_x3_result.json": "56038528af64de28e945f41e310700f6cff6f736a0dac644789b54555b8b5238",
+        "results/inkling2-small-data-processing-cpu16/receipts/source_trees.json": "af125e4a17f9f0fad681c1e5804756f7c738ab4cefc26a18d1df2e95059519de"
+      },
+      "main_run": {
+        "version": "Earlier",
+        "commit": "1743e2c1daebed36abdc717e320ee516a4999f3d",
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "stock_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+      },
+      "current": {
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "comparison_head": "62bd9837faa16d347dc00ca6c3275a62dee6c85e",
+        "rows_per_second": [
+          100000.0,
+          102145.04596527069,
+          99009.900990099
+        ]
+      },
+      "earlier": {
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "comparison_base": "1743e2c1daebed36abdc717e320ee516a4999f3d",
+        "rows_per_second": [
+          100000.0,
+          109289.6174863388,
+          103842.15991692628
+        ]
+      },
+      "native_c_tree": "f579cfb86832198c3675fe24c964a6acc3764ae6",
+      "raw_median_ratio": 0.963,
+      "noise_margin_fraction": 0.11690091930541394,
+      "within_noise": true,
+      "checked": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      }
+    },
+    {
+      "track": "opt-hf",
+      "reference_row": "qwen3-4b-data-processing-cpu16",
+      "branch_revision": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+      "model": {
+        "id": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+      },
+      "source_sha256": {
+        "results/qwen3-4b-data-processing-cpu16/result.json": "2ce576f67a0402defe3eb7d52785b5a9cc92ea5a56447e928862a9f0834b0773",
+        "results/qwen3-4b-data-processing-cpu16/receipts/final_tree_x3_result.json": "6732153fe9fdb4c66ff661a9a12f440fb0b03d3fe09520492f43a8bcca630e83",
+        "results/qwen3-4b-data-processing-cpu16/receipts/source_trees.json": "ad14c011884ffa847c32c2b24295090992ef12e58a639ff9c4de36223ae41e44"
+      },
+      "main_run": {
+        "version": "Earlier",
+        "commit": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "stock_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+      },
+      "current": {
+        "halo_tree": "fca8e3a3d1acae8aba885e690c586542bf262f66",
+        "comparison_head": "5ba61108e90b68f34c534d06cb064d0c1884ed16",
+        "rows_per_second": [
+          62344.139650872814,
+          64308.68167202573,
+          63131.31313131313
+        ]
+      },
+      "earlier": {
+        "halo_tree": "f3ae4860dbc5b2351c5ca1f852d9daa7a87d7d57",
+        "comparison_base": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+        "rows_per_second": [
+          61728.39506172839,
+          59417.70647653,
+          63131.31313131313
+        ]
+      },
+      "native_c_tree": "f579cfb86832198c3675fe24c964a6acc3764ae6",
+      "raw_median_ratio": 1.0227272727272727,
+      "noise_margin_fraction": 0.08275358082432058,
+      "within_noise": true,
+      "checked": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      }
+    }
+  ]
+}

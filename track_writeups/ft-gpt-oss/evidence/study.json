@@ -1,0 +1,76 @@
+{
+  "track": "ft-gpt-oss",
+  "branch": "ft/gpt-oss-datadoctor",
+  "revision": "3af9366f23d8167f1031b32641cc490b9d010ce5",
+  "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "result": {
+    "gain_pp_range": [
+      "20.81",
+      "22.68"
+    ],
+    "passes": {
+      "r1": {
+        "base": {
+          "all3_hits": 812,
+          "items": 1763,
+          "pct": "46.06"
+        },
+        "gain_exact_fraction": "400/1763",
+        "gain_pp": "22.68",
+        "trained": {
+          "all3_hits": 1212,
+          "items": 1763,
+          "pct": "68.74"
+        }
+      },
+      "r2": {
+        "base": {
+          "all3_hits": 826,
+          "items": 1763,
+          "pct": "46.86"
+        },
+        "gain_exact_fraction": "367/1763",
+        "gain_pp": "20.81",
+        "trained": {
+          "all3_hits": 1193,
+          "items": 1763,
+          "pct": "67.66"
+        }
+      },
+      "r3": {
+        "base": {
+          "all3_hits": 806,
+          "items": 1763,
+          "pct": "45.72"
+        },
+        "gain_exact_fraction": "391/1763",
+        "gain_pp": "22.17",
+        "trained": {
+          "all3_hits": 1197,
+          "items": 1763,
+          "pct": "67.89"
+        }
+      }
+    },
+    "pooled": {
+      "base_all3_hits": 2444,
+      "base_pct": "46.21",
+      "gain_pp": "21.89",
+      "items": 5289,
+      "trained_all3_hits": 3602,
+      "trained_pct": "68.10"
+    }
+  },
+  "reproduction_minutes": 17,
+  "inputs": [
+    "https://github.com/whitecircle/halo",
+    "https://huggingface.co/unsloth/gpt-oss-20b-BF16",
+    "https://huggingface.co/datasets/Anthropic/hh-rlhf",
+    "https://huggingface.co/datasets/allenai/reward-bench",
+    "https://huggingface.co/datasets/allenai/reward-bench-2"
+  ],
+  "source_sha256": {
+    "submission.yaml": "8c3f8b2820dc20fffd06c539bdffafb9c60acfc45a0467703f904678e76b1238",
+    "SUBMISSION.md": "857972beaaf437acea90b6ec9c994e0cdad721e5a087fff4b0be60ce48d96f2d"
+  }
+}

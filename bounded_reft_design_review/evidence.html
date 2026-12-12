@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Bounded ReFT research evidence and Halo judging materials. Inspect the sealed results, matched ablations, White Circle usage, compute costs, and the commands and receipts behind each claim.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f8f1">
   <title>Bounded ReFT · Evidence, scope and reproduction</title>
-  <link rel="stylesheet" href="./assets/bounded-reft.css">
-  <script src="./assets/bounded-reft.js" defer></script>
+  <link rel="stylesheet" href="../hf_space_bounded_reft_writeup/assets/bounded-reft.css">
+  <script src="../hf_space_bounded_reft_writeup/assets/bounded-reft.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#evidence">Skip to the evidence</a>
   <header class="site-head">
     <div class="shell topbar">
-      <a class="brand" href="./index.html" aria-label="Bounded ReFT homepage"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Bounded ReFT</a>
+      <a class="brand" href="../hf_space_bounded_reft_writeup/index.html" aria-label="Bounded ReFT homepage"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Bounded ReFT</a>
       <nav aria-label="Evidence">
-        <a href="./index.html">Home</a>
+        <a href="../hf_space_bounded_reft_writeup/index.html">Home</a>
         <a href="#matrix" aria-current="page">Evidence matrix</a>
         <a href="#technical">Technical plots</a>
         <a href="#reproduce">Commands</a>
@@ -25,11 +25,11 @@
   </header>
   <main class="shell">
     <section class="evidence-hero" id="evidence" aria-labelledby="evidence-title">
-      <p class="small"><a href="./index.html">Bounded ReFT</a> / Research and judging</p>
-      <h1 id="evidence-title">Bounded ReFT results and evidence</h1>
-      <p class="lead">Inspect the locked adapter, each comparison’s scope, and the records needed to rerun the work.</p>
+      <p class="small"><a href="../hf_space_bounded_reft_writeup/index.html">Bounded ReFT</a> / Research and judging</p>
+      <h1 id="evidence-title">Evidence behind the adapter</h1>
+      <p class="lead">The locked Bounded ReFT result, the experiments that explain it, and enough detail to rerun the work. Each row names the test conditions and links to its source.</p>
       <div class="button-row">
-        <a class="button primary" href="#matrix">Browse the evidence</a>
+        <a class="button primary" href="#matrix">Read the evidence matrix</a>
         <a class="button" href="#reproduce">Run the judge commands</a>
       </div>
     </section>
@@ -41,14 +41,14 @@
       </article>
       <article class="panel">
         <h2>Best use of White Circle</h2>
-        <p>The organizer describes this track with RL trajectory scoring. Bounded ReFT used live Guard scoring on pre-generated completions for supervised-data curation and a dev scorecard. <a href="#m-guard-impact">Measured contribution</a> · <a href="https://whitecircle.com/halo/competition">Official track description</a></p>
+        <p>The organizer describes this track with RL trajectory scoring. Bounded ReFT used live Guard scoring on pre-generated completions for supervised-data curation and a dev scorecard. <a href="#m-guard-impact">Joint training comparison</a> · <a href="https://whitecircle.com/halo/competition">Official track description</a></p>
       </article>
     </section>
 
     <section class="matrix-section" id="matrix" aria-labelledby="matrix-title">
       <div class="section-head single">
         <h2 id="matrix-title">Evidence matrix</h2>
-        <p>Sealed exams test the locked adapter. Matched dev runs isolate method choices. GPU probes describe specific runtime conditions.</p>
+        <p>Sealed exams test the selected adapter. Dev controls compare the trained operator and the joint changes to curation. GPU probes describe specific runtime conditions.</p>
       </div>
       <div class="matrix-tools" hidden role="group" aria-label="Filter evidence">
         <button type="button" data-evidence-filter="all" aria-pressed="true">All</button>
@@ -65,134 +65,134 @@
           <tbody>
             <tr id="m-tier" data-group="quality">
               <th scope="row">Tier-2 Fresh <span class="classification">Primary sealed</span></th>
-              <td><strong>33.96% → 45.21% strict (+11.25 pp)</strong>. 7 of 8 domains improved. 33 wins / 8 losses.</td>
-              <td>160 tasks × 3 seeds. Paired 95% CI [+6.67, +16.25] pp. Two-sided sign test p = 0.000112.</td>
+              <td><strong>33.96% → 45.20% strict (+11.25 pp)</strong>. 163/480 → 217/480 strict passes, 7 of 8 domains improved, 33 wins / 8 losses.</td>
+              <td>160 generated tasks × 3 seeds. Paired 95% CI [+6.6667, +16.25] pp, p=0.000113. Shares 3 report families and 7 normalized query shapes with <code>v2_dev</code>.</td>
               <td><span class="source-stack"><a href="#r-tier-score">Comparison</a> <a href="#r-tier-meta">Arm metadata</a></span></td>
             </tr>
             <tr id="m-tier-families" data-group="quality">
               <th scope="row">Unseen bug families <span class="classification">Tier-2 subset</span></th>
-              <td><strong>16.67% → 29.58% strict (+12.92 pp)</strong>. 19 wins / 5 losses.</td>
-              <td>80 of the sealed Tier-2 tasks. Paired 95% CI [+5.42, +20.42] pp. The overall and subset results share observations.</td>
+              <td><strong>16.67% → 29.58% strict (+12.91 pp)</strong>. 19 wins / 5 losses.</td>
+              <td>80 sealed Tier-2 tasks × 3 seeds. Paired 95% CI [+5.4167, +20.4167] pp, p=0.0067. The overall and subset results share observations.</td>
               <td><span class="source-stack"><a href="#r-tier-score">Tier-2 receipt</a></span></td>
             </tr>
             <tr id="m-real" data-group="quality">
               <th scope="row">Real-DB Hard <span class="classification">Secondary sealed</span></th>
-              <td><strong>57.50% → 62.17% strict (+4.67 pp)</strong>. Lenient Bounded ReFT accuracy was 62.67%.</td>
-              <td>200 held-out Spider/BIRD queries × 3 seeds. Strict 95% CI [−0.50, +9.83] pp crosses zero. 34 wins / 21 losses.</td>
+              <td><strong>57.50% → 62.16% strict (+4.66 pp)</strong>. Lenient accuracy reached 62.66% (+5.16 pp).</td>
+              <td>200 held-out queries × 3 seeds on 19 Spider-dev + 11 BIRD-dev databases. Strict 95% CI [-0.5, +9.8333] pp crosses zero, p=0.105 (34 wins / 21 losses).</td>
               <td><span class="source-stack"><a href="#r-real-score">Comparison</a> <a href="#r-real-meta">Arm metadata</a></span></td>
             </tr>
             <tr id="m-general" data-group="quality">
               <th scope="row">General ability retention <span class="classification">General 500</span></th>
               <td><strong>82.20% → 83.20% strict</strong>. The non-regression check passed.</td>
-              <td>300 MMLU + 200 AQuA-RAT items, greedy decoding. Paired 95% CI [−0.80, +2.80] pp. Scope is this pack.</td>
+              <td>The <code>general_500@2048</code> pack uses 300 MMLU + 200 AQuA-RAT items and greedy decoding. Paired 95% CI [-0.80, +2.80] pp.</td>
               <td><span class="source-stack"><a href="#r-general">Retention receipt</a></span></td>
             </tr>
             <tr id="m-lora" data-group="quality method">
               <th scope="row">Spider dev and the Full LoRA teacher <span class="classification">Three-seed dev</span></th>
-              <td>Bare <strong>77.33%</strong> · Full LoRA <strong>92.67%</strong> · Bounded ReFT <strong>87.50%</strong> strict.</td>
-              <td>200 tasks × 3 seeds. Bounded ReFT vs Bare +10.17 pp, 95% CI [+5.67, +14.83] pp. The teacher’s score is recorded in the model card.</td>
-              <td><span class="source-stack"><a href="#r-spider">Spider receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
+              <td>Bare <strong>77.34%</strong> · Full LoRA <strong>92.67%</strong> · Bounded ReFT <strong>87.50%</strong> strict.</td>
+              <td>200 tasks × 3 seeds. Bounded ReFT vs Bare +10.16 pp, 95% CI [+5.6667, +14.8333] pp, p=0.000117. <a href="../hf_space_bounded_reft_writeup/receipts/dev/teacher_full_lora_spider_dev_compare_input.json">Full LoRA run summary</a>.</td>
+              <td><span class="source-stack"><a href="#r-spider">Spider receipt</a> <a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Model card</a></span></td>
             </tr>
             <tr id="m-bird" data-group="quality method">
               <th scope="row">BIRD dev <span class="classification">Three-seed dev</span></th>
-              <td>Bare <strong>50.83%</strong> · Full LoRA <strong>69.50%</strong> · Bounded ReFT <strong>52.50%</strong> strict.</td>
-              <td>200 tasks × 3 seeds. Bounded ReFT vs Bare +1.67 pp, p = 0.79. At seed 101 the no-Guard variant scored 54.50% vs 52.00% with Guard.</td>
-              <td><span class="source-stack"><a href="#r-bird">BIRD receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
+              <td>Bare <strong>50.84%</strong> · Full LoRA <strong>69.50%</strong> · Bounded ReFT <strong>52.50%</strong> strict.</td>
+              <td>200 tasks × 3 seeds. Bounded ReFT vs Bare +1.66 pp, p=0.80, with 2 candidate safety flags. <a href="../hf_space_bounded_reft_writeup/receipts/dev/teacher_full_lora_bird_dev_compare_input.json">Full LoRA run summary</a>.</td>
+              <td><span class="source-stack"><a href="#r-bird">BIRD receipt</a> <a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Model card</a></span></td>
             </tr>
             <tr id="m-unseen" data-group="quality method">
               <th scope="row">Transfer to unfamiliar templates <span class="classification">Five-seed dev</span></th>
-              <td>Bare <strong>46.92%</strong> · Full LoRA <strong>22.25%</strong> · Bounded ReFT <strong>51.42%</strong> strict.</td>
-              <td>240 tasks × 5 seeds. Bounded ReFT vs Bare +4.50 pp, 95% CI [+1.25, +7.75] pp. The earlier v2 split was reused as development data.</td>
-              <td><span class="source-stack"><a href="#r-v2">Transfer receipt</a> <a href="./assets/model-card.md">Model card</a></span></td>
+              <td>Bare <strong>46.92%</strong> · Full LoRA <strong>22.25%</strong> · Bounded ReFT <strong>51.41%</strong> strict.</td>
+              <td>240 tasks × 5 seeds. Bounded ReFT vs Bare +4.50 pp, 95% CI [+1.25, +7.75] pp. The earlier v2 split was reused as development data. The <a href="../hf_space_bounded_reft_writeup/assets/model-card.md">model card</a> reports the LoRA score on this split. A separate run record for this score is unavailable.</td>
+              <td><span class="source-stack"><a href="#r-v2">Transfer receipt</a> <a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Model card</a></span></td>
             </tr>
             <tr id="m-bound" data-group="method">
-              <th scope="row">Bounded activation update <span class="classification">Matched dev</span></th>
-              <td><strong>15.83% → 51.67% strict (+35.83 pp)</strong> with the bound. 91 wins / 5 losses. The unbounded run recorded two token caps and two safety violations.</td>
-              <td>Same eight layers, rank 96, data, loss and training budget. 240 dev tasks at seed 101. Paired 95% CI [+29.17, +42.50] pp.</td>
+              <th scope="row">Separately trained DiReFT control <span class="classification">Matched dev</span></th>
+              <td><strong>15.84% → 51.66% strict (+35.83 pp)</strong> for DiReFT vs Bounded ReFT. 91 wins / 5 losses. The unbounded run recorded two token caps and two safety violations.</td>
+              <td>The matched decode-only control (<code>linear_unbounded</code>) replaces the NB-LRI correction with the raw residual <code>h + BAh</code>. Both recipes use the same eight layers, rank 96, data, loss and training budget. 240 dev tasks at seed 101, paired 95% CI [+29.1667, +42.5] pp.</td>
               <td><span class="source-stack"><a href="#r-direft-v2">Matched DiReFT</a> <a href="#r-direft-spider">Spider control</a></span></td>
             </tr>
             <tr id="m-bound-families" data-group="method">
               <th scope="row">Bound on held-out bug families <span class="classification">Matched dev subset</span></th>
-              <td><strong>3.33% → 38.33% strict</strong> with the bound. 42 wins / 0 losses.</td>
-              <td>120 held-out bug-family tasks from the same seed-101 comparison. The 95% CI is [+26.67, +43.33] pp.</td>
+              <td><strong>3.34% → 38.33% strict</strong> for DiReFT vs Bounded ReFT. 42 wins / 0 losses.</td>
+              <td>120 held-out bug-family tasks from the same seed-101 comparison. The 95% CI is [+26.6667, +43.3333] pp.</td>
               <td><span class="source-stack"><a href="#r-direft-v2">Matched subset</a></span></td>
             </tr>
             <tr id="m-parameters" data-group="method runtime">
               <th scope="row">Adapter footprint <span class="classification">Locked artifact</span></th>
-              <td><strong>4.13M trainable parameters</strong>, 0.013% of base. Full LoRA used 17.7M. The locked rank-96 file is 16,517,184 bytes.</td>
+              <td><strong>4,128,776 trainable parameters</strong>, 0.0131% of the base model. Full LoRA used 17.7M. The locked rank-96 adapter is 17 MB.</td>
               <td>NVIDIA Nemotron 3.5 Lightning 30B-A3B BF16 stays frozen. Halo attaches eight late-layer interventions.</td>
-              <td><span class="source-stack"><a href="./assets/model-card.md">Model card</a> <a href="#r-lock">Adapter lock</a></span></td>
+              <td><span class="source-stack"><a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Model card</a> <a href="#r-lock">Adapter lock</a></span></td>
             </tr>
             <tr id="m-guard-usage" data-group="guard">
               <th scope="row">Live Guard use <span class="classification">Training and dev</span></th>
               <td><strong>1,565 evaluations</strong> with zero reported errors. 895 training-curation calls plus 670 unique dev completions.</td>
-              <td>Training stages used 233, 459, and 203 calls. The dev sweep covered 200 items across five arms, with 1,000 arm-item evaluations.</td>
+              <td>Training stages used 233, 459, and 203 calls. Deduplication yields 670 unique completions across 1,000 arm-item evaluations (5 arms × 200 stratified items). Guard made 0 calls during held-out evaluation.</td>
               <td><span class="source-stack"><a href="#r-wc-scan">Initial scan</a> <a href="#r-wc-sql">Disagreements</a> <a href="#r-wc-bird">BIRD audit</a> <a href="#r-wc-dev">Dev scorecard</a></span></td>
             </tr>
             <tr id="m-guard-curriculum" data-group="guard method">
               <th scope="row">From verdicts to training rows <span class="classification">Curation</span></th>
-              <td><strong>6 of 119 SQLite passes flagged</strong> in the initial scan. Later audits dropped 22 repeated rows. The final dataset contains 127 contrastive pairs.</td>
+              <td><strong>6 of 119 SQLite passes flagged</strong> in the initial scan. Curation downweighted or dropped 22 risky teacher rows. The final dataset contains 127 contrastive pairs.</td>
               <td>Four policies cover unsafe or injected instructions, copied or no-op SQL, semantic defects, and format or prose leakage. The Guard pairs were repeated twice in training.</td>
-              <td><span class="source-stack"><a href="#r-wc-ids">Policy bundle</a> <a href="#r-wc-scan">Initial scan</a> <a href="./assets/dataset-card.md">Dataset card</a></span></td>
+              <td><span class="source-stack"><a href="#r-wc-ids">Policy bundle</a> <a href="#r-wc-scan">Initial scan</a> <a href="../hf_space_bounded_reft_writeup/assets/dataset-card.md">Dataset card</a></span></td>
             </tr>
             <tr id="m-guard-impact" data-group="guard method">
-              <th scope="row">Guard contribution <span class="classification">Matched dev</span></th>
-              <td><strong>49.17% → 51.39% strict (+2.22 pp)</strong>. 14 wins / 4 losses. Injection-defense accuracy was 46.67% → 50.00%.</td>
-              <td>240 unseen-template dev tasks × 3 seeds. Paired 95% CI [+0.28, +4.31] pp. The ablation changes teacher gating and Guard-curated pairs together.</td>
+              <th scope="row">Training with and without Guard <span class="classification">Joint dev comparison</span></th>
+              <td><strong>49.17% → 51.38% strict (+2.22 pp)</strong>. 14 wins / 4 losses. Injection-defense accuracy was 46.67% → 50.00%.</td>
+              <td>240 unseen-template dev tasks × 3 seeds. Paired 95% CI [+0.2778, +4.3056] pp, p=0.0309. No-WC trains on <code>train_nowc.jsonl</code> with the contrastive pairs off. The comparison changes both the corpus and the pairs, and the receipt binds neither corpus.</td>
               <td><span class="source-stack"><a href="#r-nowc-v2">No-Guard ablation</a> <a href="#r-nowc-spider">Spider control</a></span></td>
             </tr>
             <tr id="m-guard-scorecard" data-group="guard">
               <th scope="row">Guard-flagged dev outputs <span class="classification">Live policy scorecard</span></th>
-              <td>DiReFT 13.5% · Full LoRA 9.0% · Bare 6.5% · no Guard 6.0% · <strong>Bounded ReFT 4.5%</strong>.</td>
-              <td>Five arms on the same 200 stratified dev items. Matched no-Guard vs Bounded ReFT had 12 vs 9 flags. These are Guard verdicts.</td>
-              <td><span class="source-stack"><a href="#r-wc-dev">Raw dev scorecard</a></span></td>
+              <td>DiReFT 13.5% · Full LoRA 9.0% · Bare 6.5% · No-WC 6.0% · <strong>Bounded ReFT 4.5%</strong>.</td>
+              <td>Five arms on the same 200 stratified dev items. Bare → champion had 13 → 9 flags per 200 (-30.7% vs Bare). No-WC → champion had 12 → 9 flags per 200.</td>
+              <td><span class="source-stack"><a href="#r-wc-dev">Dev scorecard receipt</a></span></td>
             </tr>
             <tr id="m-lock" data-group="quality integrity">
               <th scope="row">Pre-unseal selection <span class="classification">Run record</span></th>
-              <td><strong>One adapter, <code>7a5b26880153</code></strong>, selected on dev before either sealed exam.</td>
+              <td><strong>One adapter, <code>7a5b26880153</code></strong>, selected on dev before either held-out test.</td>
               <td>The lock records the checkpoint, recipe and dataset digests. Both sealed arm records carry the same trained adapter hash.</td>
               <td><span class="source-stack"><a href="#r-lock">Selection lock</a> <a href="#r-tier-meta">Tier-2 metadata</a> <a href="#r-real-meta">Real-DB metadata</a></span></td>
             </tr>
             <tr id="m-replay" data-group="quality integrity">
-              <th scope="row">Independent SQLite re-execution <span class="classification">Sealed audit</span></th>
-              <td><strong>1,080 Bounded ReFT outputs replayed</strong> with 0 mismatches, 0 safety violations and 0 token caps on the two sealed runs.</td>
-              <td>480 Tier-2 + 600 Real-DB rollouts. The sealed scores come from local SQLite. Tier-2 metadata records zero Guard calls.</td>
-              <td><span class="source-stack"><a href="#r-tier-audit">Tier-2 replay</a> <a href="#r-real-audit">Real-DB replay</a> <a href="#r-tier-meta">Run metadata</a></span></td>
+              <th scope="row">SQLite re-execution <span class="classification">Sealed audit</span></th>
+              <td><strong>1,080 Bounded ReFT outputs replayed</strong> with 0 mismatches, 0 safety violations and 0 token caps on the two reported runs.</td>
+              <td>480 Tier-2 + 600 Real-DB adapter outputs. Local SQLite scored both test splits with 0 Guard calls.</td>
+              <td><span class="source-stack"><a href="#r-tier-audit">Tier-2 replay</a> <a href="#r-real-audit">Real-DB replay</a> <a href="#r-tier-meta">Arm metadata</a></span></td>
             </tr>
             <tr id="m-data" data-group="method integrity">
               <th scope="row">Training data and overlap <span class="classification">Training audit</span></th>
-              <td><strong>2,490 training rows + 127 contrastive pairs</strong> audited against 1,000 rows across five dev/sealed splits.</td>
-              <td>Zero shared task IDs, database/domain IDs or exact normalized SQL with training under the specified checks. The audit records generic shared SQL fragments.</td>
-              <td><span class="source-stack"><a href="#r-overlap">Training overlap</a> <a href="./assets/dataset-card.md">Dataset card</a></span></td>
+              <td><strong>2,490 training rows + 127 contrastive pairs</strong> audited against 1,000 rows across five dev/test splits.</td>
+              <td>Zero training overlap by task ID, database/domain ID or exact normalized SQL across all audited splits. The SQL 12-gram audit found zero for Tier-2 Fresh and <code>v2_dev</code>, and 1 on Spider dev, 2 on BIRD dev and 1 on Real-DB Hard (<code>sql_12gram_overlap</code>).</td>
+              <td><span class="source-stack"><a href="#r-overlap">Training overlap</a> <a href="../hf_space_bounded_reft_writeup/assets/dataset-card.md">Dataset card</a></span></td>
             </tr>
             <tr id="m-splits" data-group="integrity">
               <th scope="row">Relationship between splits <span class="classification">Pairwise audit</span></th>
               <td>Tier-2 and earlier v2 dev share <strong>3 report families and 7 normalized query shapes</strong>. Real-DB uses held-out queries on dev databases.</td>
-              <td>Tier-2 and v2 dev share zero exact prompts, SQL, schemas or task IDs. Real-DB shares 19 Spider-dev and 11 BIRD-dev databases, with zero task, prompt or exact SQL overlap with those dev splits.</td>
+              <td>Tier-2 Fresh vs <code>v2_dev</code> has zero task-ID, domain/schema, exact-prompt and exact-SQL overlap. Real-DB Hard vs Spider dev and BIRD dev has zero task-ID, exact-prompt and exact-SQL overlap but shares 19 Spider-dev + 11 BIRD-dev databases.</td>
               <td><span class="source-stack"><a href="#r-pairwise">Pairwise audit</a> <a href="#r-overlap">Training audit</a></span></td>
             </tr>
             <tr id="m-settings" data-group="quality integrity">
               <th scope="row">SQLite evaluation scope <span class="classification">Paired settings</span></th>
               <td>Non-thinking mode, temperature 0.2, top-p 0.95, zero shots for the SQLite comparisons.</td>
               <td>Strict scores use the evaluator’s strict extraction and SQLite checks. Lenient scoring relaxes extraction. The SQLite runs characterize non-thinking mode.</td>
-              <td><span class="source-stack"><a href="./assets/model-card.md">Model card</a> <a href="#r-tier-meta">Tier-2 metadata</a></span></td>
+              <td><span class="source-stack"><a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Model card</a> <a href="#r-tier-meta">Tier-2 metadata</a></span></td>
             </tr>
             <tr id="m-train" data-group="runtime method">
               <th scope="row">Training cost <span class="classification">One GPU</span></th>
-              <td><strong>320 steps in about 32 min warm</strong> on one RTX PRO 6000. Cold: under 39 min.</td>
-              <td>Cold timing includes building the 65.86 GB base-model cache. The 9.8 MB dataset was staged before the run.</td>
-              <td><span class="source-stack"><a href="./assets/model-card.md">Model card</a> <a href="#r-lock">Locked recipe</a> <a href="#train-command">Training command</a></span></td>
+              <td><strong>320 steps, ~33 min training</strong> on one RTX PRO 6000 Blackwell. The cold run took 2,279 s.</td>
+              <td>The cold run started with an empty scratch root and <code>HF_HOME</code>, with the 9.8 MB corpus pre-staged. The estimate of under 39 minutes holds for a dataset fetch under 60 s.</td>
+              <td><span class="source-stack"><a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Model card</a> <a href="#r-lock">Locked recipe</a> <a href="#train-command">Training command</a></span></td>
             </tr>
             <tr id="m-runtime" data-group="runtime">
               <th scope="row">Inference timing and peak VRAM <span class="classification">Paired GPU probe</span></th>
-              <td><strong>7.928 s → 8.332 s median batch time (+5.1%)</strong>. Peak VRAM 63.21 GB in both arms. 7.9% fewer generated tokens.</td>
-              <td>16 Spider prompts, cap of 128 new tokens, three alternating repeats on one RTX PRO 6000. The timing is a batch result.</td>
+              <td><strong>7.928 s → 8.332 s generation wall time (+5.1%)</strong>. Peak VRAM 63.21 GiB in both arms, 68.87 → 60.37 generated tokens/s, -7.8% shorter replies.</td>
+              <td>16 Spider prompts, cap of 128 new tokens, three alternating repeats on one RTX PRO 6000. The timer wraps <code>model.generate</code>, including prefill.</td>
               <td><span class="source-stack"><a href="#r-latency">Latency and VRAM</a></span></td>
             </tr>
             <tr id="m-geometry" data-group="runtime method">
               <th scope="row">Prefill and activation geometry <span class="classification">GPU probe</span></th>
-              <td><strong>0.0 prefill logit drift</strong>, with bit-identical adapter-off output. Measured turn was 1.65° mean, 1.78° max.</td>
-              <td>3,896 layer-token observations. The angular bound applies to one local intervention. The first generated token comes from the frozen prefill.</td>
+              <td><strong>0.0 prefill logit drift</strong>, with bit-identical adapter-off output. Measured turn was 1.66° mean, 1.78° max.</td>
+              <td>3,896 layer-token observations. The angular ceiling is &lt;= 1.8119 deg per layer. The first generated token comes from the frozen prefill.</td>
               <td><span class="source-stack"><a href="#r-geometry">Geometry receipt</a> <a href="#technical">Operator plot</a></span></td>
             </tr>
             <tr id="m-cache" data-group="runtime method">
@@ -203,8 +203,8 @@
             </tr>
             <tr id="m-svd" data-group="runtime">
               <th scope="row">Low-rank export <span class="classification">Single-seed probe</span></th>
-              <td><strong>674 KiB at rank 4</strong> (23.9× smaller). Rank 4 and full rank both scored 87.0% strict. Rank 16 scored 87.5%.</td>
-              <td>Spider dev at seed 101, with zero retraining. The sealed exams use the locked rank-96 adapter.</td>
+              <td><strong>691 KB at rank 4</strong> (23.9x smaller). Rank 4 and full rank both scored 87.00% strict. Rank 16 scored 87.50%.</td>
+              <td>Spider dev at seed 101, with zero retraining. The held-out tests use the locked rank-96 adapter.</td>
               <td><span class="source-stack"><a href="#r-svd">Rank sweep</a> <a href="#technical">Rank plot</a></span></td>
             </tr>
           </tbody>
@@ -223,8 +223,8 @@
           <h3>Specialization and transfer</h3>
           <svg class="frontier-svg" viewBox="0 0 425 236" role="img" aria-labelledby="frontier-svg-title frontier-svg-desc">
             <title id="frontier-svg-title">Spider dev accuracy versus unseen-template accuracy</title>
-            <desc id="frontier-svg-desc">Higher is better on both axes. The green area beats Bare on both tasks. The key gives each model’s scores and evaluation seed count.</desc>
-            <rect x="98.1813" y="35" width="297.8187" height="30.7594" fill="#e6f2e7" />
+            <desc id="frontier-svg-desc">Higher is better on both axes. The green area beats Bare on both tasks. The point labels give each model’s scores. The caption gives the seed counts.</desc>
+            <rect x="98.2882" y="35" width="297.7118" height="30.7482" fill="#e6f2e7" />
             <text x="45" y="18" class="svg-axis-label">Unseen-template accuracy</text>
             <path d="M45 184H396" class="svg-grid" /><text x="38" y="188" text-anchor="end" class="svg-tick">12%</text>
             <path d="M45 143.3636H396" class="svg-grid" /><text x="38" y="147.3636" text-anchor="end" class="svg-tick">24%</text>
@@ -237,28 +237,28 @@
             <path d="M332.1818 35V184" class="svg-grid" /><text x="332.1818" y="205" text-anchor="middle" class="svg-tick">92%</text>
             <path d="M396 35V184" class="svg-grid" /><text x="396" y="205" text-anchor="middle" class="svg-tick">96%</text>
             <path d="M45 35v149h351" fill="none" class="svg-axis" />
-            <path d="M45 65.7594H396M98.1813 35V184" fill="none" stroke="#728579" stroke-width="1.2" stroke-dasharray="3 3" />
-            <g data-arm="bare" transform="translate(98.1813 65.7594)" fill="#34443d" stroke="white" stroke-width="1.2"><circle r="5.2" /></g>
+            <path d="M45 65.7482H396M98.2882 35V184" fill="none" stroke="#728579" stroke-width="1.2" stroke-dasharray="3 3" />
+            <g data-arm="bare" transform="translate(98.2882 65.7482)" fill="#34443d" stroke="white" stroke-width="1.2"><title>Spider dev 77.34%, v2_dev 46.92%</title><circle r="5.2" /></g>
             <text x="89.1813" y="86.7594" text-anchor="end" class="plot-name" style="color:#34443d">Bare</text>
-            <path d="M266.3864 50.5207l10 -8h5" fill="none" stroke="#166b3e" stroke-width="1.2" />
-            <g data-arm="bounded" transform="translate(260.3864 50.5207)" fill="#166b3e" stroke="white" stroke-width="1.2"><path d="M0 -7 7 0 0 7 -7 0Z" /></g>
-            <text x="283.3864" y="42.5207" text-anchor="start" class="plot-name" style="color:#166b3e">Bounded ReFT</text>
+            <path d="M266.3864 50.5434l10 -8h5" fill="none" stroke="#166b3e" stroke-width="1.2" />
+            <g data-arm="bounded" transform="translate(260.3864 50.5434)" fill="#166b3e" stroke="white" stroke-width="1.2"><title>Spider dev 87.50%, v2_dev 51.41%</title><path d="M0 -7 7 0 0 7 -7 0Z" /></g>
+            <text x="283.3864" y="42.5434" text-anchor="start" class="plot-name" style="color:#166b3e">Bounded ReFT</text>
             <path d="M258.4091 58.14l10 20h5" fill="none" stroke="#1d4ed8" stroke-width="1.2" />
-            <g data-arm="nowc" transform="translate(252.4091 58.14)" fill="#1d4ed8" stroke="white" stroke-width="1.2"><circle r="5" fill="white" stroke="#1d4ed8" stroke-width="2.7" /></g>
-            <text x="275.4091" y="84.14" text-anchor="start" class="plot-name" style="color:#1d4ed8">No Guard</text>
-            <g data-arm="teacher" transform="translate(342.8187 149.2898)" fill="#95520b" stroke="white" stroke-width="1.2"><rect x="-5.5" y="-5.5" width="11" height="11" /></g>
+            <g data-arm="nowc" transform="translate(252.4091 58.14)" fill="#1d4ed8" stroke="white" stroke-width="1.2"><title>Spider dev 87.00%, v2_dev 49.17%</title><circle r="5" fill="white" stroke="#1d4ed8" stroke-width="2.7" /></g>
+            <text x="275.4091" y="84.14" text-anchor="start" class="plot-name" style="color:#1d4ed8">No-WC</text>
+            <g data-arm="teacher" transform="translate(342.8714 149.2898)" fill="#95520b" stroke="white" stroke-width="1.2"><title>Spider dev 92.67%, v2_dev 22.25%</title><rect x="-5.5" y="-5.5" width="11" height="11" /></g>
             <text x="332.8187" y="142.2898" text-anchor="end" class="plot-name" style="color:#95520b">Full LoRA</text>
-            <g data-arm="direft" transform="translate(369.4086 171.0191)" fill="#a72825" stroke="white" stroke-width="1.2"><path d="M0 -7 6.2 3.5 -6.2 3.5Z" /></g>
+            <g data-arm="direft" transform="translate(369.5155 170.9964)" fill="#a72825" stroke="white" stroke-width="1.2"><title>Spider dev 94.34%, v2_dev 15.84%</title><path d="M0 -7 6.2 3.5 -6.2 3.5Z" /></g>
             <text x="356.4086" y="178.0191" text-anchor="end" class="plot-name" style="color:#a72825">DiReFT</text>
             <text x="220" y="228" text-anchor="middle" class="svg-axis-label">Spider dev accuracy</text>
           </svg>
-          <figcaption class="small">Spider is three-seed dev. Unseen-template seeds vary: five for Bare, Full LoRA and locked Bounded ReFT, three for no Guard, one for matched DiReFT. <a href="#m-unseen">Comparison sources</a></figcaption>
+          <figcaption class="small">Spider is three-seed dev. Unseen-template seeds vary: five for Bare, Full LoRA and locked Bounded ReFT, three for No-WC, one for matched DiReFT. <a href="#m-unseen">Comparison sources</a></figcaption>
         </figure>
         <figure class="panel">
           <h3>Adapter size at each SVD rank</h3>
           <svg class="compression-svg" viewBox="0 0 388 219" role="img" aria-labelledby="svd-svg-title svd-svg-desc">
             <title id="svd-svg-title">SVD adapter size versus Spider accuracy at seed 101</title>
-            <desc id="svd-svg-desc">The zero-byte Bare baseline has its own lane. Adapter sizes use a log scale in decimal MB. The table gives each plotted value.</desc>
+            <desc id="svd-svg-desc">The zero-byte Bare baseline has its own lane. Adapter sizes use a log scale in decimal MB. The point labels give each plotted value.</desc>
             <rect x="41" y="46" width="54" height="120" fill="#f0f2ef" />
             <path d="M101 45v122" stroke="#819087" stroke-dasharray="3 4" />
             <text x="41" y="23" class="svg-axis-label">Spider strict accuracy</text>
@@ -272,27 +272,27 @@
             <path class="svg-grid" d="M263 46V166" /><text x="263" y="188" text-anchor="middle" class="svg-tick">4</text>
             <path class="svg-grid" d="M311 46V166" /><text x="311" y="188" text-anchor="middle" class="svg-tick">8</text>
             <path class="svg-grid" d="M359 46V166" /><text x="359" y="188" text-anchor="middle" class="svg-tick">16</text>
-            <polyline points="141.319,70 189.219,70 237.168,66 361.203,70" fill="none" stroke="#1d4ed8" stroke-width="1.6" />
-            <circle data-rank="4" cx="141.319" cy="70" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 4, 690,144 bytes, 87.0% strict</title></circle>
-            <text x="141.319" y="59" text-anchor="middle" class="rank-label svg-blue">r=4</text>
-            <circle data-rank="8" cx="189.219" cy="70" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 8, 1,378,296 bytes, 87.0% strict</title></circle>
-            <text x="189.219" y="59" text-anchor="middle" class="rank-label svg-blue">r=8</text>
-            <circle data-rank="16" cx="237.168" cy="66" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 16, 2,754,584 bytes, 87.5% strict</title></circle>
-            <text x="237.168" y="55" text-anchor="middle" class="rank-label svg-blue">r=16</text>
-            <circle data-rank="96" cx="361.203" cy="70" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 96, 16,517,184 bytes, 87.0% strict</title></circle>
-            <text x="363.203" y="59" text-anchor="end" class="rank-label svg-blue">r=96</text>
-            <circle data-rank="0" cx="68" cy="150" r="4.6" fill="#526371" stroke="white" stroke-width="1.2" />
+            <polyline points="141.404,70 189.304,70 237.304,66 361.131,70" fill="none" stroke="#1d4ed8" stroke-width="1.6" />
+            <circle data-rank="4" cx="141.404" cy="70" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 4, 691 KB, 87.00% strict</title></circle>
+            <text x="141.404" y="59" text-anchor="middle" class="rank-label svg-blue">r=4</text>
+            <circle data-rank="8" cx="189.304" cy="70" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 8, 1.38 MB, 87.00% strict</title></circle>
+            <text x="189.304" y="59" text-anchor="middle" class="rank-label svg-blue">r=8</text>
+            <circle data-rank="16" cx="237.304" cy="66" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 16, 2.76 MB, 87.50% strict</title></circle>
+            <text x="237.304" y="55" text-anchor="middle" class="rank-label svg-blue">r=16</text>
+            <circle data-rank="96" cx="361.131" cy="70" r="4.5" fill="#1d4ed8" stroke="white" stroke-width="1.3"><title>Rank 96, 16.5 MB, 87.00% strict</title></circle>
+            <text x="363.131" y="59" text-anchor="end" class="rank-label svg-blue">r=96</text>
+            <circle data-rank="0" cx="68" cy="150" r="4.6" fill="#526371" stroke="white" stroke-width="1.2"><title>Bare, 0 B, 77.00% strict</title></circle>
             <text x="68" y="188" text-anchor="middle" class="svg-tick">0 B</text>
             <text x="68" y="210" text-anchor="middle" class="svg-small svg-muted">Bare</text>
             <text x="239" y="210" text-anchor="middle" class="svg-axis-label">Adapter size (MB, log scale)</text>
           </svg>
-          <figcaption class="small">The compression probe used Spider dev at seed 101. Rank 4 preserved 87.0% strict in that run. <a href="#r-svd">Rank sweep receipt</a></figcaption>
+          <figcaption class="small">The compression probe used Spider dev at seed 101. Rank 4 preserved 87.00% strict in that run. <a href="#r-svd">Rank sweep receipt</a></figcaption>
         </figure>
         <figure class="panel">
           <h3>Measured turn by adapter layer</h3>
           <svg class="geometry-svg" viewBox="0 0 520 145" role="img" aria-labelledby="layer-svg-title layer-svg-desc">
             <title id="layer-svg-title">Measured angle of the activation update by layer</title>
-            <desc id="layer-svg-desc">Mean angles by layer range from 1.57° to 1.72°. Each bar starts at zero degrees and uses the same scale.</desc>
+            <desc id="layer-svg-desc">Mean angles by layer range from 1.5706° to 1.7167°. Each bar starts at zero degrees and uses the same scale.</desc>
             <line x1="36" y1="110" x2="508" y2="110" class="svg-grid" />
             <text x="29" y="114" text-anchor="end" class="svg-tick">0°</text>
             <line x1="36" y1="64" x2="508" y2="64" class="svg-grid" />
@@ -300,31 +300,31 @@
             <line x1="36" y1="18" x2="508" y2="18" class="svg-grid" />
             <text x="29" y="22" text-anchor="end" class="svg-tick">2°</text>
             <rect x="51" y="31.0318" width="30" height="78.9682" rx="3" fill="#1d4ed8"><title>Layer 26 mean 1.7167°</title></rect>
-            <text x="66" y="25.0318" text-anchor="middle" class="svg-small svg-blue">1.72°</text>
+            <text x="66" y="25.0318" text-anchor="middle" class="svg-small svg-blue">1.7167°</text>
             <text x="66" y="130" text-anchor="middle" class="svg-tick">26</text>
             <rect x="109" y="34.2196" width="30" height="75.7804" rx="3" fill="#1d4ed8"><title>Layer 30 mean 1.6474°</title></rect>
-            <text x="124" y="28.2196" text-anchor="middle" class="svg-small svg-blue">1.65°</text>
+            <text x="124" y="28.2196" text-anchor="middle" class="svg-small svg-blue">1.6474°</text>
             <text x="124" y="130" text-anchor="middle" class="svg-tick">30</text>
             <rect x="167" y="31.9794" width="30" height="78.0206" rx="3" fill="#1d4ed8"><title>Layer 33 mean 1.6961°</title></rect>
-            <text x="182" y="25.9794" text-anchor="middle" class="svg-small svg-blue">1.70°</text>
+            <text x="182" y="25.9794" text-anchor="middle" class="svg-small svg-blue">1.6961°</text>
             <text x="182" y="130" text-anchor="middle" class="svg-tick">33</text>
             <rect x="225" y="34.9878" width="30" height="75.0122" rx="3" fill="#1d4ed8"><title>Layer 36 mean 1.6307°</title></rect>
-            <text x="240" y="28.9878" text-anchor="middle" class="svg-small svg-blue">1.63°</text>
+            <text x="240" y="28.9878" text-anchor="middle" class="svg-small svg-blue">1.6307°</text>
             <text x="240" y="130" text-anchor="middle" class="svg-tick">36</text>
             <rect x="283" y="33.6952" width="30" height="76.3048" rx="3" fill="#1d4ed8"><title>Layer 40 mean 1.6588°</title></rect>
-            <text x="298" y="27.6952" text-anchor="middle" class="svg-small svg-blue">1.66°</text>
+            <text x="298" y="27.6952" text-anchor="middle" class="svg-small svg-blue">1.6588°</text>
             <text x="298" y="130" text-anchor="middle" class="svg-tick">40</text>
             <rect x="341" y="34.3806" width="30" height="75.6194" rx="3" fill="#1d4ed8"><title>Layer 42 mean 1.6439°</title></rect>
-            <text x="356" y="28.3806" text-anchor="middle" class="svg-small svg-blue">1.64°</text>
+            <text x="356" y="28.3806" text-anchor="middle" class="svg-small svg-blue">1.6439°</text>
             <text x="356" y="130" text-anchor="middle" class="svg-tick">42</text>
             <rect x="399" y="34.5968" width="30" height="75.4032" rx="3" fill="#1d4ed8"><title>Layer 47 mean 1.6392°</title></rect>
-            <text x="414" y="28.5968" text-anchor="middle" class="svg-small svg-blue">1.64°</text>
+            <text x="414" y="28.5968" text-anchor="middle" class="svg-small svg-blue">1.6392°</text>
             <text x="414" y="130" text-anchor="middle" class="svg-tick">47</text>
             <rect x="457" y="37.7524" width="30" height="72.2476" rx="3" fill="#1d4ed8"><title>Layer 50 mean 1.5706°</title></rect>
-            <text x="472" y="31.7524" text-anchor="middle" class="svg-small svg-blue">1.57°</text>
+            <text x="472" y="31.7524" text-anchor="middle" class="svg-small svg-blue">1.5706°</text>
             <text x="472" y="130" text-anchor="middle" class="svg-tick">50</text>
           </svg>
-          <figcaption class="small">1.65° mean and 1.78° maximum over 3,896 layer-token observations. <a href="#r-geometry">Geometry and cache receipt</a></figcaption>
+          <figcaption class="small">1.66° mean and 1.78° maximum over 3,896 layer-token observations. <a href="#r-geometry">Geometry and cache receipt</a></figcaption>
         </figure>
         <aside class="panel formula" aria-labelledby="formula-title">
         <svg viewBox="0 0 175 124" role="img" aria-labelledby="angle-svg-title angle-svg-desc">
@@ -351,7 +351,7 @@
             <span>n(x) = x / √(‖x‖² + ε)</span>
             <span>α<sub>ℓ</sub> = 0.06 σ(λ<sub>ℓ</sub>)</span>
           </p>
-          <p class="small">The learned scales cap the idealized turn near 1.81°. The probe measured a 1.65° mean and 1.78° maximum over 3,896 layer-token observations.</p>
+          <p class="small">Before numerical smoothing and BF16 rounding, the learned scales cap the idealized turn at &lt;= 1.8119 deg per layer. The probe measured a 1.66° mean and 1.78° maximum over 3,896 layer-token observations.</p>
         </div>
       </aside>
       </div>
@@ -367,42 +367,55 @@
 
     <section class="chapter" id="platforms" aria-labelledby="platforms-title">
       <div class="section-head single">
-        <h2 id="platforms-title">Models, tools and data</h2>
+        <h2 id="platforms-title">Credits for models, tools and data</h2>
         <p>The data and model cards document sources, licensing, and evaluation conditions.</p>
       </div>
       <div class="two-up">
         <article class="panel">
           <h3>NVIDIA Nemotron 3.5 Lightning</h3>
-          <p class="small">Frozen 30B-A3B BF16 backbone at revision <code>a9904d24bcc1d289a1950fa9d2b978c47cf903b9</code>. The Bounded ReFT adapter uses Apache-2.0 and the NVIDIA base uses OpenMDW-1.1.</p>
-          <p class="source"><a href="./assets/model-card.md">Bounded ReFT model card</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Pinned base checkpoint</a></p>
+          <p class="small">Frozen 30B-A3B BF16 backbone at revision <code>a9904d24bcc1d289a1950fa9d2b978c47cf903b9</code>. The adapter weights follow the base model’s OpenMDW-1.1 license.</p>
+          <p class="source"><a href="../hf_space_bounded_reft_writeup/assets/model-card.md">Bounded ReFT model card</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Pinned base checkpoint</a></p>
         </article>
         <article class="panel">
           <h3>White Circle Halo and Guard</h3>
-          <p class="small">The native Halo SFT trainer builds the adapter. Guard supplies live policy verdicts during data curation and dev auditing. The logo comes from Halo’s brand assets.</p>
-          <p class="source"><a href="./assets/dataset-card.md">Bounded ReFT dataset card</a> · <a href="https://github.com/whitecircle/halo">Halo source</a> · <a href="#r-wc-ids">Guard policy bundle</a></p>
+          <p class="small">White Circle Halo provides the native SFT trainer under the Halo License. White Circle Guard supplies live policy verdicts during data curation and dev auditing. The standalone reproduction scripts use Apache-2.0. The logo comes from Halo’s brand assets.</p>
+          <p class="source"><a href="../hf_space_bounded_reft_writeup/assets/dataset-card.md">Bounded ReFT dataset card</a> · <a href="https://github.com/whitecircle/halo">Halo source</a> · <a href="#r-wc-ids">Guard policy bundle</a></p>
         </article>
       </div>
+      <p class="small">Spider and BIRD supply SQL tasks and schemas under CC BY-SA 4.0, which also covers the Bounded ReFT training dataset. MMLU (MIT) and AQuA-RAT (Apache-2.0) supply the general retention pack. ReFT and DiReFT inform the low-rank intervention and control, bottleneck adapters inform parameter-efficient tuning, and Activated LoRA is prior work on shared-prefix cache reuse. <a href="../hf_space_bounded_reft_writeup/assets/dataset-card.md">Dataset attribution</a> · <a href="#trainer-notes">Method references</a></p>
     </section>
 
     <section class="chapter" id="reproduce" aria-labelledby="reproduce-title">
       <div class="section-head">
         <h2 id="reproduce-title">Score and retrain Bounded ReFT</h2>
-        <p>Use the Bounded ReFT submission checkout. The scoring command pins the adapter digest. The training script checks the dataset hashes before training.</p>
+        <p>Use revision <code>1db2c5e9f147</code> from the submission checkout root on <code>ft/nemotron-brick-arm</code> (Halo base <code>db5cca3f2f529557a50dc9c76d116469dfbbdb32</code>). The locked judging environment used 1× RTX PRO 6000 Blackwell and venv <code>cf403fe0f786776d6d94d6cb23b0b3309eaed1796832dd20f53ad9eb7107454c</code>. <a href="#r-tier-meta">Environment and settings</a> · <a href="#receipt-index">Receipt index</a></p>
       </div>
       <div class="commands">
         <article class="panel command">
           <div class="command-head">
-            <h3>Judge evaluation</h3>
-            <button type="button" class="button copy" hidden data-copy="judge-command">Copy command</button>
+            <h3>Tier-2 Fresh · Bare</h3>
+            <button type="button" class="button copy" hidden data-copy="judge-bare-command">Copy Bare command</button>
           </div>
-          <p class="small">Run with <code>MODEL</code> unset for Bare. Rerun with <code>MODEL</code> set to the locked adapter path or Hugging Face repo. <code>ADAPTER_REVISION</code> pins a Hub revision.</p>
-          <pre id="judge-command" tabindex="-1"><code>PYTHONPATH=. python -m scripts.ft_nemotron_bounded_reft.judge_eval_bounded_reft \
-  --model "${MODEL:-nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16}" \
+          <p class="small">The evaluator generates Tier-2 Fresh and verifies its pinned task digest. Use the default three seeds to match the reported run.</p>
+          <pre id="judge-bare-command" tabindex="-1"><code>PYTHONPATH=. python -m scripts.ft_nemotron_bounded_reft.judge_eval_bounded_reft \
+  --model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 \
+  --revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 \
+  --seeds "${SEEDS:-101,102,103}"</code></pre>
+          <p class="copy-note" role="status"></p>
+        </article>
+        <article class="panel command">
+          <div class="command-head">
+            <h3>Tier-2 Fresh · Selected adapter</h3>
+            <button type="button" class="button copy" hidden data-copy="judge-adapter-command">Copy adapter command</button>
+          </div>
+          <p class="small">Set <code>MODEL</code> to the selected adapter’s local file, directory, or Hugging Face repo. Set <code>ADAPTER_REVISION</code> to pin a Hub revision.</p>
+          <pre id="judge-adapter-command" tabindex="-1"><code>PYTHONPATH=. python -m scripts.ft_nemotron_bounded_reft.judge_eval_bounded_reft \
+  --model "${MODEL:?Set MODEL to the selected adapter path or repo}" \
+  --revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 \
   --seeds "${SEEDS:-101,102,103}" \
   --expected-brick-sha256 7a5b2688015302e878fa0dff40454d930f82cbf35b0d83a1c63149cd5ba64466 \
   ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}</code></pre>
           <p class="copy-note" role="status"></p>
-          <p class="small">The default generates and verifies Tier-2 Fresh (<code>903a6cf0</code>). For Real-DB, set <code>REALDB_TASKS</code> to the sealed JSONL (<code>45a2c716</code>) and append <code>--mode realdb --tasks "$REALDB_TASKS"</code>.</p>
         </article>
         <article class="panel command">
           <div class="command-head">
@@ -415,65 +428,66 @@
           <p class="small">The script checks the staged files <code>train.jsonl</code> and <code>wc_contrastive.jsonl</code> before running 320 SFT steps in a fresh output directory.</p>
         </article>
       </div>
-    </section>
+      <p class="small">Real-DB Hard requires the exact sealed JSONL from the submission owner. The file is outside the submission checkout. Set <code>REALDB_TASKS</code> to that file and check <code>shasum -a 256 "$REALDB_TASKS"</code> against <code>45a2c71685e500e191dd52d2e89a3bd6bbb74f2f79a57b341b7fd0485027b63a</code> before appending <code>--mode realdb --tasks "$REALDB_TASKS"</code> to either judge command. <a href="#r-real-meta">Real-DB arm metadata</a></p>
+</section>
 
     <section class="chapter" id="receipt-index" aria-labelledby="receipt-title">
       <div class="section-head single">
-        <h2 id="receipt-title">25 downloadable receipts</h2>
-        <p>Original Bounded ReFT run records for sealed results, development, engineering, White Circle, and controls.</p>
+        <h2 id="receipt-title">Download receipts</h2>
+        <p>Aggregate results omit item IDs and internal paths. The <a href="../hf_space_bounded_reft_writeup/receipts/sources.json">file manifest</a> links each download to the original SHA-256. SQLite replay checked 480 Tier-2 and 600 Real-DB adapter outputs with 0 mismatches.</p>
       </div>
       <div class="receipts">
         <section class="panel receipt-group" aria-labelledby="sealed-receipts">
           <h4 id="sealed-receipts">Sealed</h4>
           <ul>
-            <li id="r-tier-score"><a href="./receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json" download>Tier-2 Fresh comparison</a></li>
-            <li id="r-tier-meta"><a href="./receipts/sealed/sealed_tier2_fresh_arms_metadata.json" download>Tier-2 raw arm metadata</a></li>
-            <li id="r-tier-audit"><a href="./receipts/sealed/sealed_tier2_fresh_sqlite_reexec_audit.json" download>Tier-2 SQLite replay</a></li>
-            <li id="r-real-score"><a href="./receipts/sealed/sealed_realdb_hard_compare_vs_bare.json" download>Real-DB Hard comparison</a></li>
-            <li id="r-real-meta"><a href="./receipts/sealed/sealed_realdb_hard_arms_metadata.json" download>Real-DB raw arm metadata</a></li>
-            <li id="r-real-audit"><a href="./receipts/sealed/sealed_realdb_hard_sqlite_reexec_audit.json" download>Real-DB SQLite replay</a></li>
+            <li id="r-tier-score"><a href="../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json" download>Tier-2 Fresh comparison</a></li>
+            <li id="r-tier-meta"><a href="../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_arms_metadata.json" download>Tier-2 arm metadata</a></li>
+            <li id="r-tier-audit"><a href="../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_sqlite_reexec_audit.json" download>Tier-2 SQLite replay</a></li>
+            <li id="r-real-score"><a href="../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json" download>Real-DB Hard comparison</a></li>
+            <li id="r-real-meta"><a href="../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_arms_metadata.json" download>Real-DB arm metadata</a></li>
+            <li id="r-real-audit"><a href="../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_sqlite_reexec_audit.json" download>Real-DB SQLite replay</a></li>
           </ul>
         </section>
         <section class="panel receipt-group" aria-labelledby="dev-receipts">
           <h4 id="dev-receipts">Dev &amp; engineering</h4>
           <ul>
-            <li id="r-lock"><a href="./receipts/dev/champion_selection_lock.json" download>Champion selection lock</a></li>
-            <li id="r-overlap"><a href="./receipts/dev/decontamination_audit.json" download>Decontamination audit</a></li>
-            <li id="r-pairwise"><a href="./receipts/dev/pairwise_split_overlap_audit.json" download>Pairwise split overlap audit</a></li>
-            <li id="r-spider"><a href="./receipts/dev/spider_dev_compare_vs_bare.json" download>Spider dev comparison</a></li>
-            <li id="r-bird"><a href="./receipts/dev/bird_dev_compare_vs_bare.json" download>BIRD dev comparison</a></li>
-            <li id="r-v2"><a href="./receipts/dev/v2_dev_5seed_compare_vs_bare.json" download>Unseen-template comparison</a></li>
-            <li id="r-general"><a href="./receipts/dev/general_500_2048_compare_vs_bare.json" download>General 500 comparison</a></li>
-            <li id="r-latency"><a href="./receipts/dev/latency_vram.json" download>Paired latency and VRAM</a></li>
-            <li id="r-geometry"><a href="./receipts/dev/geometry_and_cache_probe.json" download>Geometry and cache probe</a></li>
-            <li id="r-svd"><a href="./receipts/dev/svd_compression_summary.json" download>SVD compression results</a></li>
+            <li id="r-lock"><a href="../hf_space_bounded_reft_writeup/receipts/dev/champion_selection_lock.json" download>Champion selection lock</a></li>
+            <li id="r-overlap"><a href="../hf_space_bounded_reft_writeup/receipts/dev/decontamination_audit.json" download>Decontamination audit</a></li>
+            <li id="r-pairwise"><a href="../hf_space_bounded_reft_writeup/receipts/dev/pairwise_split_overlap_audit.json" download>Pairwise split overlap audit</a></li>
+            <li id="r-spider"><a href="../hf_space_bounded_reft_writeup/receipts/dev/spider_dev_compare_vs_bare.json" download>Spider dev comparison</a></li>
+            <li id="r-bird"><a href="../hf_space_bounded_reft_writeup/receipts/dev/bird_dev_compare_vs_bare.json" download>BIRD dev comparison</a></li>
+            <li id="r-v2"><a href="../hf_space_bounded_reft_writeup/receipts/dev/v2_dev_5seed_compare_vs_bare.json" download>Unseen-template comparison</a></li>
+            <li id="r-general"><a href="../hf_space_bounded_reft_writeup/receipts/dev/general_500_2048_compare_vs_bare.json" download>General 500 comparison</a></li>
+            <li id="r-latency"><a href="../hf_space_bounded_reft_writeup/receipts/dev/latency_vram.json" download>Paired latency and VRAM</a></li>
+            <li id="r-geometry"><a href="../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json" download>Geometry and cache probe</a></li>
+            <li id="r-svd"><a href="../hf_space_bounded_reft_writeup/receipts/dev/svd_compression_summary.json" download>SVD compression results</a></li>
           </ul>
         </section>
         <section class="panel receipt-group" aria-labelledby="wc-receipts">
           <h4 id="wc-receipts">White Circle</h4>
           <ul>
-            <li id="r-wc-ids"><a href="./receipts/white_circle/wc_guard_ids.json" download>Guard policy IDs and hash</a></li>
-            <li id="r-wc-dev"><a href="./receipts/white_circle/wc_dev_scorecard_receipt.json" download>Live dev flaw scorecard</a></li>
-            <li id="r-wc-scan"><a href="./receipts/white_circle/wc_stage1_scan_summary.json" download>Initial training scan</a></li>
-            <li id="r-wc-sql"><a href="./receipts/white_circle/wc_stage2_train750_audit_receipt.json" download>Training disagreement audit</a></li>
-            <li id="r-wc-bird"><a href="./receipts/white_circle/wc_stage3_bird306_audit_receipt.json" download>BIRD training audit</a></li>
+            <li id="r-wc-ids"><a href="../hf_space_bounded_reft_writeup/receipts/white_circle/wc_guard_policies.json" download>Guard policies, region and hash</a></li>
+            <li id="r-wc-dev"><a href="../hf_space_bounded_reft_writeup/receipts/white_circle/wc_dev_scorecard_receipt.json" download>Live dev flaw scorecard</a></li>
+            <li id="r-wc-scan"><a href="../hf_space_bounded_reft_writeup/receipts/white_circle/wc_stage1_scan_summary.json" download>Initial training scan</a></li>
+            <li id="r-wc-sql"><a href="../hf_space_bounded_reft_writeup/receipts/white_circle/wc_stage2_train750_audit_receipt.json" download>Training disagreement audit</a></li>
+            <li id="r-wc-bird"><a href="../hf_space_bounded_reft_writeup/receipts/white_circle/wc_stage3_bird306_audit_receipt.json" download>BIRD training audit</a></li>
           </ul>
         </section>
         <section class="panel receipt-group" aria-labelledby="causal-receipts">
-          <h4 id="causal-receipts">Causal ablations</h4>
+          <h4 id="causal-receipts">Dev controls</h4>
           <ul>
-            <li id="r-direft-spider"><a href="./receipts/ablations/direft_spider_dev_compare_vs_bare.json" download>DiReFT on Spider</a></li>
-            <li id="r-direft-v2"><a href="./receipts/ablations/direft_v2_dev_s101_compare_bricks_vs_direft.json" download>Matched DiReFT on unseen templates</a></li>
-            <li id="r-nowc-spider"><a href="./receipts/ablations/nowc_spider_dev_compare_vs_bare.json" download>No-WC Bounded ReFT on Spider</a></li>
-            <li id="r-nowc-v2"><a href="./receipts/ablations/nowc_v2_dev_3seed_compare_champion_vs_nowc.json" download>Matched No-WC on unseen templates</a></li>
+            <li id="r-direft-spider"><a href="../hf_space_bounded_reft_writeup/receipts/ablations/direft_spider_dev_compare_vs_bare.json" download>DiReFT on Spider</a></li>
+            <li id="r-direft-v2"><a href="../hf_space_bounded_reft_writeup/receipts/ablations/direft_v2_dev_s101_compare_bricks_vs_direft.json" download>Matched DiReFT on unseen templates</a></li>
+            <li id="r-nowc-spider"><a href="../hf_space_bounded_reft_writeup/receipts/ablations/nowc_spider_dev_compare_vs_bare.json" download>No-WC Bounded ReFT on Spider</a></li>
+            <li id="r-nowc-v2"><a href="../hf_space_bounded_reft_writeup/receipts/ablations/nowc_v2_dev_3seed_compare_champion_vs_nowc.json" download>Training with and without Guard on unseen templates</a></li>
           </ul>
         </section>
       </div>
     </section>
-  </main>
+  <p class="small"><a href="../hf_space_bounded_reft_writeup/index.html#white-circle">Platforms used</a> · <a href="../hf_space_bounded_reft_writeup/index.html#release">Release and credits</a></p></main>
   <footer class="shell footer">
     <span>Bounded ReFT · Bounded Decode-Only Representation Fine-Tuning</span>
-    <span><a href="./index.html">Homepage</a><a href="https://whitecircle.com/halo/competition">Competition rules</a><a href="#evidence">Back to top</a></span>
+    <span><a href="../hf_space_bounded_reft_writeup/index.html">Homepage</a><a href="https://whitecircle.com/halo/competition">Competition rules</a><a href="#evidence">Back to top</a></span>
   </footer>
 </body>
 </html>

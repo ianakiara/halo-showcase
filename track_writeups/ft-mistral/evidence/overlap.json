@@ -1,0 +1,24 @@
+{
+  "entry": "ft-mistral",
+  "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
+  "source_file": "competition/receipts/ft_mistral_mopd/sealed_dedup_prompt_bare.json",
+  "source_sha256": "22c2723057bb2ed55dfb4cea87e9e47f4b88007425842e3907eb7377c75d9f70",
+  "aggregate": {
+    "rule": {
+      "field": "prompt_bare",
+      "mask": [
+        "domain"
+      ],
+      "ngram": 8,
+      "jaccard_threshold": 0.8
+    },
+    "train_sha256": "210bd5e81e46a3b7fb4fc2b3ae56cfa75643db70e9d57a23727b70a752662360",
+    "eval_sha256": "b7a039f733b501ea8159877632d1385bf9dbaeecd699a277e260269e5f818e04",
+    "eval_rows": 240,
+    "dropped": 12,
+    "kept": 228,
+    "median_jaccard": 0.1584,
+    "near_dup_check_sha256": "116f973551cf59f853b69bacc19e9b2519fcf9527382e077fae93c10e158cb81",
+    "scored_split_sha256": "6317d1efbd420d367b2f0b99f3151e223bc31f1685489a3defd4c871cf03182c"
+  }
+}

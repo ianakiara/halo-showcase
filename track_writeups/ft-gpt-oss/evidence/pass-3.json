@@ -1,0 +1,71 @@
+{
+  "entry": "ft-gpt-oss",
+  "revision": "3af9366f23d8167f1031b32641cc490b9d010ce5",
+  "source_file": "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb2_repeats/r3/rb2_1024_vllm_arm_aggregates.json",
+  "source_sha256": "99b4fcee867681074a099049734819b60164f6f772260ecab14e35f954a314a9",
+  "aggregate": {
+    "arms": {
+      "base": {
+        "checkpoint_fingerprint": "fe14b95449a5eac339587f2d072aef4850ab25938805a8d9e22314bfe67f29f2",
+        "dataset_sha256": "0ec1e0ca8d6273be6a5ba39d59dc2a591fb0076c52db45b78fa7b5bb03bfb2cf",
+        "extra": {
+          "at_cap_rate": 2.1649,
+          "elapsed_seconds": 665.402,
+          "lenient_json_rate": 88.2208,
+          "mean_new_tokens": 212.92,
+          "n_all_items": 5289,
+          "n_excluded_teacher_select_160": 0,
+          "n_generation_calls": 10578,
+          "n_unseen_items": 5289,
+          "position_consistency_all": 60.9,
+          "position_consistency_unseen": 60.9,
+          "strict_json_rate": 51.0021
+        },
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "source_receipt_sha256": "3338587091706464855362b2ecded6de86b091f185df7e2dca798689a1936858"
+      },
+      "trained": {
+        "checkpoint_fingerprint": "94e8ba47cf9cb998572171fd046dc1a21ec4720d45f8de21a96b32719eecfbe9",
+        "dataset_sha256": "0ec1e0ca8d6273be6a5ba39d59dc2a591fb0076c52db45b78fa7b5bb03bfb2cf",
+        "extra": {
+          "at_cap_rate": 0.0662,
+          "elapsed_seconds": 349.079,
+          "lenient_json_rate": 99.584,
+          "mean_new_tokens": 84.85,
+          "n_all_items": 5289,
+          "n_excluded_teacher_select_160": 0,
+          "n_generation_calls": 10578,
+          "n_unseen_items": 5289,
+          "position_consistency_all": 82.492,
+          "position_consistency_unseen": 82.492,
+          "strict_json_rate": 99.584
+        },
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "source_receipt_sha256": "971c94f032b01513becd31384afd3a9676c12611c1457e4019c51e0b4fab2c83"
+      }
+    },
+    "blind_all_three": {
+      "base": {
+        "all3_hits": 806,
+        "items": 1763,
+        "pct": "45.72"
+      },
+      "gain_exact_fraction": "391/1763",
+      "gain_pp": "22.17",
+      "trained": {
+        "all3_hits": 1197,
+        "items": 1763,
+        "pct": "67.89"
+      }
+    },
+    "score_source_sha256": "f0a26d3cf6f4b0fa1fa6fae1b0432077d54baf5f47acabdb77a49d7850f674d9"
+  }
+}

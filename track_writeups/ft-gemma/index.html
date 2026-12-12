@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffcf6">
-<title>Closeby · Fall detection with Gemma 4 E2B | White Circle Halo</title>
-<meta name="description" content="Watch a fall and a false alarm, explore the 83-clip test, and reproduce a Gemma 4 E2B LoRA for local fall detection.">
+<title>Closeby · On-device care with Gemma 4 E2B | White Circle Halo</title>
+<meta name="description" content="Explore how Closeby could help families decide when to check in. See the fall detection study and plans for two connected apps.">
 <link rel="icon" href="./media/closeby.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./closeby.css">
 <script src="./measurements.js" defer></script>
 <script src="./closeby.js" defer></script>
+<link rel="stylesheet" href="methods/plates.css">
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to the showcase</a>
@@ -41,48 +42,33 @@
 <main id="content">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="intro">
-      <div class="track"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#ce5b20" stroke-linecap="round" stroke-width="2.2"><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></g><circle cx="16" cy="16" r="8.5" fill="#ffbc39"/></svg> Halo <b>·</b> ft-gemma <i></i> Research prototype</div>
-      <h1 id="hero-title">Fall alerts that<br>keep video<br> <em>at home.<svg viewBox="0 0 350 24" aria-hidden="true"><path d="M3 20C87-2 242-5 345 12Q352 16 341 16C205 8 110 12 6 23Q-4 23 3 20Z"/></svg></em></h1>
-      <p>Our <strong>Gemma 4 E2B</strong> adapter checks two seconds of video at a time. It runs offline on a Linux GPU. Next, we’ll test it on phones and tablets.</p>
+      <div class="track"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#ce5b20" stroke-linecap="round" stroke-width="2.2"><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></g><circle cx="16" cy="16" r="8.5" fill="#ffbc39"/></svg> <a href="../index.html#writeups">Halo tracks</a> <i></i> Research prototype</div>
+      <h1 id="hero-title">A nudge to<br> <em>check in.<svg viewBox="0 0 350 24" aria-hidden="true"><path d="M3 20C87-2 242-5 345 12Q352 16 341 16C205 8 110 12 6 23Q-4 23 3 20Z"/></svg></em></h1>
+      <p>Closeby uses <strong>Gemma 4 E2B</strong> to flag a possible fall from four video frames and body poses. The idea is to help families decide when to check in. A proposed app would keep video on the device and share only an alert.</p>
       <div class="actions">
-        <a class="primary" id="watch" href="#demo"><svg class="icon"><use href="#play"/></svg>Watch the demo</a>
-        <a class="text-action" href="#results">Explore results <svg class="icon"><use href="#arrow"/></svg></a>
+        <a class="primary" href="gallery.html"><svg class="icon"><use href="#play"/></svg>Watch five clips</a>
+        <a class="text-action" id="watch" href="#demo">Replay the fall <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
-    <figure class="art">
-      <div class="picture">
-        <img id="systemArt" src="media/assembly.png" width="1536" height="1024" fetchpriority="high" alt="Concept for running Gemma 4 E2B on a tablet or phone. Both screens show a woman walking at home with her pose marked over the video.">
-        <img id="roomArt" hidden width="1536" height="1024" alt="An older woman waters a plant beside a blue armchair and a black cat. A small camera sits on a cabinet." src="media/window.png" loading="lazy">
-      </div>
-      <figcaption id="systemLabels">
-        <div>
-          <strong class="concept" aria-live="polite">Phone &amp; tablet concept</strong>
-          <span class="training-stamp"><span><span class="adapter-name">LoRA </span>trained with</span> <img src="media/white-circle.svg" width="92" height="20" alt="White Circle"> <b>Halo</b></span>
-        </div>
-        <div class="view-mode" role="group" aria-label="Illustration view"><button type="button" aria-pressed="true" data-view="system">Devices</button><button type="button" aria-pressed="false" data-view="room">Room</button></div>
-      </figcaption>
-    </figure>
+    <figure class="alert-print"><figcaption>Development replay <span>2 seconds · 4 frames</span></figcaption><div class="film-strip"><div><img src="media/preview-fall-1.jpg" alt="" width="640" height="360"><span>8.00 s</span></div><div><img src="media/preview-fall-2.jpg" alt="" width="640" height="360"><span>8.50 s</span></div><div><img src="media/preview-fall-3.jpg" alt="" width="640" height="360"><span>9.00 s</span></div><div><img src="media/preview-fall-4.jpg" alt="" width="640" height="360"><span>9.50 s</span></div></div><div class="alert-ruler"><span>Fall starts <b>8.18 s</b></span><i></i><span>Alert <b>9.75 s</b></span></div><p>Clip 19-2 · Both base runs alerted before the fall. Fine-tuned Gemma alerted during it.</p></figure>
   </section>
   <div class="readout" aria-label="Held-out results at the frozen alert threshold">
     <div class="wrap readout-inner">
       <div class="readout-title"><span class="label">Held-out test</span><strong>83 staged clips</strong><span>Two public datasets</span></div>
-      <div class="metric"><div><strong>29</strong><span>/ 38</span></div><span>Falls caught</span></div>
-      <div class="metric"><div><strong>20</strong><span>/ 45</span></div><span>No-fall clips flagged</span></div>
-      <div class="metric"><div><strong>1.044</strong><span>s</span></div><span>Median delay for caught falls</span></div>
-      <a href="#comparison" class="metric-link">See intervals <svg class="icon"><use href="#arrow"/></svg></a>
+      <div class="metric"><div><strong>29</strong><span>/ 38</span></div><span>Falls caught, up from 24.5</span></div>
+      <div class="metric"><div><strong>20</strong><span>/ 45</span></div><span>False alarms, down from 44 clips</span></div>
+      <div class="metric"><div><strong>1.044</strong><span>s</span></div><span>Median video-clock delay, down from 2.125 s</span></div>
+      <a href="#results" class="metric-link">See the test <svg class="icon"><use href="#arrow"/></svg></a>
     </div>
   </div>
   <section id="demo" class="wrap chapter">
     <div class="section-head">
-      <div><div class="label"><span class="chapter-mark"></span>Replay lab</div><h2>What set off the alert?</h2></div>
-      <div class="switch" role="group" aria-label="Choose a replay">
-        <button data-clip="fall" aria-pressed="true">Caught fall</button><button data-clip="no_fall" aria-pressed="false">False alarm</button>
-      </div>
+      <div><div class="label"><span class="chapter-mark"></span>Development replay · clip 19-2</div><h2>The alert came when it mattered.</h2></div>
     </div>
     <div class="player">
       <div class="footage">
         <div class="screen">
-          <video id="film" playsinline muted preload="metadata" controls src="media/clip-19-2.mp4" aria-label="Public staged fall. The fall starts at 8.18 seconds and the alert fires at 9.75 seconds."></video>
+          <video id="film" playsinline muted preload="none" controls poster="media/gallery/19-2.jpg" data-src="media/clip-19-2.mp4" aria-label="Public staged fall. The fall starts at 8.18 seconds and the alert fires at 9.75 seconds."></video>
           <button type="button" id="cover" aria-label="Play replay"><svg class="icon"><use href="#play"/></svg></button>
           <span class="clip-name" id="clipName">GMDCSA24 &nbsp; / &nbsp; 19-2</span>
           <span id="fired" hidden><svg class="icon"><use href="#bell"/></svg>Alert triggered</span>
@@ -109,9 +95,9 @@
       <div class="strip" id="samples"></div>
       <p>Choose a frame to jump to that point. We decoded these previews from the public video using the <a href="evidence/replay_windows.json" target="_blank" rel="noopener">recorded sample times</a>. Scoring used the original Linux decode.</p>
     </details>
-    <div class="footnote-row"><p>Two public development clips from GMDCSA24. These helped tune the rule and are excluded from the 83-clip test. Times follow the video clock. This replay sends no alerts.</p>
-      <a class="gallery-link" href="gallery.html">Explore all 14 clips <svg class="icon"><use href="#arrow"/></svg></a></div>
-    <noscript><p>For the synchronized chart, enable JavaScript. You can also view the annotated <a href="media/demo_fall_19-2.mp4">caught fall</a> and <a href="media/demo_no_fall_19.mp4">false alarm</a>.</p></noscript>
+    <div class="footnote-row"><p>Base Gemma alerted at 4.00 s or 4.25 s, before the fall at 8.18 s, and did not alert again during the scoring window. With LoRA, the alert came at 9.75 s. This staged clip is not part of the separate 83-clip test. The replay sends no alerts.</p>
+      <a class="gallery-link" href="gallery.html">Compare five clips <svg class="icon"><use href="#arrow"/></svg></a></div>
+    <noscript><p>For the synchronized chart, enable JavaScript, or <a href="media/demo_fall_19-2.mp4">watch the annotated fall</a>.</p></noscript>
   </section>
   <section id="method" class="method">
     <div class="wrap chapter">
@@ -159,7 +145,7 @@
             </g>
             <g stroke="#2448bf" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M88 74a49 49 0 0 1 13-53M73 77a58 58 0 0 1 12-63m102 18q19 18 9 50m4-58q22 24 10 63"/></g>
           </svg>
-          <h3>Raise a local alert</h3><p>One score at or above −1.125 triggers an alert. Ten seconds below that level clear it. A future app would send a caregiver just the alert.</p>
+          <h3>Raise a local alert</h3><p>One score at or above −1.125 triggers an alert. Ten seconds below that level clear it. The rule runs locally after setup.</p>
         </li>
       </ol>
       <div class="offline">
@@ -167,38 +153,30 @@
           <svg viewBox="0 0 88 88" fill="none"><path d="M44 5 77 17v25c0 18-13 32-33 41C24 74 11 60 11 42V17Z" fill="#c8ddff" stroke="#1b47b6" stroke-width="3.5"/><rect x="28" y="37" width="32" height="24" rx="5" fill="#2448bf"/><path stroke="#2448bf" stroke-width="5" d="M35 40V29a9 9 0 0 1 18 0v11"/><circle cx="44" cy="48" r="4" fill="#fff3d4"/><path stroke="#fff3d4" stroke-width="3" d="M44 48v7"/></svg>
         </div>
         <div><h3>We switched off the network.</h3>
-          <p>We processed 24 public videos on a Linux GPU after setup. Frames, poses, base scores and alert decisions matched the online run byte for byte. In a separate test, the adapter made no network requests.</p>
+          <p>We processed 24 public videos on a Linux A100 after setup. Frames, poses, base scores and alert decisions matched the online run byte for byte. In a separate test, the adapter made no network requests.</p>
         </div>
         <a class="text-action" href="evidence/network-off-report.md" target="_blank" rel="noopener">Read both runs <svg class="icon"><use href="#out"/></svg></a>
       </div>
     </div>
   </section>
   <section id="results" class="wrap chapter">
-    <div class="label"><span class="chapter-mark"></span>Benchmark explorer</div>
+    <div class="label"><span class="chapter-mark"></span>Test results</div>
     <h2>More falls caught. <em>Fewer false alarms.</em></h2>
-    <p class="lede">The adapter flagged 20 of 45 no-fall clips. Base Gemma flagged 44. The chart shows how many falls each model caught as we changed the alert threshold.</p>
-    <div class="explorer">
-      <div class="chart-panel">
-        <h3>Falls caught vs. false alarms</h3>
-        <div class="chart-key"><span>With LoRA</span><span>Base Gemma</span><span>Always alert</span></div>
-        <div id="curve" role="img" aria-label="Falls caught against no-fall clips flagged. The frozen adapter catches 29 of 38 with 20 false-positive clips. Base Gemma catches 24.5 with 44."></div>
-      </div>
-      <div class="experiment">
-        <div class="switch" role="group" aria-label="Model to explore">
-          <button data-model="adapter" aria-pressed="true">With LoRA</button><button data-model="base" aria-pressed="false">Base Gemma</button>
-        </div>
-        <div class="chosen"><span id="pointKind">Frozen rule</span><button id="reset"><svg class="icon"><use href="#redo"/></svg>Reset</button></div>
-        <div class="points" aria-live="polite" aria-atomic="true">
-          <div><strong id="caught">29</strong><b> / 38</b><span>Falls caught</span></div>
-          <div><strong id="flags">20</strong><b> / 45</b><span>No-fall clips flagged</span></div>
-        </div>
-        <div class="range-title"><label for="threshold">Alert threshold</label><output id="thresholdText" for="threshold">−1.125</output></div>
-        <input type="range" id="threshold" min="0" max="43" value="37" step="1">
-        <div class="range-scale"><span>More sensitive</span><span>Stricter</span></div>
-        <p id="ruleRead">One score at or above the threshold. Checked every 0.25 seconds.</p>
-      </div>
+    <p class="lede">On 83 staged clips, fine-tuned Gemma caught 29 of 38 falls. It also flagged <strong>24 fewer clips</strong> where nobody fell.</p>
+    <div class="result-bars">
+      <figure>
+        <figcaption><strong>Falls caught</strong><span>38 clips with a fall · Higher is better</span></figcaption>
+        <div class="result-row"><span>Base Gemma</span><span class="result-track" aria-hidden="true"><i style="width:64.4737%"></i></span><strong>64%</strong></div>
+        <div class="result-row"><span>Fine-tuned</span><span class="result-track" aria-hidden="true"><i style="width:76.3158%"></i></span><strong>76%</strong></div>
+      </figure>
+      <figure>
+        <figcaption><strong>No-fall clips flagged</strong><span>45 clips without a fall · Lower is better</span></figcaption>
+        <div class="result-row"><span>Base Gemma</span><span class="result-track" aria-hidden="true"><i style="width:97.7778%"></i></span><strong>98%</strong></div>
+        <div class="result-row"><span>Fine-tuned</span><span class="result-track" aria-hidden="true"><i style="width:44.4444%"></i></span><strong>44%</strong></div>
+      </figure>
     </div>
-    <p class="explain">We fixed each rule on 14 development clips before testing. Select a chart point or move the slider to explore other thresholds using the recorded scores. Only the frozen rules count for the comparison below.</p>
+    <p class="result-note">Base Gemma averaged 24.5 falls caught across two start times. False alerts dropped from 44 to 20 clips. We set each model’s alert rule on 14 separate clips before testing.</p>
+    <p class="result-note"><a href="#limitations">See what the prototype still gets wrong.</a></p>
     <div id="comparison">
       <h3>The full comparison</h3>
       <p>Test set · 38 fall clips, 45 no-fall clips · seed 42 · 95% confidence intervals in brackets</p>
@@ -215,38 +193,50 @@
           </tbody>
         </table>
       </div>
-      <p class="explain">F1 alone is inconclusive. An alert on every clip scores 0.6281, inside the adapter’s interval. The clearest gains are the rise in window AUROC and the drop from 44 false-positive clips to 20.</p>
+      <p class="explain">The F1 intervals overlap. An alert on every clip scores 0.6281, inside the adapter’s interval. The clearest gains are the rise in window AUROC and the drop from 44 false-positive clips to 20.</p>
       <details>
         <summary>Why 24.5 falls? How we scored the test <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
           <p>Base Gemma checks every half second. Its rule needs three of the last five scores at or above +0.875. We averaged the two possible starting offsets on the quarter-second grid, so counts can end in half a clip. The adapter checks every quarter second. The comparison measures each model with its own frozen rule.</p>
           <p>A fall counts if an alert starts during the labeled fall or up to two seconds after it ends. Delay runs from onset on the video clock and excludes compute. Each model caught a different set of falls. Any alert on a no-fall clip counts against it.</p>
-          <p>We used all scored windows and resampled clips 1,000 times with seed 0 for the 95% intervals. The always-alert F1 is 76/121 by arithmetic. For the table, we round point estimates against the adapter to four decimal places and keep intervals as reported. The original submission snapshot uses nearest rounding.</p>
+          <p>We used all scored windows and resampled clips 1,000 times with seed 0 for the 95% intervals. The always-alert F1 is 76/121 by arithmetic. For the table, we round point estimates against the adapter to four decimal places and keep intervals as reported. Both models produced identical metrics within each arm over three scoring runs. Training and development used reviewed labels and a window filter. The test kept the original labels. <a href="evidence/repeats.json">View all three scoring runs</a>.</p>
+
           <div class="refs"><a href="evidence/report_adapter.json">Adapter report</a><a href="evidence/report_base.json">Base report</a><a href="evidence/sealed_curve.json">Threshold data</a></div>
         </div>
       </details>
     </div>
-    <aside class="caution">
-      <div class="label"><svg class="icon"><use href="#bell"/></svg> The remaining problem</div>
-      <h3>Too many alerts for everyday use</h3>
-      <p>Across 23.82 minutes of staged footage, including sitting and lying down, the rate was <strong>80.6147 false alarms per monitored hour</strong>. We have yet to measure the rate in homes. A stricter rule chosen to allow at most one false-positive development clip missed all six falls on a separate ten-clip check.</p>
-      <a href="evidence/dev_screen_low_fa.json" class="text-action" target="_blank" rel="noopener">Inspect the stricter rule <svg class="icon"><use href="#out"/></svg></a>
-    </aside>
   </section>
-  <section id="roadmap">
-    <div class="wrap chapter future">
-      <img src="./media/evening.png" width="1536" height="1024" loading="lazy" alt="A cat sleeps by the front door of the same hillside home, now lit up at dusk.">
-      <div>
-        <div class="label"><span class="chapter-mark"></span>Roadmap</div>
-        <h2>From the lab <em>to home.</em></h2>
-        <ol>
-          <li><strong>Reduce false alarms</strong><p>Teach the adapter to distinguish falls from the ordinary ways people sit, kneel and lie down.</p></li>
-          <li><strong>Test in more places</strong><p>Measure false alerts across longer recordings, different rooms and more camera angles.</p></li>
-          <li><strong>Run Gemma on a phone or tablet</strong><p>Test the full pipeline on each device, from the camera to the alert. Measure memory use, battery drain and delay. Then test sending just the alert to a trusted contact.</p></li>
-        </ol>
-        <p class="scope">This research prototype detects falls only. It cannot call for help or monitor a home.</p>
-      </div>
+  <section id="limitations" class="wrap chapter" aria-labelledby="limits-title">
+    <div class="label"><span class="chapter-mark"></span>Limitations</div>
+    <h2 id="limits-title">What still goes wrong.</h2>
+    <p class="lede">Closeby is a research prototype, not a medical or safety device. We have not tested on phones, tablets or in homes.</p>
+    <div class="limit-ledger">
+      <div><h3>Missed falls</h3><p>The tuned system missed 9 of 38 falls on the held-out staged test.</p></div>
+      <div><h3>False alarms</h3><p>20 of 45 no-fall clips still triggered alerts, about 81 false-alarm episodes per monitored hour of staged video. That is not a home-use rate.</p></div>
+      <div><h3>Why not raise the threshold?</h3><p>Two <a href="evidence/dev_screen_low_fa.json">stricter settings</a> each caught none of 9 development falls or 6 falls in a separate ten-clip check.</p></div>
     </div>
+    <div class="limit-links"><a class="text-action" href="media/demo_no_fall_19.mp4">Watch a false alarm <svg class="icon"><use href="#arrow"/></svg></a><a class="text-action" href="gallery.html?view=all">Browse the full 14-clip gallery <svg class="icon"><use href="#arrow"/></svg></a></div>
+  </section>
+  <section id="training-gemma" class="wrap" aria-labelledby="train-gemma-title">
+    <div class="label"><span class="chapter-mark"></span>Supervised fine-tuning</div>
+    <h2 id="train-gemma-title">How we trained <em>Gemma.</em></h2>
+    <ol class="study-steps" role="list">
+  <li>
+    <h3><span aria-hidden="true">1</span> Choose short clips</h3>
+    <img src="methods/windows.svg" width="340" height="144" loading="lazy" alt="The 62 training clips supplied 363 two-second windows from 51 clips.">
+    <p>We selected 363 two-second windows from 51 of the 62 training clips. Each example pairs four frames with a text description of the person’s pose.</p>
+  </li>
+  <li>
+    <h3><span aria-hidden="true">2</span> Review the labels</h3>
+    <img src="methods/labels.svg" width="340" height="144" loading="lazy" alt="The training file contains 57 fall windows and 306 windows without a fall.">
+    <p>Three teacher models reviewed the labels. Their votes changed 22 windows to “no fall.” No human reviewed those changes. The final set had 57 fall windows and 306 no-fall windows.</p>
+  </li>
+  <li>
+    <h3><span aria-hidden="true">3</span> Train on motion</h3>
+    <img src="methods/pose.svg" width="340" height="144" loading="lazy" alt="Four frames and pose text go to Gemma 4 E2B with a rank-8 adapter.">
+    <p>We froze Gemma and trained a rank-8 LoRA adapter for two epochs. Only the down projections in the language model’s feed-forward layers received the adapter.</p>
+  </li>
+</ol>
   </section>
   <section id="research" class="wrap chapter research">
     <div class="notes-intro">
@@ -254,26 +244,30 @@
       <h2>Behind the <em>adapter.</em></h2>
       <p>White Circle Halo · ft-gemma<br>Gemma 4 E2B · Rank-8 LoRA</p>
       <div class="file-links">
-        <a href="evidence/SUBMISSION.md" target="_blank" rel="noopener"><svg class="icon"><use href="#file"/></svg>Entry snapshot <svg class="icon"><use href="#out"/></svg></a>
-        <a href="evidence/submission.yaml" download><svg class="icon"><use href="#file"/></svg>Competition manifest <svg class="icon"><use href="#arrow"/></svg></a>
+        <a href="#training-gemma">How we trained Gemma <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="evidence/repeats.json" target="_blank" rel="noopener"><svg class="icon"><use href="#file"/></svg>Three scoring runs <svg class="icon"><use href="#out"/></svg></a>
+        <a href="evidence/split-audit.json" download><svg class="icon"><use href="#file"/></svg>Split audit <svg class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
     <div class="notes">
       <details open>
         <summary>Reproduce the run <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
-          <p>Use the Halo entry branch <code>ft/gemma-fall-stream</code>, snapshot <code>b8665013</code>, on Linux x86. Training downloads 62 pinned public videos and rebuilds their frames and poses. A cold run took 16 minutes on one RTX PRO 6000 Blackwell.</p>
+          <p>Use the Halo entry branch <code>ft/gemma-fall-stream</code>, revision <code>220a884a</code>, on Linux x86. Training downloads 62 pinned public videos and rebuilds their frames and poses. A cold run took <a href="evidence/timing.json">1,873 seconds (32 minutes)</a> on one RTX PRO 6000 Blackwell.</p>
           <div class="code-block">
             <div class="code-header">Train <button type="button" data-copy="train"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
             <pre><code id="train">bash scripts/fall_stream/train.sh</code></pre>
           </div>
-          <p>Point <code>ADAPTER</code> to the trained directory and <code>EVAL_DATA</code> to the sealed bundle. Leave the adapter empty to run the base rule.</p>
+          <p>Point <code>ADAPTER</code> to the trained directory and <code>EVAL_DATA</code> to the held-out evaluation bundle. Leave the adapter empty to run the base rule.</p>
           <div class="code-block">
             <div class="code-header">Evaluate both models <button type="button" data-copy="eval"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
-            <pre><code id="eval">EVAL_DATA=/data/fall_eval ADAPTER=/ckpt/adapter SEED=42 bash scripts/fall_stream/eval.sh
-EVAL_DATA=/data/fall_eval ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code></pre>
+            <pre><code id="eval">set -eu
+: "${EVAL_DATA:?Set EVAL_DATA to the directory with clips.jsonl and videos}"
+: "${ADAPTER:?Set ADAPTER to the local trained adapter}"
+EVAL_DATA="$EVAL_DATA" ADAPTER="$ADAPTER" SEED=42 bash scripts/fall_stream/eval.sh
+EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code></pre>
           </div>
-          <p class="small">These commands require the entry checkout and evaluation bundle. This local preview includes the reports. Public release links are pending.</p>
+          <p class="small">These commands require the entry checkout and evaluation bundle. See <a href="#release">Release</a> for the model and data cards.</p>
         </div>
       </details>
       <details>
@@ -289,6 +283,7 @@ EVAL_DATA=/data/fall_eval ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</cod
         <div class="detail-content">
           <p>Training seed 42 controls initialization, row order and LoRA dropout. The clips and labels are fixed. Evaluation records <code>SEED</code> but samples no tokens. Scoring sets the PyTorch seed to 0 and requests deterministic algorithms with warnings enabled. The bootstrap uses seed 0.</p>
           <p>Two additional training runs produced clip F1 of 0.6823 (seed 43) and 0.6521 (seed 44) on the same test clips. They check training variation. Seed 42 remains the headline result.</p>
+
           <div class="refs"><a href="evidence/report_adapter.json">Seed 42</a><a href="evidence/seed-43.json">Seed 43</a><a href="evidence/seed-44.json">Seed 44</a></div>
         </div>
       </details>
@@ -296,16 +291,16 @@ EVAL_DATA=/data/fall_eval ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</cod
         <summary>Offline check and replay files <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
           <p>During the Linux test, four control requests worked outside the isolated environment and failed inside it before and after inference. The first comparison failed because it included timing and run paths. The repeat compared data outputs and matched all 24 videos. We then tested the adapter separately with Hugging Face offline mode and a Python network guard. It caught all six control requests. Frames, poses and adapter scores matched the online run.</p>
-          <p>Replay selection followed dataset order. We took the first development clip with a labeled fall and the first without one. The player pairs the public video track with saved model scores. We removed the audio. No model runs in your browser.</p>
+          <p>The featured replay uses clip 19-2 with saved model scores. Clip 19 shows a separate false alarm. Both are public development clips and the replays omit audio. No model runs in your browser.</p>
           <div class="refs"><a href="evidence/network-off-report.md">Offline report</a><a href="evidence/demo_manifest.json">Replay manifest</a><a href="evidence/demo_pick.json">Scores</a></div>
           <div class="refs"><a href="media/demo_fall_19-2.mp4">Annotated fall</a><a href="media/demo_no_fall_19.mp4">Annotated false alarm</a></div>
         </div>
       </details>
       <details id="platforms">
-        <summary>Platforms used <svg class="icon"><use href="#chevron"/></svg></summary>
+        <summary>Label review and development tools <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
           <p><strong>White Circle Halo.</strong> We built the video pipeline and evaluation scripts in <code>scripts/fall_stream/</code> and used Halo’s standard supervised fine-tuning trainer.</p>
-          <p><strong>GPU runs.</strong> One RTX PRO 6000 Blackwell per run for training and sealed scoring. The adapter evaluation took 891.3 seconds. A Google Colab A100 ran the offline stages for 1,165 seconds after setup.</p>
+          <p><strong>GPU runs.</strong> One RTX PRO 6000 Blackwell per run for training and held-out scoring. The adapter evaluation took 891.3 seconds. A Google Colab A100 ran the offline stages for 1,165 seconds after setup.</p>
           <p><strong>Training labels.</strong> OpenRouter (typesafe/jev-1.14), Google Antigravity (gemini-4-hydrogen-high) and OpenAI Codex (gpt-6.2-sol, high effort) supplied the three teacher votes for the training review.</p>
           <p><strong>Development.</strong> OpenAI Codex and Claude Code (Opus 5.5) helped implement the research code. We tested on a Linux GPU. The phone and tablet screens illustrate a proposed app. We haven’t tested inference on either device yet. The product rendering and home illustrations were made with OpenAI image generation. The replays use public dataset footage.</p>
         </div>
@@ -323,9 +318,41 @@ EVAL_DATA=/data/fall_eval ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</cod
       </details>
     </div>
   </section>
+<section id="release" class="colophon"><div class="release-wrap">
+ <div class="r-title"><h2>Release</h2><span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a></span></div>
+ <div class="r-pair"><div><h3>Platforms used</h3><p>One RunPod RTX PRO 6000 Blackwell ran the cold training command in 1,873 seconds (32 minutes) and scored both arms three times. An A100 checked offline operation after setup.</p><p>OpenRouter (Jev 1.14), Google Antigravity (Gemini 4 Hydrogen) and OpenAI Codex (GPT-6.2 Sol) supplied three independent label reviews. The broader review pool has 1,645 label records from each provider. These count labels, not API calls. Two votes could change a label. There were 22 changes and exclusions in five clips. The resulting training set has 363 windows. These votes had no human review.</p></div>
+ <div><h3>Code and materials</h3><p>Branch <code>ft/gemma-fall-stream</code><br>Revision <code title="220a884a815f59b8e877ece16942b3f35d1b584f">220a884a815f</code></p><div class="r-links"><a href="evidence/dataset-card-eval.md">Evaluation card</a> <a href="evidence/dataset-card-train.md">Training card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
+ <details><summary>Credits and source revisions</summary><ul><li>whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e</li><li>google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)</li><li>Voxel51/GMNCSA24-FO rev 2c010888a9f01f567c03805c316ed12cf7fc3844 (MIT, Paula Ramos (Voxel51), derived from GMDCSA24, E. Alam et al.)</li><li>yhqs06/fall-detection-posture-classification rev c63c62ed0f11905e66cfe3fa44903f9195ce5930 (CC BY 4.0, Patrick O. Ogbuitepu, University of Essex MSc dissertation, 2024)</li><li>PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0, person detector of the frozen pose step)</li><li>usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0, keypoints of the frozen pose step)</li></ul><p>RT-DETR locates a person. ViTPose supplies the body landmarks. The original dataset labels were retained for testing.</p></details>
+ </div></section>
+  <section id="roadmap">
+    <div class="wrap chapter future">
+      <figure class="art">
+      <div class="picture">
+        <img id="systemArt" src="media/assembly.webp" width="1536" height="1024" loading="lazy" alt="Concept for running Gemma 4 E2B on a tablet or phone. Both screens show a woman walking at home with her pose marked over the video.">
+      </div>
+      <figcaption id="systemLabels">
+        <div>
+          <strong class="concept">Phone &amp; tablet concept</strong>
+          <span class="training-stamp"><span><span class="adapter-name">LoRA </span>trained with</span> <img src="media/white-circle.svg" width="92" height="20" alt="White Circle"> <b>Halo</b></span>
+        </div>
+      </figcaption>
+    </figure>
+      <div>
+        <div class="label"><span class="chapter-mark"></span>Roadmap</div>
+        <h2>Two apps, <em>one check-in.</em></h2>
+        <ol>
+          <li><strong>Reduce false alarms in fall detection</strong><p>Teach Gemma to tell a fall from sitting or kneeling. Test longer recordings across rooms and camera angles to measure false alarms.</p></li>
+          <li><strong>Video capture app for the home</strong><p>Use a phone or tablet camera to capture video and run Gemma locally. Measure battery use, memory and the time it takes to flag a possible fall.</p></li>
+          <li><strong>Companion app for caregivers and family</strong><p>Send a chosen contact an alert without sharing the video. They could see when it happened and call to check in.</p></li>
+        </ol>
+        <p class="scope">Both apps are planned. We’ve tested fall detection on a GPU. The prototype can’t monitor a home or contact anyone.</p>
+      </div>
+    </div>
+  </section>
 </main>
 <footer><div class="wrap"><a href="#top" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a>
   <div class="track"><img src="media/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma</div>
+  <a class="text-action" href="../ft-nemotron/index.html">Next track &nbsp; SQLite repair →</a>
   <a class="text-action" href="#top">Back to top <svg class="icon"><use href="#arrow"/></svg></a></div></footer>
 </body>
 </html>

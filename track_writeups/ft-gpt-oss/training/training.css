@@ -1,0 +1,44 @@
+/* FastJudge methods and training curves */
+#method .protocol, #method .curves {
+  display:grid;
+  align-items:start;
+  gap:clamp(24px,3.3vw,50px);
+  margin:0;
+  padding:0;
+}
+#method .protocol {grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin-top:36px}
+#method .protocol li {border-top:1px solid var(--edge);padding-top:20px}
+#method .protocol h3 {display:flex;gap:10px;align-items:baseline;font-size:clamp(21px,1.8vw,26px)}
+#method .protocol h3 span {color:var(--tone);font:italic 1em var(--serif)}
+#method .protocol img {width:min(100%,400px);margin:22px auto}
+#method .protocol p {font-size:16px;line-height:1.55}
+#method .training-plot {border-block:1px solid var(--edge);margin:36px 0 22px;padding:32px 0 24px;break-inside:avoid}
+#method .curves {grid-template-columns:repeat(2,minmax(0,1fr))}
+#method .curves img {width:100%;min-width:0}
+#method .training-plot figcaption {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:14px 32px;margin-top:18px;color:var(--ink);font-size:16px}
+#method .training-plot figcaption strong {font:700 1.1em var(--serif)}
+#method .training-plot .note {display:block;color:var(--soft);font-size:14px;margin-top:8px}
+#method .training-links {display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
+#method .training-links a {color:var(--tone);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+#method .training-links a:hover {color:var(--ink)}
+@media(max-width:980px) {
+  #method .protocol {grid-template-columns:1fr}
+  #method .protocol li {display:grid;grid-template-columns:36% 1fr;gap:10px 5%;align-content:center}
+  #method .protocol img {grid-row:1/3;grid-column:1;margin:0;align-self:center}
+  #method .protocol h3 {align-self:end}
+  #method .training-plot figcaption {grid-template-columns:1fr}
+}
+@media(max-width:850px) {
+  #method .curves {grid-template-columns:1fr;justify-items:center;gap:32px}
+  #method .curves img {max-width:540px}
+}
+@media(max-width:640px) {
+  #method .protocol {margin-top:24px}
+  #method .protocol li {display:block}
+  #method .protocol img {margin:16px auto;max-width:350px}
+  #method .training-plot {margin-top:26px;padding-top:22px}
+}
+@media print {
+  #method .curves {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #method .training-links {display:none}
+}

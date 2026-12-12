@@ -1,0 +1,105 @@
+{
+  "status": "locked measured reference for the local submission package; not a publication or organizer receipt",
+  "locked_utc": "2026-12-12T20:53:06+00:00",
+  "track": "Halo post-training / Gemma E2B / Closeby fall alert",
+  "branch": "ft/gemma-fall-stream",
+  "commit": "220a884a815f59b8e877ece16942b3f35d1b584f",
+  "tree": "ce8ac0cf1aebfdcb06e65446fec88ec52920aa56",
+  "base_model": "google/gemma-4-E2B",
+  "base_revision": "433813a669639fd7eaa83155828e9000ed357d53",
+  "adapter": {
+    "train_seed": 42,
+    "sha256": "0e34b1deea18eb56501e0a93c8ab56c1848b37f2e6972d01bbe51d05c13f3c6d",
+    "local_sha_verified": true,
+    "method": "Halo LoRA-SFT, rank 8 alpha 16, language down projections, S-text"
+  },
+  "sealed_comparison": {
+    "base": {
+      "receipt": "report_base.json",
+      "sha256": "f71b546e855cb9f260e6058b24b7938322b91b977cb3b93f8cbe00a8bd284da6",
+      "fall_catches": 24.5,
+      "fall_denominator": 38,
+      "false_alert_clips": 44.0,
+      "negative_denominator": 45,
+      "clip_f1": 0.46009389671361506,
+      "clip_f1_ci95": [
+        0.335,
+        0.5751
+      ],
+      "look_auroc": 0.443661624537941,
+      "median_alert_video_time_s": 2.125,
+      "frozen_policy": {
+        "clear_s": 10.0,
+        "k": 3,
+        "n": 5,
+        "startup": "full",
+        "stride": 0.5,
+        "strong": null,
+        "thr": 0.875,
+        "tol_s": 2.0
+      }
+    },
+    "adapter": {
+      "receipt": "report_adapter.json",
+      "sha256": "7e89e453e9a47a0e04f974971a693a4137cdfb4a3276398a023e3447af1049c5",
+      "fall_catches": 29.0,
+      "fall_denominator": 38,
+      "false_alert_clips": 20.0,
+      "negative_denominator": 45,
+      "clip_f1": 0.6666666666666667,
+      "clip_f1_ci95": [
+        0.5412,
+        0.7826
+      ],
+      "look_auroc": 0.8271511344475521,
+      "median_alert_video_time_s": 1.044,
+      "frozen_policy": {
+        "clear_s": 10.0,
+        "k": 1,
+        "n": 1,
+        "startup": "full",
+        "stride": 0.25,
+        "strong": null,
+        "thr": -1.125,
+        "tol_s": 2.0
+      }
+    },
+    "runs_per_arm": 3,
+    "repeats_receipt": {
+      "file": "repeats.json",
+      "sha256": "2be885e956aefae637c5bc9aee075b6bc2da42a5a4cdcb3ec0eeb4435f844bfb"
+    },
+    "dataset": "83 staged clips (38 fall, 45 no-fall)",
+    "note": "Each arm uses its own development-frozen alert rule. Fractional catch is the base phase mean. Median time is video timeline event-to-alert; not runtime or deployment latency. These are staged clips, not monitored-home telemetry."
+  },
+  "not_the_locked_champion": {
+    "seed43": {
+      "receipt": "seed-43.json",
+      "sha256": "61879f60107133bcb9dc3030305d7d4b360981d28b4314dc7b8a8b009b99ad0c",
+      "fall_catches": 29.0,
+      "fall_denominator": 38,
+      "false_alert_clips": 18.0,
+      "negative_denominator": 45,
+      "clip_f1": 0.6823529411764706,
+      "clip_f1_ci95": [
+        0.5542,
+        0.7952
+      ],
+      "look_auroc": 0.8227540350850742,
+      "median_alert_video_time_s": 1.0,
+      "frozen_policy": {
+        "clear_s": 10.0,
+        "k": 1,
+        "n": 1,
+        "startup": "full",
+        "stride": 0.25,
+        "strong": null,
+        "thr": -1.125,
+        "tol_s": 2.0
+      },
+      "sealed_runs": 1,
+      "is_reference": false
+    },
+    "retuning": "Incremental LoRA-SFT diagnostics are not sealed evidence and are not part of this release."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "entry": "ft-gpt-oss",
+  "revision": "3af9366f23d8167f1031b32641cc490b9d010ce5",
+  "source_file": "scripts/competition/ft_gpt_oss_datadoctor/receipts/writeup_derived_values.json",
+  "source_sha256": "f0a26d3cf6f4b0fa1fa6fae1b0432077d54baf5f47acabdb77a49d7850f674d9",
+  "aggregate": {
+    "scores": {
+      "gain_pp_range": [
+        "20.81",
+        "22.68"
+      ],
+      "passes": {
+        "r1": {
+          "base": {
+            "all3_hits": 812,
+            "items": 1763,
+            "pct": "46.06"
+          },
+          "gain_exact_fraction": "400/1763",
+          "gain_pp": "22.68",
+          "trained": {
+            "all3_hits": 1212,
+            "items": 1763,
+            "pct": "68.74"
+          }
+        },
+        "r2": {
+          "base": {
+            "all3_hits": 826,
+            "items": 1763,
+            "pct": "46.86"
+          },
+          "gain_exact_fraction": "367/1763",
+          "gain_pp": "20.81",
+          "trained": {
+            "all3_hits": 1193,
+            "items": 1763,
+            "pct": "67.66"
+          }
+        },
+        "r3": {
+          "base": {
+            "all3_hits": 806,
+            "items": 1763,
+            "pct": "45.72"
+          },
+          "gain_exact_fraction": "391/1763",
+          "gain_pp": "22.17",
+          "trained": {
+            "all3_hits": 1197,
+            "items": 1763,
+            "pct": "67.89"
+          }
+        }
+      },
+      "pooled": {
+        "base_all3_hits": 2444,
+        "base_pct": "46.21",
+        "gain_pp": "21.89",
+        "items": 5289,
+        "trained_all3_hits": 3602,
+        "trained_pct": "68.10"
+      }
+    },
+    "split": {
+      "internal_eval_rows": 112,
+      "n_rows": 2224,
+      "rule": "datasets.Dataset.train_test_split: ceil(test_size * n) test rows, the rest train",
+      "split_call": "halo.data.sources.loading.split_train_test",
+      "test_size": "0.05",
+      "train_rows": 2112
+    }
+  }
+}

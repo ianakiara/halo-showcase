@@ -1,0 +1,22 @@
+{
+  "bare": {
+    "source_sha256": "991764028a1fc538ce467a0d3be6d3ae7af7197a2d2f4566c837540bb68395ec",
+    "seed": 101,
+    "scores": {
+      "Bike-share report": 0.0,
+      "Museum attendance": 1.0,
+      "Game statistics": 0.0,
+      "Delivery approval": 1.0
+    }
+  },
+  "unified_mopd_bal": {
+    "source_sha256": "429a933b55682c02fd2135f4d6d97663f18d172dab50532ca44dea342b98e71d",
+    "seed": 101,
+    "scores": {
+      "Bike-share report": 1.0,
+      "Museum attendance": 1.0,
+      "Game statistics": 0.0,
+      "Delivery approval": 1.0
+    }
+  }
+}

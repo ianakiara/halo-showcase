@@ -22,7 +22,23 @@ const types = {
   miss:{title:'Missed',icon:'miss',feed:'Fall missed'},
   quiet:{title:'Quiet',icon:'quiet',feed:'No alert'}
 };
-const order=['19-2','19','23','p7','21-2','22','20-2','20','p6','21','22-2','24','23-2','25'];
+const order=['19-2','20-2','21-2','23','22-2','19','20','21','22','23-2','24','25','p6','p7'];
+// Feature only gains that hold at both baseline sampling offsets.
+function comparison(c) {
+  const baseline=[c.base0,c.base1], t=c.adapter;
+  if(t.status==='caught'&&baseline.every(b=>b.status==='miss'))
+    return baseline.every(b=>b.events.length&&b.events.every(t=>t<c.span[0]))
+      ? 'Base alerted too early · LoRA caught' : 'Base missed · LoRA caught';
+  if(t.status==='quiet'&&baseline.every(b=>b.status==='false'))
+    return 'Base false alarm · LoRA quiet';
+  if(t.status==='caught'&&baseline.every(b=>b.status==='caught'&&b.delay>t.delay)){
+    const [lo,hi]=baseline.map(b=>b.delay-t.delay).sort((a,b)=>a-b);
+    return `LoRA alerted ${lo.toFixed(2)}–${hi.toFixed(2)} s earlier`;
+  }
+  return '';
+}
+const matches=(c,k)=>k==='all'||(k==='wins'?Boolean(comparison(c)):c.adapter.status===k);
+
 const library=order.map(key=>clips.find(c=>c.key===key));
 const statusBadge = status => '<span class="outcome '+status+'">'+icon(types[status].icon)+types[status].title+'</span>';
 const code = c => c.key.toUpperCase();
@@ -42,6 +58,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape') menuOpen(false)});
 
 // Recorded positions only. Missing samples are never filled in by interpolation.
 const bones=[[1,2],[1,3],[3,5],[2,4],[4,6],[1,7],[2,8],[7,8],[7,9],[9,11],[8,10],[10,12]];
+const pendingPose=new Set();
+function requestPose(clip){
+ if(poses===false && !inspectingPose)return;
+ if(poseTracks[clip.key]||pendingPose.has(clip.key))return;
+ pendingPose.add(clip.key);
+ const node=document.createElement('script');node.src='poses/'+clip.key+'.js';
+ node.onload=()=>{pendingPose.delete(clip.key);node.remove();if(dialog.open&&selected===clip)renderCase();else renderWall(elapsed)};
+ node.onerror=()=>{pendingPose.delete(clip.key);node.remove()};
+ document.head.append(node);
+}
+function prepareTile(tile){
+ const player=tile.video;
+ if(!player.hasAttribute('src'))player.src=player.dataset.src;
+ if(poses)requestPose(tile.c);
+}
 function overlay(canvas,clip) {
   const video=canvas.parentElement.querySelector('video');
   const ctx=canvas.getContext('2d');
@@ -57,7 +88,7 @@ function overlay(canvas,clip) {
     if (frame===last) return;
     last=frame;
     ctx.clearRect(0,0,w,h);
-    const pts=poseTracks[clip.key][frame];
+    const pts=poseTracks[clip.key]?.[frame];
     if(!pts) return;
     ctx.beginPath();
     for(const [a,b] of bones){
@@ -104,20 +135,20 @@ function graph(holder,c,arm,from,to) {
 }
 
 const take=6;
-let filter='all',subset=library,page=0,tiles=[],events=[],elapsed=0,end=1,playing=false,poses=true,rate=1,epoch=0,animation,started,fromTime;
+let filter=new URLSearchParams(location.search).get('view')==='all'?'all':'wins',subset=library.filter(c=>matches(c,filter)),page=0,tiles=[],events=[],elapsed=0,end=1,playing=false,poses=true,rate=1,epoch=0,animation,started,fromTime;
 const scrub=$('#scrub');
 const selectFilter=key=>{
   filter=key;
-  subset=library.filter(c=>filter==='all'||c.adapter.status===key);
+  subset=library.filter(c=>matches(c,filter));
   page=0;
   all('#filters button').forEach(b=>mark(b,b.dataset.outcome===key));
   buildWall(false);
 };
-for (const k of ['all','caught','miss','false','quiet']) {
+for (const k of ['wins','all','caught','miss','false','quiet']) {
   const button=document.createElement('button');
-  const n=library.filter(c=>k==='all'||c.adapter.status===k).length;
-  button.innerHTML=(k==='all'?'All clips':types[k].title)+' <b>'+n+'</b>';
-  mark(button,k==='all');
+  const n=library.filter(c=>matches(c,k)).length;
+  button.innerHTML=(k==='wins'?'Featured wins':k==='all'?'All clips':types[k].title)+' <b>'+n+'</b>';
+  mark(button,k===filter);
   button.dataset.outcome=k;
   button.onclick=()=>selectFilter(k);
   $('#filters').append(button);
@@ -127,17 +158,18 @@ function card(c) {
   const stop=Math.min(lengthOf(c),start+16);
   const {status,events:alerts,delay}=c.adapter;
   const text=delay!=null?'+'+secs(delay):status==='false'?secs(alerts[0]):status==='quiet'?'No fall':'Labeled fall';
+  const win=comparison(c);
   const tile=document.createElement('button');
   tile.className='tile';
-  tile.setAttribute('aria-label','Inspect '+code(c)+', '+c.title+', '+types[status].title);
+  tile.setAttribute('aria-label','Inspect '+code(c)+', '+c.title+', '+types[status].title+(win?', '+win:''));
   tile.innerHTML=`<span class="image">
-    <video playsinline muted preload="auto" poster="media/gallery/${c.key}.jpg" src="media/gallery/${c.key}.mp4" aria-hidden="true"></video>
+    <video playsinline muted preload="none" poster="media/gallery/${c.key}.jpg" data-src="media/gallery/${c.key}.mp4" aria-hidden="true"></video>
     <canvas width="704" height="396" aria-hidden="true"></canvas>
     <span class="code">${code(c)}${start?' · Excerpt':''}</span><span class="bigger">${icon('expand')}</span>
     <span class="tag"></span><span class="moment" hidden>${icon('bell')} Alert</span>
     </span>
     <span class="trace"></span>
-    <span class="tile-body"><span class="name">${c.title}</span><span class="row">${statusBadge(status)}<span class="when">${text}</span></span></span>`;
+    <span class="tile-body"><span class="name">${c.title}</span><span class="row">${statusBadge(status)}<span class="when">${text}</span></span>${win?`<span class="comparison-note">${win}</span>`:''}</span>`;
   const video=$('video',tile);
   const skeleton=overlay($('canvas',tile),c);
   const trace=graph($('.trace',tile),c,'adapter',start,stop);
@@ -218,7 +250,7 @@ async function playWall(){
   playing=true;buttons();
   const active=tiles.filter(t=>t.stop>t.start+elapsed);
   const outcomes=await Promise.allSettled(active.map(t=>{
-    t.video.playbackRate=rate;
+    prepareTile(t);t.video.playbackRate=rate;
     return t.video.play();
   }));
   if (token!==epoch)return;
@@ -249,7 +281,7 @@ function buildWall(auto){
 }
 $('#playAll').onclick=()=>playing?stopWall():playWall();
 $('#again').onclick=()=>{stopWall();renderWall(0,true);playWall()};
-$('#showPose').onclick=()=>{poses=!poses;mark($('#showPose'),poses);renderWall(elapsed)};
+$('#showPose').onclick=()=>{poses=!poses;if(poses)tiles.filter(t=>t.video.hasAttribute("src")).forEach(t=>requestPose(t.c));mark($('#showPose'),poses);renderWall(elapsed)};
 $('#speed').onclick=()=>{
   rate=rate===1?1.5:rate===1.5?2:rate===2 ? .5 : 1;
   $('#speed').textContent=rate+'×';
@@ -258,7 +290,7 @@ $('#speed').onclick=()=>{
 };
 $('#prev').onclick=()=>{page--;buildWall(false)};
 $('#next').onclick=()=>{page++;buildWall(false)};
-scrub.oninput=()=>{stopWall();renderWall(+scrub.value,true);buttons()};
+scrub.oninput=()=>{stopWall();tiles.forEach(prepareTile);renderWall(+scrub.value,true);buttons()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopWall();$('#mainFilm').pause()}});
 window.addEventListener('pagehide',stopWall);
 
@@ -311,7 +343,7 @@ function compareTracks() {
     section.className='model-line';
     const alerts=stream.events;
     let text='No alert in this recording.';
-    if(stream.status==='miss') text=alerts.length?'All alerts came before the labeled fall.':'No alert during the labeled fall or the following two seconds.';
+    if(stream.status==='miss') text='No alert during the labeled fall or the following two seconds.';
     if(stream.status==='caught')text='Alert '+secs(stream.delay)+' after fall onset.';
     if(stream.status==='false')text='Alert on a clip with no labeled fall.';
     section.innerHTML=`<div class="result-head"><strong>${base?'Base Gemma':'With LoRA'}</strong>${statusBadge(stream.status)}</div>
@@ -324,10 +356,10 @@ function compareTracks() {
 function openCase(c,t){
   stopWall();film.pause();cancelAnimationFrame(loopId);
   if(!dialog.open) inspectingPose=poses;
-  selected=c;
+  selected=c;if(inspectingPose)requestPose(c);
   $('#casePrev').hidden=$('#caseNext').hidden=subset.length<2;
   $('#caseTitle').textContent=c.title;
-  $('#source').textContent=(c.key.startsWith('p')?'Essex posture':'GMDCSA24')+'  ·  Clip '+code(c);
+  $('#source').textContent=(c.key.startsWith('p')?'Essex posture':'GMDCSA24')+' · Clip '+code(c)+' · '+c.video.repo;
   $('#truth').textContent=c.span.length?'Labeled fall from '+spanTime(c.span[0])+' to '+spanTime(c.span[1])+'.':'No labeled fall in this video.';
   timeInput.max=lengthOf(c);
   $('#singleMax').textContent=secs(lengthOf(c));
@@ -363,7 +395,7 @@ $('#singlePlay').onclick=film.onclick=()=>{
     film.play().catch(()=>caseButtons());
   } else film.pause();
 };
-$('#inspectPose').onclick=()=>{inspectingPose=!inspectingPose;mark($('#inspectPose'),inspectingPose);renderCase()};
+$('#inspectPose').onclick=()=>{inspectingPose=!inspectingPose;if(inspectingPose)requestPose(selected);mark($('#inspectPose'),inspectingPose);renderCase()};
 $('#casePrev').onclick=()=>cycle(-1);
 $('#caseNext').onclick=()=>cycle(1);
 $('#offset').onchange=()=>{compareTracks();renderCase()};
@@ -373,4 +405,5 @@ dialog.addEventListener('click',e=>{
   const r=dialog.getBoundingClientRect();
   if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
 });
-buildWall(true);
+buildWall(false);
+

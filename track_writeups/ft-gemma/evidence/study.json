@@ -1,0 +1,63 @@
+{
+  "track": "ft-gemma",
+  "branch": "ft/gemma-fall-stream",
+  "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
+  "base": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+  "result": {
+    "clips": 83,
+    "metrics": {
+      "base": {
+        "alert_episodes": 78.0,
+        "auroc": 0.443661624537941,
+        "caught": 24.5,
+        "caught_before_start": 0,
+        "f1": 0.46009389671361506,
+        "fa_clip_rate": 0.9777777777777777,
+        "fa_clips": 44.0,
+        "fa_per_hour": 134.77761378823973,
+        "fall_clips": 38.0,
+        "median_tta_s": 2.125,
+        "monitored_hours": 0.39695019444444446,
+        "nofall_clips": 45.0,
+        "pre_onset_alerts": 9.5,
+        "pre_start_alerts": 0.0,
+        "precision": 0.35766423357664234,
+        "recall": 0.6447368421052632
+      },
+      "adapter": {
+        "alert_episodes": 66.0,
+        "auroc": 0.8271511344475521,
+        "caught": 29.0,
+        "caught_before_start": 0,
+        "f1": 0.6666666666666667,
+        "fa_clip_rate": 0.4444444444444444,
+        "fa_clips": 20.0,
+        "fa_per_hour": 80.61464749950788,
+        "fall_clips": 38.0,
+        "median_tta_s": 1.044,
+        "monitored_hours": 0.39695019444444446,
+        "nofall_clips": 45.0,
+        "pre_onset_alerts": 9.0,
+        "pre_start_alerts": 0.0,
+        "precision": 0.5918367346938775,
+        "recall": 0.7631578947368421
+      }
+    },
+    "cold_run_s": 1873,
+    "training_seed": 42,
+    "scoring_repeats": 3
+  },
+  "reproduction_minutes": 32,
+  "inputs": [
+    "whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e",
+    "google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)",
+    "Voxel51/GMNCSA24-FO rev 2c010888a9f01f567c03805c316ed12cf7fc3844 (MIT; Paula Ramos (Voxel51), derived from GMDCSA24, E. Alam et al.)",
+    "yhqs06/fall-detection-posture-classification rev c63c62ed0f11905e66cfe3fa44903f9195ce5930 (CC BY 4.0; Patrick O. Ogbuitepu, University of Essex MSc dissertation, 2024)",
+    "PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0; person detector of the frozen pose step)",
+    "usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0; keypoints of the frozen pose step)"
+  ],
+  "source_sha256": {
+    "submission.yaml": "f060cdfdd5d97dfb0e21170c8a94f5b5055a1c29df05a12b087238b965a96d72",
+    "SUBMISSION.md": "92bbafef6a970d51277e9a410ff982e536e99a0e8c290a398d6d259c5cc12238"
+  }
+}

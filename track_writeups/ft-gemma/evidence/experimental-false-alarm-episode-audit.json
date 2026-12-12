@@ -1,0 +1,93 @@
+{
+  "scope": "diagnostic only; not a new holdout, not official, no threshold fit",
+  "rule": "exact frozen 1-of-1 with margin >= -1.125; one positive look emits",
+  "rows_per_arm": 153,
+  "negative_runs_above_threshold_s": {
+    "14": {
+      "seed42": [
+        [
+          4.75,
+          5.75
+        ]
+      ],
+      "warm": [
+        [
+          5,
+          5
+        ]
+      ],
+      "hard_adl": [
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    "15": {
+      "seed42": [
+        [
+          2,
+          3
+        ],
+        [
+          3.75,
+          4.25
+        ],
+        [
+          6.75,
+          6.75
+        ]
+      ],
+      "warm": [
+        [
+          4,
+          4
+        ]
+      ],
+      "hard_adl": [
+        [
+          2.25,
+          2.25
+        ],
+        [
+          4,
+          4.25
+        ]
+      ]
+    }
+  },
+  "counts": {
+    "seed42": [
+      14,
+      2,
+      2
+    ],
+    "warm": [
+      2,
+      2,
+      2
+    ],
+    "hard_adl": [
+      4,
+      2,
+      2
+    ]
+  },
+  "count_order": [
+    "positive windows on nonfall clips",
+    "nonfall clips with alerts",
+    "fall clips caught"
+  ],
+  "first_fall_alerts_s": [
+    4.5,
+    8.75
+  ],
+  "interpretation": "Warm-start shrinks broad false-positive bursts but does not remove their alert-causing residual spikes; hard ADL retains an earlier 2.25s spike and a later 4.0-4.25s burst on the second negative.",
+  "next_fit": "Use existing eligible fit clips only, verify negative context at each selected full window, pool hard windows at distinct times per clip (not one crop), preserve event-onset positive anchors; do not mine these four diagnostic clips. Report clip-level false alerts and timely true catches on whole held clips.",
+  "trace_sha256": {
+    "experimental-gemma-stext-finetune-v1/stream-diagnostic/continued.jsonl": "040dac5722acc71dff6f98d0ae24dbeb91dee2d41dad94ce48e23e8e3b864512",
+    "experimental-gemma-stext-finetune-v1/stream-diagnostic/current.jsonl": "e855502fc2c759dacd635a64f55c138f3eff6818af6211e70f902b57d22e67b5",
+    "experimental-gemma-stext-hard-adl-v1/stream-diagnostic/continued.jsonl": "d23cfe510e06b7b280a776e24709fd2cd2e5db9bdbf706399c079a198b12eb2e",
+    "experimental-gemma-stext-hard-adl-v1/stream-diagnostic/current.jsonl": "e855502fc2c759dacd635a64f55c138f3eff6818af6211e70f902b57d22e67b5"
+  }
+}

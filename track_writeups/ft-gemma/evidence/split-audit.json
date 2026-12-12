@@ -1,0 +1,34 @@
+{
+  "gallery_clips": 14,
+  "rendition_digests_verified": 14,
+  "against": {
+    "training": {
+      "clips": 62,
+      "shared_clip_ids": 0,
+      "shared_source_hashes": 0
+    },
+    "held_out": {
+      "clips": 83,
+      "shared_clip_ids": 0,
+      "shared_source_hashes": 0
+    }
+  },
+  "basis": "Compare dev clip identifiers and original source SHA-256, with the held-out inventory resolved using the pinned video list. This tests exact file reuse, not visual similarity.",
+  "test_inventory_sha256": "d7f5ed54387a5dacafaeb78de0678970e9c2d86a571dd9cf80e0f6955dab2b37",
+  "pins_sha256": "bfa0d4597a82f75bf7bc630a08243babfa21bab7615231b031155b85d37fc4a0",
+  "training_inventory_sha256": "c082b2b828a1bcc4a7bde0f82b5442de70d527e3d149927cd7265605063dbf8a",
+  "review_pool": {
+    "OpenRouter": {
+      "label_records": 1645,
+      "sha256": "e3507c873768996f095d63e87315ffe720ab03477df391f7f0ce2aadeceda547"
+    },
+    "OpenAI Codex": {
+      "label_records": 1645,
+      "sha256": "1713e0043ba9fa0a3e6c188aa1b8a04a91813906bf62db7b1178cef23711592d"
+    },
+    "Google Antigravity": {
+      "label_records": 1645,
+      "sha256": "fbd997789d7c231a54f8582eac6c8a0bc9615d6b02b6390368333991a5ecf736"
+    }
+  }
+}

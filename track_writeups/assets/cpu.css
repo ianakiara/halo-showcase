@@ -99,3 +99,9 @@ thead th{font-size:clamp(11px,3vw,14px)}
 #view button{padding:8px 10px}
 .ticket{font-size:12px}
 }
+
+#run{display:flex;flex-wrap:wrap;border:none;gap:6px;max-width:100%;background:none}
+#run button{border-radius:20px;min-width:38px;border:1px solid var(--edge)}
+.typeset{padding-block:8px}.typeset b{font-size:.94em}#method details.caution{margin:22px 0;line-height:1.55}
+#method summary{font-weight:700;cursor:pointer}.cover .piece:before{display:none}.cover .piece{width:100%;max-width:560px;justify-self:center}
+@media(max-width:640px){#run{margin-top:20px}#run button:first-child{min-width:77px}.typeset{gap:10px}#values td{font-size:clamp(11px,3.3vw,15px)}}

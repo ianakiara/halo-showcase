@@ -1,0 +1,10 @@
+{
+  "release_commit": "220a884a815f59b8e877ece16942b3f35d1b584f",
+  "files": {
+    "adapter_model.safetensors": "0e34b1deea18eb56501e0a93c8ab56c1848b37f2e6972d01bbe51d05c13f3c6d",
+    "adapter_config.json": "f0c1de80451aeabebafe904695b8b833ccae7eb208d5d0c4c7f476dfa855ca2e",
+    "README.md": "8bf7633bc833c43cebd3da04ced432f776db0417426c2e96a6d969ab8f77cc8d"
+  },
+  "configuration_note": "Only repository/revision metadata normalized for distribution; locked adapter tensors untouched.",
+  "status": "Local staging only. No upload. Resolve owner placeholders in README and verify access before public use."
+}
