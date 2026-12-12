@@ -377,8 +377,8 @@
           <p class="source"><a href="./assets/model-card.md">Bounded ReFT model card</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Pinned base checkpoint</a></p>
         </article>
         <article class="panel">
-          <h3>White Circle Halo and Guard</h3>
-          <p class="small">The native Halo SFT trainer builds the adapter. Guard supplies live policy verdicts during data curation and dev auditing. The logo comes from Halo’s brand assets.</p>
+          <h3>Platforms used: White Circle Halo and Guard</h3>
+          <p class="small"><strong>White Circle Halo</strong> ran native SFT training (320 steps on 1× RTX PRO 6000 Blackwell). <strong>White Circle Guard</strong> supplied 1,565 live API policy evaluations (895 during supervised data curation and 670 for the dev scorecard, 0 errors, 0 sealed calls). Team lead: <code>@ianakiara</code>. Base model: <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> (<code>a9904d24</code>). Builds on ReFT/DiReFT (Wu et al., arXiv:2404.03592) and Activated LoRA (arXiv:2504.12397).</p>
           <p class="source"><a href="./assets/dataset-card.md">Bounded ReFT dataset card</a> · <a href="https://github.com/whitecircle/halo">Halo source</a> · <a href="#r-wc-ids">Guard policy bundle</a></p>
         </article>
       </div>
@@ -399,7 +399,7 @@
           <pre id="judge-command" tabindex="-1"><code>PYTHONPATH=. python -m scripts.ft_nemotron_bounded_reft.judge_eval_bounded_reft \
   --model "${MODEL:-nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16}" \
   --seeds "${SEEDS:-101,102,103}" \
-  --expected-brick-sha256 7a5b2688015302e878fa0dff40454d930f82cbf35b0d83a1c63149cd5ba64466 \
+  ${MODEL:+--expected-brick-sha256 7a5b2688015302e878fa0dff40454d930f82cbf35b0d83a1c63149cd5ba64466} \
   ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}</code></pre>
           <p class="copy-note" role="status"></p>
           <p class="small">The default generates and verifies Tier-2 Fresh (<code>903a6cf0</code>). For Real-DB, set <code>REALDB_TASKS</code> to the sealed JSONL (<code>45a2c716</code>) and append <code>--mode realdb --tasks "$REALDB_TASKS"</code>.</p>
