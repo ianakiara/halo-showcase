@@ -1,0 +1,13 @@
+{
+  "track": "opt-gpt-oss",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "code_branch": "submit/opt-gpt-oss",
+  "code_revision": "77a6cf8a6002401d5580d2500b951a6affe80216",
+  "measured_commit": "bbac7971b3e69cd173be851288db22977d4c6d14",
+  "evidence_revision": "77a6cf8a6002401d5580d2500b951a6affe80216",
+  "benchmark": "gpt-oss-20b-data-processing-cpu16",
+  "sha256_before_submission_fields": {
+    "SUBMISSION.md": "6ed2a5dcd0ee70dcb5c5b160b8e8641bfbd766aaa8ebba40784ef86fa59f6ae6",
+    "submission.yaml": "7797f926fabf9f76d530ce70519396bb7f3146cdce9ee49d78a61bb97e8e162a"
+  }
+}

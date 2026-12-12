@@ -1,0 +1,13 @@
+{
+  "track": "opt-hf",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "code_branch": "submit/opt-hf",
+  "code_revision": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+  "measured_commit": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+  "evidence_revision": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+  "benchmark": "qwen3-4b-data-processing-cpu16",
+  "sha256_before_submission_fields": {
+    "SUBMISSION.md": "8433d639685778480735cabdac0af02f9dc4388786325b5e08abcd832f0fe7ec",
+    "submission.yaml": "392622073810fbb400670cdfd2e4d42f210ab1ef4af4dbfd04fc4bde6153b2f2"
+  }
+}

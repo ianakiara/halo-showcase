@@ -1,0 +1,13 @@
+{
+  "track": "opt-mistral",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "code_branch": "submit/opt-mistral",
+  "code_revision": "0b811effb0b0df2c9b265084010ecd997f241021",
+  "measured_commit": "ca4914f39b208f0a7736b9da07c36e51fb9662a1",
+  "evidence_revision": "0b811effb0b0df2c9b265084010ecd997f241021",
+  "benchmark": "mistral-small-4-data-processing-cpu16",
+  "sha256_before_submission_fields": {
+    "SUBMISSION.md": "a1efe71ece1e6272b5322796a68ea73a4d7bfeb6ff6ebfd2f5600381a3a112b7",
+    "submission.yaml": "385d436dc50441959e81e0c9cc338aa8e536dfb22ecfd07905983dc1fb606e00"
+  }
+}

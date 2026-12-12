@@ -1,0 +1,13 @@
+{
+  "track": "opt-nemotron",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "code_branch": "submit/opt-nemotron",
+  "code_revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+  "measured_commit": "4e06b6ec111c76bf292a851a1bb4546ce9761764",
+  "evidence_revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+  "benchmark": "nemotron-3.5-lightning-data-processing-cpu16",
+  "sha256_before_submission_fields": {
+    "SUBMISSION.md": "e7c78293a0a630d6def670b3ff677314198dea8687affacaffe36edcb53fa4ba",
+    "submission.yaml": "d440355226fe1f7996c56d6b74531b0e92d0f63c32e0fb5e678045ecff4222ba"
+  }
+}

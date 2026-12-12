@@ -1,0 +1,13 @@
+{
+  "track": "opt-gemma",
+  "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "code_branch": "submit/opt-gemma",
+  "code_revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+  "measured_commit": "c0bc3baac9cdb0cf3ae68d03e9a4a733711ef322",
+  "evidence_revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+  "benchmark": "gemma4-26b-a4b-data-processing-cpu16",
+  "sha256_before_submission_fields": {
+    "SUBMISSION.md": "cde0b547014be6e4b6a9c743e3475fde8a8334c36db19e87c4749363be04a8d2",
+    "submission.yaml": "c53eb4695758a0c0bda9990f4463ea760da96cc5a412be0e8e2882b36522aef5"
+  }
+}
