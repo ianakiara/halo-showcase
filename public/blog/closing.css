@@ -30,8 +30,9 @@
 .last-letter .restart a{display:block;margin-top:18px;padding:20px 0 23px}
 .last-letter .restart h2{font:700 clamp(22px,2.2vw,28px)/1.2 var(--serif);color:var(--night)}
 .last-letter .restart a:hover h2{color:var(--hot)}
-.farewell.night-cover{color:#142f50;text-align:left;border-block:1px solid var(--rule)}
-.farewell.night-cover a{display:grid;align-items:center;grid-template-columns:1.04fr 1fr;gap:clamp(24px,4.6vw,62px);padding-block:clamp(27px,4vw,53px)}
+.farewell.night-cover{display:block;margin-top:0;padding-top:0;color:#142f50;text-align:left;border-top:0;border-bottom:1px solid var(--rule)}
+.farewell.night-cover a{display:grid;align-items:center;grid-template-columns:1.04fr 1fr;gap:clamp(24px,4.6vw,62px);color:inherit;padding-block:clamp(22px,3vw,35px)}
+.night-cover a:hover{text-decoration:none}
 .night-cover img{width:100%;height:auto;display:block}
 .farewell.night-cover h2{margin:10px 0 13px;color:inherit;font:700 clamp(33px,3.7vw,51px)/1.04 var(--serif)}
 .farewell.night-cover p{margin:0 0 17px;color:var(--ink);text-wrap:pretty}

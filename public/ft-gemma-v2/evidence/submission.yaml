@@ -90,7 +90,7 @@ builds_on:
   - "whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e"
   - "google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)"
   - "hanhutdev/UP_fall_dataset rev 840cc48eed1503982f64f77ffb023853a06d9058 (UP-Fall Multimodal Fall Detection raw camera frames; Martinez-Villasenor et al., 2019)"
-  - "simplexsigil2/omnifall rev 83572a37b9e3081df8c06a56874b1d1f2a19386c (CC BY-NC 4.0; labels/up_fall.csv temporal fall annotations)"
+  - "simplexsigil2/omnifall rev 83572a37b9e3081df8c06a56874b1d1f2a19386c (CC BY-NC-SA 4.0; labels/up_fall.csv temporal fall annotations)"
   - "PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0; frozen pose person detector)"
   - "usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0; frozen pose keypoints)"
   - "Closeby v1 scripts/fall_stream/ scorer, prompt format, and rule engine (by @ianakiara on ft/gemma-fall-stream)"
@@ -113,7 +113,7 @@ agents: []
 
 notes: "The split manifest records zero subject, clip, and frame overlap. For activity 05, both arms caught all 18 labeled falls and alerted on all 6 zero-span clips. These 6 clips make up half of the adapter’s 12 false-alarm clips. The aggregate records span-exact counts and the historical activity breakdown. The selection config records the adapter weights and config SHA-256 values separately from the score-stream adapter directory digest in the evaluation receipts. The three sealed passes of the selected adapter took 237.62 to 241.53 s each with precomputed pose. End-to-end runtime is unmeasured."
 
-limitations: "Fall detection only; no claim on inactivity, vital signs, or medical distress. Margin classifier over fixed true/false answer tokens rather than a general chat model. Slight median TTA slowdown of +0.0657 s vs bare (1.4089 s vs 1.3432 s) because bare alarms continuously on 100% of clips. All UP-Fall splits use one staged lab and the same two cameras, with healthy young volunteers performing staged falls and 12 s clipped ADLs. V1 and v2 use different cohorts, so their scores are not directly comparable. The 15.1904 FA/hr rate (5/24 on laying activity_11, 1/22 on walking activity_06, 6/6 on zero-span activity_05 clips) does not measure multi-hour unconstrained home false-alarm rates. Upstream OmniFall annotations carry a CC BY-NC 4.0 non-commercial license."
+limitations: "Fall detection only; no claim on inactivity, vital signs, or medical distress. Margin classifier over fixed true/false answer tokens rather than a general chat model. Slight median TTA slowdown of +0.0657 s vs bare (1.4089 s vs 1.3432 s) because bare alarms continuously on 100% of clips. All UP-Fall splits use one staged lab and the same two cameras, with healthy young volunteers performing staged falls and 12 s clipped ADLs. V1 and v2 use different cohorts, so their scores are not directly comparable. The 15.1904 FA/hr rate (5/24 on laying activity_11, 1/22 on walking activity_06, 6/6 on zero-span activity_05 clips) does not measure multi-hour unconstrained home false-alarm rates. The OmniFall README specifies CC BY-NC-SA 4.0 for annotations and split definitions. The original UP-Fall frame terms apply separately."
 
 extra:
   model: "google/gemma-4-E2B"

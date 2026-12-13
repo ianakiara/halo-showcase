@@ -53,14 +53,14 @@ SPLIT=sealed SEED=42 ADAPTER=Anivashisht/halo-gemma-4-e2b-upfall-v2-lora \
 ## What it builds on
 
 - `google/gemma-4-E2B` rev `433813a669639fd7eaa83155828e9000ed357d53` (Apache 2.0)
-- `hanhutdev/UP_fall_dataset` rev `840cc48eed1503982f64f77ffb023853a06d9058` & `simplexsigil2/omnifall` rev `83572a37b9e3081df8c06a56874b1d1f2a19386c` (`labels/up_fall.csv`, CC BY-NC 4.0)
+- `hanhutdev/UP_fall_dataset` rev `840cc48eed1503982f64f77ffb023853a06d9058` & `simplexsigil2/omnifall` rev `83572a37b9e3081df8c06a56874b1d1f2a19386c` (`labels/up_fall.csv`, CC BY-NC-SA 4.0)
 - `PekingU/rtdetr_r50vd_coco_o365` rev `457857ce...` & `usyd-community/vitpose-base-simple` rev `a93ac0c6...` (Apache 2.0)
 - `whitecircle/halo` base `f46dfdbb0bd1217101ed308fd449485d0602d01e` & Closeby v1 `scripts/fall_stream/`
 
 ## Limits
 
 - TRAIN, DEV, and SEALED share one staged lab and the same two cameras. Healthy volunteers perform falls and daily activities for the benchmark. Long activity clips are capped at 12 s.
-- OmniFall temporal annotations carry a CC BY-NC 4.0 license. The 6 zero-span `activity_05` clips account for 6 of the trained arm's 12 false-alarm clips.
+- The [OmniFall README](https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license) specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for annotations and split definitions. UP-Fall frames have separate research terms. The 6 zero-span `activity_05` clips account for 6 of the trained arm's 12 false-alarm clips.
 
 ## Acknowledgment
 
