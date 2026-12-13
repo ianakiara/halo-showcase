@@ -36,7 +36,7 @@
 <header id="abstract">
 <div class="prelude"><span>Technical report</span><time datetime="2026-12-13">13 December 2026</time></div>
 <h1>Model adaptation and training efficiency in Halo</h1>
-<div class="credit">Team lead: <a href="https://github.com/ianakiara">@ianakiara</a> · Co-author: <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
 <details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section">
 <a href="#abstract">Abstract</a>
 <a href="#inkling">Decision confidence</a>
@@ -441,10 +441,21 @@ python -B public20/evaluate.py --online --model "$RUNS/public20/model/checkpoint
 </section>
 </article>
 </main></div>
-<div role="region" id="halo-credits" class="hc-report" aria-labelledby="halo-credits-heading">
+<div role="region" id="halo-credits" class="hc-report hc-catalog" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div></div>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div></div>
+<div class="hc-matrix">
+<table aria-label="Models and studies by track"><thead><tr><th scope="col">Family</th><th scope="col">Optimization</th><th scope="col">Fine-tuning</th></tr></thead><tbody>
+<tr><th scope="row">Gemma</th><td><a class="hc-track" href="../opt-gemma/index.html">opt-gemma</a><a class="hc-model" href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">Google Gemma 4 26B-A4B</a></td><td><a class="hc-track" href="../ft-gemma-v2/index.html">ft-gemma</a><a class="hc-model" href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a></td></tr>
+<tr><th scope="row">gpt-oss</th><td><a class="hc-track" href="../opt-gpt-oss/index.html">opt-gpt-oss</a><a class="hc-model" href="https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee">OpenAI gpt-oss-20b</a></td><td><a class="hc-track" href="../ft-gpt-oss/index.html">ft-gpt-oss</a><a class="hc-model" href="https://huggingface.co/unsloth/gpt-oss-20b-BF16/tree/cc89b3e7fd423253264883a80a4fa5abc619649f">gpt-oss-20b · Unsloth BF16</a></td></tr>
+<tr><th scope="row">Qwen</th><td><a class="hc-track" href="../opt-hf/index.html">opt-hf</a><a class="hc-model" href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554">Qwen3 4B Instruct</a></td><td><a class="hc-track" href="../ft-hf/index.html">ft-hf</a><a class="hc-model" href="https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca">Qwen3 0.6B</a></td></tr>
+<tr><th scope="row">Inkling</th><td><a class="hc-track" href="../opt-inkling/index.html">opt-inkling</a><a class="hc-model" href="https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c">Inkling-2-Small</a></td><td><a class="hc-track" href="../ft-inkling/index.html">ft-inkling</a><a class="hc-model" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9">Inkling-2-Mini</a></td></tr>
+<tr><th scope="row">Muse</th><td><a class="hc-track" href="../opt-meta/index.html">opt-meta</a><a class="hc-model" href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a></td><td><a class="hc-track" href="../ft-meta/index.html">ft-meta</a><a class="hc-model" href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a></td></tr>
+<tr><th scope="row">Mistral</th><td><a class="hc-track" href="../opt-mistral/index.html">opt-mistral</a><a class="hc-model" href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d">Mistral Small 4</a></td><td><a class="hc-track" href="../ft-mistral/index.html">ft-mistral</a><a class="hc-model" href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16/tree/e4cc03482199411cf0051723b3303e2c6a93c8b6">Ministral 3 14B Instruct</a></td></tr>
+<tr><th scope="row">Nemotron</th><td><a class="hc-track" href="../opt-nemotron/index.html">opt-nemotron</a><a class="hc-model" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Nemotron 3.5 Lightning</a></td><td><a class="hc-track" href="../ft-nemotron/index.html">ft-nemotron</a><a class="hc-model" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Nemotron 3.5 Lightning</a></td></tr>
+</tbody></table>
+</div>
 <div class="hc-sources">
 <h3>Shared methods</h3>
 <dl>
@@ -452,57 +463,57 @@ python -B public20/evaluate.py --online --model "$RUNS/public20/model/checkpoint
 <div><dt>Methods</dt><dd><a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al. and <a href="https://arxiv.org/abs/2404.03592">ReFT</a> by Zhengxuan Wu et al.</dd></div>
 <div><dt>General tests</dt><dd><a href="https://arxiv.org/abs/2009.03300">MMLU</a> by Dan Hendrycks et al. and <a href="https://arxiv.org/abs/1705.04146">AQuA-RAT</a> by Wang Ling et al. were used only for evaluation.</dd></div>
 </dl>
-<h3>Six CPU tracks</h3>
+<h3>CPU preparation <span>6 optimization tracks</span></h3>
 <dl>
-<div><dt>Tokenizers</dt><dd>Tokenizer and configuration files only. <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">Google Gemma 4 26B-A4B</a>, <a href="https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee">OpenAI gpt-oss-20b</a>, <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554">Qwen3 4B Instruct</a>, <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c">Thinking Machines Inkling-2-Small</a>, <a href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d">Mistral Small 4</a>, <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">NVIDIA Nemotron 3.5 Lightning</a>.</dd></div>
+<div><dt>Tokenizers</dt><dd>The six CPU studies used only the tokenizer and configuration files from the model releases above. The Muse study measured GPU training.</dd></div>
 <div><dt>Benchmark</dt><dd>The first 100,000 rows of the sample-10BT split of <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9">FineWeb-Edu</a> (ODC-By), from the <a href="https://arxiv.org/abs/2406.17557">FineWeb project</a> by Guilherme Penedo et al. at Hugging Face.</dd></div>
 <div><dt>CPU engine</dt><dd>The project team wrote the shared C99 tokenizer. It uses compressed Unicode 16.0 character tables from Unicode, Inc. (<a href="https://www.unicode.org/license.txt">Unicode License V3</a>). <a href="https://github.com/huggingface/tokenizers">Hugging Face Tokenizers</a> provides a fallback.</dd></div>
 <div><dt>Search tools</dt><dd>The research loop used OpenRouter and Firecrawl. The team kept none of its proposed edits.</dd></div>
 </dl>
-<h3>GPU training</h3>
+<h3>GPU training <span>opt-meta</span></h3>
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a> with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Training data</dt><dd><a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/tree/8049631c405ae6576f93f445c6b8166f76f5505a">UltraChat 200k</a> from Hugging Face H4, a filtered version of <a href="https://arxiv.org/abs/2305.14233">UltraChat</a> by Ning Ding et al.</dd></div>
 <div><dt>Training tools</dt><dd>The Halo trainer and <a href="https://arxiv.org/abs/2603.05451">FlashAttention-4</a> by Ted Zadouri et al. supplied the training and attention code.</dd></div>
 </dl>
-<h3>Closeby</h3>
+<h3>Closeby <span>ft-gemma</span></h3>
 <dl>
 <div><dt>Model</dt><dd>Google’s <a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Lab study</dt><dd><a href="https://doi.org/10.3390/s19091988">UP-Fall</a> by Lourdes Martínez-Villaseñor et al. supplied the v2 training and test videos via <a href="https://huggingface.co/datasets/hanhutdev/UP_fall_dataset/tree/840cc48eed1503982f64f77ffb023853a06d9058">hanhutdev’s release</a>. We used the footage for research only. The <a href="https://sites.google.com/up.edu.mx/har-up/">UP-Fall recordings</a> have <a href="../ft-gemma-v2/evidence/SUBMISSION.md">separate research terms</a>. <a href="https://arxiv.org/abs/2505.19889">OmniFall</a> by David Schneider et al. supplied fall timings. <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">Annotation terms</a> differ between the README (CC BY-NC-SA 4.0) and metadata (CC BY-NC 4.0).</dd></div>
 <div><dt>Earlier clips</dt><dd><a href="https://zenodo.org/records/13354453">GMDCSA24</a> by Ekram Alam et al., adapted by Paula Ramos at Voxel51 as <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">GMNCSA24-FO</a>. <a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification/tree/c63c62ed0f11905e66cfe3fa44903f9195ce5930">Patrick O. Ogbuitepu</a>, University of Essex, contributed the P6 and P7 source videos. Both originals are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</dd></div>
 <div><dt>Pose analysis</dt><dd><a href="https://arxiv.org/abs/2304.08069">RT-DETR</a> by Yian Zhao et al. (<a href="https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365">PekingU weights</a>) detects people. <a href="https://arxiv.org/abs/2204.12484">ViTPose</a> by Yufei Xu et al. (<a href="https://huggingface.co/usyd-community/vitpose-base-simple">USYD Community weights</a>) estimates keypoints.</dd></div>
 </dl>
-<h3>FastJudge</h3>
+<h3>FastJudge <span>ft-gpt-oss</span></h3>
 <dl>
 <div><dt>Model</dt><dd>OpenAI’s <a href="https://huggingface.co/openai/gpt-oss-20b">gpt-oss-20b</a> in <a href="https://huggingface.co/unsloth/gpt-oss-20b-BF16/tree/cc89b3e7fd423253264883a80a4fa5abc619649f">Unsloth’s BF16 release</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Preference data</dt><dd>Anthropic’s <a href="https://arxiv.org/abs/2204.05862">HH-RLHF</a> by Yuntao Bai et al. supplied 452 pairs. GPT-6 Luna and DeepSeek V4.1 Flash generated 784 more via OpenRouter. Both models voted and supplied confidence scores. Luna wrote the critiques. <a href="../ft-gpt-oss/evidence/THIRD_PARTY_NOTICES.md">Corpus notices</a>.</dd></div>
 <div><dt>Benchmarks</dt><dd>AI2’s <a href="https://arxiv.org/abs/2403.13787">RewardBench</a> by Nathan Lambert et al. for development and <a href="https://arxiv.org/abs/2506.01937">RewardBench 2</a> by Saumya Malik et al. for testing.</dd></div>
 </dl>
-<h3>Classifier Studio</h3>
+<h3>Classifier Studio <span>ft-hf</span></h3>
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca">Qwen3-0.6B</a> by the Qwen team, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Training data</dt><dd>20 synthetic support chats from <a href="https://huggingface.co/datasets/LocalLLaMA/typed-decisions/tree/fa01e869d676b3098f6d1546f3c6594fa1230ea2">Typed Decisions</a> by LocalLLaMA (Apache 2.0).</dd></div>
 <div><dt>Evaluation</dt><dd>Two Codex sessions created and labeled 60 fictional opening messages for a separate test. The team used 60 other chats for development and OpenRouter for drafting and review.</dd></div>
 </dl>
-<h3>Inkling</h3>
+<h3>Inkling <span>ft-inkling</span></h3>
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9">Inkling-2-Mini</a> from Thinking Machines, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Decisions</dt><dd><a href="https://huggingface.co/datasets/LocalLLaMA/typed-decisions/tree/6e446bafd4e8031e7f60021dd79e49ab5cbb8fde">Typed Decisions</a> by LocalLLaMA supplied synthetic cases with multiple possible actions. The team used separate cases for training and evaluation.</dd></div>
 </dl>
-<h3>Glimmer forecasts</h3>
+<h3>Glimmer forecasts <span>ft-meta</span></h3>
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Forecasts</dt><dd><a href="https://huggingface.co/datasets/autogluon/chronos_datasets/tree/eeecad0b82a8c237e212ce6f8d1abecb513e2cec">Chronos datasets</a>, collected for <a href="https://arxiv.org/abs/2403.07815">Chronos</a> by Abdul Fatir Ansari et al. Each series retains its own terms.</dd></div>
 <div><dt>Replay data</dt><dd><a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat 200k</a> from Hugging Face H4, based on <a href="https://arxiv.org/abs/2305.14233">UltraChat</a> by Ning Ding et al., and <a href="https://arxiv.org/abs/2110.14168">GSM8K</a> by Karl Cobbe et al.</dd></div>
 </dl>
-<h3>Ministral</h3>
+<h3>Ministral <span>ft-mistral</span></h3>
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16/tree/e4cc03482199411cf0051723b3303e2c6a93c8b6">Ministral 3 14B Instruct</a> by Mistral AI, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
 <div><dt>Training data</dt><dd>The team generated the <a href="../ft-mistral/evidence/dataset-card.md">tool-use tasks</a>. The same model saw extra context to produce the teaching examples.</dd></div>
 <div><dt>External tests</dt><dd><a href="https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1">Hermes function calling</a> by Nous Research and <a href="https://arxiv.org/abs/2308.01263">XSTest</a> by Paul Röttger et al.</dd></div>
 <div><dt>Follow-up</dt><dd>The team used a task simulator and White Circle Guard to score actions for the <a href="../ft-mistral/evidence/reft.json">reinforcement learning study</a>.</dd></div>
 </dl>
-<h3>Bounded ReFT</h3>
+<h3>Bounded ReFT <span>ft-nemotron</span></h3>
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Nemotron 3.5 Lightning 30B A3B</a> by NVIDIA. White Circle Guard screened repairs and SQLite checked their results.</dd></div>
 <div><dt>SQL repairs</dt><dd>The team adapted training examples from <a href="https://yale-lily.github.io/spider">Spider</a> by Tao Yu et al. and <a href="https://bird-bench.github.io/">BIRD</a> by Jinyang Li et al., then added generated tasks. <a href="../bounded-reft/assets/dataset-card.md">Training mix and attribution</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</dd></div>

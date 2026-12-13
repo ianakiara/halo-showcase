@@ -57,7 +57,7 @@
     for (const detail of closed ?? []) detail.open = false;
     closed = undefined;
   });
-  const links = all('aside a');
+  const links = all('aside a[href^="#"]');
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   let active;
   function highlight() {

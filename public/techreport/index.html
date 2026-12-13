@@ -18,14 +18,14 @@
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
-<aside><nav aria-label="Contents"><div class="onpage">Contents</div><a href="#abstract">Overview</a><a href="#models">Model adaptation</a><a href="#systems">Systems</a></nav></aside>
+<aside><nav aria-label="Contents"><div class="onpage">Contents</div><a href="#abstract">Overview</a><a href="#models">Model adaptation</a><a href="#systems">Systems</a><a class="report-jump" href="all.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h6"/></svg>Full report <span aria-hidden="true">→</span></a></nav></aside>
 <main id="paper"><article>
 <header id="abstract">
 <div class="prelude"><span>Technical reports</span><time datetime="2026-12-13">13 December 2026</time></div>
 <h1>Model adaptation and training efficiency in Halo</h1>
 <div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
-<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Overview</a><a href="#models">Model adaptation</a><a href="#systems">Systems</a></nav></details>
-<p class="abstract">Seven fine-tuning studies, one GPU training study and six CPU benchmarks. Each chapter links the comparison, its evidence and the commands for a new run. For demos, start at the <a href="../index.html#writeups">showcase</a>; for lessons and tradeoffs, read the <a href="../blog/index.html">blog</a>.</p><a class="whole" href="all.html">Read the complete report <span aria-hidden="true">→</span></a>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Overview</a><a href="#models">Model adaptation</a><a href="#systems">Systems</a><a class="report-jump" href="all.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h6"/></svg>Full report <span aria-hidden="true">→</span></a></nav></details>
+<p class="abstract">Seven fine-tuning studies, one GPU training study and six CPU benchmarks. Each chapter links the comparison, its evidence and the commands for a new run. For demos, start at the <a href="../index.html#writeups">showcase</a>; for lessons and tradeoffs, read the <a href="../blog/index.html">blog</a>.</p><a class="whole" href="all.html">Read the full report <span aria-hidden="true">→</span></a>
 </header>
 <section id="models"><h2>Model adaptation</h2><ol class="library-list" start="1"><li id="inkling"><span id="decision-paths"></span><span id="estimates"></span><span id="arrow-ink"></span><a href="ft-inkling.html"><span class="order" aria-hidden="true">01</span><span class="topic"><strong>Inkling-2-Mini</strong><span class="finding">68.70% → 77.95%</span><span>The prompted base reached 70.40%. The target is teacher agreement on 2,000 decisions. Confidence in JSON became less reliable.</span></span><span class="go" aria-hidden="true">→</span></a><div class="paper-links"><a href="ft-inkling.html#results">Results</a><a href="ft-inkling.html#run">Run with Halo</a><a href="ft-inkling.html#evidence">Evidence</a></div></li>
 <li id="fastjudge"><a href="ft-gpt-oss.html"><span class="order" aria-hidden="true">02</span><span class="topic"><strong>FastJudge · gpt-oss-20b</strong><span class="finding">46.21% → 68.10%</span><span>All three verdicts correct on RewardBench 2. Three passes repeated the same 1,763 items.</span></span><span class="go" aria-hidden="true">→</span></a><div class="paper-links"><a href="ft-gpt-oss.html#results">Results</a><a href="ft-gpt-oss.html#run">Run with Halo</a><a href="ft-gpt-oss.html#evidence">Evidence</a></div></li>
@@ -40,7 +40,7 @@
 <div role="region" id="halo-credits" class="hc-report" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div></div>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Competition</dt><dd><a href="https://github.com/whitecircle/halo">White Circle Halo</a> provided the trainer, reference workloads and competition rules.</dd></div>
