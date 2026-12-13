@@ -310,9 +310,9 @@ footer .text-action .icon{transform:rotate(-90deg)}
   .header-inner{width:91%;gap:14px}
   .header-inner .brand{margin-right:auto;font-size:25px;gap:6px}
   .brand img{width:33px}
-  .header-inner nav{display:none;position:absolute;top:100%;left:0;width:100%;flex-direction:column;gap:0;align-items:stretch;background:var(--paper);box-shadow:0 9px 15px #17284b0b;border-bottom:1px solid var(--rule);padding:0 5vw 14px}
+  .header-inner nav:not(.halo-quick-links){display:none;position:absolute;top:100%;left:0;width:100%;flex-direction:column;gap:0;align-items:stretch;background:var(--paper);box-shadow:0 9px 15px #17284b0b;border-bottom:1px solid var(--rule);padding:0 5vw 14px}
   .header-inner nav.open{display:flex}
-  .header-inner nav a{padding:16px 0;font-size:18px;border-top:1px solid var(--rule)}
+  .header-inner nav:not(.halo-quick-links) a{padding:16px 0;font-size:18px;border-top:1px solid var(--rule)}
   .header-inner nav a.active:after{display:none}
   #menu{display:grid;width:34px;height:40px;gap:6px;place-content:center}
   #menu span{width:22px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s}

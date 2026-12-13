@@ -57,6 +57,10 @@ header.halo-track-enhanced .halo-panel a.halo-team-showcase::after {
  border-top:1.5px solid; border-right:1.5px solid; transform:rotate(45deg);
 }
 html[data-halo-closeby-links]:has(header.halo-track-enhanced) thead { top:var(--header); }
+/* The Studio subtitle and the study shortcuts otherwise overlap at tablet widths. */
+@media(max-width:1120px) {
+ .cs-case header.halo-track-enhanced .brand span { display:none; }
+}
 @media(max-width:700px){
  header.halo-track-enhanced .halo-one-row { min-height:58px; }
  header.halo-track-enhanced nav.halo-quick-links { display:none; }

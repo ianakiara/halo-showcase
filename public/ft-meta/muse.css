@@ -162,3 +162,5 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   .table-frame { overflow: visible; }
   .table-frame table { min-width: 0; font-size: 9pt; }
 }
+
+#halo-foot-nav > a:only-child { grid-column:1 / -1; }

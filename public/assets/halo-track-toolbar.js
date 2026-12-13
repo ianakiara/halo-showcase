@@ -53,7 +53,7 @@
       showcase.classList.add('halo-team-showcase');
       local.after(showcase);
     }
-    links.querySelectorAll('a').forEach(a => mobile.append(a.cloneNode(true)));
+    links.querySelectorAll('a:not([data-header-only])').forEach(a => mobile.append(a.cloneNode(true)));
     const candidates = [...(originalNav?.querySelectorAll('a[href]') || []), ...oldControls.filter(a => a.matches('a[href]'))];
     for (const source of candidates) {
       if (seen.has(source.href)) continue;
@@ -65,11 +65,7 @@
       if (a.textContent) local.append(a);
     }
     if (finder) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = 'All tracks';
-      button.addEventListener('click', () => { menu.open = false; finder.click(); });
-      local.append(button);
+      // The slash shortcut still opens the track finder.
       const dialog = document.getElementById(finder.getAttribute('aria-controls') || 'finder');
       dialog?.addEventListener('close', () => menu.querySelector('summary').focus());
     }

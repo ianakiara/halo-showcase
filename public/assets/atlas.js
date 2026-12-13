@@ -9,6 +9,11 @@ if (current) {
   document.title = $('#selection h1').textContent + ' · ' + selectedTrack + ' · CPU atlas';
   const row = many('#rankings [data-rank]')[choiceLinks.indexOf(current)];
   row.classList.add('picked');
+  // Resolve the header before the shared toolbar copies its mobile links.
+  const study = $('#selection .cta').getAttribute('href');
+  $('[data-cpu-evidence]').href = study + '#evidence';
+  $('[data-cpu-reproduce]').href = study + '#reproduce';
+  $('[data-cpu-report]').hash = current.dataset.choice;
 }
 
 let metric=0;
