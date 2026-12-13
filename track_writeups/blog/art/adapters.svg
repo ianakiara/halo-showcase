@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 225" width="480" height="225" role="img" aria-labelledby="title desc">
+<title id="title">What Closeby sees at each check</title>
+<desc id="desc">Every quarter second, four video frames and pose text from a two-second window go to the adapted Gemma model. An alert rule uses the scores.</desc>
+<text x="4" y="23" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#162520" text-anchor="start">Previous 2 seconds</text>
+<text x="475" y="23" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="500" fill="#465851" text-anchor="end">Now</text>
+<path d="M190 17H426m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="4" y="38" width="58" height="76" rx="4" fill="#dce8ff"/>
+<circle cx="38" cy="50" r="6" fill="#1746bf"/>
+<path d="M38 58L31 78L43 86L44 104M31 78L21 92V104M38 61L19 71M38 61L50 64" stroke="#1746bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="70" y="38" width="58" height="76" rx="4" fill="#dce8ff"/>
+<circle cx="100" cy="56" r="6" fill="#1746bf"/>
+<path d="M100 64L97 84L109 86L110 104M97 84L87 92V104M100 67L85 77M100 67L116 70" stroke="#1746bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="136" y="38" width="58" height="76" rx="4" fill="#dce8ff"/>
+<circle cx="162" cy="62" r="6" fill="#1746bf"/>
+<path d="M162 70L163 90L175 86L176 104M163 90L153 92V104M162 73L151 83M162 73L182 76" stroke="#1746bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="202" y="38" width="58" height="76" rx="4" fill="#dce8ff"/>
+<circle cx="224" cy="68" r="6" fill="#1746bf"/>
+<path d="M224 76L229 96L241 86L242 104M229 96L219 92V104M224 79L217 89M224 79L248 82" stroke="#1746bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="132" y="139" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">Four frames</text>
+<text x="283" y="84" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="600" fill="#465851" text-anchor="middle">+</text>
+<rect x="308" y="38" width="168" height="76" rx="4" fill="#d6efe1"/>
+<path d="M336 61h108" stroke="#006851" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M336 76h93" stroke="#006851" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M336 91h70" stroke="#006851" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="392" y="139" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#006851" text-anchor="middle">Pose text</text>
+<path d="M132 148v9H392v-9M240 157v12l-5 -5m5 5 5 -5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="3" y="177" width="286" height="44" rx="4" fill="#162520"/>
+<text x="146" y="205" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#fffefa" text-anchor="middle">Gemma + LoRA → score</text>
+<path d="M298 199H332m-6 -5l6 5 -6 5" stroke="#162520" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="340" y="177" width="136" height="44" rx="4" fill="#ffdfcc"/>
+<text x="408" y="205" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#ab3719" text-anchor="middle">Alert rule</text>
+</svg>

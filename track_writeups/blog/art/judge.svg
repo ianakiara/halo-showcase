@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="title desc">
+<title id="title">The lead over the base judge</title>
+<desc id="desc">FastJudge gained 15.58 percentage points over base on 723 complete items and 26.28 points on 1,040 shortened items. Both groups use three passes.</desc>
+<path d="M6 44V208" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<text x="12" y="235" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="middle">0</text>
+<path d="M162 44V208" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<text x="162" y="235" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="middle">10</text>
+<path d="M318 44V208" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<text x="318" y="235" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="middle">20</text>
+<path d="M474 44V208" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<text x="458" y="235" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="middle">30</text>
+<text x="6" y="24" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#162520" text-anchor="start">All inputs fit</text>
+<text x="474" y="24" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="500" fill="#465851" text-anchor="end">723 items</text>
+<rect x="6" y="39" width="243.0982019363762" height="51" rx="4" fill="#006851"/>
+<text x="19" y="72" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="650" fill="#fffefa" text-anchor="start">+15.58 points</text>
+<text x="6" y="123" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#162520" text-anchor="start">At least one input shortened</text>
+<text x="474" y="123" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="500" fill="#465851" text-anchor="end">1,040 items</text>
+<rect x="6" y="138" width="410.0" height="51" rx="4" fill="#1746bf"/>
+<text x="19" y="171" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="650" fill="#fffefa" text-anchor="start">+26.28 points</text>
+<path d="M6 208H474" stroke="#465851" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>

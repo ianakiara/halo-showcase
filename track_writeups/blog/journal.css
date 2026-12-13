@@ -152,3 +152,31 @@ th,td{padding:8px 3px}
 nav{gap:16px}.cpu-table tr>:nth-child(2){width:27%}
 }
 @media print{.mast,.progress,.next,footer,.byline a,.skip{display:none}.cover{width:58%}.chart,.teaser,.sources{break-inside:avoid}.body{font-size:13pt}h2{break-after:avoid}}
+
+.tools,.query{--hot:#9c3614}.inkling{--hot:#006853}.judge{--hot:#423cab}
+.more{margin-top:clamp(26px,5vw,58px);border-top:1.5px solid var(--ink)}
+.more .teaser a{grid-template-columns:minmax(0,1fr) clamp(190px,23vw,286px);gap:clamp(18px,5vw,70px);padding:clamp(24px,3.2vw,38px) 0}
+.more .teaser+.teaser{border-top:1px solid var(--rule)}
+.more .illus{grid-area:1/2}
+.more .intro{grid-area:1/1}
+.more .info{margin-bottom:12px}
+.more h2{font:700 clamp(28px,3.4vw,42px)/1.07 var(--serif);letter-spacing:-.04em}
+.more p{font-size:clamp(16px,1.55vw,19px);margin-top:12px;max-width:65ch}
+.more .read{display:none}
+.more .teaser:last-child a{padding-bottom:0}
+.diagram{margin:42px auto 38px;padding:23px 0 19px;border-block:1px solid var(--ink);break-inside:avoid}
+.diagram img{max-width:580px;margin:24px auto 16px}
+.diagram h3{font:650 23px/1.2 var(--s);letter-spacing:-.035em}
+.diagram figcaption{text-align:left}
+@media(min-width:751px){.others a{height:100%;display:flex;flex-direction:column;align-items:stretch}.others .intro{flex:1;display:flex;flex-direction:column;align-items:start}.others p{flex:1}}
+@media(max-width:650px){
+.more .teaser a{display:block}
+.more .illus{float:right;width:33%;margin:3px 0 10px 14px}
+.more .info{gap:7px;font-size:13px}
+.more .time:before{margin-right:7px}
+.more h2{font-size:26px}.more p{clear:both}
+.diagram{margin:28px 0;padding:17px 0}.diagram h3{font-size:21px}
+.diagram img{margin-top:18px}
+.more .teaser{display:flow-root}
+}
+@media(max-width:440px){.more .time{display:none}.more h2{font-size:25px}}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 201" width="480" height="201" role="img" aria-labelledby="title desc">
+<title id="title">Four CPU seconds in one second</title>
+<desc id="desc">Four workers run simultaneously for one second each. CPU time adds up to four seconds while only one second passes.</desc>
+<text x="4" y="23" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="start">Worker</text>
+<text x="92" y="23" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="500" fill="#465851" text-anchor="start">Start</text>
+<text x="318" y="23" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="500" fill="#465851" text-anchor="end">1 s</text>
+<text x="35" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">A</text>
+<rect x="90" y="36" width="228" height="24" rx="4" fill="#1746bf"/>
+<text x="204" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#fffefa" text-anchor="middle">1 second</text>
+<text x="35" y="85" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">B</text>
+<rect x="90" y="67" width="228" height="24" rx="4" fill="#dce8ff"/>
+<text x="204" y="85" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#1746bf" text-anchor="middle">1 second</text>
+<text x="35" y="116" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">C</text>
+<rect x="90" y="98" width="228" height="24" rx="4" fill="#dce8ff"/>
+<text x="204" y="116" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#1746bf" text-anchor="middle">1 second</text>
+<text x="35" y="147" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">D</text>
+<rect x="90" y="129" width="228" height="24" rx="4" fill="#dce8ff"/>
+<text x="204" y="147" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#1746bf" text-anchor="middle">1 second</text>
+<path d="M327 36h6v117h-6" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="407" y="91" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#162520" text-anchor="middle">4 CPU</text>
+<text x="407" y="114" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#162520" text-anchor="middle">seconds</text>
+<path d="M91 166H318m-6 -5l6 5 -6 5" stroke="#162520" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="204" y="188" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#162520" text-anchor="middle">1 second elapsed</text>
+</svg>

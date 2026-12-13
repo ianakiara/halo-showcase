@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="title desc">
+<title id="title">Why the last file matters</title>
+<desc id="desc">The original build compiled eight files on sixteen CPUs. In the experiment fourteen files could compile at once. The linker had to wait for every file in either build.</desc>
+<text x="4" y="25" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#465851" text-anchor="start">8 files</text>
+<text x="476" y="25" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#465851" text-anchor="end">80,198 rows/s</text>
+<rect x="4" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M10 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="34" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M40 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="64" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M70 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="94" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M100 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="124" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M130 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="154" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M160 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="184" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M190 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="214" y="39" width="24" height="26" rx="3" fill="#465851"/>
+<path d="M220 48h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="4" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M12 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="34" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M42 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="64" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M72 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="94" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M102 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="124" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M132 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="154" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M162 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="184" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M192 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="214" y="71" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M222 84h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M248 39h7v58h-7" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M256 68H278m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="286" y="39" width="66" height="58" rx="4" fill="#e7ece7"/>
+<text x="319" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="middle">Link</text>
+<path d="M360 68H380m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="388" y="39" width="88" height="58" rx="4" fill="#e7ece7"/>
+<text x="432" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#465851" text-anchor="middle">Library</text>
+<text x="4" y="139" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#1746bf" text-anchor="start">14 files</text>
+<text x="476" y="139" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#1746bf" text-anchor="end">89,167 rows/s</text>
+<rect x="4" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M10 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="34" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M40 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="64" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M70 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="94" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M100 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="124" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M130 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="154" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M160 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="184" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M190 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="214" y="153" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M220 162h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="4" y="185" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M10 194h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="34" y="185" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M40 194h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="64" y="185" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M70 194h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="94" y="185" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M100 194h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="124" y="185" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M130 194h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="154" y="185" width="24" height="26" rx="3" fill="#1746bf"/>
+<path d="M160 194h12m-12 6h8" stroke="#fffefa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="184" y="185" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M192 198h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="214" y="185" width="24" height="26" rx="3" fill="#e7ece7"/>
+<path d="M222 198h8" stroke="#b5c2ba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M248 153h7v58h-7" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M256 182H278m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="286" y="153" width="66" height="58" rx="4" fill="#dce8ff"/>
+<text x="319" y="188" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">Link</text>
+<path d="M360 182H380m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="388" y="153" width="88" height="58" rx="4" fill="#dce8ff"/>
+<text x="432" y="188" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600" fill="#1746bf" text-anchor="middle">Library</text>
+<path d="M4 108H476" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>

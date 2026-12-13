@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 223" width="480" height="223" role="img" aria-labelledby="title desc">
+<title id="title">Two tiny edits with opposite effects</title>
+<desc id="desc">In BIRD, the base query used side IS NULL. The adapter used side IS NOT NULL and dropped a layout filter. In Spider, the adapter changed the correct cars_data table to car_data.</desc>
+<text x="4" y="22" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#465851" text-anchor="start">Base model</text>
+<text x="246" y="22" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#465851" text-anchor="start">Bounded ReFT</text>
+<rect x="4" y="36" width="177" height="48" rx="4" fill="#e7ece7"/>
+<path d="M192 60H225m-6 -5l6 5 -6 5" stroke="#162520" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="238" y="36" width="238" height="48" rx="4" fill="#d6efe1"/>
+<text x="14" y="66" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#162520" text-anchor="start">side IS NULL</text>
+<text x="249" y="66" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="650" fill="#006851" text-anchor="start">side IS NOT NULL</text>
+<text x="4" y="111" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#006851" text-anchor="start">BIRD  /  Correct rows after repair</text>
+<rect x="4" y="136" width="177" height="48" rx="4" fill="#e7ece7"/>
+<path d="M192 160H225m-6 -5l6 5 -6 5" stroke="#162520" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="238" y="136" width="238" height="48" rx="4" fill="#ffdfcc"/>
+<text x="14" y="166" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#162520" text-anchor="start">cars_data</text>
+<text x="249" y="166" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="650" fill="#ab3719" text-anchor="start">car_data</text>
+<text x="4" y="211" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#ab3719" text-anchor="start">Spider  /  Missing table after repair</text>
+</svg>
