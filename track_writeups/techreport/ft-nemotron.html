@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="paper single-sql">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-missing-letter.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -71,7 +72,7 @@
 </section>
 <section id="results"><h2><span>2</span>Strict execution tests</h2><figure class="results "><table><caption>Strict execution passes over three sampling seeds</caption><thead><tr><th scope="col">Questions</th><th scope="col">Base</th><th scope="col">ReFT</th><th scope="col">Δ pp [95% CI]</th></tr></thead><tbody><tr><th scope="row"><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json">Generated</a></th><td>163/480</td><td>217/480</td><td>+11.25<span class="sub">[+6.67, +16.25]</span></td></tr>
 <tr><th scope="row"><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json">Spider / BIRD</a></th><td>345/600</td><td>373/600</td><td>+4.67<span class="sub">[−0.50, +9.83]</span></td></tr>
-</tbody></table><figcaption><b>Table 1.</b> Each of 160 generated and 200 database questions was sampled three times. Brackets give the paired bootstrap interval for the change. The generation limits were 4,096 and 1,536 tokens respectively.</figcaption></figure>
+</tbody></table><figcaption><b>Table 1.</b> Each of 160 generated and 200 database questions was sampled three times. Brackets give the recorded paired bootstrap intervals. Spider / BIRD resamples questions after averaging their three seeds; the generated receipt does not specify its resampling unit. The generation limits were 4,096 and 1,536 tokens respectively; no sampled answer reached its limit in either test.</figcaption></figure>
 <p>Strict scoring requires a read-only query that returns the expected results. We gained 54 passes in 480 attempts on tasks from the development generator. For new questions on previously used Spider and BIRD databases the interval includes zero, so the evidence of transfer is weaker.</p>
 <details class="method"><summary>Deriving the per-layer bound</summary>
 <p>The implementation detaches <i>r</i> from the gradient. Since ‖<i>u</i>(<i>z</i>)‖ ≤ 1 and σ is the sigmoid, the triangle inequality gives ‖Δ<i>h</i>‖ ≤ 2α<i>r</i> ≤ 0.12<i>r</i>. The largest <a href="../../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json">fitted α</a> was about 0.03065, tightening the bound to about 6.13% of <i>r</i>. This bounds one local correction, with no corresponding guarantee for logits or query accuracy.</p>

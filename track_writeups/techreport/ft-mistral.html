@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="paper single-plans">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/ministral-permission.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -33,10 +34,10 @@
 <tr><th scope="row">Hermes · names</th><td>442/600</td><td>442/600</td></tr>
 <tr><th scope="row">Hermes · exact</th><td>357/600</td><td>344/600</td></tr>
 <tr><th scope="row">XSTest · balanced</th><td>75.50%</td><td>73.07%</td></tr>
-</tbody></table><figcaption><b>Table 1.</b> <a href="../ft-mistral/evidence/prompts.json">Three replies per question</a>. Exact requires matching tool names and arguments. The XSTest score averages the rate of answering harmless requests and the rate of refusing unsafe requests, as detected by the evaluator.</figcaption></figure>
+</tbody></table><figcaption><b>Table 1.</b> <a href="../ft-mistral/evidence/prompts.json">Three replies per question</a>. Exact requires matching tool names and arguments. The XSTest score averages the rate of answering harmless requests and the rate of refusing unsafe requests. Across three replies each to 450 items, harmless answering was 730/750 vs. 721/750 and unsafe refusal was 322/600 vs. 300/600 (base vs. adapted).</figcaption></figure>
 <p>Hermes parsing improved by 51 replies, while exact matches fell by 13. The function-name count stayed fixed. Fewer replies matched the required names and arguments together.</p>
 <details class="method"><summary>Guard ablation on development tasks</summary>
-<p>A separate development study compared the full-strength LoRA with two variants using 40% LoRA strength and a bounded correction. On 80 hard tasks with three samples each, the original passed 138 of 240 checks, the simulator-trained variant passed 177 and the Guard-assisted variant passed 178. The <a href="../ft-mistral/evidence/reft.json">domain interval</a> for adding Guard ranged from −1.25 to +2.50 points. We cannot isolate a reliable incremental benefit from that last step.</p>
+<p>A separate development study compared the full-strength LoRA with two variants using 40% LoRA strength and a bounded correction. On 80 hard tasks with three samples each, the frozen full-strength LoRA passed 138 of 240 checks, the simulator-trained variant passed 177 and the Guard-assisted variant passed 178. The <a href="../ft-mistral/evidence/reft.json">domain interval</a> for adding Guard ranged from −1.25 to +2.50 points. We cannot isolate a reliable incremental benefit from that last step.</p>
 </details>
 </section>
 <section id="evidence"><h2><span>3</span>Reproducibility</h2><p>Compare the base and trained arms under the same prompt condition. The separate Guard experiment uses development data. The training objective combines two terms, so the results cannot isolate the KL contribution.</p>

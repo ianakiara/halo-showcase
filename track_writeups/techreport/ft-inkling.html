@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="paper single-inkling">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/one-ticket-two-answers.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -99,7 +100,7 @@
 </figure>
 <p>The adapter matched <a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">130 more JSON decisions</a> than the prompted base. Expected calibration error (ECE) nevertheless rose from 0.0635 to 0.1089. For separate option scores it fell from 0.2271 to 0.1422.</p>
 <details class="method"><summary>Calibration metric and training objective</summary>
-<p>In both modes, we scored the first maximum of this distribution against the teacher’s maximum. We took the largest probability as confidence and placed it in one of ten equal-width bins. For a bin <i>B</i>, let <i>a</i> be agreement and <i>s</i> the mean confidence.</p>
+<p>In both modes, we scored the first maximum of this distribution against the teacher’s maximum. For JSON decoding, if the stated confidence is below 1 divided by the number of legal options, an unselected option can become the scored maximum. The published counts do not isolate how often this happened. All JSON responses in these comparisons parsed. We took the largest probability as confidence and placed it in one of ten equal-width bins. For a bin <i>B</i>, let <i>a</i> be agreement and <i>s</i> the mean confidence.</p>
 <div class="equation" aria-label="Expected calibration error is the sum over nonempty bins of the fraction of decisions in each bin times the absolute gap between agreement and confidence."><span>ECE = ∑<sub>B</sub> (|B| / N) |a<sub>B</sub> − s<sub>B</sub>|</span></div>
 <p>We trained on <a href="../ft-inkling/receipts/armB2_v4_train_receipt.json">1,000 cases</a> and selected step 70. The loss combines a Kullback–Leibler (KL) divergence from the teacher distribution to the student distribution for option rows and a weighted token loss for JSON rows.</p>
 <div class="equation"><span>ℒ = (∑<sub>options</sub> D<sub>KL</sub>(q ‖ p) + 2.5 ∑<sub>JSON</sub> CE<sub>w</sub>) / N<sub>rows</sub></span></div>

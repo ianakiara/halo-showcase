@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="paper single-cpu">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/what-autoresearch-found.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -40,7 +41,7 @@
 <p>Preparation includes reopening the output. It excludes process startup, input hashing and output verification. On gpt-oss, the preparation rate rose by a factor of 47.17. The entire launch fell from 50.3 to 10.1 seconds, a factor of 4.98. Once preparation takes about a second, the rest of the launch determines most of the wait.</p>
 <details class="method"><summary>Later Qwen experiment</summary>
 
-<p>In a <a href="evidence.json">later Qwen comparison</a> on an EPYC 9B45, moving the CL100K scanner to its own C file raised preparation throughput by 7.13% against the previous engine, above the 5.40% noise margin. Median preparation fell from 938 to 875.5 ms, while both launches took 12.5 seconds at the median. The host and comparison changed, so multiplying that gain into the table would overstate the evidence.</p>
+<p>In a <a href="evidence.json">later Qwen comparison</a> on an EPYC 9B45, the PR7 candidate, which includes a CL100K scanner split and other changes, had 7.13% higher preparation throughput than the previous engine, above the 5.40% noise margin. Median preparation fell from 938 to 875.5 ms, while both launches took 12.5 seconds at the median. The comparison did not isolate the scanner split. The host and baseline differ from the main table, so the gains cannot be combined.</p>
 </details>
 </section>
 <section id="evidence"><h2><span>3</span>Reproducibility</h2><p>The measured revisions are linked in the table. For each model, divide the median native preparation rate by the median stock rate. Compare launch times separately. The later Qwen comparison uses a different host.</p>

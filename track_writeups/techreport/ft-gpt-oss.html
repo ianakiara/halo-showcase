@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="paper single-fastjudge">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/what-the-judge-saw.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -35,9 +36,9 @@
 <tr><th scope="row">Pass 3</th><td>806/1,763</td><td>1,197/1,763</td><td>+22.18 pp</td></tr>
 <tr><th scope="row">Pooled</th><td>2,444/5,289</td><td>3,602/5,289</td><td>+21.89 pp</td></tr>
 </tbody></table><figcaption><b>Table 1.</b> <a href="../ft-gpt-oss/evidence/study.json">Correct item judgments</a> on the same questions in each pass. Pooling gives 46.21% versus 68.10%. The denominator counts repeated judgments. Changes are in percentage points (pp).</figcaption></figure>
-<p>On <a href="../ft-gpt-oss/evidence/controls.json">9,348 first-pass calls</a> where both verdicts were readable, the gain was about 4.8 points. This conditional comparison changes the sample and the unit of analysis. Its difference from the pooled item gain cannot be attributed to formatting alone.</p>
+<p>On <a href="../ft-gpt-oss/evidence/controls.json">9,348 of 10,578 calls per model</a> across both answer orders in the first vLLM pass, both models returned readable verdicts. Accuracy on this subset went from about 81.2% to 86.0% (+4.84 pp; item-clustered 95% interval +3.85 to +5.82 pp). This conditional comparison changes the sample and the unit of analysis. Its difference from the pooled item gain cannot be attributed to formatting alone.</p>
 <details class="method"><summary>Protocol deviations and validation overlap</summary>
-<p>The evaluation clipped inputs on <a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">1,040 of 1,763 items</a>. In the original Hugging Face run, 2.22% of base calls reached the token cap. This exceeded the preregistered 1% stopping threshold. The three vLLM passes are follow-up measurements on the same items. Enforcing the planned cap rule on two parsed base verdicts left the item scores unchanged.</p>
+<p>The evaluation clipped inputs on <a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">1,040 of 1,763 items</a>. In the original Hugging Face run, 2.22% of base calls reached the token cap. This exceeded the preregistered 1% stopping threshold. The three vLLM passes are follow-up measurements on the same items. In the first vLLM pass, 1.95% of base calls and 0.05% of FastJudge calls hit the cap; 1,203 and 36 calls, respectively, did not yield a readable verdict. Enforcing the planned cap rule on two parsed base verdicts left the item scores unchanged.</p>
 <p>Reconstructing the internal split placed the reversed partner of 104 of 112 validation rows in training. The external evaluation above used the fixed final checkpoint. The internal validation score would provide weak evidence of generalization.</p>
 </details>
 </section>

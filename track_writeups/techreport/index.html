@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="library">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="../index.html#writeups">Tracks</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/index.html">Blog</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -23,11 +24,11 @@
 <h1>Model adaptation and training efficiency in Halo</h1>
 <div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
 <details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Overview</a><a href="#models">Model adaptation</a><a href="#systems">Systems</a></nav></details>
-<p class="abstract">Six model studies, one GPU training study and a comparison of six CPU pipelines. Each report includes methods, results and links to the underlying evidence.</p><a class="whole" href="all.html">Read the complete report <span aria-hidden="true">→</span></a>
+<p class="abstract">Six model studies, one GPU training study and a comparison of six CPU pipelines. Each report includes methods, results and links to the underlying evidence. For demos, start at the <a href="../index.html#writeups">showcase</a>; for lessons and tradeoffs, read the <a href="../blog/index.html">blog</a>.</p><a class="whole" href="all.html">Read the complete report <span aria-hidden="true">→</span></a>
 </header>
 <section id="models"><h2>Model adaptation</h2><ol class="library-list" start="1"><li id="inkling"><span id="decision-paths"></span><span id="estimates"></span><span id="arrow-ink"></span><a href="ft-inkling.html"><span class="order" aria-hidden="true">01</span><span class="topic"><strong>Inkling-2-Mini</strong><span>How option scoring and JSON decoding change confidence.</span></span><span class="go" aria-hidden="true">→</span></a></li>
-<li id="fastjudge"><a href="ft-gpt-oss.html"><span class="order" aria-hidden="true">02</span><span class="topic"><strong>FastJudge · gpt-oss-20b</strong><span>How a single missing verdict affects an entire ranking.</span></span><span class="go" aria-hidden="true">→</span></a></li>
-<li id="studio"><a href="ft-hf.html"><span class="order" aria-hidden="true">03</span><span class="topic"><strong>Classifier Studio · Qwen3-0.6B</strong><span>What changes when the router sees only the first message.</span></span><span class="go" aria-hidden="true">→</span></a></li>
+<li id="fastjudge"><a href="ft-gpt-oss.html"><span class="order" aria-hidden="true">02</span><span class="topic"><strong>FastJudge · gpt-oss-20b</strong><span>Three-pair verdict accuracy, truncation and missing verdicts.</span></span><span class="go" aria-hidden="true">→</span></a></li>
+<li id="studio"><a href="ft-hf.html"><span class="order" aria-hidden="true">03</span><span class="topic"><strong>Classifier Studio · Qwen3-0.6B</strong><span>Synthetic thread routing and a separate opening-message benchmark.</span></span><span class="go" aria-hidden="true">→</span></a></li>
 <li id="sql"><span id="sql-path"></span><a href="ft-nemotron.html"><span class="order" aria-hidden="true">04</span><span class="topic"><strong>Bounded ReFT · Nemotron 3.5</strong><span>Where an update enters the decoder and how its size is bounded.</span></span><span class="go" aria-hidden="true">→</span></a></li>
 <li id="plans"><a href="ft-mistral.html"><span class="order" aria-hidden="true">05</span><span class="topic"><strong>Ministral 3 14B</strong><span>Simulator success, tool arguments and refusal behavior.</span></span><span class="go" aria-hidden="true">→</span></a></li>
 <li id="closeby"><a href="ft-gemma.html"><span class="order" aria-hidden="true">06</span><span class="topic"><strong>Closeby · Gemma 4 E2B</strong><span>How window scores become clip-level detections and false alerts.</span></span><span class="go" aria-hidden="true">→</span></a></li>

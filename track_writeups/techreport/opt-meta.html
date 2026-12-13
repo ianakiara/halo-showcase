@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="report.css">
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
 <body id="top" class="paper single-glimmer">
 <a class="skip" href="#paper">Skip to article</a>
 <header class="mast"><div class="width">
 <a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/fitting-32k.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
 <button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
 </div></header>
 <div class="width layout">
@@ -95,7 +96,7 @@
 <div class="equation"><span><i>S</i> = exp [ (1/7) ∑<sub>i</sub> ln (<i>r</i><sub>opt, i</sub> / <i>r</i><sub>stock, i</sub>) ] = 2.9869×</span></div>
 <p>Mean training loss over steps 2–25 rose by 0.123–0.300% within the kit tolerance. At 4,096 × 1, peak allocation rose by 11.00 GiB. Downstream quality remains unmeasured. A <a href="../opt-meta/evidence/study.json">separate cold launch</a> at 2,048 × 1 took 249 seconds on stock and 254 on a later build.</p>
 <details class="method"><summary>Precision checks and revision boundaries</summary>
-<p>Against FP32 on SM120, packed projection gradients passed 24 of 24 published forms. The FlashAttention-4 kernel passed only 19. The <a href="../opt-meta/evidence/versions.json">throughput run</a> at <code>3472e64d</code> predates the cold run at <code>73e56f11</code> and routing fixes through <code>103d3d1a</code>. No speedup is attributed to graph replay alone. The submission rounds down to 2.9868×.</p>
+<p>Against FP32 on SM120, the packed projection path passed 24 of 24 checks. A separate FlashAttention-4 kernel test failed its pre-set criterion (19 of 24 passed). In additional tests, unaligned multi-segment cases reached 55.50–98.975× the error bound; seven residual dense/SDPA query-gradient misses reached 1.09–1.26× the bound. These checks are not the seven matched throughput settings. The <a href="../opt-meta/evidence/versions.json">measured throughput code</a> at <code>3472e64d</code> precedes the code used for the separate cold run (<code>73e56f11</code>) and later routing fixes through <code>103d3d1a</code>. No speedup is attributed to graph replay alone. The submission rounds down to 2.9868×.</p>
 </details>
 </section>
 <section id="evidence"><h2><span>3</span>Reproducibility</h2><p>Recompute the median throughput for each arm at each setting before taking ratios. Keep failed allocations out of the geometric mean. The performance comparison measures the combined recipe.</p>
