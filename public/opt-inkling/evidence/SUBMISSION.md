@@ -58,7 +58,7 @@ launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, Colab x86_64
 - Against the parent lock `f4a681f4508f2c9706a60eec80d634bcecf521b0`, commit `1743e2c1`, same host: 73747.8 -> 101833.0
   rows/s = 1.3808x (+38.08%), noise ±6.52%, 10/10 batch digests matched.
 - 3 x10 runs passed the kit. The headline is the only one of this branch's code; the two earlier-revision runs on
-  `1743e2c1` read 38.7378x ±5.19% (`result.json`) and 42.9083x ±71.11% noise ([details](SUBMISSION_DETAILS.md#result)).
+  `1743e2c1` read 38.7378x ±5.19% (`receipts/superseded_1743e2c1_result.json`) and 42.9083x ±71.11% noise ([details](SUBMISSION_DETAILS.md#result)).
 - `run.minutes` 2: one cold `run.command` launch on CPUs 0-15, including download and data build, took 95.204 s on
   this branch's halo tree (head `5daf9d989eed`; `receipts/cold_pinned_summary.json`).
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
