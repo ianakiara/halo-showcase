@@ -677,7 +677,7 @@
         {
           "path": "ft-meta/evidence/SUBMISSION.md",
           "label": "Submission notes",
-          "sha256": "d81b0be72fc426d7b9201335d004937b8210de637e5de0db2f346ed7ad843ca2"
+          "sha256": "3191ff2fd9ca61b52a0f2f59fa80a1740460beddfeb5972f089b719ef6a933dc"
         },
         {
           "path": "ft-meta/evidence/train_receipt.json",

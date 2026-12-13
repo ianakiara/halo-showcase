@@ -48,7 +48,6 @@
           </button>
         </div>
         <figcaption>
-          <span id="storyline" hidden>An illustrated concert story introduces forecasting and abstention. The studio equipment shows aggregate counts from the 450-case evaluation.</span>
           <span>Short film &nbsp;·&nbsp; 1:15 &nbsp;·&nbsp; CC</span>
           <button type="button" id="read" hidden aria-controls="transcript">Read transcript <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11"/></svg></button>
           <a class="direct" href="media/the-next-note.mp4">Open MP4</a>
@@ -59,7 +58,7 @@
 
   <div class="shell">
     <div class="scoreline">
-      <div class="card"><span>Benchmark pass rate</span><strong>0.7000</strong><span>Exactly 315/450, up from 211/450 bare (+23.11 pp)</span></div>
+      <div class="card"><span>Benchmark pass rate</span><strong>0.7000</strong><span>H200 · 211/450 base → 315/450 trained (+23.11 pp)</span></div>
       <div class="card"><span>Forecasts emitted on traps</span><strong>1 / 150</strong><span>15/150 bare · 150/150 classical ensemble</span></div>
       <div class="card"><span>Passes on forecastable items</span><strong>166 / 300</strong><span>Classical ensemble leads at 194/300</span></div>
       <div class="card"><span>General-500 selection gate</span><strong>−0.60 pp</strong><span>449/500 → 446/500 · gate passed</span></div>
@@ -68,8 +67,9 @@
   <section class="chapter" id="results">
     <p class="study-id">ft-meta · meta-models/Muse-Glimmer-30B</p>
     <h2>Benchmark results on 450 items</h2>
-    <p class="lead">Anchored stock Halo LoRA (<code>r=64</code>, <code>alpha=128</code>, step <code>110</code>) adapts Muse-Glimmer-30B to forecast or abstain across six domains held out from fine-tuning. It passed the General-500 gate at −0.60 pp.</p>
-    <p class="lead">The same items were scored in three deterministic reads. The trained pass rate is exactly <strong>315/450 = 0.7000</strong>. The <a href="evidence/sealed_r3_summary.json">aggregate receipt</a> reports <code>0.6999</code> in its conservative headline because it rounds down the floating-point mean just below 0.7.</p>
+    <p class="lead">Anchored stock Halo LoRA (rank 64, step <code>110</code>) adapts Muse-Glimmer-30B to forecast or abstain across six domains held out from fine-tuning. It passed the General-500 gate at −0.60 pp.</p>
+    <p class="lead">On the H200, three reads at batch size 64 gave the same counts. The trained pass rate is exactly <strong>315/450 = 0.7000</strong>. The <a href="evidence/sealed_r3_summary.json">aggregate receipt</a> reports <code>0.6999</code> in its conservative headline because it rounds down the floating-point mean just below 0.7.</p>
+    <p><strong>How stable are those scores?</strong> The base score varied across hardware and batch sizes. In a follow-up on an RTX PRO 6000 with seed 101, the base model passed 195/450 at batch size 64 and 186/450 at 16, compared with 211/450 on the H200. The adapter passed 316/450 at batch size 32, compared with 315/450 on the H200. The table shows the original H200 results.</p>
     <div class="table-frame" role="region" tabindex="0" aria-label="Forecasting results"><table>
       <thead><tr><th>Metric</th><th>Bare</th><th>Prompted Bare</th><th>Classical Ensemble</th><th>Trained (<code>arm_d_ckpt110</code>)</th></tr></thead>
       <tbody>
@@ -139,10 +139,9 @@
         <p>Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files.</p>
       </details>
       <details class="setup" id="platforms">
-        <summary>Platforms and datasets<span>White Circle Halo 1.3.1 · 1× NVIDIA H200</span></summary>
+        <summary>Platforms and datasets<span>White Circle Halo · 1× NVIDIA H200</span></summary>
         <dl>
           <dt>Training</dt><dd>Stock SFT LoRA with no changes to <code>halo/</code></dd>
-          <dt>NVIDIA Brev</dt><dd><code>gpu-h200-sxm.1gpu-16vcpu-200gb</code></dd>
           <dt>Model</dt><dd><code>meta-models/Muse-Glimmer-30B</code></dd>
           <dt>Datasets</dt><dd><code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code></dd>
         </dl>
@@ -179,7 +178,8 @@
 <div><dt>Forecasts</dt><dd><a href="https://huggingface.co/datasets/autogluon/chronos_datasets/tree/eeecad0b82a8c237e212ce6f8d1abecb513e2cec">Chronos datasets</a>, collected for <a href="https://arxiv.org/abs/2403.07815">Chronos</a> by Abdul Fatir Ansari et al. Each series retains its own terms.</dd></div>
 <div><dt>Replay data</dt><dd><a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat 200k</a> from Hugging Face H4, based on <a href="https://arxiv.org/abs/2305.14233">UltraChat</a> by Ning Ding et al., and <a href="https://arxiv.org/abs/2110.14168">GSM8K</a> by Karl Cobbe et al.</dd></div>
 <div><dt>General tests</dt><dd><a href="https://arxiv.org/abs/2009.03300">MMLU</a> by Dan Hendrycks et al. and <a href="https://arxiv.org/abs/1705.04146">AQuA-RAT</a> by Wang Ling et al. were used only for evaluation.</dd></div>
-<div><dt>Film</dt><dd>The team animated “The Next Note” in Canvas, composed its four-note theme and synthesized the English narration locally with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</dd></div>
+<div><dt>Film</dt><dd id="storyline">“The Next Note” illustrates a fictional concert. The mixing desk shows aggregate counts from the 450 test cases. We used an image generator for the initial wind farm concept, drew the animation in Canvas and composed the original four-note theme.</dd></div>
+<div><dt>Narration</dt><dd>We synthesized the English voice locally with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache-2.0), mixing 68% <code>af_heart</code> and 32% <code>af_bella</code>.</dd></div>
 </dl>
 </div></div>
 </div>

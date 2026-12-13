@@ -8,11 +8,12 @@
 - Reference row (optimization tracks): not applicable
 - Best-use tracks: none
 - Team lead: @ianakiara
-- Reviewed source branch: `private/member/ani/ft-meta-ts-forecast` (from `whitecircle/halo` base `b9da225f323f6deb8153d9db6b7fc401abca8b73`)
+- Halo base commit: `b9da225f323f6deb8153d9db6b7fc401abca8b73`
+- Adapter revision: `22c1fc78eb6a53a8cbea74d5079dc528e2b5327a`
 
 ## What changed and why
 
-We fine-tuned Muse-Glimmer-30B with anchored stock Halo LoRA to forecast with prediction intervals and abstain on synthetic unforecastable traps. The recipe is `configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml`. Method and ablation details are in `competition/SUBMISSION_DETAILS.md`. Both files are on branch `private/member/ani/ft-meta-ts-forecast`.
+We fine-tuned Muse-Glimmer-30B with anchored stock Halo LoRA to forecast with prediction intervals and abstain on synthetic unforecastable traps. The recipe is `configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml`. Method and ablation details are in `competition/SUBMISSION_DETAILS.md`.
 
 ## Result
 
