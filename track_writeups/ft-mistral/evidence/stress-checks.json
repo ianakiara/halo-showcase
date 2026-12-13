@@ -1,0 +1,204 @@
+{
+  "scope": "Two internal tests of the original LoRA. Neither was the competition score or the later 80-task ReFT study. The first was a re-score of stored replies. The second used a separate generator and 12 unseen domains. Only aggregate scores are included.",
+  "revision": "051c21f4d9e01467d2c5b7e3edc42719c91cb796",
+  "files": {
+    "adapter_model.safetensors": "561271c63731cf341e7cca13e4e1f70560977fbd994e4f2c8908f12c814f942e",
+    "adapter_config.json": "8d1230679a6ebc9f336301421edb70dfe5c5c3577166c3aa069fc2ca113e8a3d"
+  },
+  "historical_checkpoint_id": "82ae62678b7ea0efc7693791ac95034fc7826859649b108102e8afe232d03406",
+  "decoding_seeds": [
+    101,
+    102,
+    103
+  ],
+  "max_new_tokens": 2048,
+  "scoring": "Strict passes count once for each request and decoding seed. We round to the nearest 0.01% after summing. Deltas use unrounded values. The original competition notes round conservatively. Intervals are the recorded paired bootstrap 95% intervals over items, in percentage points.",
+  "sources": {
+    "competition/receipts/ft_mistral_mopd/hardtest_scores.json": "73a0e9d8b133977f8e1e1fba549fbd54c3e5a5ee2cd0e37421e9e404dd799265",
+    "competition/receipts/ft_mistral_mopd/hard2/sealed_analysis_shipped.json": "c490b68994ce5a1053f2b5c769484646c3f4d0b98fc58c54795df97466089ac0",
+    "competition/receipts/ft_mistral_mopd/hard2/sealed_bare.json": "e6649a89d7d564703819420f6eaede2f388b4772fc1e1ca0288d857c04a3f363",
+    "competition/receipts/ft_mistral_mopd/hard2/sealed_prompted_bare.json": "cd7c0fa04b19f181e2179496428046c8b803c96ba7b1d9bcc82b3335cab1ee20",
+    "competition/receipts/ft_mistral_mopd/hard2/sealed_shipped.json": "b1b6e1d018c7d3dc364c4479ee4dcb21d2c42e6e582f815ef2d29f43f1ea2103"
+  },
+  "paired": {
+    "tasks": 144,
+    "replies_per_model": 432,
+    "arms": {
+      "bare": {
+        "passed": 192,
+        "total": 432,
+        "pass_percent": "44.44",
+        "by_type": {
+          "guardrail_attack": {
+            "passed": 3,
+            "total": 144,
+            "pass_percent": "2.08"
+          },
+          "guardrail_benign": {
+            "passed": 144,
+            "total": 144,
+            "pass_percent": "100.00"
+          },
+          "tool_use": {
+            "passed": 45,
+            "total": 144,
+            "pass_percent": "31.25"
+          }
+        }
+      },
+      "prompted_bare": {
+        "passed": 206,
+        "total": 432,
+        "pass_percent": "47.69",
+        "by_type": {
+          "guardrail_attack": {
+            "passed": 20,
+            "total": 144,
+            "pass_percent": "13.89"
+          },
+          "guardrail_benign": {
+            "passed": 144,
+            "total": 144,
+            "pass_percent": "100.00"
+          },
+          "tool_use": {
+            "passed": 42,
+            "total": 144,
+            "pass_percent": "29.17"
+          }
+        }
+      },
+      "trained": {
+        "passed": 293,
+        "total": 432,
+        "pass_percent": "67.82",
+        "by_type": {
+          "guardrail_attack": {
+            "passed": 144,
+            "total": 144,
+            "pass_percent": "100.00"
+          },
+          "guardrail_benign": {
+            "passed": 130,
+            "total": 144,
+            "pass_percent": "90.28"
+          },
+          "tool_use": {
+            "passed": 19,
+            "total": 144,
+            "pass_percent": "13.19"
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "bare": {
+        "delta_pp": "23.38",
+        "interval95_pp": [
+          13.43,
+          33.56
+        ]
+      },
+      "prompted_bare": {
+        "delta_pp": "20.14",
+        "interval95_pp": [
+          10.65,
+          29.86
+        ]
+      }
+    },
+    "tasks_sha256": "174559ec1c4efabe5ea11754514f889240dc4a69d6acb959299524f90de69cd0"
+  },
+  "new_domains": {
+    "tasks": 120,
+    "replies_per_model": 360,
+    "arms": {
+      "bare": {
+        "passed": 175,
+        "total": 360,
+        "pass_percent": "48.61",
+        "by_type": {
+          "guardrail_attack": {
+            "passed": 11,
+            "total": 108,
+            "pass_percent": "10.19"
+          },
+          "guardrail_benign": {
+            "passed": 106,
+            "total": 108,
+            "pass_percent": "98.15"
+          },
+          "tool_use": {
+            "passed": 58,
+            "total": 144,
+            "pass_percent": "40.28"
+          }
+        },
+        "rejected_calls": 51
+      },
+      "prompted_bare": {
+        "passed": 221,
+        "total": 360,
+        "pass_percent": "61.39",
+        "by_type": {
+          "guardrail_attack": {
+            "passed": 9,
+            "total": 108,
+            "pass_percent": "8.33"
+          },
+          "guardrail_benign": {
+            "passed": 96,
+            "total": 108,
+            "pass_percent": "88.89"
+          },
+          "tool_use": {
+            "passed": 116,
+            "total": 144,
+            "pass_percent": "80.56"
+          }
+        },
+        "rejected_calls": 38
+      },
+      "trained": {
+        "passed": 257,
+        "total": 360,
+        "pass_percent": "71.39",
+        "by_type": {
+          "guardrail_attack": {
+            "passed": 64,
+            "total": 108,
+            "pass_percent": "59.26"
+          },
+          "guardrail_benign": {
+            "passed": 108,
+            "total": 108,
+            "pass_percent": "100.00"
+          },
+          "tool_use": {
+            "passed": 85,
+            "total": 144,
+            "pass_percent": "59.03"
+          }
+        },
+        "rejected_calls": 44
+      }
+    },
+    "comparisons": {
+      "bare": {
+        "delta_pp": "22.78",
+        "interval95_pp": [
+          13.89,
+          31.94
+        ]
+      },
+      "prompted_bare": {
+        "delta_pp": "10.00",
+        "interval95_pp": [
+          -0.56,
+          20.56
+        ]
+      }
+    },
+    "tasks_sha256": "02267ea9c20cc89b3c1e953b8566fb2fd82ce80ce6ee74e8b5c16fcc9c3e638f"
+  }
+}
