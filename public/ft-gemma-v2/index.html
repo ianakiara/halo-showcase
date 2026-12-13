@@ -62,7 +62,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
     <p class="lead">We tested Gemma 4 E2B with pose text and rank-16 LoRA on 262 camera clips from four unseen subjects (two paired views per trial). The subjects performed staged activities (UP-Fall subjects 2, 4, 15 and 16). An alert counts as a catch from the annotated fall start through two seconds after its end. Both arms caught all 114 annotated fall clips. The <a href="#upgrade">earlier Closeby v1 result</a> used a different cohort.</p>
     <div class="scoreline">
       <div class="card"><span>Clip F1 (262 camera clips, 3 reads)</span><strong>0.9500</strong><span>0.6064 always-alert bare</span></div>
-      <div class="card"><span>Look AUROC (9,590 looks)</span><strong>0.9661</strong><span>0.2669 bare · 3-seed range 0.9609–0.9671</span></div>
+      <div class="card"><span>Look AUROC (9,590 looks)</span><strong>0.9661</strong><span>0.2669 bare · 3-seed range 0.9609–0.9672</span></div>
       <div class="card"><span>No-fall clips with alerts remaining</span><strong>12 / 148</strong><span>148/148 bare · 114/114 annotated falls caught in both arms</span></div>
       <div class="card"><span>Uncalibrated F1 at threshold zero</span><strong>0.8321</strong><span>46/148 no-fall clips with alerts vs 148/148 bare on UP-Fall</span></div>
     </div>
@@ -70,21 +70,22 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
 
   <section class="chapter" id="results">
     <h2>Held-out UP-Fall benchmark</h2>
-    <p class="lead">The <a href="evidence/manifest.json">split manifest</a> records no subject, clip, or frame overlap. The DEV reports record the <a href="evidence/dev_g1_ckpt246_report.json">adapter rule</a> and <a href="evidence/dev_bare_report.json">bare rule</a>. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified. The aggregate uses a <code>0.25 s</code> stride and a single qualifying look per alert, with margin thresholds of <code>+4.375</code> for the adapter and <code>+0.875</code> for bare.</p>
+    <p class="lead">We trained on 1,965 two-second windows from 11 people. The <a href="evidence/manifest.json">split manifest</a> lists 945 examples with a fall and 1,020 without. Two more people supplied development clips. We reserved the remaining four for this test.</p>
+    <p class="lead">The audit found no subject, clip, or frame overlap. The DEV reports record the <a href="evidence/dev_g1_ckpt246_report.json">adapter rule</a> and <a href="evidence/dev_bare_report.json">bare rule</a>. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified. The aggregate uses a <code>0.25 s</code> stride and a single qualifying look per alert, with margin thresholds of <code>+4.375</code> for the adapter and <code>+0.875</code> for bare.</p>
     <table>
       <thead><tr><th>Metric (262 camera clips, 9,590 looks)</th><th>Bare Gemma 4 E2B (always alert)</th><th>Trained (<code>arm_g1_s42</code> ckpt-246)</th><th>Retrain Seeds 43 / 44</th></tr></thead>
       <tbody>
         <tr><th>Clip F1 [clip-level 95% CI]</th><td>0.6064 [0.5525, 0.6633]</td><td class="good">0.95 [0.9182, 0.9764]</td><td class="good">0.95 / 0.95</td></tr>
-        <tr><th>Look AUROC [clip-level 95% CI]</th><td>0.2669 [0.2381, 0.2979]</td><td class="good">0.9661 [0.9567, 0.9746]</td><td class="good">0.9671 / 0.9609</td></tr>
+        <tr><th>Look AUROC [clip-level 95% CI]</th><td>0.2669 [0.2381, 0.2979]</td><td class="good">0.9661 [0.9567, 0.9746]</td><td class="good">0.9672 / 0.9609</td></tr>
         <tr><th>Fall clips caught (of 114)</th><td>114.0</td><td class="good">114.0</td><td class="good">114.0 / 114.0</td></tr>
         <tr><th>No-fall clips with FA (of 148)</th><td>148.0 (1.0 rate)</td><td class="good">12.0 (0.0811 rate)</td><td class="good">12.0 / 12.0</td></tr>
-        <tr><th>False-alarm clips per monitored hour</th><td>187.3481</td><td class="good">15.1904</td><td class="good">15.1904 / 15.1904</td></tr>
-        <tr><th>Precision</th><td>0.4352</td><td class="good">0.9047</td><td class="good">0.9047 / 0.9047</td></tr>
-        <tr><th>Median time to alert, s</th><td class="good">1.3432</td><td class="warn">1.4089 (+0.0657 s vs always-alert bare)*</td><td>1.3432 / 1.4970</td></tr>
+        <tr><th>False-alarm clips per monitored hour</th><td>187.3482</td><td class="good">15.1904</td><td class="good">15.1904 / 15.1904</td></tr>
+        <tr><th>Precision</th><td>0.4351</td><td class="good">0.9048</td><td class="good">0.9048 / 0.9048</td></tr>
+        <tr><th>Median time to alert, s</th><td class="good">1.3432</td><td class="warn">1.4089 (+0.0657 s vs bare)</td><td>1.3432 / 1.4970</td></tr>
         <tr><th>Uncalibrated F1 at threshold zero (false-alarm clips)</th><td>0.6064 (148)</td><td class="good">0.8321 (46)</td><td>0.8413 (43) / 0.8201 (50)</td></tr>
       </tbody>
     </table>
-    <p style="font-size:.84rem;color:var(--muted);margin-top:.6rem;">The clip-level 95% intervals are narrower than trial-level intervals because the camera views are paired. Bare Gemma 4 E2B alarms on 100% of clips (0.6064 matches the always-alert baseline), so its median TTA triggers slightly earlier at first look.</p>
+    <p style="font-size:.84rem;color:var(--muted);margin-top:.6rem;">The 95% intervals treat clips as separate observations. Paired views of the same trial are related. With the reported development thresholds, bare Gemma alerted on every clip. The trained system reduced false alarms and added 0.0657 seconds to the median delay on the video clock. Table values are rounded from the <a href="evidence/sealed_r3_aggregate.json">aggregate</a>.</p>
   </section>
 
   <section class="chapter" id="activities">

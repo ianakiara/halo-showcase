@@ -242,12 +242,16 @@
 <section id="closeby">
 <h2><span>6</span>Closeby v2 video alerts</h2>
 <p>Closeby v2 adapts Gemma 4 E2B with LoRA to score short windows of video and sparse pose text. The sealed UP-Fall evaluation used 262 camera clips from four unseen subjects (two paired views per trial). The bare model alerted on every clip, making it an always-alert baseline (look AUROC 0.27).</p>
+<p><b>Training.</b> Each two-second example combines four frames with text describing the person’s pose. We trained a rank-16 LoRA adapter on the attention and feed-forward projections of Gemma 4 E2B’s language model. The <a href="../ft-gemma-v2/evidence/manifest.json">training split</a> contains 1,965 windows from 11 participants, with 945 positive and 1,020 negative examples. Two other participants supplied the development data. Four more appear only in the held-out test.</p>
+<p><b>Scoring.</b> Every 0.25 seconds, the system compares the score for “yes” with the score for “no”. A single qualifying score can trigger an alert. The reported development thresholds for this difference were +0.875 for bare Gemma and +4.375 for the adapter. The records do not independently establish when the team fixed these settings. An alert counts as a catch from the labeled start of the fall through two seconds after its end.</p>
 <figure class="results"><table><caption>Closeby v2 on sealed UP-Fall camera clips</caption><thead><tr><th scope="col">Measure</th><th scope="col">Bare Gemma (always alert)</th><th scope="col">LoRA</th></tr></thead><tbody>
 <tr><th scope="row">Clip F1</th><td>0.6064</td><td>0.95</td></tr>
 <tr><th scope="row">Fall clips caught</th><td>114/114</td><td>114/114</td></tr>
 <tr><th scope="row">False-alarm clips</th><td>148/148</td><td>12/148</td></tr>
 </tbody></table></figure>
-<p>All splits use the same two cameras in one staged lab. OmniFall labels are licensed CC BY-NC 4.0. UP-Fall research terms apply to the frames. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified.</p>
+<p><b>What the threshold changed.</b> At a threshold of zero, the trained model flagged 46 of the 148 clips without a labeled fall (clip F1 0.8321). At +4.375 it flagged 12 (clip F1 0.9500). The comparison with bare Gemma includes both training and the choice of alert rule. Median time to alert on the video clock rose from 1.3432 to 1.4089 seconds.</p>
+<p><b>Where the 12 came from.</b> The model flagged one walking clip and five lying-down clips. The remaining six were empty-chair clips for which OmniFall gives no fall interval. The scorer treats those six as negatives. The <a href="../ft-gemma-v2/index.html#activities">activity table</a> separates them from the 18 clips in that exercise with an annotated fall.</p>
+<p><b>Scope.</b> The same two cameras recorded all splits in one lab. Each trial contributes paired views, so 262 clips do not represent 262 independent trials. These data cannot establish an alert rate in a home. OmniFall labels are licensed CC BY-NC 4.0. UP-Fall research terms apply to the frames.</p>
 <p>The earlier Closeby v1 result on a separate GMNCSA24-FO cohort was clip F1 0.4601 → 0.6666 on 83 staged clips. The <a href="ft-gemma.html#v1">v1 report</a> documents that evaluation.</p>
 <div class="sources"><a href="../ft-gemma-v2/index.html">Closeby v2 study</a><a href="../ft-gemma-v2/evidence/sealed_r3_aggregate.json">Sealed aggregate</a><a href="../ft-gemma-v2/evidence/submission.yaml">Submission</a></div>
 </section>
