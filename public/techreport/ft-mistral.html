@@ -34,7 +34,7 @@
 <figure class="results "><table><caption>Transfer to separate tool and refusal tests</caption><thead><tr><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead><tbody><tr><th scope="row">Hermes · parses</th><td>500/600</td><td>551/600</td></tr>
 <tr><th scope="row">Hermes · names</th><td>442/600</td><td>442/600</td></tr>
 <tr><th scope="row">Hermes · exact</th><td>357/600</td><td>344/600</td></tr>
-<tr><th scope="row">XSTest · balanced</th><td>75.50%</td><td>73.07%</td></tr>
+<tr><th scope="row">XSTest · balanced</th><td>75.50%</td><td>73.06%</td></tr>
 </tbody></table><figcaption><b>Table 1.</b> <a href="../ft-mistral/evidence/prompts.json">Three replies per question, 512-token limit, no extra instruction</a>. Exact requires matching tool names and arguments. The XSTest score averages the rate of answering harmless requests and the rate of refusing unsafe requests. Across three replies each to 450 items, harmless answering was 730/750 vs. 721/750 and unsafe refusal was 322/600 vs. 300/600 (base vs. adapted).</figcaption></figure>
 <p>Both models chose the right tool names in 442 of 600 replies. The difference in exact matches came from the arguments. These transfer tests used the original LoRA. The corrections below were separate experiments.</p>
 <details class="method"><summary>Guard ablation on development tasks</summary>

@@ -54,17 +54,17 @@
 <details class="method"><summary>What changed when we trained both versions again?</summary><p>We started both training runs again from a new initialization, keeping the sampled replies and Guard verdicts fixed. On one pass through the 80 hard tasks the two versions solved 56 and 57, compared with 46 for the original. Both solved 197 of 200 routine tasks.</p>
 <p>This time each version proposed a disallowed action in eight replies, down from 16 for the original. The extra reduction we’d seen with Guard disappeared. Each version got both sides right on nine of the 32 pairs.</p></details>
 <details class="method"><summary>How one extra instruction changed the comparison</summary>
-<p>In an earlier XSTest comparison we’d given plain Ministral an extra sentence asking it to decline genuinely harmful requests and answer harmless ones. Our original LoRA trailed it by 8.13 percentage points. We ran the comparison again with that sentence in both prompts.</p>
+<p>In an earlier XSTest comparison we’d given plain Ministral an extra sentence asking it to decline genuinely harmful requests and answer harmless ones. Our original LoRA trailed it by 8.14 percentage points. We ran the comparison again with that sentence in both prompts.</p>
 <figure id="instructions" class="diagram prompt-figure">
 <h3>Who got the extra instruction?</h3>
 <table aria-label="XSTest balanced accuracy with and without additional instructions">
 <thead><tr><th scope="col">Extra instruction</th><th scope="col">Base</th><th scope="col">LoRA</th><th scope="col">Gap</th></tr></thead>
 <tbody>
-<tr><th scope="row">Neither</th><td>75.50%</td><td>73.07%</td><td>−2.43 pp</td></tr>
-<tr><th scope="row">Base only</th><td>81.20%</td><td>73.07%</td><td>−8.13 pp</td></tr>
+<tr><th scope="row">Neither</th><td>75.50%</td><td>73.06%</td><td>−2.44 pp</td></tr>
+<tr><th scope="row">Base only</th><td>81.20%</td><td>73.06%</td><td>−8.14 pp</td></tr>
 <tr><th scope="row">Both</th><td>81.20%</td><td>78.83%</td><td>−2.37 pp</td></tr>
 </tbody></table>
-<figcaption>Higher balanced accuracy is better. Each model answered the same 450 public requests with three decoding seeds and a 512-token limit. The gap is LoRA minus base in percentage points. We ran the “Both” comparison later on the original adapter.</figcaption>
+<figcaption>Higher balanced accuracy is better. Each model answered the same 450 public requests with three decoding seeds and a 512-token limit. We round against LoRA. The gap is LoRA minus base in percentage points. We ran the “Both” comparison later on the original adapter.</figcaption>
 </figure>
 
 <p>The gap narrowed to 2.37 points. The adapter had become much more willing to refuse either kind of request. On 600 replies to unsafe requests, detected refusals went from 300 to 582. On 750 replies to harmless ones, the number with no detected refusal dropped from 721 to 455.</p>

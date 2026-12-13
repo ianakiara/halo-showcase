@@ -27,7 +27,7 @@
 <p>After fine-tuning, Glimmer declined 36 times. It still made one forecast. Those 19 extra decisions account for the entire gain on the 150 cases designed to reward abstention. Both versions already declined on all 113 other cases.</p>
 <h2>What if there really was a pattern?</h2>
 <p>A model that always declined would get all 150 right. So we also asked it to forecast 300 windows of time-series data where a forecast was possible. In 48 of them we’d hidden some observations. The base model bowed out on 27 of those. A more explicit prompt cut that to six. The adapter declined on four.</p>
-<p>In our original H200 run, we checked the forecast error and the range the model gave us for future values. Plain Glimmer passed 81 times. The adapter passed 166 times. A classical forecasting ensemble still beat both, with 194 passes.</p>
+<p>In our original H200 run, we checked the forecast error and the range the model gave us for future values. Plain Glimmer passed 81 times. The adapter passed 166 times. A classical ensemble led with 194 passes.</p>
 <p>Now give the ensemble all 450 cases. It makes a forecast every time, leaving it at 194 passes while the adapter reaches 315. Which model would you pick if your job required a forecast every week?</p>
 <p>The <a href="../ft-meta/index.html#results">original scores varied on different hardware</a>, especially for the base model. The noise examples were synthetic. We don’t know how often Glimmer would spot an unreliable forecast on a live series.</p>
 <div class="endmark" aria-hidden="true">✦</div></div></article>

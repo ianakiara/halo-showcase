@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Which seven settings count toward 2.9869×? · HaloCompetition Blog</title><meta name="description" content="A faster training step sometimes cost us GPU memory. At 4K tokens, changing the batch size reversed the result.">
+<title>Which seven settings count toward 2.9868×? · HaloCompetition Blog</title><meta name="description" content="A faster training step sometimes cost us GPU memory. At 4K tokens, changing the batch size reversed the result.">
 <link rel="stylesheet" href="journal.css"><script src="read.js" defer></script><link rel="stylesheet" href="../assets/halo-collection-mast.css">
 <link rel="stylesheet" href="../credits/credits.css">
 </head>
@@ -10,15 +10,15 @@
 <main id="main"><div class="progress" aria-hidden="true"></div>
     <article class="post appendix">
     <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Benchmark note</span>
-    <h1>Which seven settings count toward 2.9869×?</h1><p class="dek">A faster training step sometimes cost us GPU memory. At 4K tokens, changing the batch size reversed the result.</p>
+    <h1>Which seven settings count toward 2.9868×?</h1><p class="dek">A faster training step sometimes cost us GPU memory. At 4K tokens, changing the batch size reversed the result.</p>
     <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-12">Dec 12, 2026</time> · 2 min read</div></div>
     <a href="#data">See the numbers ↓</a></div></header>
 
     <div class="body measure"><p>We thought we knew how much memory we’d need to train Glimmer at 4K tokens. Then we changed the batch size.</p>
 <p>With one example per batch, it used about 11 GiB more. With two examples, it used about 3 GiB less. We were looking at the same model, the same sequence length and the same RTX PRO 6000.</p>
-<figure class="diagram" id="data"><h3>Faster at all seven settings</h3><img width="480" height="348" src="art/seven-settings.svg" alt="Change in peak GPU allocation compared with stock Halo. At 1K with batches one and eight, +0.6 and −12.2 GiB. At 2K with batches one and five, +7.4 and −18.9. At 4K with batches one and two, +11.0 and −3.1. At 8K with batch one, −5.1."><figcaption>Each row compares one sequence length and batch size. Bars extend left for memory saved and right for memory added. We calculated changes from unrounded values.</figcaption></figure>
+<figure class="diagram" id="data"><h3>Faster at all seven settings</h3><img width="480" height="348" src="art/seven-settings.svg" alt="Change in peak GPU allocation compared with stock Halo. At 1K with batches one and eight, +0.7 and −12.2 GiB. At 2K with batches one and five, +7.4 and −18.9. At 4K with batches one and two, +11.1 and −3.1. At 8K with batch one, −5.0."><figcaption>Each row compares one sequence length and batch size. Bars extend left for memory saved and right for memory added. We calculated changes from unrounded values.</figcaption></figure>
 <p>We had nine settings to try. At 16K and 32K, stock Halo ran out of memory. We could report how fast our version ran at those lengths, but we had nothing to divide by. That left seven pairs.</p>
-<p>We ran each version three times, alternating between them. We timed steps 6–25, then divided our median training rate by stock Halo’s median for the same setting. The geometric mean of the seven ratios was <strong>2.9869×</strong>. Every pair cleared the benchmark’s threshold for normal variation.</p>
+<p>We ran each version three times, alternating between them. We timed steps 6–25, then divided our median training rate by stock Halo’s median for the same setting. The geometric mean of the seven ratios was <strong>2.9868×</strong>. Every pair cleared the benchmark’s threshold for normal variation.</p>
 <p>Training loss also went up in all seven pairs. Averaged over steps 2–25, the increase ranged from 0.123% to 0.300%. Each difference passed the reference check. We didn’t compare the quality of the replies the resulting adapters produced.</p>
 
 <div class="endmark" aria-hidden="true">✦</div></div></article>
