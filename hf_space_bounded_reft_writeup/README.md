@@ -9,6 +9,8 @@ pinned: false
 
 # Bounded ReFT
 
+Project team · [@ianakiara](https://github.com/ianakiara) and [@anispiderman](https://github.com/anispiderman)
+
 Team lead: @ianakiara
 
 A 17 MB decode-only adapter for read-only SQLite repair on frozen NVIDIA Nemotron 3.5 Lightning 30B-A3B BF16. Bounded ReFT uses native Halo training and White Circle Guard for training-data curation.
