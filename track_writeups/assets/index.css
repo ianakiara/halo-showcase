@@ -87,18 +87,14 @@ h1 svg{position:absolute;bottom:-.04em;left:2%;width:100%;color:#ffba34;z-index:
 .study .cover{pointer-events:none;height:var(--art);position:relative;overflow:hidden;display:grid;place-items:center;border-radius:12px;background:#e8f2fe;align-self:start}
 .cover>img,.plan-map{display:block;width:100%;height:var(--art);object-fit:contain;mix-blend-mode:multiply;padding:7px}
 .study .cover .partner-name{position:absolute;bottom:9px;right:10px;left:auto;font-weight:650;line-height:1.2;font-size:12px;background:#fffefaed;color:var(--ink);border:1px solid #172d4d1e;padding:4px 8px;border-radius:5px}
-/* Reuse the film's night scene, with a wordmark sized for the much wider card. */
-.study .closeby-cover{background:#060e22;container-type:inline-size;isolation:isolate}
-.closeby-cover .night-scene{position:absolute;right:-4%;top:50%;height:122%;width:auto;max-width:none;padding:0;mix-blend-mode:normal;translate:0 -50%;mask-image:linear-gradient(to right,transparent 46.5%,#000 61%)}
-.closeby-name{position:absolute;left:7%;top:46%;translate:0 -50%;font:650 14.8cqw/1 var(--head);letter-spacing:-.075em;color:#fffdf2}
-.closeby-name i{font:italic 1.13em/.95 var(--serif);color:#ffd174;letter-spacing:-.09em}
-@container (min-width:465px){
- .closeby-cover .night-scene{height:133%;right:0}
- .closeby-name{font-size:13.25cqw}
-}
-@container (max-width:325px){
- .closeby-cover .night-scene{height:108%}
- .closeby-name{left:5%;font-size:14cqw}
+/* Keep the film’s illustrated pose in view beside the live wordmark. */
+.study .closeby-cover{background:#071225;container-type:inline-size;isolation:isolate}
+.closeby-cover .pose-scene{position:absolute;left:71%;top:50%;height:126%;width:auto;max-width:none;padding:0;mix-blend-mode:normal;translate:-50% -51.5%;mask-image:linear-gradient(to right,transparent 1%,#000 42%)}
+.closeby-name{position:absolute;left:6.5%;top:48%;translate:0 -50%;font:650 min(14.2cqw,76px)/1 var(--head);letter-spacing:-.063em;color:#fffdf2}
+.closeby-name i{margin-left:.035em;font:italic 1.13em/.95 var(--serif);color:#ffd174;letter-spacing:-.075em}
+@container (min-width:520px){
+ .closeby-cover .pose-scene{left:75%}
+ .closeby-name{left:9%}
 }
 #ft-nemotron .cover{background:#f4efd9}
 .predicate{width:min(84%,285px);transform:translateY(-13px) rotate(-3deg);background:#fffef6;color:#154637;box-shadow:0 4px 8px #35240814,0 0 0 1px #173c3326;padding:8px 16px;border-radius:5px}
