@@ -29,6 +29,13 @@
     const seen = new Set([...links.querySelectorAll('a[href]')].map(a => a.href));
     const study = links.querySelector('.halo-study-links');
     if (study) local.before(study);
+    // Move the existing collection link before copying the remaining shortcuts for mobile.
+    const showcase = links.querySelector('a[href="../index.html#writeups"]');
+    if (showcase) {
+      showcase.textContent = 'Our team’s track showcase';
+      showcase.classList.add('halo-team-showcase');
+      local.after(showcase);
+    }
     links.querySelectorAll('a').forEach(a => mobile.append(a.cloneNode(true)));
     const candidates = [...(originalNav?.querySelectorAll('a[href]') || []), ...oldControls.filter(a => a.matches('a[href]'))];
     for (const source of candidates) {
@@ -51,6 +58,7 @@
     originalNav?.classList.add('halo-old-nav');
     oldControls.forEach(c => c.classList.add('halo-old-nav'));
     links.className = 'halo-quick-links';
+    links.setAttribute('aria-label', 'Track links');
     row.classList.add('halo-one-row');
     header.classList.add('halo-track-enhanced');
     group.append(links, menu);

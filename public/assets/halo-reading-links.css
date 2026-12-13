@@ -38,7 +38,7 @@ header.halo-track-enhanced[data-halo-dark] .halo-toolbar summary { border-color:
 header.halo-track-enhanced[data-halo-dark] .halo-panel .halo-mobile-reading { border-color:#ffffff38; }
 .halo-toolbar summary svg { width:14px; height:14px; }
 header.halo-track-enhanced .halo-toolbar details[open] summary { background:rgba(23,39,42,.045); }
-header.halo-track-enhanced .halo-panel { position:absolute; z-index:25; right:0; top:calc(100% + 8px); width:min(260px, calc(100vw - 34px)); max-height:min(65vh,430px); overflow:auto; margin:0; padding:8px; background:var(--paper,#fffefa); color:var(--ink,#17272a); border:1px solid rgba(23,39,42,.2); border-radius:10px; box-shadow:0 12px 32px #16282926; }
+header.halo-track-enhanced .halo-panel { position:absolute; z-index:25; right:0; top:calc(100% + 8px); width:min(21em, calc(100vw - 34px)); max-height:min(65vh,430px); overflow:auto; margin:0; padding:8px; background:var(--paper,#fffefa); color:var(--ink,#17272a); border:1px solid rgba(23,39,42,.2); border-radius:10px; box-shadow:0 12px 32px #16282926; }
 header.halo-track-enhanced .halo-panel :is(a,button) { display:flex; align-items:center; box-sizing:border-box; width:100%; min-height:40px; padding:7px 9px; margin:0; text-align:left; border:0; border-radius:5px; background:none; color:inherit; font:inherit; text-decoration:none; white-space:normal; cursor:pointer; }
 header.halo-track-enhanced .halo-panel :is(a,button):hover { background:rgba(23,39,42,.055); }
 header.halo-track-enhanced .halo-panel .halo-mobile-reading { display:none; }
@@ -47,6 +47,14 @@ header.halo-track-enhanced .halo-panel .halo-study-links {
 }
 header.halo-track-enhanced .halo-panel .halo-study-links + .halo-local-links:not(:empty) {
  margin-top:5px; padding-top:5px; border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);
+}
+header.halo-track-enhanced .halo-panel a.halo-team-showcase {
+ margin-top:5px; border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);
+ border-radius:0 0 5px 5px; min-height:44px; padding-top:11px; justify-content:space-between; gap:8px;
+}
+header.halo-track-enhanced .halo-panel a.halo-team-showcase::after {
+ content:""; flex:none; width:7px; height:7px; margin-right:3px;
+ border-top:1.5px solid; border-right:1.5px solid; transform:rotate(45deg);
 }
 html[data-halo-closeby-links]:has(header.halo-track-enhanced) thead { top:var(--header); }
 @media(max-width:700px){
