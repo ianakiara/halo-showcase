@@ -12,25 +12,25 @@
 
 ## What changed and why
 
-This submission speeds up single-GPU LoRA SFT of `meta-models/Muse-Glimmer-30B` on text rows with zero edits to `halo/trainers/sft.py`. A selective-recompute planner (`halo/models/selective_recompute.py`) buys layer bypasses and selective saves within the memory budget and parks frozen weights in host memory; packed frozen projections with fused Philox LoRA dropout (`halo/kernels/lora_addmm.py`, `halo/kernels/lora_philox.py`) cut GEMMs and saved masks; FlashAttention-4 can run directly on the packed Q/K/V; long steps offload activations to pinned host RAM; fused decoder, head-loss and bf16 AdamW kernels cut launches. Mechanisms and selected switches: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md).
+Muse Glimmer trains small LoRA adapters while most weights stay frozen. We use rowwise FP8 for eligible frozen projections and keep the adapters in BF16. The MLP combines SwiGLU with the down projection and recomputes the activation in backward. A memory planner decides which layers can skip recomputation. Eligible short batches can use decoder CUDA graphs. See [the method and controls](SUBMISSION_DETAILS.md#what-changed-and-why).
 
 ## General-workload guarantee
 
-Halo's family-aware loader installs the Muse Glimmer patches (`apply_muse_glimmer_patches`); each fast path has its own guard, and a fallback can keep other eligible fusions. Weight packing, direct FlashAttention-4, the planner and offload are set up only for single-GPU LoRA SFT that `configure_muse_glimmer_lora` accepts, with further checkpointing and batch guards; head loss and row split have their own checks. Guards and fallbacks: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md).
+The Muse Glimmer trainer selects paths by model, hardware, layout and memory. A failed FP8 probe keeps BF16 weights. Unsupported adapter calls use PEFT, and batches that need offload or multiple chunks skip graph replay. [Guards and fallbacks](SUBMISSION_DETAILS.md#general-workload-guarantee) apply independently of the reference row.
 
 ## Result
 
-Headline: tokens/s/GPU, geometric mean over the 7 points both sides fit, higher is better: base **1371.6**, this branch **2895.7** = **2.1112x (+111.12%)**, 7 of 7 paired points outside noise, all seven kit checks passed at each paired point. Conditions: official reference kit (`scripts/benchmarks/reference/compare.py`), row `muse-glimmer-30b-sft-lora-1gpu`, 1x RTX 6000 PRO, 25 steps, one discarded warm-up + 3 interleaved repeats per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, measured commit `6f95505aedf2699ad5673686f6d91d431ca2b019` (tree changes since and environment: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md)). Points, base -> this branch, tokens/s/GPU:
+Headline: tokens/s/GPU, geometric mean over the 7 points both sides fit, higher is better: base **1378.9**, this branch **4118.3** = **2.9868x (+198.68%)**, 7 of 7 paired points outside noise, all seven kit checks passed at each paired point. Conditions: official reference kit (`scripts/benchmarks/reference/compare.py`), row `muse-glimmer-30b-sft-lora-1gpu`, 1x RTX 6000 PRO, 25 steps, one discarded warm-up + 3 interleaved repeats per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, measured commit `3472e64d7d73fdf23a780071479b7799192efbff` (tree changes since and environment: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md)). Points, base -> this branch, tokens/s/GPU:
 
-- seq 1k, batch 1: 1433.9 -> 2867.7
-- seq 1k, largest base batch the kit found (8): 1361.4 -> 2992.4
-- seq 2k, batch 1: 1511.8 -> 2933.3
-- seq 2k, largest base batch the kit found (5): 1321.9 -> 2940.5
-- seq 4k, batch 1: 1347.7 -> 2904.8
-- seq 4k, largest base batch the kit found (2): 1333.0 -> 2911.5
-- seq 8k, batch 1: 1303.1 -> 2727.1
-- seq 8k, largest base batch the kit found (1): 1303.1 -> 2727.1
-- seq 16k / 32k, batch 1: the base does not fit; this branch 2277.0 / 1816.9 (head only: no paired checks, largest batch not probed)
+- seq 1k, batch 1: 1443.2 -> 3934.5
+- seq 1k, largest base batch the kit found (8): 1367.8 -> 4448.4
+- seq 2k, batch 1: 1522.9 -> 4231.0
+- seq 2k, largest base batch the kit found (5): 1327.8 -> 4297.0
+- seq 4k, batch 1: 1354.4 -> 4202.0
+- seq 4k, largest base batch the kit found (2): 1338.8 -> 4223.5
+- seq 8k, batch 1: 1309.1 -> 3558.1
+- seq 8k, largest base batch the kit found (1): 1309.1 -> 3558.1
+- seq 16k / 32k, batch 1: the base does not fit; this branch 3025.1 / 2076.9 (head only: no paired checks, largest batch not probed)
 - Randomness: the reference row's training seed (the same on both sides) controls the LoRA `A` initialization and dropout (eligible fused calls on this branch use CUDA-seeded Philox); its data seed does not change the row order (rows are read in order; at paired points the kit matched each repeat's trained micro-batches to the base's); bf16 AdamW's stochastic rounding uses a fixed key with the step and parameter name on both sides. Eval sampling, exam generator, bootstrap: none (a timed benchmark; noise is a margin over the repeats). Values and sources by file and line: [`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#randomness-sources). All results are measured outputs: the point rates in result come from a receipt at `results/muse-glimmer-30b-sft-lora-1gpu/result.json`, and the kit derives the headline geomeans, gain and per-point speedups from them (labelled in the detail file).
 
 ## How to reproduce
@@ -55,9 +55,9 @@ One GPU (`RTX 6000 PRO`); `scripts/benchmarks/reference/configs/muse-glimmer-30b
 
 ## Limits
 
-- Outside single-GPU LoRA SFT training, eligible forward calls can still use guarded fused kernels (see the guarantee). Packed/varlen SM120 attention needs its own qualification, so such runs should check their attention backend.
-- Measured on an RTX 6000 PRO (SM120); eligible fused bf16 AdamW updates batch tensors on SM100, SM103 and SM120 and use one tensor per fused launch on other CUDA devices.
-- The planner can attempt its first plan before the measured window once an eligible baseline exists (it can replan later); spending GPU headroom on bypasses and saves can raise peak allocation, and offload reserves host RAM ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md)).
+- FP8 is approximate. Mean training loss rose at every paired point within the kit tolerance. Peak GPU allocation rose on some shapes. Host offload needs spare RAM.
+- On SM120, a separate FA4 test passed 24/24 packed gradient checks but failed 5/24 kernel checks. [Limits](SUBMISSION_DETAILS.md#limits) covers those failures, routing fixes and hardware scope.
+- The speedup covers steps 6–25 at `3472e64d`. The [cold command](SUBMISSION_DETAILS.md#result) took 254 seconds at `73e56f11`. The later fixes through `103d3d1a` have no new sweep.
 
 ## Acknowledgment
 
