@@ -138,7 +138,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.
   --submission competition/submission.yaml ${MODEL:+--model="$MODEL"} --split sealed \
   --seeds "${SEEDS:-101,102,103}" --out-dir "${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_meta_ts_eval}" \
   ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}</code></pre>
-    <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), HuggingFace Hub public models &amp; datasets (<code>meta-models/Muse-Glimmer-30B</code>, <code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>openai/gsm8k</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code>).</p>
+    <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), HuggingFace Hub public models &amp; datasets (<code>meta-models/Muse-Glimmer-30B</code>, <code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code>).</p>
     <p style="margin-top:.6rem;"><strong>Public HuggingFace artifacts:</strong> <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></p>
     <p style="margin-top:.6rem;">The local evaluation receipt contains aggregates and run metadata. The public evaluation export’s contents and publication order relative to checkpoint and rule lock remain unverified.</p>
     <div id="evidence" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;">
@@ -147,6 +147,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.
       <a href="evidence/sealed_r3_summary.json">sealed_r3_summary.json</a>
       <a href="evidence/g1_locked_500_summary.json">g1_locked_500_summary.json</a>
       <a href="evidence/decontamination_report.json">decontamination_report.json</a>
+      <a href="evidence/train_receipt.json">train_receipt.json</a>
     </div>
   </section>
 </main>

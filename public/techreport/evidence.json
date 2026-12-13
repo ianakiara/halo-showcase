@@ -1,7 +1,7 @@
 {
   "title": "Model adaptation and training efficiency in Halo",
   "date": "2026-12-12",
-  "guide": "File paths are relative to track_writeups. Revisions locate the code used for the explanation. Only measurement records establish which version a timing or score describes. All input data cited here are aggregate results or existing study documentation.",
+  "guide": "Measurement paths are relative to the showcase root. Implementation paths are relative to the pinned Halo source revision. Only measurement records establish which version a timing or score describes. All input data cited here are aggregate results or existing study documentation.",
   "studies": {
     "ft-inkling": {
       "study": "ft-inkling/index.html",
@@ -144,27 +144,27 @@
           "sha256": "a15eeab7cfa5103ac845f05ebbedf823d76fb746e71f88143bdda7f0d61faadd"
         },
         {
-          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json",
+          "path": "bounded-reft/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json",
           "label": "Generated",
           "sha256": "ac60a383907dbd2cf0ed80e03c1d7fca306f576d60ada9f19b22e295d3f2d2f8"
         },
         {
-          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_arms_metadata.json",
+          "path": "bounded-reft/receipts/sealed/sealed_tier2_fresh_arms_metadata.json",
           "label": "Generated settings",
           "sha256": "c04089484898d07625411c40c96fc6e51eb3399c50baec22358762b3c5ce3e02"
         },
         {
-          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json",
+          "path": "bounded-reft/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json",
           "label": "Spider / BIRD",
           "sha256": "99661b18bdbd49e4b4aaeb44c6fcbbccfe7f9d0a1568ddc3599ff3cec64d0c1d"
         },
         {
-          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_arms_metadata.json",
+          "path": "bounded-reft/receipts/sealed/sealed_realdb_hard_arms_metadata.json",
           "label": "Spider / BIRD settings",
           "sha256": "ee1098efcadf86fd5928569eab92882874ef0142d6dc8a5114a117ec66c230a0"
         },
         {
-          "path": "../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json",
+          "path": "bounded-reft/receipts/dev/geometry_and_cache_probe.json",
           "label": "Layer scales",
           "sha256": "fa80d8686de867b18aef276c8a1149b76a8f11b482204289b53e889fab6b3e6a"
         }
@@ -242,7 +242,57 @@
         {
           "path": "ft-gemma-v2/evidence/submission.yaml",
           "label": "v2 submission",
-          "sha256": "54fb6e393a4909ce22990b171c079ab788b97f671d2f5e11e8dacd49321770ff"
+          "sha256": "9ab23f3d218e46a53858fc1ccd7638b8757b7c898f00c4cfc65d740c00142977"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/SUBMISSION.md",
+          "label": "v2 submission notes",
+          "sha256": "e06aa14b2e6995ec00862d3d08e36b613bab51325087026d1273ce69c57ec2f1"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/manifest.json",
+          "label": "v2 UP-Fall split counts and overlap audit",
+          "sha256": "98fd3c68031118933bb0941612e45e33f6726bf761f97a7d418ae823b5db5934"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/dev_bare_report.json",
+          "label": "v2 DEV bare evaluation",
+          "sha256": "1f22668b02550ded16778663c2915e20e27c39112a543bf3f246cb9d0f0ec55f"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/dev_g1_ckpt246_report.json",
+          "label": "v2 DEV selected adapter evaluation",
+          "sha256": "f1f53199b8267a4f720aa14a0320017f9d60669bb0e4fb4838fd5a6d736cb914"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/pick_v2.json",
+          "label": "v2 reported DEV selection and adapter hashes",
+          "sha256": "3b57faca9acab8d5f7d6babc08ec541c59cefa46641c8f9d544c7ab3365510e6"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/sealed_trained_s42_r1_receipt.json",
+          "label": "v2 selected adapter evaluation timing, pass 1",
+          "sha256": "6a5709de4e10cfc62e972b59e480031a169050f0275b5380637ee4f4877edff4"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/sealed_trained_s42_r2_receipt.json",
+          "label": "v2 selected adapter evaluation timing, pass 2",
+          "sha256": "e85aefe6b4e1aee836f399c11557fb569b0e5bbcf63a997275928e0f1c8d508c"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/sealed_trained_s42_r3_receipt.json",
+          "label": "v2 selected adapter evaluation timing, pass 3",
+          "sha256": "1b344d038ea71be643bb200c51873a289d0b3cc85256f7f2e0665230c8642b98"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/pose_pin.json",
+          "label": "v2 pose model revisions",
+          "sha256": "5fbd0f20be32b8e694f70cd057a9778ec012f8ffd188bcf09b865b844570896b"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/run_env.txt",
+          "label": "v2 evaluation environment",
+          "sha256": "51dbbbadb703e1cf35b4acfa6c440f62f00c78a81c754984d3081dba24c04e52"
         },
         {
           "path": "ft-gemma/evidence/report_base.json",
@@ -279,7 +329,7 @@
           "sha256": "759a2c4288014dafb34607d399095e0953a255954c1c849655470265c19dd52e"
         }
       ],
-      "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists the rounded values and evaluation command. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort."
+      "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists rounded values and the evaluation command. DEV reports record each arm’s scores and rule. The selection config records adapter hashes, and the three evaluation receipts record elapsed seconds per pass. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort."
     },
     "ft-meta": {
       "study": "ft-meta/index.html",
@@ -287,7 +337,7 @@
         {
           "path": "ft-meta/evidence/sealed_r3_summary.json",
           "label": "Sealed forecasting summary",
-          "sha256": "2fb64b45b9c9c4fa7fe2938ff7c2e9de0efa4144fdf461711f9a1b04f73f52a6"
+          "sha256": "08efba6d80a4c27fe92e4a013c87eabd156bd7243a5fad79e9aead4d1971530a"
         },
         {
           "path": "ft-meta/evidence/g1_locked_500_summary.json",
@@ -297,11 +347,21 @@
         {
           "path": "ft-meta/evidence/submission.yaml",
           "label": "Submission",
-          "sha256": "d4678fbc296fd480035739891999a8058f3933985f615201e6d9977a76724be5"
+          "sha256": "2e8b4cfa21ac871a216fd0f75b97a57d8f689ff1b7d6abaafb999e0363dcd755"
+        },
+        {
+          "path": "ft-meta/evidence/SUBMISSION.md",
+          "label": "Submission notes",
+          "sha256": "d81b0be72fc426d7b9201335d004937b8210de637e5de0db2f346ed7ad843ca2"
+        },
+        {
+          "path": "ft-meta/evidence/train_receipt.json",
+          "label": "Full training schedule timing",
+          "sha256": "ca8392607395b340265875ac81a6933d98aca78bdcfcc24d4e4d5528b4e56572"
         }
       ],
       "implementation": [],
-      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate × n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately."
+      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate × n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately. The training receipt records the full schedule runtime."
     },
     "opt-meta": {
       "study": "opt-meta/index.html",

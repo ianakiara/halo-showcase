@@ -8,7 +8,7 @@ export interface TrackRecord {
   shortTitle: string;
   model: string;
   hardware: '1x RTX PRO 6000' | 'H200' | '16 CPUs';
-  minutes: number;
+  minutes: number | null;
   partnerTracks: string[];
   headline: string;
   summary: string;
@@ -141,7 +141,7 @@ export const TRACKS: readonly TrackRecord[] = [
     "shortTitle": "Closeby · Streaming fall detection",
     "model": "google/gemma-4-E2B",
     "hardware": "H200",
-    "minutes": 25,
+    "minutes": null,
     "partnerTracks": [],
     "headline": "UP-Fall clip F1 rose from 0.6064 with always-alert bare Gemma (look AUROC 0.27) to 0.95 with LoRA.",
     "summary": "Both arms caught 114/114 fall clips across 262 camera clips from four unseen subjects (two paired views per trial). False-alarm camera clips fell from 148/148 to 12/148. Bare Gemma alerted on every clip.",

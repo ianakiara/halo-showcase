@@ -421,7 +421,10 @@ export function HaloWorkbench() {
                     <div className="hwb-tags">
                       <span className="hwb-tag">{selected.id}</span>
                       <span className="hwb-tag">{selected.hardware}</span>
-                      <span className="hwb-tag">Cold run ~{selected.minutes} min</span>
+                      <span className="hwb-tag">
+                        {selected.id === "ft-meta" ? "Training" : "Cold run"}{" "}
+                        {selected.minutes === null ? "not measured" : `~${selected.minutes} min`}
+                      </span>
                       {selected.partnerTracks.map((pt) => (
                         <span key={pt} className="hwb-tag hwb-tag-partner">
                           Partner: {pt}
@@ -554,7 +557,9 @@ export function HaloWorkbench() {
                       >
                         <div className="hwb-item-top">
                           <span className="hwb-item-id">{t.id}</span>
-                          <span className="hwb-item-hw">~{t.minutes} min</span>
+                          <span className="hwb-item-hw">
+                            {t.minutes === null ? "not measured" : `~${t.minutes} min`}
+                          </span>
                         </div>
                         <span className="hwb-item-title">{t.shortTitle}</span>
                         <strong style={{ fontSize: "14px", color: "#132642" }}>{t.headline}</strong>

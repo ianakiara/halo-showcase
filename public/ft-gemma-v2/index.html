@@ -51,7 +51,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
 <header class="topbar"><div class="shell top">
   <a class="brand" href="../index.html#writeups">← Halo field notes</a>
 </div>
-<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-always-alert-test.html">Blog (v1)</a><a href="../techreport/ft-gemma.html">Tech report (v1)</a></nav>
+<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-always-alert-test.html">Blog (v1)</a><a href="../techreport/ft-gemma.html">Tech report (leads with v2)</a></nav>
 </header>
 
 <main class="shell">
@@ -70,7 +70,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
 
   <section class="chapter" id="results">
     <h2>Held-out UP-Fall benchmark</h2>
-    <p class="lead">The <a href="evidence/manifest.json">split manifest</a> records no subject, clip, or frame overlap. The <a href="evidence/dev_g1_ckpt246_report.json">DEV report</a> records the adapter rule. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified. The aggregate uses a <code>0.25 s</code> stride and a single qualifying look per alert, with margin thresholds of <code>+4.375</code> for the adapter and <code>+0.875</code> for bare.</p>
+    <p class="lead">The <a href="evidence/manifest.json">split manifest</a> records no subject, clip, or frame overlap. The DEV reports record the <a href="evidence/dev_g1_ckpt246_report.json">adapter rule</a> and <a href="evidence/dev_bare_report.json">bare rule</a>. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified. The aggregate uses a <code>0.25 s</code> stride and a single qualifying look per alert, with margin thresholds of <code>+4.375</code> for the adapter and <code>+0.875</code> for bare.</p>
     <table>
       <thead><tr><th>Metric (262 camera clips, 9,590 looks)</th><th>Bare Gemma 4 E2B (always alert)</th><th>Trained (<code>arm_g1_s42</code> ckpt-246)</th><th>Retrain Seeds 43 / 44</th></tr></thead>
       <tbody>

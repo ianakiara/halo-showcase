@@ -38,6 +38,8 @@ The gain over bare is calibrated abstention plus better forecasting. The classic
 
 ## How to reproduce
 
+The full training schedule took 2,667 s (44.45 min). [Training receipt](train_receipt.json)
+
 ```bash
 # Training (submitted run.command)
 bash scripts/ft_meta_ts_forecast/reproduce.sh
@@ -54,7 +56,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.
 - `whitecircle/halo` (`b9da225f323f6deb8153d9db6b7fc401abca8b73`)
 - `meta-models/Muse-Glimmer-30B` (rev `1297fd7dfeac4598948a5d15886968435c81c2b7`, Apache 2.0)
 - `autogluon/chronos_datasets` (rev `eeecad0b82a8c237e212ce6f8d1abecb513e2cec`)
-- `HuggingFaceH4/ultrachat_200k` & `openai/gsm8k` (on-policy general anchor replay)
+- `HuggingFaceH4/ultrachat_200k` & GSM8K (on-policy general anchor replay)
 - `cais/mmlu` (MIT) & `deepmind/aqua_rat` (Apache 2.0) for G1 non-regression evaluation
 
 ## Limits
