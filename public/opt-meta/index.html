@@ -5,6 +5,7 @@
 <script defer src="../assets/field.js"></script><script defer src="../assets/loom.js"></script><link rel="stylesheet" href="../assets/method-plates.css">
 <link rel="stylesheet" href="../assets/opt-stories.css"><link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/halo-track-toolbar.js"></script>
+<link rel="stylesheet" href="../assets/judge-summary.css">
 </head>
 <body id="top" class="loom opt-meta" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
@@ -14,6 +15,8 @@
  </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/fitting-32k.html">Blog post</a><a href="../techreport/opt-meta.html">Tech report</a></nav>
 </header>
 <main id="main">
+<div class="halo-judge" role="region" aria-label="Judges’ summary"><div class="halo-judge-inner"><div><p class="halo-judge-kicker">Judges’ summary</p><p class="halo-judge-copy">FP8 frozen weights and memory scheduling speed up one-GPU Glimmer LoRA. <strong>1,378.8 → 4,118.4 tokens/s/GPU (2.9869×).</strong> Training steps 6–25 on seven matched settings. The 16K and 32K capacity cases are separate.</p></div><nav aria-label="Judging shortcuts"><a href="#benchmark">Results</a><a href="#method">Method</a><a href="#use">Reproduce</a><a href="#release">Evidence</a></nav></div></div>
+
 <section class="nocturne"><div class="shell weave"><div class="loom-type"><div class="byline">Muse Glimmer 30B · LoRA training</div>
 <h1>Faster LoRA<br>on <i>one GPU.</i></h1>
 <p class="lead">We trained at <b>2.9869×</b> the stock rate across seven matched settings on one RTX PRO 6000. We also fit 32K tokens. Stock Halo ran out of memory at 16K and 32K, so neither length counts toward the speedup.</p>

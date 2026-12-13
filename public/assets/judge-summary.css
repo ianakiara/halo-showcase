@@ -1,0 +1,11 @@
+/* Compact judgment shortcuts; neutral, independent of each track's hero. */
+.halo-judge.halo-judge { margin:0 !important; padding:0 !important; min-height:0 !important; color:var(--ink,#142538); background:var(--paper,#fffefa); border-block-end:1px solid color-mix(in srgb,currentColor 17%,transparent); }
+.halo-judge-inner { width:min(89%,1280px); margin-inline:auto; padding:10px 0; display:flex; align-items:center; justify-content:space-between; gap:8px 30px; }
+.halo-judge .halo-judge-kicker { margin:0 0 5px; font:700 11px/1.25 system-ui,sans-serif; letter-spacing:.09em; padding:0; text-transform:uppercase; opacity:.76; }
+.halo-judge .halo-judge-copy { margin:0; padding:0; font:400 13px/1.45 system-ui,sans-serif; max-width:88ch; letter-spacing:normal; text-wrap:pretty; }
+.halo-judge nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 13px; flex:none; max-width:38%; margin:0; font:600 12px/1.25 system-ui,sans-serif; padding:0; }
+.halo-judge nav a { display:inline-flex; align-items:center; color:inherit; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; min-height:30px; padding:0; }
+.loom .halo-judge.halo-judge { margin:0; padding:0; color:#fff3e5; background:#171411; }
+.loom .halo-judge.halo-judge :is(.halo-judge-kicker,.halo-judge-copy,strong) { color:inherit; }
+@media(max-width:860px) { .halo-judge-inner { display:block; } .halo-judge nav { max-width:100%; margin-top:3px; gap:0 10px; } .halo-judge nav a { min-height:27px; } .halo-judge .halo-judge-copy { font-size:12px; } }
+@media print { .halo-judge nav { display:none; } }
