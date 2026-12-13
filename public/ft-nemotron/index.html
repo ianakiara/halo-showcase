@@ -99,6 +99,7 @@
 <link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <script defer src="../assets/video-config.js"></script>
+<link rel="stylesheet" href="../credits/credits.css">
 </head>
 <body id="top" class="catalog ft-nemotron" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
@@ -284,9 +285,22 @@
  <details><summary>Guard checks and training time</summary><p>Four policies checked SQL flaws in 895 curation calls and 670 unique development completions across 1,000 checks. See <code style="overflow-wrap:anywhere">scripts/ft_nemotron_bounded_reft/wc_audit_disagreements.py</code> in the checkout.</p><p>Cold training took 2,279 seconds with the corpus already staged. Allow 39 minutes with a fetch under 60 seconds.</p></details>
  <details><summary>Credits and source revisions</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16">NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</a></li><li><a href="https://yale-lily.github.io/spider">spider</a></li><li><a href="https://bird-bench.github.io/">BIRD</a></li><li><a href="https://huggingface.co/datasets/cais/mmlu">mmlu</a></li><li><a href="https://huggingface.co/datasets/deepmind/aqua_rat">aqua_rat</a></li></ul><p>The trainer uses the Halo License. Standalone scripts use Apache 2.0. The model follows OpenMDW 1.1. The training mix is CC BY-SA 4.0. See the dataset card for component terms. We build on LoRA and representation fine-tuning (ReFT).</p></details>
  </div></section></main>
+<div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+<div class="hc-inner"><div class="hc-title">
+<svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<div class="hc-sources">
+<dl>
+<div><dt>Model</dt><dd><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Nemotron 3.5 Lightning 30B A3B</a> by NVIDIA. White Circle Guard screened repairs and SQLite checked their results.</dd></div>
+<div><dt>Methods</dt><dd><a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al. and <a href="https://arxiv.org/abs/2404.03592">ReFT</a> by Zhengxuan Wu et al.</dd></div>
+<div><dt>SQL repairs</dt><dd>The team adapted training examples from <a href="https://yale-lily.github.io/spider">Spider</a> by Tao Yu et al. and <a href="https://bird-bench.github.io/">BIRD</a> by Jinyang Li et al., then added generated tasks. <a href="../bounded-reft/assets/dataset-card.md">Training mix and attribution</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</dd></div>
+<div><dt>General tests</dt><dd><a href="https://arxiv.org/abs/2009.03300">MMLU</a> by Dan Hendrycks et al. and <a href="https://arxiv.org/abs/1705.04146">AQuA-RAT</a> by Wang Ling et al. were used only for evaluation.</dd></div>
+</dl>
+</div></div>
+</div>
 <footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo Competition</small></div>
 <a class="text-link" href="../ft-gpt-oss/index.html">Next track &nbsp; FastJudge<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<a href="#top" aria-label="Back to top" class="to-top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+<nav id="halo-foot-nav" aria-label="Study links"><a href="#use">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 <dialog id="finder" aria-label="All tracks">
 <div class="track-controls"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input type="search" placeholder="Search by task, model or track" aria-label="Search tracks" autocomplete="off" spellcheck="false" aria-controls="track-groups">
 <span class="track-count" role="status" aria-live="polite">14 tracks</span>

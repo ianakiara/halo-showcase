@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
 <link rel="stylesheet" href="../assets/halo-collection-mast.css">
+<link rel="stylesheet" href="../credits/credits.css">
 </head>
 <body id="top" class="paper single-forecast">
 <a class="skip" href="#paper">Skip to article</a>
@@ -59,6 +60,19 @@
 )</code></pre></div><p>Check the counts against the <a href="../ft-meta/evidence/sealed_r3_summary.json">evaluation summary</a>. The results here come from the recorded runs.</p></details><details class="method"><summary>Checkpoint and dataset identifiers</summary><dl class="run-spec"><dt>Checkpoint</dt><dd><code>Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora</code></dd><dt>Dataset</dt><dd><code>Anivashisht/halo-chronos-ts-forecast-abstain-train</code></dd></dl><p>See the <a href="../ft-meta/evidence/submission.yaml">study manifest</a> for the recorded configuration. Confirm the revisions and access terms before reuse.</p></details><div class="materials" id="platforms-ft-meta"><h3>Platforms used</h3><p>We used White Circle Halo for supervised fine-tuning, NVIDIA Brev for the H200 and Hugging Face for model and data access. The study used an H200 for Halo LoRA training. The archived run took 2,667 seconds for the full schedule. The General-500 check helped select step 110. It was run once.</p><h3>Third-party materials</h3><p><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">meta-models/Muse-Glimmer-30B</a> · <a href="https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73">Halo b9da225f</a> · <a href="https://huggingface.co/datasets/autogluon/chronos_datasets">Chronos</a> · <a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat 200k</a> · <a href="../ft-meta/index.html#platforms">Data sources and credits</a></p></div></div></div></section>
 <nav class="neighbors" aria-label="Study navigation"><a href="ft-gemma.html"><small>← Previous</small>Closeby v2</a><a href="opt-meta.html"><small>Next →</small>Glimmer GPU training</a></nav>
 </article></main></div>
+<div role="region" id="halo-credits" class="hc-report" aria-labelledby="halo-credits-heading">
+<div class="hc-inner"><div class="hc-title">
+<svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<div class="hc-sources">
+<dl>
+<div><dt>Model</dt><dd><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
+<div><dt>Forecasts</dt><dd><a href="https://huggingface.co/datasets/autogluon/chronos_datasets/tree/eeecad0b82a8c237e212ce6f8d1abecb513e2cec">Chronos datasets</a>, collected for <a href="https://arxiv.org/abs/2403.07815">Chronos</a> by Abdul Fatir Ansari et al. Each series retains its own terms.</dd></div>
+<div><dt>Replay data</dt><dd><a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat 200k</a> from Hugging Face H4, based on <a href="https://arxiv.org/abs/2305.14233">UltraChat</a> by Ning Ding et al., and <a href="https://arxiv.org/abs/2110.14168">GSM8K</a> by Karl Cobbe et al.</dd></div>
+<div><dt>General tests</dt><dd><a href="https://arxiv.org/abs/2009.03300">MMLU</a> by Dan Hendrycks et al. and <a href="https://arxiv.org/abs/1705.04146">AQuA-RAT</a> by Wang Ling et al. were used only for evaluation.</dd></div>
+</dl>
+</div></div>
+</div>
 <footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
 </body>
 </html>

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <script defer src="../assets/video-config.js"></script>
+<link rel="stylesheet" href="../credits/credits.css">
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to the showcase</a>
@@ -387,9 +388,22 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
     </div>
   </section>
 </main>
+<div role="region" id="halo-credits" class="hc-closeby" aria-labelledby="halo-credits-heading">
+<div class="hc-inner"><div class="hc-title">
+<svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<div class="hc-sources">
+<dl>
+<div><dt>Model</dt><dd>Google’s <a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
+<div><dt>Earlier clips</dt><dd><a href="https://zenodo.org/records/13354453">GMDCSA24</a> by Ekram Alam et al., adapted by Paula Ramos at Voxel51 as <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">GMNCSA24-FO</a>. <a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification/tree/c63c62ed0f11905e66cfe3fa44903f9195ce5930">Patrick O. Ogbuitepu</a>, University of Essex, contributed the P6 and P7 source videos. Both originals are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</dd></div>
+<div><dt>Pose analysis</dt><dd><a href="https://arxiv.org/abs/2304.08069">RT-DETR</a> by Yian Zhao et al. (<a href="https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365">PekingU weights</a>) detects people. <a href="https://arxiv.org/abs/2204.12484">ViTPose</a> by Yufei Xu et al. (<a href="https://huggingface.co/usyd-community/vitpose-base-simple">USYD Community weights</a>) estimates keypoints.</dd></div>
+<div><dt>Label review</dt><dd>Jev 1.14 via OpenRouter, Gemini 4 Hydrogen via Google Antigravity and GPT-6.2 Sol via OpenAI Codex supplied the three votes. OpenAI Codex and Claude Code helped implement the research code.</dd></div>
+</dl>
+</div></div>
+</div>
 <footer><div class="wrap"><a href="#top" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a>
   <div class="track"><img src="../assets/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma</div>
   <a class="text-action" href="../ft-nemotron/index.html">Next track &nbsp; SQLite repair →</a>
-  <a class="text-action" href="#top">Back to top <svg class="icon"><use href="#arrow"/></svg></a></div></footer>
+  <nav id="halo-foot-nav" aria-label="Study links"><a href="#research">Reproduce</a><a href="#release">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 </body>
 </html>

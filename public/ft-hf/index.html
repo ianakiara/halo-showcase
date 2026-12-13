@@ -13,6 +13,7 @@
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/video-config.js"></script>
+<link rel="stylesheet" href="../credits/credits.css">
 </head>
 <body><header id="halo-study-prelude"><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/before-the-first-reply.html">Blog post</a><a href="../techreport/ft-hf.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="../techreport/ft-hf.html#results">Full results</a><a href="../techreport/ft-hf.html#methods">Method</a><a href="studio-recipe.zip">Reproduce</a><a href="../techreport/ft-hf.html#evidence">Evidence</a></span></nav></header>
 <div id="root"><main>
@@ -25,4 +26,18 @@
 </noscript>
 <p>In our study, Qwen3-0.6B trained on 20 tagged support chats. It matched 53 of 60 synthetic development tags, up from 20. On 60 separate fictional first messages it went from 17 to 35 matches.</p>
 <p><a href="https://github.com/ianakiara/halo-private/tree/codex/ft-hf-studio-public20/classifier_studio">Studio app on GitHub (private branch)</a> · <a href="studio-recipe.zip">Download the training kit</a> · <a href="scores.json">Results</a> · <a href="../index.html#writeups">All tracks</a></p>
-<noscript>Enable JavaScript to replay six saved predictions.</noscript></main></div></body></html>
+<noscript>Enable JavaScript to replay six saved predictions.</noscript></main></div><div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+<div class="hc-inner"><div class="hc-title">
+<svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<div class="hc-sources">
+<dl>
+<div><dt>Model</dt><dd><a href="https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca">Qwen3-0.6B</a> by the Qwen team, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
+<div><dt>Training data</dt><dd>20 synthetic support chats from <a href="https://huggingface.co/datasets/LocalLLaMA/typed-decisions/tree/fa01e869d676b3098f6d1546f3c6594fa1230ea2">Typed Decisions</a> by LocalLLaMA (Apache 2.0).</dd></div>
+<div><dt>Evaluation</dt><dd>Two Codex sessions created and labeled 60 fictional opening messages for a separate test. The team used 60 other chats for development and OpenRouter for drafting and review.</dd></div>
+<div><dt>Film</dt><dd>The HaloCompetition team created the illustrated walkthrough, original music and locally synthesized narration.</dd></div>
+</dl>
+</div></div>
+</div>
+<nav id="halo-foot-nav" aria-label="Study links"><a href="../techreport/ft-hf.html#run">Reproduce</a><a href="../techreport/ft-hf.html#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#root">Back to top <span aria-hidden="true">↑</span></a></nav>
+</body></html>

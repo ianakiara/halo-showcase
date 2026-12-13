@@ -10,6 +10,7 @@
 #scores [hidden]{display:block;margin-top:34px}
 .example{display:block}.paired-score{margin-top:26px}
 </style></noscript>
+<link rel="stylesheet" href="../credits/credits.css">
 </head>
 <body id="top">
 <a class="skip" href="#display">Skip to results</a>
@@ -226,6 +227,19 @@
     <div class="links"><a href="evidence/reft.json" download="ministral-reft-results.json">Study data (JSON)</a><a href="evidence/permissions.json" download="ministral-pairs.json">Pair results (JSON)</a><a href="../blog/ministral-permission.html">Read the field notes</a></div>
   </section>
 </main>
+<div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+<div class="hc-inner"><div class="hc-title">
+<svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<div class="hc-sources">
+<dl>
+<div><dt>Base model</dt><dd><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16/tree/e4cc03482199411cf0051723b3303e2c6a93c8b6">Ministral 3 14B Instruct</a> by Mistral AI.</dd></div>
+<div><dt>Methods</dt><dd><a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al. and <a href="https://arxiv.org/abs/2404.03592">ReFT</a> by Zhengxuan Wu et al.</dd></div>
+<div><dt>Follow-up</dt><dd>The team used a task simulator and White Circle Guard to score actions for the <a href="../ft-mistral/evidence/reft.json">reinforcement learning study</a>.</dd></div>
+<div><dt>Illustration</dt><dd>The parcel sorter illustration was made with OpenAI image generation.</dd></div>
+</dl>
+</div></div>
+</div>
 <footer class="wide"><a href="index.html#reft">Back to the original study</a><span>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span><a href="#top">Back to top ↑</a></footer>
 <script>
 (() => {

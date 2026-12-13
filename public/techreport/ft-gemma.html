@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="series.css">
 <script defer src="report.js"></script>
 <link rel="stylesheet" href="../assets/halo-collection-mast.css">
+<link rel="stylesheet" href="../credits/credits.css">
 </head>
 <body id="top" class="paper single-closeby">
 <a class="skip" href="#paper">Skip to article</a>
@@ -71,6 +72,19 @@
 </section>
 <nav class="neighbors" aria-label="Study navigation"><a href="ft-mistral.html"><small>← Previous</small>Ministral 3 14B</a><a href="ft-meta.html"><small>Next →</small>Forecasting and abstention</a></nav>
 </article></main></div>
+<div role="region" id="halo-credits" class="hc-report" aria-labelledby="halo-credits-heading">
+<div class="hc-inner"><div class="hc-title">
+<svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
+<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<div class="hc-sources">
+<dl>
+<div><dt>Model</dt><dd>Google’s <a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
+<div><dt>Lab study</dt><dd><a href="https://doi.org/10.3390/s19091988">UP-Fall</a> by Lourdes Martínez-Villaseñor et al. supplied the v2 training and test videos via <a href="https://huggingface.co/datasets/hanhutdev/UP_fall_dataset/tree/840cc48eed1503982f64f77ffb023853a06d9058">hanhutdev’s release</a>. <a href="https://arxiv.org/abs/2505.19889">OmniFall</a> by David Schneider et al. supplied fall timings. <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">Annotation terms</a> differ between the README (CC BY-NC-SA 4.0) and metadata (CC BY-NC 4.0).</dd></div>
+<div><dt>Earlier clips</dt><dd><a href="https://zenodo.org/records/13354453">GMDCSA24</a> by Ekram Alam et al., adapted by Paula Ramos at Voxel51 as <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">GMNCSA24-FO</a>. <a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification/tree/c63c62ed0f11905e66cfe3fa44903f9195ce5930">Patrick O. Ogbuitepu</a>, University of Essex, contributed the P6 and P7 source videos. Both originals are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</dd></div>
+<div><dt>Pose analysis</dt><dd><a href="https://arxiv.org/abs/2304.08069">RT-DETR</a> by Yian Zhao et al. (<a href="https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365">PekingU weights</a>) detects people. <a href="https://arxiv.org/abs/2204.12484">ViTPose</a> by Yufei Xu et al. (<a href="https://huggingface.co/usyd-community/vitpose-base-simple">USYD Community weights</a>) estimates keypoints.</dd></div>
+</dl>
+</div></div>
+</div>
 <footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
 </body>
 </html>

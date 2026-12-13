@@ -1,0 +1,155 @@
+/* Attribution is static so the same text travels with printed reports. */
+#halo-credits {
+  --hc-ink:#22252b;
+  --hc-paper:#fafaf7;
+  --hc-link:#285b72;
+  --hc-line:#d6dbd8;
+  display:block;
+  position:relative;
+  scroll-margin-top:90px;
+  inset:auto;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-top:1px solid var(--hc-line);
+  background:var(--hc-paper);
+  color:var(--hc-ink);
+  text-align:left;
+  font:normal 400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:normal;
+  text-transform:none;
+  box-sizing:border-box;
+}
+#halo-credits.hc-study {
+  --hc-paper:var(--paper,#fafaf7);
+  --hc-ink:var(--ink,#22252b);
+  --hc-link:var(--tone,var(--accent,#285b72));
+  --hc-line:color-mix(in srgb,var(--hc-ink) 16%,var(--hc-paper));
+}
+body.loom #halo-credits { --hc-paper:#1c1713; --hc-ink:#fff7ec; --hc-link:#ffb170; --hc-line:#574237 }
+body:has(#root .cs-team) #halo-credits .hc-names { display:none }
+#halo-credits.hc-closeby { --hc-paper:#fffbf4; --hc-ink:#152b4a; --hc-link:#214bbc; --hc-line:#e4daca; font-family:inherit }
+#halo-credits.hc-blog { --hc-paper:#faf7ef; --hc-ink:#292522; --hc-link:#823b27; --hc-line:#ded6ca }
+#halo-credits.hc-ink { --hc-paper:#fffaf0; --hc-link:#84331c; --hc-line:#dfd2c2 }
+#halo-credits.hc-report { --hc-paper:#fff; --hc-ink:#242424; --hc-link:#204e77 }
+#halo-credits :where(div,h2,h3,dl,dt,dd,span,svg,a) {
+  position:static;
+  margin:0;
+  padding:0;
+  width:auto;
+  height:auto;
+  min-width:0;
+  max-width:none;
+  border:0;
+  background:none;
+  box-shadow:none;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  text-transform:none;
+  letter-spacing:inherit;
+  overflow-wrap:anywhere;
+  box-sizing:border-box;
+}
+#halo-credits .hc-inner {
+  width:min(90%,1100px);
+  margin-inline:auto;
+  padding-block:clamp(2rem,4.4vw,4rem);
+  display:grid;
+  grid-template-columns: minmax(180px,1fr) minmax(0,3fr);
+  gap:clamp(1.5rem,4vw,4rem);
+}
+#halo-credits.hc-blog .hc-inner, #halo-credits.hc-report .hc-inner { max-width:980px }
+#halo-credits .hc-title svg { display:block; width:33px; height:22px; color:var(--hc-link); margin-bottom:14px }
+#halo-credits h2 { font-size:clamp(22px,2.1vw,28px); line-height:1.1; letter-spacing:-.04em; font-weight:670; text-wrap:balance }
+#halo-credits h3 { font-size:19px; font-weight:660; margin:1.35em 0 .6em; break-after:avoid }
+#halo-credits h3:first-child { margin-top:0 }
+#halo-credits .hc-names,#halo-credits .hc-host { font-size:14px; line-height:1.8; margin-top:12px }
+#halo-credits .hc-names span { display:block }
+#halo-credits dl { display:block }
+#halo-credits dl > div { display:grid; grid-template-columns:8em 1fr; gap:1.25em; break-inside:avoid }
+#halo-credits dl > div + div { border-top:1px solid var(--hc-line); margin-top:13px; padding-top:13px }
+#halo-credits dt { font-weight:650; letter-spacing:-.01em }
+#halo-credits dd { display:block; text-wrap:pretty }
+#halo-credits a { display:inline; color:var(--hc-link); font-weight:540; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:color-mix(in srgb,currentColor 50%,transparent) }
+#halo-credits a::after,#halo-credits a::before { content:none }
+#halo-credits a:hover { text-decoration-color:currentColor; text-decoration-thickness:2px }
+#halo-credits a:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+@media(max-width:850px) {
+  #halo-credits .hc-inner { grid-template-columns:1fr; gap:22px }
+  #halo-credits .hc-title svg { display:inline-block; margin:0 12px 0 0; vertical-align:middle }
+  #halo-credits h2 { display:inline; vertical-align:middle }
+  #halo-credits .hc-names,#halo-credits .hc-host { display:flex; flex-wrap:wrap; gap:0 1.25em; margin-top:6px }
+}
+@media(max-width:560px) {
+  #halo-credits dl > div { grid-template-columns:1fr; gap:4px }
+}
+@media print {
+  #halo-credits { display:block; color:#111; background:#fff; font-size:9pt; line-height:1.37; break-inside:auto }
+  #halo-credits .hc-inner { display:block; width:100%; padding-block:12pt 0 }
+  #halo-credits:not(:has(h3)) { break-inside:avoid }
+  #halo-credits .hc-title { margin-bottom:10pt; break-after:avoid }
+  #halo-credits .hc-title svg { display:none }
+  #halo-credits h2 { display:block; font-size:14pt; margin-bottom:4pt }
+  #halo-credits h3 { font-size:11pt }
+  #halo-credits .hc-names,#halo-credits .hc-host { display:inline; margin-right:10pt; font-size:9pt }
+  #halo-credits .hc-names span { display:inline; margin-right:10pt }
+  #halo-credits dl > div { display:block }
+  #halo-credits dl > div + div { margin-top:5pt; padding-top:5pt }
+  #halo-credits dt,#halo-credits dd { display:inline }
+  #halo-credits dt { margin-right:6pt }
+  #halo-credits a { color:inherit }
+}
+/* Track-level destinations, including the earlier Closeby edition. */
+footer :is(.foot,.wrap):has(> #halo-foot-nav) { flex-wrap:wrap }
+#halo-foot-nav {
+  position:static;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  align-self:stretch;
+  flex:1 0 100%;
+  grid-column:1/-1;
+  order:10;
+  gap:0 clamp(16px,3vw,36px);
+  width:100%;
+  max-width:none;
+  flex-wrap:wrap;
+  border:0;
+  border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);
+  padding:10px 0 0;
+  margin:0;
+  font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:inherit;
+  text-transform:none;
+  letter-spacing:normal;
+  background:none;
+  box-sizing:border-box;
+}
+body > #halo-foot-nav { margin:0 auto; width:min(90%,1100px); color:#23262e; padding:14px 0 26px }
+#halo-foot-nav a {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  margin:0;
+  padding:0;
+  font:inherit;
+  color:inherit;
+  text-decoration:none;
+  background:none;
+  border:0;
+  white-space:nowrap;
+  letter-spacing:normal;
+}
+#halo-foot-nav a:last-child { margin-left:auto }
+#halo-foot-nav a span { font-size:18px; line-height:1 }
+#halo-foot-nav a:hover, #halo-foot-nav a:focus-visible { text-decoration:underline; text-underline-offset:4px }
+#halo-foot-nav a:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+@media (max-width:540px) {
+  #halo-foot-nav { display:grid; grid-template-columns:1fr 1fr; gap:0 1em; font-size:14px }
+  #halo-foot-nav a:nth-child(even) { justify-self:end }
+}
+@media print { #halo-foot-nav {display:none} }
