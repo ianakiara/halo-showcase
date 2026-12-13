@@ -173,7 +173,8 @@
       </a>
       <details>
         <summary>Prepare the data folders</summary>
-        <p>Set <code>TRAIN_DIR</code> to the folder with the original <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code> files. Rebuilding a missing file can change the number of anchor prompts. The example checks the saved training file before launch.</p>
+        <p>For the <a href="../techreport/ft-meta.html#run">training example</a>, set <code>TRAIN_DIR</code> to the folder containing <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code>. Use the original files to reproduce the training mix.</p>
+        <p>The <a href="evidence/decontamination_report.json">overlap check</a> lists two early variants. We used <code>train_to_self.jsonl</code> for the time-series examples. The <a href="evidence/anchor_manifest.json">final mix</a> adds two copies of each retained general example to make <code>train_anchored.jsonl</code>. The other variant, <code>train_direct.jsonl</code>, stays separate.</p>
         <p>Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files.</p>
       </details>
       </div>
