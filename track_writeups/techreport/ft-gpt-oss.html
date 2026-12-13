@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pairwise judging with FastJudge · Halo technical reports</title>
+<meta name="description" content="We fine-tuned gpt-oss-20b to choose between two replies. On RewardBench 2, the share of items with three correct verdicts rose from 46.21% to 68.10% across three evaluation passes. A separate analysis conditions on both judges producing readable answers.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top" class="paper single-fastjudge">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 02 / 08</span></span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Pairwise judging with FastJudge</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></details>
+<p class="abstract"><b>Abstract.</b> We fine-tuned gpt-oss-20b to choose between two replies. On RewardBench 2, the share of items with three correct verdicts rose from 46.21% to 68.10% across three evaluation passes. A separate analysis conditions on both judges producing readable answers.</p>
+</header>
+<section id="methods"><h2><span>1</span>Pair construction and scoring</h2><p>FastJudge adapts gpt-oss-20b to rank two replies. The <a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">2,224 exported rows</a> include both orderings of each training pair. We trained for two epochs.</p>
+<p>We excluded ties from RewardBench 2. For each of the <a href="../ft-gpt-oss/evidence/study.json">1,763 remaining items</a>, the preferred answer faced three alternatives. We generated both orders and scored the order assigned by the evaluation seed. Let <i>v</i><sub>ij</sub> equal one for a correct verdict and zero for a missing or incorrect verdict. All three must be correct.</p>
+<div class="equation"><span>Accuracy = (1 / N) ∑<sub>i</sub> v<sub>i1</sub> v<sub>i2</sub> v<sub>i3</sub></span></div>
+<figure class="steps"><h3>One item, three comparisons</h3><ol><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="38" y="2" width="24" height="15" rx="3" class="cold"/><text x="50.0" y="13.5" class="">P</text><text x="76" y="14" class="">vs</text><rect x="90" y="2" width="24" height="15" rx="3" class="warm"/><text x="102.0" y="13.5" class="">A</text><rect x="38" y="20" width="24" height="15" rx="3" class="cold"/><text x="50.0" y="31.5" class="">P</text><text x="76" y="32" class="">vs</text><rect x="90" y="20" width="24" height="15" rx="3" class="warm"/><text x="102.0" y="31.5" class="">B</text><rect x="38" y="38" width="24" height="15" rx="3" class="cold"/><text x="50.0" y="49.5" class="">P</text><text x="76" y="50" class="">vs</text><rect x="90" y="38" width="24" height="15" rx="3" class="warm"/><text x="102.0" y="49.5" class="">C</text></svg><div><strong>Pair</strong><span>Compare P with each alternative.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="39" y="6" width="34" height="19" rx="3" class="cold"/><text x="56.0" y="19.5" class="">P</text><rect x="80" y="6" width="34" height="19" rx="3" class="warm"/><text x="97.0" y="19.5" class="">X</text><rect x="39" y="31" width="34" height="19" rx="3" class="warm"/><text x="56.0" y="44.5" class="">X</text><rect x="80" y="31" width="34" height="19" rx="3" class="cold"/><text x="97.0" y="44.5" class="">P</text></svg><div><strong>Reverse</strong><span>Generate both orders for each pair.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="20" y="15" width="26" height="26" rx="3" class="cold"/><text x="33.0" y="32.0" class="">v₁</text><rect x="63" y="15" width="26" height="26" rx="3" class="cold"/><text x="76.0" y="32.0" class="">v₂</text><rect x="106" y="15" width="26" height="26" rx="3" class="cold"/><text x="119.0" y="32.0" class="">v₃</text><text x="55" y="32" class="">×</text><text x="99" y="32" class="">×</text></svg><div><strong>Aggregate</strong><span>Multiply three binary verdicts.</span></div></li></ol><figcaption><b>Figure 1.</b> P denotes the preferred reply. A, B and C are alternatives. X represents any one of them. The scorer uses one order per pair and requires all three verdicts.</figcaption></figure>
+</section>
+<section id="results"><h2><span>2</span>Repeated evaluation</h2><figure class="results pooled"><table><caption>All three comparisons correct</caption><thead><tr><th scope="col">vLLM</th><th scope="col">Base</th><th scope="col">FastJudge</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Pass 1</th><td>812/1,763</td><td>1,212/1,763</td><td>+22.69 pp</td></tr>
+<tr><th scope="row">Pass 2</th><td>826/1,763</td><td>1,193/1,763</td><td>+20.82 pp</td></tr>
+<tr><th scope="row">Pass 3</th><td>806/1,763</td><td>1,197/1,763</td><td>+22.18 pp</td></tr>
+<tr><th scope="row">Pooled</th><td>2,444/5,289</td><td>3,602/5,289</td><td>+21.89 pp</td></tr>
+</tbody></table><figcaption><b>Table 1.</b> <a href="../ft-gpt-oss/evidence/study.json">Correct item judgments</a> on the same questions in each pass. Pooling gives 46.21% versus 68.10%. The denominator counts repeated judgments. Changes are in percentage points (pp).</figcaption></figure>
+<p>On <a href="../ft-gpt-oss/evidence/controls.json">9,348 first-pass calls</a> where both verdicts were readable, the gain was about 4.8 points. This conditional comparison changes the sample and the unit of analysis. Its difference from the pooled item gain cannot be attributed to formatting alone.</p>
+<details class="method"><summary>Protocol deviations and validation overlap</summary>
+<p>The evaluation clipped inputs on <a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">1,040 of 1,763 items</a>. In the original Hugging Face run, 2.22% of base calls reached the token cap. This exceeded the preregistered 1% stopping threshold. The three vLLM passes are follow-up measurements on the same items. Enforcing the planned cap rule on two parsed base verdicts left the item scores unchanged.</p>
+<p>Reconstructing the internal split placed the reversed partner of 104 of 112 validation rows in training. The external evaluation above used the fixed final checkpoint. The internal validation score would provide weak evidence of generalization.</p>
+</details>
+</section>
+<section id="evidence"><h2><span>3</span>Reproducibility</h2><p>To check the pooled score, sum the correct items across passes and divide by total item judgments. Every pass reuses the same items.</p>
+<div class="sources"><a href="../ft-gpt-oss/index.html">Showcase</a><a href="../ft-gpt-oss/evidence/study.json">Passes</a><a href="../ft-gpt-oss/evidence/controls.json">Controls</a><a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">Protocol</a><a href="../ft-gpt-oss/training/training-run.json">Training</a><a href="evidence.json">Evidence index</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>9b402a9f</code>. Sum all3_hits and items in result.passes for each arm. The conditional call comparison is vllm_pass_1_jointly_readable_calls.scorer. The code reference identifies scoring logic, not a single revision for all three runs.</p><ul><li><code>scripts/competition/ft_gpt_oss_datadoctor/score_rb2_all3_duels_report.py:86–104</code></li><li><code>scripts/competition/ft_gpt_oss_datadoctor/eval_rewardbench_genrm.py:1029–1034,1095–1098</code></li></ul></details>
+</section>
+<nav class="neighbors" aria-label="Study navigation"><a href="ft-inkling.html"><small>← Previous</small>Inkling-2-Mini</a><a href="ft-hf.html"><small>Next →</small>Classifier Studio · Qwen3-0.6B</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>

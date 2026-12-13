@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal voting for video alerts · Halo technical reports</title>
+<meta name="description" content="We evaluated Gemma 4 E2B and a low-rank adapter on 83 staged clips. Each model used a separately tuned temporal rule. Clip F1 rose from 0.460 to 0.667. The adapted system still triggered on 20 of 45 clips without a fall.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top" class="paper single-closeby">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 06 / 08</span></span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Temporal voting for video alerts</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></details>
+<p class="abstract"><b>Abstract.</b> We evaluated Gemma 4 E2B and a low-rank adapter on 83 staged clips. Each model used a separately tuned temporal rule. Clip F1 rose from 0.460 to 0.667. The adapted system still triggered on 20 of 45 clips without a fall.</p>
+</header>
+<section id="methods"><h2><span>1</span>Window scores and alert state</h2><p>Closeby uses Gemma 4 E2B to score four video frames and pose text from a two-second window. We fitted a rank-8 LoRA adapter to the language model’s down projections. For a window ending at <i>t</i> we compute the true-minus-false logit margin <i>m</i><sub>t</sub> in FP32. We selected the stride and threshold rule on development clips separately for each model.</p>
+<div class="equation"><span>m<sub>t</sub> = z<sub>true</sub>(t) − z<sub>false</sub>(t)</span><span>Vote if ∑<sub>j=0</sub><sup>n−1</sup> <b>1</b>[m<sub>t−jδ</sub> ≥ τ] ≥ k</span></div>
+<p>The indicator is one for a score above or at threshold. The vote requires <i>k</i> of the last <i>n</i> scores to reach threshold τ, with stride δ. Both rules require a full window. After a vote triggers an alert, ten seconds without a high score clear the alert and reset the window.</p>
+<figure class="steps"><h3>From video frames to alert episodes</h3><ol><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="16" y="11" width="25" height="34" rx="3" class="cold"/><text x="28" y="32" class="">1</text><rect x="47" y="11" width="25" height="34" rx="3" class="cold"/><text x="59" y="32" class="">2</text><rect x="78" y="11" width="25" height="34" rx="3" class="cold"/><text x="90" y="32" class="">3</text><rect x="109" y="11" width="25" height="34" rx="3" class="cold"/><text x="121" y="32" class="">4</text></svg><div><strong>Observe</strong><span>Four frames and pose text per look.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="17" y="5" width="117" height="20" rx="3" class="cold"/><text x="75.5" y="19.0" class="">3 of 5</text><rect x="17" y="31" width="117" height="20" rx="3" class="warm"/><text x="75.5" y="45.0" class="">1 of 1</text></svg><div><strong>Vote</strong><span>Base above, adapted below.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="4" y="7" width="56" height="22" rx="3" class="warm"/><text x="32.0" y="22.0" class="">Alert</text><path class="pen" d="M63 18h20m-4 -4 4 4-4 4"/><rect x="88" y="7" width="59" height="22" rx="3" class="cold"/><text x="117.5" y="22.0" class="">Reset</text><text x="76" y="48" class="">10 s below τ</text></svg><div><strong>Re-arm</strong><span>Reset the buffer after the quiet period.</span></div></li></ol><figcaption><b>Figure 1.</b> The base and adapted rules have different voting requirements. Each system waits for a full window before its first vote and resets after ten seconds without a high score.</figcaption></figure>
+</section>
+<section id="results"><h2><span>2</span>Clip-level evaluation</h2><figure class="results "><table><caption>Clip-level results on 83 staged videos</caption><thead><tr><th scope="col">Measure</th><th scope="col"><a href="../ft-gemma/evidence/report_base.json">Base</a></th><th scope="col"><a href="../ft-gemma/evidence/report_adapter.json">Adapter</a></th></tr></thead><tbody><tr><th scope="row">Falls detected</th><td>24.5/38</td><td>29/38</td></tr>
+<tr><th scope="row">False alerts by clip</th><td>44/45</td><td>20/45</td></tr>
+<tr><th scope="row">Median delay</th><td>2.125 s</td><td>1.044 s</td></tr>
+<tr><th scope="row">Clip F1</th><td>0.460</td><td>0.667</td></tr>
+<tr><th scope="row">95% interval</th><td>[0.335, 0.575]</td><td>[0.541, 0.783]</td></tr>
+</tbody></table><figcaption><b>Table 1.</b> The base required three of five scores ≥ 0.875 at half-second intervals. The adapter needed one score ≥ −1.125 every quarter second. Delay measures video time among detected falls and excludes computation. The two F1 intervals overlap.</figcaption></figure>
+<p>We counted a fall if the alert arrived during the annotated span or within two seconds of its end. A negative clip counted once if it ever triggered. The base result averages two sampling offsets, which explains the fractional catch count. The rules and the sets of detected falls differ, so we cannot attribute the delay change to the adapter alone.</p>
+<p>For the adapter, clip F1 is 2 × 29 / (38 + 29 + 20) ≈ 0.667. The adapter still raised false alerts on 20 of 45 non-fall clips in this staged dataset. We have no estimate of its false alarm rate in an occupied home.</p>
+</section>
+<section id="evidence"><h2><span>3</span>Reproducibility</h2><p>Count a negative clip at most once, even if it contains multiple alerts. Compare delay only among detected falls. The clocks measure video time.</p>
+<div class="sources"><a href="../ft-gemma/index.html">Showcase</a><a href="../ft-gemma/evidence/report_base.json">Base</a><a href="../ft-gemma/evidence/report_adapter.json">Adapter</a><a href="../ft-gemma/evidence/submission-metrics-audit.md">Audit</a><a href="../ft-gemma/evidence/model-card.md">Model card</a><a href="evidence.json">Evidence index</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>220a884a</code>. Compare metrics, ci95.f1 and rule. The base and tuned system use different thresholds, strides and vote counts.</p><ul><li><code>scripts/fall_stream/lib/score_stream.py:168–180,282–287</code></li><li><code>scripts/fall_stream/lib/tune_rule.py:194–237,254–305</code></li></ul></details>
+</section>
+<nav class="neighbors" aria-label="Study navigation"><a href="ft-mistral.html"><small>← Previous</small>Ministral 3 14B</a><a href="opt-meta.html"><small>Next →</small>Muse Glimmer 30B</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>

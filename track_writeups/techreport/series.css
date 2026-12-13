@@ -1,0 +1,92 @@
+/* Track editions inherit the same type, palette, charts and keyboard controls as the complete report. */
+.paper h1,.library h1 {font-size:clamp(40px,4.5vw,61px)}
+.paper section,.library section {margin-top:40px;padding-top:24px}
+.paper h2,.library h2 {font-size:clamp(26px,2.25vw,31px)}
+.paper .abstract,.library .abstract {margin-top:25px}
+.paper .series-id {letter-spacing:.04em}
+.paper #evidence .sources {margin-top:8px}
+.paper #evidence p {font-size:.95em}
+.paper #evidence .refs p {font-size:1em}
+.neighbors {margin-top:40px;padding-top:22px;border-top:1px solid #b9c7d7;display:flex;gap:25px;justify-content:space-between;font:500 15px/1.45 var(--sans)}
+.neighbors a {max-width:48%}
+.neighbors a:last-child {text-align:right}
+.neighbors small {display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.whole {display:inline-block;font:500 15px/1.4 var(--sans);margin-top:16px}
+.library-list {padding:0;list-style:none;margin:0}
+.library-list li {border-top:1px solid var(--line)}
+.library-list li:last-child {border-bottom:1px solid var(--line)}
+.library-list a {display:grid;align-items:baseline;grid-template-columns:34px minmax(0,1fr) 25px;gap:8px;padding:18px 0;text-decoration:none}
+.order {font:500 14px/1.4 var(--mono)}
+.topic {display:grid;gap:4px}
+.topic strong {color:var(--ink);font:600 21px/1.3 var(--sans);letter-spacing:-.025em}
+.topic>span {color:var(--muted);font:17px/1.44 var(--book)}
+.go {font:23px/1 var(--sans);align-self:center}
+.library-list a:hover strong {color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.library .sources {margin-top:32px}
+.steps h3 {margin-bottom:13px}
+.steps ol {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:15px 0;margin:0;border-block:1px solid #b8c6d8}
+.steps li {position:relative;text-align:center;padding:0 13px;line-height:1.35}
+.steps li+li {border-left:1px solid var(--line)}
+.steps li+li:before {content:'→';position:absolute;left:0;top:27px;transform:translate(-50%,-50%);font:20px/1 var(--sans);color:var(--muted);background:var(--cream)}
+.steps svg {display:block;width:min(100%,160px);height:auto;margin:0 auto 10px;overflow:visible}
+.steps text {text-anchor:middle;font:500 12px var(--sans);fill:var(--ink)}
+.steps text.math {font:italic 18px Georgia,serif}
+.steps .cold {fill:#e6efff;stroke:#6d91cd}
+.steps .warm {fill:#f6e7f0;stroke:#b8799b}
+.steps .quiet {fill:#eef2f6;stroke:#92a3b8}
+.steps .pen,.steps .trace {fill:none;stroke:#465b73;stroke-width:1.4;stroke-linejoin:round}
+.steps .trace {stroke:#ab7192;stroke-width:1}
+.steps strong {font-size:15px;color:var(--ink)}
+.steps li span {display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.file-list {font:14px/1.55 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+.file-list p {margin-bottom:5px}
+.file-list ul {margin:0 0 14px;padding-left:19px}
+.file-list li:target {background-color:#fff0c5}
+@media screen and (max-width:680px) {
+ .paper h1,.library h1 {font-size:clamp(33px,9vw,44px)}
+ .paper .abstract,.library .abstract {margin-top:10px}
+ .paper section,.library section {margin-top:31px;padding-top:21px}
+ .paper h2,.library h2 {font-size:25px}
+ .library-list a {grid-template-columns:23px minmax(0,1fr) 17px;gap:7px;padding:15px 0}
+ .topic strong {font-size:18px}
+ .topic>span {font-size:16px}
+ .go {font-size:19px}
+ .steps ol {display:block;padding:0}
+ .steps li {display:grid;grid-template-columns:40% 1fr;align-items:center;text-align:left;padding:13px 0;gap:13px}
+ .steps svg {margin:0}
+ .steps li+li {border-left:0;border-top:1px solid var(--line)}
+ .steps li+li:before {display:none}
+ .steps li span {font-size:13px}
+ .neighbors {font-size:14px}
+ .order {font-size:12px}
+ .paper .prelude {letter-spacing:.035em}
+}
+@media print {
+ .neighbors,.whole {display:none}
+ .paper section,.library section {break-before:auto;margin-top:16pt;padding-top:11pt;border-top:1px solid #c2ccdb}
+ .paper h1,.library h1 {font-size:30pt;line-height:1.06;margin:14pt 0 10pt}
+ .paper h2,.library h2 {font-size:17pt;break-after:avoid;margin-bottom:7pt}
+ .paper .abstract,.library .abstract {font-size:11pt;margin:12pt 0}
+ .paper figure {margin:10pt 0}
+ .paper #evidence {break-inside:avoid}
+ .paper .file-list {font-size:8.6pt}
+ .paper #evidence p {margin-bottom:6pt}
+ .paper .equation {break-inside:avoid}
+ .paper .method {break-inside:avoid}
+ .paper #results {break-before:page;border-top:0;padding-top:0;margin-top:0}
+ .paper .method p {font-size:10pt}
+ .single-cpu #results td,.single-cpu #results th {padding-block:3pt}
+ .paper .steps svg {height:42pt}
+ .paper .steps li+li:before {top:21pt}
+ .paper .file-list {line-height:1.3}
+ .paper .file-list ul {padding-left:12pt}
+ .paper .file-list code {font-size:8pt}
+ .library-list a {padding:6pt 0}
+ .topic strong {font-size:12pt}
+ .topic>span {font-size:10pt}
+ .library .sources {margin-top:14pt}
+ .steps svg {height:36pt}
+ .steps ol {padding:8pt 0}
+ .steps strong {font-size:10pt}
+ .steps li span {font-size:9pt}
+}

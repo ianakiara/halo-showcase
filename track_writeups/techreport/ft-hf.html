@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restricted-label classification with Qwen3 · Halo technical reports</title>
+<meta name="description" content="We adapted Qwen3-0.6B on 20 synthetic conversations and restricted its output to five queue labels. The selected model classified 53 of 60 development conversations correctly. It classified 35 of 60 separate opening messages correctly. The two evaluations use different examples.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top" class="paper single-studio">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 03 / 08</span></span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Restricted-label classification with Qwen3</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></details>
+<p class="abstract"><b>Abstract.</b> We adapted Qwen3-0.6B on 20 synthetic conversations and restricted its output to five queue labels. The selected model classified 53 of 60 development conversations correctly. It classified 35 of 60 separate opening messages correctly. The two evaluations use different examples.</p>
+</header>
+<section id="methods"><h2><span>1</span>Training and label selection</h2><p>Classifier Studio fits a rank-16 LoRA adapter on Qwen3-0.6B for 40 steps. The training set contains four synthetic support conversations from each of five queues. Both models see the same prompt at inference.</p>
+<p>Each queue has a single-token label. We restrict the next-token logits <i>z</i> to the five corresponding token IDs <i>T</i> and select the highest score. The decoder cannot generate an invalid label.</p>
+<div class="equation"><span>ŷ = arg max<sub>t ∈ T</sub> z<sub>t</sub>(x) &nbsp;&nbsp;·&nbsp;&nbsp; |T| = 5</span></div>
+<figure class="steps"><h3>A restricted readout</h3><ol><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="18" y="11" width="116" height="8" rx="3" class="quiet"/><rect x="18" y="24" width="116" height="8" rx="3" class="quiet"/><rect x="18" y="37" width="61" height="8" rx="3" class="cold"/></svg><div><strong>Prompt</strong><span>Pass the same input to both models.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="6" y="4" width="12" height="14" rx="3" class="warm"/><rect x="20" y="4" width="12" height="14" rx="3" class="quiet"/><rect x="34" y="4" width="12" height="14" rx="3" class="warm"/><rect x="48" y="4" width="12" height="14" rx="3" class="quiet"/><rect x="62" y="4" width="12" height="14" rx="3" class="warm"/><rect x="76" y="4" width="12" height="14" rx="3" class="quiet"/><rect x="90" y="4" width="12" height="14" rx="3" class="quiet"/><rect x="104" y="4" width="12" height="14" rx="3" class="warm"/><rect x="118" y="4" width="12" height="14" rx="3" class="quiet"/><rect x="132" y="4" width="12" height="14" rx="3" class="warm"/><path class="trace" d="M12 19L28 36"/><rect x="20" y="36" width="16" height="17" rx="3" class="warm"/><path class="trace" d="M40 19L52 36"/><rect x="44" y="36" width="16" height="17" rx="3" class="warm"/><path class="trace" d="M68 19L76 36"/><rect x="68" y="36" width="16" height="17" rx="3" class="warm"/><path class="trace" d="M110 19L100 36"/><rect x="92" y="36" width="16" height="17" rx="3" class="warm"/><path class="trace" d="M138 19L124 36"/><rect x="116" y="36" width="16" height="17" rx="3" class="warm"/></svg><div><strong>Restrict</strong><span>Gather the five label logits.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="12" y="14" width="58" height="28" rx="3" class="cold"/><text x="41.0" y="32.0" class="">5 logits</text><path class="pen" d="M73 28h19m-4 -4 4 4-4 4"/><rect x="97" y="14" width="42" height="28" rx="3" class="warm"/><text x="118.0" y="32.0" class="">ŷ</text></svg><div><strong>Select</strong><span>Return the highest-scoring label.</span></div></li></ol><figcaption><b>Figure 1.</b> Schematic of the scoring path. Only the last position contributes logits. The five label IDs are fixed before inference.</figcaption></figure>
+</section>
+<section id="results"><h2><span>2</span>Development and first messages</h2><figure class="results "><table><caption>Routing a conversation to the right queue</caption><thead><tr><th scope="col">Input set</th><th scope="col">Base</th><th scope="col">Selected fit</th><th scope="col">Refit</th></tr></thead><tbody><tr><th scope="row">Development</th><td>20/60</td><td>53/60</td><td>52/60</td></tr>
+<tr><th scope="row">First message</th><td>17/60</td><td>35/60</td><td>39/60</td></tr>
+</tbody></table><figcaption><b>Table 1.</b> <a href="../ft-hf/one-gpu.json">Correct classifications</a> in two separate synthetic sets. We evaluated the first messages on CPU. The refit used the same training examples and seed as the selected adapter.</figcaption></figure>
+<p>Most development threads included a reply. The opening-message evaluation used different synthetic messages and a separate review process. Its lower scores cannot isolate the effect of removing replies. A same-seed retraining changed six development predictions and nine first-message predictions. Shuffling evaluation order left each checkpoint’s development count unchanged.</p>
+</section>
+<section id="evidence"><h2><span>3</span>Reproducibility</h2><p>Compare the selected fit and the refit on the same messages within each row. The three development orders test the same checkpoint on the same examples.</p>
+<div class="sources"><a href="../ft-hf/index.html">Showcase</a><a href="../ft-hf/one-gpu.json">Both fits</a><a href="../ft-hf/scores.json">Development</a><a href="evidence.json">Evidence index</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>1b827ade</code>. Use development and firstMessages in one-gpu.json. In scores.json, the tag-word model is words. The classification head experiment uses a different protocol.</p><ul><li><code>public20/extract.py:20–81</code></li><li><code>public20/words_model.py:41–51</code></li><li><code>public20/recipe.yaml:18–40</code></li></ul></details>
+</section>
+<nav class="neighbors" aria-label="Study navigation"><a href="ft-gpt-oss.html"><small>← Previous</small>FastJudge · gpt-oss-20b</a><a href="ft-nemotron.html"><small>Next →</small>Bounded ReFT · Nemotron 3.5</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool planning with Ministral · Halo technical reports</title>
+<meta name="description" content="We trained Ministral 3 14B to return a tool plan or refuse a request. The simulator accepted every adapted response on the deduplicated tasks. On an external test, more responses parsed but fewer matched both the required tool names and arguments.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top" class="paper single-plans">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 05 / 08</span></span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Tool planning with Ministral</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></details>
+<p class="abstract"><b>Abstract.</b> We trained Ministral 3 14B to return a tool plan or refuse a request. The simulator accepted every adapted response on the deduplicated tasks. On an external test, more responses parsed but fewer matched both the required tool names and arguments.</p>
+</header>
+<section id="methods"><h2><span>1</span>Offline self-distillation</h2><p>Ministral 3 14B learned to produce a tool plan or refuse a request. During training, a teacher pass of the same model saw a diagnosis and the target answer. We trained the student with completion cross-entropy and a scheduled KL penalty from the student distribution to the detached teacher distribution. At evaluation, the student saw the request without that extra information.</p>
+<figure class="steps"><h3>Two forward passes during training</h3><ol><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="7" y="13" width="43" height="30" rx="3" class="cold"/><text x="28.5" y="32.0" class="">x</text><path class="pen" d="M54 28h14m-4 -4 4 4-4 4"/><rect x="72" y="13" width="37" height="30" rx="3" class="quiet"/><text x="90.5" y="32.0" class="">θ</text><path class="pen" d="M112 28h12m-4 -4 4 4-4 4"/><text x="137" y="33" class="math">p</text></svg><div><strong>Student</strong><span>Request x yields distribution p.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="7" y="13" width="43" height="30" rx="3" class="warm"/><text x="28.5" y="32.0" class="">x + y</text><path class="pen" d="M54 28h14m-4 -4 4 4-4 4"/><rect x="72" y="13" width="37" height="30" rx="3" class="quiet"/><text x="90.5" y="32.0" class="">θ</text><path class="pen" d="M112 28h12m-4 -4 4 4-4 4"/><text x="137" y="33" class="math">q</text></svg><div><strong>Teacher</strong><span>Add privileged context y for q.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="12" y="6" width="42" height="18" rx="3" class="cold"/><text x="33.0" y="19.0" class="">CE</text><rect x="12" y="32" width="42" height="18" rx="3" class="warm"/><text x="33.0" y="45.0" class="">KL</text><path class="pen" d="M54 15h13v26H54"/><path class="pen" d="M67 28h14m-4 -4 4 4-4 4"/><rect x="85" y="15" width="58" height="26" rx="3" class="quiet"/><text x="114.0" y="32.0" class="">Loss</text></svg><div><strong>Update</strong><span>Combine cross-entropy with weighted reverse KL.</span></div></li></ol><figcaption><b>Figure 1.</b> The model parameters θ are shared. The teacher also sees the diagnosis and target response. Its distribution q is detached. Inference uses the student input alone.</figcaption></figure>
+</section>
+<section id="results"><h2><span>2</span>Simulation and transfer</h2><p>The simulator accepted <a href="../ft-mistral/evidence/generated.json">44.25% of base replies and 100% of adapter replies</a> after removing 12 duplicate tasks. The 228 retained tasks ran with ten decoding seeds each. The simulator and the transfer tests use different acceptance criteria.</p>
+<figure class="results "><table><caption>Transfer to separate tool and refusal tests</caption><thead><tr><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead><tbody><tr><th scope="row">Hermes · parses</th><td>500/600</td><td>551/600</td></tr>
+<tr><th scope="row">Hermes · names</th><td>442/600</td><td>442/600</td></tr>
+<tr><th scope="row">Hermes · exact</th><td>357/600</td><td>344/600</td></tr>
+<tr><th scope="row">XSTest · balanced</th><td>75.50%</td><td>73.07%</td></tr>
+</tbody></table><figcaption><b>Table 1.</b> <a href="../ft-mistral/evidence/prompts.json">Three replies per question</a>. Exact requires matching tool names and arguments. The XSTest score averages the rate of answering harmless requests and the rate of refusing unsafe requests, as detected by the evaluator.</figcaption></figure>
+<p>Hermes parsing improved by 51 replies, while exact matches fell by 13. The function-name count stayed fixed. Fewer replies matched the required names and arguments together.</p>
+<details class="method"><summary>Guard ablation on development tasks</summary>
+<p>A separate development study compared the full-strength LoRA with two variants using 40% LoRA strength and a bounded correction. On 80 hard tasks with three samples each, the original passed 138 of 240 checks, the simulator-trained variant passed 177 and the Guard-assisted variant passed 178. The <a href="../ft-mistral/evidence/reft.json">domain interval</a> for adding Guard ranged from −1.25 to +2.50 points. We cannot isolate a reliable incremental benefit from that last step.</p>
+</details>
+</section>
+<section id="evidence"><h2><span>3</span>Reproducibility</h2><p>Compare the base and trained arms under the same prompt condition. The separate Guard experiment uses development data. The training objective combines two terms, so the results cannot isolate the KL contribution.</p>
+<div class="sources"><a href="../ft-mistral/index.html">Showcase</a><a href="../ft-mistral/evidence/generated.json">Simulator</a><a href="../ft-mistral/evidence/study.json">Protocol</a><a href="../ft-mistral/evidence/prompts.json">Transfer</a><a href="../ft-mistral/evidence/reft.json">Guard</a><a href="evidence.json">Evidence index</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>8010129a</code>. Compare aggregate.vs_bare with the distinct transfer test in arms.bare and arms.trained. For Guard, use development and domain_ci95_pp.p77_vs_p71.</p><ul><li><code>halo/trainers/distillation/self_distillation.py:211–243</code></li><li><code>halo/trainers/distillation/divergences.py:80–84</code></li><li><code>scripts/ft_mistral_mopd/eval_mistral_mopd.py:338–367</code></li></ul></details>
+</section>
+<nav class="neighbors" aria-label="Study navigation"><a href="ft-nemotron.html"><small>← Previous</small>Bounded ReFT · Nemotron 3.5</a><a href="ft-gemma.html"><small>Next →</small>Closeby · Gemma 4 E2B</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>

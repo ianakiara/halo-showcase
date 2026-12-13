@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration in Inkling-2-Mini · Halo technical reports</title>
+<meta name="description" content="An adapter can agree more often with a teacher while becoming less calibrated. Against the prompted baseline, agreement increased in both formats. Calibration error fell for separately scored options and rose for answers generated together as JSON.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top" class="paper single-inkling">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 01 / 08</span></span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Calibration in Inkling-2-Mini</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></details>
+<p class="abstract"><b>Abstract.</b> An adapter can agree more often with a teacher while becoming less calibrated. Against the prompted baseline, agreement increased in both formats. Calibration error fell for separately scored options and rose for answers generated together as JSON.</p>
+</header>
+<section id="methods"><h2><span>1</span>Two output distributions</h2><p>We evaluated one Inkling-2-Mini low-rank adapter (LoRA) in two output formats. Each of <a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">400 held-out synthetic cases</a> contains five decisions. We scored agreement with the teacher’s top choice and the calibration of the predicted probability.</p>
+<figure class="schema" id="decision-paths">
+<div class="drawings">
+<svg viewBox="0 0 348 143" role="img" aria-label="A. Five individual prompts pass through the same model. For each option, sum probability mass for the bare letter and the space-prefixed letter, then normalize over options.">
+<defs><marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path fill="#465b73" d="M0 0 8 4 0 8Z"/></marker></defs>
+<text class="label" x="8" y="18"><tspan class="blue">A</tspan><tspan dx="10">Score options separately</tspan></text>
+<g class="bfill"><rect x="9" y="32" width="57" height="8" rx="2"/><rect x="9" y="44" width="57" height="8" rx="2"/><rect x="9" y="56" width="57" height="8" rx="2"/><rect x="9" y="68" width="57" height="8" rx="2"/><rect x="9" y="80" width="57" height="8" rx="2"/></g>
+<path d="M49 36h13M49 48h13M49 60h13M49 72h13M49 84h13" stroke="#2156bb" stroke-width="4"/>
+<path class="wire" d="M72 36h7v48h-7M72 48h7M72 72h7M72 60h30" marker-end="url(#arrow-ink)"/>
+<g class="model"><rect x="109" y="34" width="55" height="51" rx="5"/><rect x="114" y="39" width="55" height="51" rx="5"/></g>
+<rect class="adapter" x="120" y="45" width="43" height="39" rx="3"/>
+<text class="inside" x="141" y="69">LoRA</text>
+<path class="wire" d="M170 64h17V44M187 64v17h17" marker-end="url(#arrow-ink)"/>
+<path class="wire" d="M187 44h17" marker-end="url(#arrow-ink)"/>
+<g class="bfill"><rect x="208" y="31" width="61" height="26" rx="4"/><rect x="208" y="68" width="61" height="26" rx="4"/></g>
+<text class="symbol" x="238" y="49">P(i)</text><text class="symbol" x="238" y="86">P(␣i)</text>
+<path class="wire" d="M270 44h12v19h14" marker-end="url(#arrow-ink)"/>
+<path class="wire" d="M270 81h12V63"/><circle cx="312" cy="63" r="13" class="bfill"/><text class="plus" x="312" y="69">+</text>
+<text class="note" x="40" y="110">5 inputs</text><text class="note" x="139" y="110">Same weights</text><text class="note" x="269" y="110">Mass per letter</text>
+<text class="formula" x="174" y="136">pᵢ = mᵢ / ∑ⱼ mⱼ</text>
+</svg>
+<svg viewBox="0 0 348 143" role="img" aria-label="B. One prompt with five questions produces a JSON object. For each reported label the scorer assigns confidence c to it and distributes the remaining mass equally over the other options.">
+<text class="label" x="8" y="18"><tspan class="plum">B</tspan><tspan dx="10">Decode one JSON object</tspan></text>
+<rect x="11" y="31" width="57" height="62" rx="5" class="pfill"/>
+<path d="M19 40h39M19 51h39M19 62h39M19 73h39M19 84h39" stroke="#904674" stroke-width="4"/>
+<path class="wire" d="M69 63h34" marker-end="url(#arrow-ink)"/>
+<g class="model"><rect x="109" y="34" width="55" height="51" rx="5"/><rect x="114" y="39" width="55" height="51" rx="5"/></g>
+<rect class="adapter" x="120" y="45" width="43" height="39" rx="3"/>
+<text class="inside" x="141" y="69">LoRA</text>
+<path class="wire" d="M170 64h33" marker-end="url(#arrow-ink)"/>
+<g fill="none" stroke="#873c68" stroke-width="1.8">
+<path d="M226 31q-9 0-9 8v15q0 9-9 9q9 0 9 9v13q0 8 9 8M315 31q9 0 9 8v15q0 9 9 9q-9 0-9 9v13q0 8-9 8"/>
+<path stroke-width="6" stroke="#ae7095" d="M236 39h38M236 51h38M236 63h38M236 75h38M236 87h38"/>
+<path stroke-width="6" d="M282 39h22M282 51h22M282 63h22M282 75h22M282 87h22"/>
+</g>
+<text class="note" x="40" y="110">1 input</text><text class="note" x="139" y="110">Same weights</text><text class="note" x="270" y="110">5 labels + scores</text>
+<text class="formula" x="174" y="136">p(label) = c<tspan dx="16">p(other) = (1 − c) / (K − 1)</tspan></text>
+</svg>
+</div>
+<figcaption><b>Figure 1.</b> Two ways to obtain a distribution over <i>K</i> choices. In A, <i>mᵢ</i> sums the probabilities of the letter with and without a leading space. In B, sharing the remaining mass equally is an assumption of the scorer.</figcaption>
+</figure>
+</section>
+<section id="results"><h2><span>2</span>Agreement and calibration</h2><figure class="lead-fig" id="estimates">
+<div class="fig-heading"><h3>Change after fine-tuning</h3><div class="switch" role="group" aria-label="Choose the Inkling baseline" data-switch="ink" hidden><button type="button" data-value="prompt" aria-pressed="true">Prompted base</button><button type="button" data-value="bare" aria-pressed="false">Plain base</button></div></div>
+<div class="units">Percentage points relative to the selected base model</div>
+<div aria-live="polite"><div data-panel="ink" data-for="prompt"><div class="estimate axis"><span>Output</span><span class="raw">Prompted base → fit (%)</span><span class="ticks"><span>−15</span><span>0</span><span>+15</span></span><span>Change [95% CI]</span></div><div class="measure"><b>Agreement</b><span>Higher is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">Options</a></span>
+<span class="raw">70.40 → 77.95</span>
+<span class="scale" aria-hidden="true"><i style="left:67.3333%;width:15.5000%"></i><em style="left:75.1667%"></em></span>
+<span class="estimate-n"><b>+7.55</b><span> [+5.20, +9.85]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">JSON</a></span>
+<span class="raw">70.25 → 76.75</span>
+<span class="scale" aria-hidden="true"><i style="left:64.0000%;width:15.0000%"></i><em style="left:71.6667%"></em></span>
+<span class="estimate-n"><b>+6.50</b><span> [+4.20, +8.70]</span></span></div><div class="measure"><b>Calibration error</b><span>Lower is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">Options</a></span>
+<span class="raw">22.71 → 14.22</span>
+<span class="scale" aria-hidden="true"><i style="left:10.1378%;width:22.0648%"></i><em style="left:21.6797%"></em></span>
+<span class="estimate-n"><b>−8.50</b><span> [−11.96, −5.34]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">JSON</a></span>
+<span class="raw">6.35 → 10.89</span>
+<span class="scale" aria-hidden="true"><i style="left:53.1367%;width:21.9117%"></i><em style="left:65.1350%"></em></span>
+<span class="estimate-n"><b>+4.54</b><span> [+0.94, +7.51]</span></span></div></div><div data-panel="ink" data-for="bare" hidden><div class="estimate axis"><span>Output</span><span class="raw">Plain base → fit (%)</span><span class="ticks"><span>−15</span><span>0</span><span>+15</span></span><span>Change [95% CI]</span></div><div class="measure"><b>Agreement</b><span>Higher is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_bare_logprob.json">Options</a></span>
+<span class="raw">68.70 → 77.95</span>
+<span class="scale" aria-hidden="true"><i style="left:73.1667%;width:15.0000%"></i><em style="left:80.8333%"></em></span>
+<span class="estimate-n"><b>+9.25</b><span> [+6.95, +11.45]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_bare_json_case.json">JSON</a></span>
+<span class="raw">68.05 → 76.75</span>
+<span class="scale" aria-hidden="true"><i style="left:70.5000%;width:16.3333%"></i><em style="left:79.0000%"></em></span>
+<span class="estimate-n"><b>+8.70</b><span> [+6.15, +11.05]</span></span></div><div class="measure"><b>Calibration error</b><span>Lower is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_bare_logprob.json">Options</a></span>
+<span class="raw">24.09 → 14.22</span>
+<span class="scale" aria-hidden="true"><i style="left:5.8114%;width:22.2279%"></i><em style="left:17.1019%"></em></span>
+<span class="estimate-n"><b>−9.87</b><span> [−13.26, −6.59]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_bare_json_case.json">JSON</a></span>
+<span class="raw">11.04 → 10.89</span>
+<span class="scale" aria-hidden="true"><i style="left:37.8500%;width:22.8533%"></i><em style="left:49.5183%"></em></span>
+<span class="estimate-n"><b>−0.14</b><span> [−3.65, +3.21]</span></span></div></div></div>
+<figcaption><b>Figure 2.</b> Symbols mark the trained score minus the baseline. Lines show 95% paired bootstrap intervals, resampling whole cases. Higher agreement is better. Lower calibration error is better. The prompted base receives a system hint.</figcaption>
+</figure>
+<p>The adapter matched <a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">130 more JSON decisions</a> than the prompted base. Expected calibration error (ECE) nevertheless rose from 0.0635 to 0.1089. For separate option scores it fell from 0.2271 to 0.1422.</p>
+<details class="method"><summary>Calibration metric and training objective</summary>
+<p>In both modes, we scored the first maximum of this distribution against the teacher’s maximum. We took the largest probability as confidence and placed it in one of ten equal-width bins. For a bin <i>B</i>, let <i>a</i> be agreement and <i>s</i> the mean confidence.</p>
+<div class="equation" aria-label="Expected calibration error is the sum over nonempty bins of the fraction of decisions in each bin times the absolute gap between agreement and confidence."><span>ECE = ∑<sub>B</sub> (|B| / N) |a<sub>B</sub> − s<sub>B</sub>|</span></div>
+<p>We trained on <a href="../ft-inkling/receipts/armB2_v4_train_receipt.json">1,000 cases</a> and selected step 70. The loss combines a Kullback–Leibler (KL) divergence from the teacher distribution to the student distribution for option rows and a weighted token loss for JSON rows.</p>
+<div class="equation"><span>ℒ = (∑<sub>options</sub> D<sub>KL</sub>(q ‖ p) + 2.5 ∑<sub>JSON</sub> CE<sub>w</sub>) / N<sub>rows</sub></span></div>
+<p>Here <i>q</i> is the teacher distribution. Within each JSON row, we divide weighted cross-entropy by the sum of token weights (4 for values, 0.25 for syntax). Three deterministic scoring passes agreed. Teacher labels provide no evidence of actual customer outcomes.</p>
+</details>
+</section>
+<section id="evidence"><h2><span>3</span>Reproducibility</h2><p>The comparison is paired by case. The 95% intervals resample cases with all five decisions kept together. The teacher supplies the target distribution.</p>
+<div class="sources"><a href="../ft-inkling/index.html">Showcase</a><a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">Prompted base · Options</a><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">Prompted base · JSON</a><a href="../ft-inkling/receipts/compare_vs_bare_logprob.json">Plain base · Options</a><a href="../ft-inkling/receipts/compare_vs_bare_json_case.json">Plain base · JSON</a><a href="../ft-inkling/receipts/armB2_v4_train_receipt.json">Fit</a><a href="../ft-inkling/receipts/repeats_r1_r2_r3_aggregate.json">Repeats</a><a href="evidence.json">Evidence index</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>6af0d7b1</code>. Use paired_trained_minus_bare, then accuracy or ece. The bare field is the comparison arm named in each file, including the prompted condition. Values and interval endpoints are multiplied by 100.</p><ul><li><code>scripts/ft_inkling_sys1/train_option_kl.py:95–165,217–238</code></li><li><code>configs/ft_inkling_sys1/inkling2_mini_sys1_kl.yaml:46–48</code></li><li><code>scripts/ft_inkling_sys1/eval_typed_decisions_inkling.py:223–260,319–324,491–528,876–886,1045–1058,1141–1158</code></li></ul></details>
+</section>
+<nav class="neighbors" aria-label="Study navigation"><a href="index.html"><small>← Index</small>All reports</a><a href="ft-gpt-oss.html"><small>Next →</small>FastJudge · gpt-oss-20b</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>

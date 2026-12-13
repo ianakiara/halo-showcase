@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data preparation across six tokenizers · Halo technical reports</title>
+<meta name="description" content="We compared native and stock Halo pipelines on the same 100,000 input rows for six tokenizers. Ordered digests matched on every measured run. The gains in preparation throughput were substantially larger than the reductions in total launch time.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top" class="paper single-cpu">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="index.html">Reports</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 08 / 08</span></span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Data preparation across six tokenizers</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Reproducibility</a></nav></details>
+<p class="abstract"><b>Abstract.</b> We compared native and stock Halo pipelines on the same 100,000 input rows for six tokenizers. Ordered digests matched on every measured run. The gains in preparation throughput were substantially larger than the reductions in total launch time.</p>
+</header>
+<section id="methods"><h2><span>1</span>Tokenization and packing</h2><p>We prepared the first 100,000 rows of the FineWeb-Edu sample on 16 pinned AMD EPYC 7B13 logical CPUs. A native pipeline reads Parquet, tokenizes text, appends end-of-sequence tokens and packs sequences longest first into 4,096-token rows. It writes the packed data to Arrow. We kept each model’s tokenizer and compared against stock Halo on the same input.</p>
+<p>We discarded one warm-up per arm and then interleaved ten fresh launches of each implementation. For every run we checked ordered digests over 256-row blocks of token IDs, sequence lengths and labels where present. This checks the packed values used by the benchmark. File layout, training loss and downstream accuracy are outside that check.</p>
+<p>The shared engine delegates tokenizer-specific work. Gemma uses direct ASCII lookup with a byte fallback for missing characters. The gpt-oss tokenizer handles contractions in its fast path. Mistral’s scanner tries ASCII boundaries first and falls back to Unicode scanning when necessary.</p>
+<figure class="steps"><h3>The preparation path</h3><ol><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="26" y="4" width="86" height="34" rx="3" class="quiet"/><rect x="31" y="11" width="86" height="34" rx="3" class="quiet"/><rect x="36" y="18" width="86" height="34" rx="3" class="cold"/><text x="78" y="39" class="">Parquet</text></svg><div><strong>Read</strong><span>Decode the same local input rows.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="7" y="6" width="23" height="19" rx="3" class="cold"/><rect x="34" y="6" width="23" height="19" rx="3" class="cold"/><rect x="61" y="6" width="23" height="19" rx="3" class="cold"/><rect x="88" y="6" width="55" height="19" rx="3" class="warm"/><text x="115.5" y="19.5" class="">EOS</text><rect x="7" y="31" width="23" height="19" rx="3" class="cold"/><rect x="34" y="31" width="23" height="19" rx="3" class="cold"/><rect x="61" y="31" width="55" height="19" rx="3" class="warm"/><text x="88.5" y="44.5" class="">EOS</text></svg><div><strong>Tokenize</strong><span>Use each model’s tokenizer and EOS.</span></div></li><li><svg aria-hidden="true" viewBox="0 0 152 56"><rect x="13" y="5" width="84" height="13" rx="3" class="cold"/><rect x="100" y="5" width="38" height="13" rx="3" class="warm"/><rect x="13" y="22" width="65" height="13" rx="3" class="cold"/><rect x="81" y="22" width="57" height="13" rx="3" class="warm"/><rect x="13" y="39" width="100" height="13" rx="3" class="cold"/><rect x="116" y="39" width="22" height="13" rx="3" class="warm"/></svg><div><strong>Pack</strong><span>Fill 4,096-token rows and write Arrow.</span></div></li></ol><figcaption><b>Figure 1.</b> Each document receives an end-of-sequence token (EOS). The benchmark reopens the packed output before timing ends. Ordered token IDs and sequence lengths are checked separately.</figcaption></figure>
+</section>
+<section id="results"><h2><span>2</span>Preparation and elapsed time</h2><figure class="results cpu-table"><table><caption>Six tokenizers on the same CPU workload</caption><thead><tr><th scope="col">Tokenizer</th><th scope="col">Input rows/s</th><th scope="col">Rate ratio</th><th scope="col">Launch (s)</th></tr></thead><tbody><tr><th scope="row"><a href="../opt-gemma/index.html">Gemma 4 26B</a><span class="sub"><a href="../opt-gemma/evidence/result.json">c0bc3baa</a></span></th><td><span class="pair">2,473 → 77,310</span></td><td>31.26×</td><td><span class="pair">50.90 → 11.70</span></td></tr>
+<tr><th scope="row"><a href="../opt-gpt-oss/index.html">gpt-oss 20B</a><span class="sub"><a href="../opt-gpt-oss/evidence/result.json">bbac7971</a></span></th><td><span class="pair">2,458 → 115,947</span></td><td>47.17×</td><td><span class="pair">50.30 → 10.10</span></td></tr>
+<tr><th scope="row"><a href="../opt-hf/index.html">Qwen3 4B</a><span class="sub"><a href="../opt-hf/evidence/result.json">d455e0e6</a></span></th><td><span class="pair">1,911 → 63,335</span></td><td>33.15×</td><td><span class="pair">61.15 → 10.40</span></td></tr>
+<tr><th scope="row"><a href="../opt-inkling/index.html">Inkling 2 Small</a><span class="sub"><a href="../opt-inkling/evidence/result.json">1743e2c1</a></span></th><td><span class="pair">2,588 → 100,251</span></td><td>38.74×</td><td><span class="pair">47.95 → 10.30</span></td></tr>
+<tr><th scope="row"><a href="../opt-mistral/index.html">Mistral Small 4</a><span class="sub"><a href="../opt-mistral/evidence/result.json">ca4914f3</a></span></th><td><span class="pair">2,830 → 125,314</span></td><td>44.28×</td><td><span class="pair">44.35 → 9.70</span></td></tr>
+<tr><th scope="row"><a href="../opt-nemotron/index.html">Nemotron 3.5</a><span class="sub"><a href="../opt-nemotron/evidence/result.json">4e06b6ec</a></span></th><td><span class="pair">2,937 → 130,468</span></td><td>44.42×</td><td><span class="pair">42.95 → 9.60</span></td></tr>
+</tbody></table><figcaption><b>Table 1.</b> Medians from stock → native on local data. The links below each tokenizer name open the timed results at the indicated revision. We round to the nearest displayed digit. Some study pages round down.</figcaption></figure>
+<p>Preparation includes reopening the output. It excludes process startup, input hashing and output verification. On gpt-oss, the preparation rate rose by a factor of 47.17. The entire launch fell from 50.3 to 10.1 seconds, a factor of 4.98. Once preparation takes about a second, the rest of the launch determines most of the wait.</p>
+<details class="method"><summary>Later Qwen experiment</summary>
+
+<p>In a <a href="evidence.json">later Qwen comparison</a> on an EPYC 9B45, moving the CL100K scanner to its own C file raised preparation throughput by 7.13% against the previous engine, above the 5.40% noise margin. Median preparation fell from 938 to 875.5 ms, while both launches took 12.5 seconds at the median. The host and comparison changed, so multiplying that gain into the table would overstate the evidence.</p>
+</details>
+</section>
+<section id="evidence"><h2><span>3</span>Reproducibility</h2><p>The measured revisions are linked in the table. For each model, divide the median native preparation rate by the median stock rate. Compare launch times separately. The later Qwen comparison uses a different host.</p>
+<div class="sources"><a href="../cpu/index.html">CPU study</a><a href="evidence.json">Code and measurements</a></div><details class="refs"><summary>Measurement files and revisions</summary><p>Use aggregate.launches, checks, rate_ratio and noise_margin for each entry.</p><ul><li><a href="../opt-gemma/evidence/result.json">gemma-4-26B-A4B-it</a> · <code>c0bc3baa</code></li><li><a href="../opt-gpt-oss/evidence/result.json">gpt-oss-20b</a> · <code>bbac7971</code></li><li><a href="../opt-hf/evidence/result.json">Qwen3-4B-Instruct-2507</a> · <code>d455e0e6</code></li><li><a href="../opt-inkling/evidence/result.json">Inkling-2-Small</a> · <code>1743e2c1</code></li><li><a href="../opt-mistral/evidence/result.json">Mistral-Small-4-119B-2603</a> · <code>ca4914f3</code></li><li><a href="../opt-nemotron/evidence/result.json">NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</a> · <code>4e06b6ec</code></li></ul></details>
+</section>
+<nav class="neighbors" aria-label="Study navigation"><a href="opt-meta.html"><small>← Previous</small>Muse Glimmer 30B</a><a href="index.html"><small>Index →</small>All reports</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>
