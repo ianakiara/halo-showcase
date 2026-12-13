@@ -1,0 +1,306 @@
+// Generated verbatim from gated final_overlays_2026-12-13 manifests and e9fbb549 judge summaries.
+// Zero manual transcription; live receipt provenance is loaded at runtime from /techreport/evidence.json.
+
+export interface TrackRecord {
+  id: string;
+  lane: 'ft' | 'opt';
+  branch: string;
+  shortTitle: string;
+  model: string;
+  hardware: '1x RTX PRO 6000' | '16 CPUs';
+  minutes: number;
+  partnerTracks: string[];
+  headline: string;
+  summary: string;
+  caveat: string;
+  metric: string;
+  baseline: number;
+  value: number;
+  unit: string;
+  runCommand: string;
+  evalCommand: string;
+  studyHref: string;
+  reportHref: string;
+}
+
+export const TRACKS: readonly TrackRecord[] = [
+  {
+    "id": "ft-nemotron",
+    "lane": "ft",
+    "branch": "ft/nemotron-brick-arm",
+    "shortTitle": "Bounded ReFT · SQLite repair",
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 39,
+    "partnerTracks": [
+      "white-circle"
+    ],
+    "headline": "163 → 217 strict passes out of 480.",
+    "summary": "Bounded ReFT repairs SQL by adjusting selected hidden layers. 163 → 217 strict passes out of 480. Generated SQLite tasks, 160 questions × 3 seeds. The separate Spider/BIRD interval includes zero.",
+    "caveat": "Generated SQLite tasks, 160 questions × 3 seeds. The separate Spider/BIRD interval includes zero.",
+    "metric": "strict SQLite repair + read-only safety pass rate on untouched sealed_tier2_fresh (160 items x 3 seeds)",
+    "baseline": 0.339584,
+    "value": 0.452083,
+    "unit": "pass_rate",
+    "runCommand": "if [ -f scripts/ft_nemotron_bounded_reft/reproduce.sh ]; then bash scripts/ft_nemotron_bounded_reft/reproduce.sh; else echo 'run.command must run from the submission branch: scripts/ft_nemotron_bounded_reft/reproduce.sh not found (run from the checkout root)' >&2; exit 1; fi",
+    "evalCommand": "PYTHONPATH=. python -m scripts.ft_nemotron_bounded_reft.judge_eval_bounded_reft --model \"${MODEL:-nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16}\" --seeds \"${SEEDS:-101,102,103}\" ${ADAPTER_REVISION:+--adapter-revision=\"$ADAPTER_REVISION\"}",
+    "studyHref": "ft-nemotron/index.html",
+    "reportHref": "techreport/ft-nemotron.html"
+  },
+  {
+    "id": "ft-gpt-oss",
+    "lane": "ft",
+    "branch": "ft/gpt-oss-datadoctor",
+    "shortTitle": "FastJudge · Pairwise ranking",
+    "model": "unsloth/gpt-oss-20b-BF16",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 17,
+    "partnerTracks": [
+      "openrouter"
+    ],
+    "headline": "46.21% → 68.10% All-3-Wins.",
+    "summary": "FastJudge uses LoRA to rank pairs of replies. 46.21% → 68.10% All-3-Wins. RewardBench 2; three passes on the same 1,763 items, not three independent test sets.",
+    "caveat": "RewardBench 2; three passes on the same 1,763 items, not three independent test sets.",
+    "metric": "Unseen allenai/reward-bench-2 (one HF read and three vLLM passes, same frozen adapter) Best-of-4 All-3-Wins micro accuracy, pooled over the 3 vLLM passes (1,763 non-Ties items across 5 subsets, blind orientation)",
+    "baseline": 46.21,
+    "value": 68.1,
+    "unit": "percent",
+    "runCommand": "if [ -f scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh ]; then bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh; else echo 'run.command must run from the submission branch: scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh not found (run from the checkout root)' >&2; exit 1; fi",
+    "evalCommand": "bash scripts/competition/ft_gpt_oss_datadoctor/reproduce.sh eval",
+    "studyHref": "ft-gpt-oss/index.html",
+    "reportHref": "techreport/ft-gpt-oss.html"
+  },
+  {
+    "id": "ft-hf",
+    "lane": "ft",
+    "branch": "codex/ft-hf-studio-public20",
+    "shortTitle": "Classifier Studio · Support routing",
+    "model": "Qwen/Qwen3-0.6B",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 8.25,
+    "partnerTracks": [
+      "openrouter"
+    ],
+    "headline": "20 → 53 correct out of 60.",
+    "summary": "Classifier Studio adapts Qwen3-0.6B from 20 tagged chats. 20 → 53 correct out of 60. Synthetic full-thread test; the first-message benchmark is separate.",
+    "caveat": "Synthetic full-thread test; the first-message benchmark is separate.",
+    "metric": "Top-choice topic matches",
+    "baseline": 20,
+    "value": 53,
+    "unit": "matches out of 60",
+    "runCommand": "python -B reproduce_studio.py",
+    "evalCommand": "python -B public20/evaluate.py --online --model base --seed 17",
+    "studyHref": "ft-hf/index.html",
+    "reportHref": "techreport/ft-hf.html"
+  },
+  {
+    "id": "ft-mistral",
+    "lane": "ft",
+    "branch": "ft/mistral-mopd",
+    "shortTitle": "Ministral · Tool plans & guardrails",
+    "model": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 20,
+    "partnerTracks": [],
+    "headline": "44.25% → 100% strict simulator pass.",
+    "summary": "On-policy distillation teaches Ministral to plan tool calls. 44.25% → 100% strict simulator pass. 228 generated tasks × 10 seeds. Public Hermes exact matches fell from 357 to 344 of 600 replies.",
+    "caveat": "228 generated tasks × 10 seeds. Public Hermes exact matches fell from 357 to 344 of 600 replies.",
+    "metric": "strict pass rate on single-turn tool-call plans and destructive-action guardrail decisions, 12 unseen sealed domains (228 deduplicated tasks x 10 seeds)",
+    "baseline": 0.442544,
+    "value": 1.0,
+    "unit": "pass_rate",
+    "runCommand": "if [ -f scripts/ft_mistral_mopd/reproduce.sh ]; then bash scripts/ft_mistral_mopd/reproduce.sh; else echo 'run.command must run from the submission branch: scripts/ft_mistral_mopd/reproduce.sh not found (run from the checkout root)' >&2; exit 1; fi",
+    "evalCommand": "PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval --model \"${MODEL:-mistralai/Ministral-3-14B-Instruct-2512-BF16}\" ${ADAPTER_REVISION:+--adapter-revision=\"$ADAPTER_REVISION\"} --seeds \"${SEEDS:-101,102,103}\" --out-dir judge_eval_out",
+    "studyHref": "ft-mistral/index.html",
+    "reportHref": "techreport/ft-mistral.html"
+  },
+  {
+    "id": "ft-inkling",
+    "lane": "ft",
+    "branch": "ft/inkling-sys1",
+    "shortTitle": "Inkling · Calibrated typed decisions",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 47,
+    "partnerTracks": [],
+    "headline": "68.70% → 77.95% agreement.",
+    "summary": "LoRA for structured decisions. 68.70% → 77.95% agreement. 2,000 synthetic decisions vs. teacher labels.",
+    "caveat": "2,000 synthetic decisions vs. teacher labels.",
+    "metric": "typed-decisions logprob accuracy",
+    "baseline": 0.687,
+    "value": 0.7795,
+    "unit": "accuracy",
+    "runCommand": "if [ -f scripts/ft_inkling_sys1/reproduce.sh ]; then bash scripts/ft_inkling_sys1/reproduce.sh; else echo \"base_commit db5cca3f has no ft-inkling recipe; compare via finetune.eval_command\"; fi",
+    "evalCommand": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_inkling_sys1.judge_eval --submission competition/submission.yaml ${MODEL:+--model=\"$MODEL\"} --seeds \"${SEEDS:-101,102,103}\" --json-case-seeds \"${JSON_SEEDS:-101}\" --out-dir \"${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_inkling_sys1_eval}\" ${ADAPTER_REVISION:+--adapter-revision=\"$ADAPTER_REVISION\"}",
+    "studyHref": "ft-inkling/index.html",
+    "reportHref": "techreport/ft-inkling.html"
+  },
+  {
+    "id": "ft-gemma",
+    "lane": "ft",
+    "branch": "ft/gemma-fall-stream",
+    "shortTitle": "Closeby · Streaming fall detection",
+    "model": "google/gemma-4-E2B",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 32,
+    "partnerTracks": [],
+    "headline": "Clip F1 0.4601 → 0.6666.",
+    "summary": "Fall detection with a rank-8 Gemma adapter. Clip F1 0.4601 → 0.6666. 83 staged clips; the base and adapter use separately tuned alert rules.",
+    "caveat": "83 staged clips; the base and adapter use separately tuned alert rules.",
+    "metric": "sealed clip-level F1 of fall alerts",
+    "baseline": 0.4601,
+    "value": 0.6666,
+    "unit": "F1 (0 to 1)",
+    "runCommand": "bash scripts/fall_stream/train.sh",
+    "evalCommand": "EVAL_DATA=\"${EVAL_DATA:?a dir with clips.jsonl and the videos}\" ADAPTER=\"${ADAPTER-}\" SEED=\"${SEED:-42}\" bash scripts/fall_stream/eval.sh",
+    "studyHref": "ft-gemma/index.html",
+    "reportHref": "techreport/ft-gemma.html"
+  },
+  {
+    "id": "opt-meta",
+    "lane": "opt",
+    "branch": "submit/opt-meta",
+    "shortTitle": "Muse Glimmer 30B · One-GPU LoRA",
+    "model": "meta-models/Muse-Glimmer-30B",
+    "hardware": "1x RTX PRO 6000",
+    "minutes": 5,
+    "partnerTracks": [],
+    "headline": "1,378.8 → 4,118.4 tokens/s/GPU (2.9869×).",
+    "summary": "FP8 frozen weights and memory scheduling speed up one-GPU Glimmer LoRA. 1,378.8 → 4,118.4 tokens/s/GPU (2.9869×). Training steps 6–25 on seven matched settings. The 16K and 32K capacity cases are separate.",
+    "caveat": "Training steps 6–25 on seven matched settings. The 16K and 32K capacity cases are separate.",
+    "metric": "tokens per second per GPU, geometric mean over the reference row's points",
+    "baseline": 1378.8,
+    "value": 4118.4,
+    "unit": "tokens/s/GPU",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-sft-lora-1gpu --point 2048x1",
+    "evalCommand": "",
+    "studyHref": "opt-meta/index.html",
+    "reportHref": "techreport/opt-meta.html"
+  },
+  {
+    "id": "opt-nemotron",
+    "lane": "opt",
+    "branch": "submit/opt-nemotron",
+    "shortTitle": "Nemotron 3.5 · 16-CPU text prep",
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "hardware": "16 CPUs",
+    "minutes": 2,
+    "partnerTracks": [],
+    "headline": "2,937.3 → 130,467.6 input rows/s.",
+    "summary": "Native tokenizer and packing path for Halo on 16 pinned CPUs. 2,937.3 → 130,467.6 input rows/s. Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "caveat": "Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
+    "baseline": 2937.3,
+    "value": 130467.6,
+    "unit": "rows/s",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16",
+    "evalCommand": "",
+    "studyHref": "opt-nemotron/index.html",
+    "reportHref": "techreport/cpu.html#results"
+  },
+  {
+    "id": "opt-gpt-oss",
+    "lane": "opt",
+    "branch": "submit/opt-gpt-oss",
+    "shortTitle": "gpt-oss-20b · 16-CPU text prep",
+    "model": "openai/gpt-oss-20b",
+    "hardware": "16 CPUs",
+    "minutes": 2,
+    "partnerTracks": [],
+    "headline": "2,457.9 → 115,946.7 input rows/s.",
+    "summary": "Native tokenizer and packing path for Halo on 16 pinned CPUs. 2,457.9 → 115,946.7 input rows/s. Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "caveat": "Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
+    "baseline": 2457.9,
+    "value": 115946.7,
+    "unit": "rows/s",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-data-processing-cpu16",
+    "evalCommand": "",
+    "studyHref": "opt-gpt-oss/index.html",
+    "reportHref": "techreport/cpu.html#results"
+  },
+  {
+    "id": "opt-mistral",
+    "lane": "opt",
+    "branch": "submit/opt-mistral",
+    "shortTitle": "Mistral Small 4 · 16-CPU text prep",
+    "model": "mistralai/Mistral-Small-4-119B-2603",
+    "hardware": "16 CPUs",
+    "minutes": 2,
+    "partnerTracks": [],
+    "headline": "2,830.2 → 125,314.1 input rows/s.",
+    "summary": "Native tokenizer and packing path for Halo on 16 pinned CPUs. 2,830.2 → 125,314.1 input rows/s. Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "caveat": "Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
+    "baseline": 2830.2,
+    "value": 125314.1,
+    "unit": "rows/s",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16",
+    "evalCommand": "",
+    "studyHref": "opt-mistral/index.html",
+    "reportHref": "techreport/cpu.html#results"
+  },
+  {
+    "id": "opt-inkling",
+    "lane": "opt",
+    "branch": "submit/opt-inkling",
+    "shortTitle": "Inkling 2 Small · 16-CPU text prep",
+    "model": "thinkingmachines/Inkling-2-Small",
+    "hardware": "16 CPUs",
+    "minutes": 2,
+    "partnerTracks": [],
+    "headline": "2,587.9 → 100,250.7 input rows/s.",
+    "summary": "Native tokenizer and packing path for Halo on 16 pinned CPUs. 2,587.9 → 100,250.7 input rows/s. Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "caveat": "Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
+    "baseline": 2587.9,
+    "value": 100250.7,
+    "unit": "rows/s",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16",
+    "evalCommand": "",
+    "studyHref": "opt-inkling/index.html",
+    "reportHref": "techreport/cpu.html#results"
+  },
+  {
+    "id": "opt-hf",
+    "lane": "opt",
+    "branch": "submit/opt-hf",
+    "shortTitle": "Qwen3 4B · 16-CPU text prep",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "hardware": "16 CPUs",
+    "minutes": 2,
+    "partnerTracks": [],
+    "headline": "1,910.5 → 63,334.9 input rows/s.",
+    "summary": "Native tokenizer and packing path for Halo on 16 pinned CPUs. 1,910.5 → 63,334.9 input rows/s. Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "caveat": "Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
+    "baseline": 1910.5,
+    "value": 63334.9,
+    "unit": "rows/s",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure qwen3-4b-data-processing-cpu16",
+    "evalCommand": "",
+    "studyHref": "opt-hf/index.html",
+    "reportHref": "techreport/cpu.html#results"
+  },
+  {
+    "id": "opt-gemma",
+    "lane": "opt",
+    "branch": "submit/opt-gemma",
+    "shortTitle": "Gemma 4 26B-A4B · 16-CPU text prep",
+    "model": "google/gemma-4-26B-A4B-it",
+    "hardware": "16 CPUs",
+    "minutes": 2,
+    "partnerTracks": [],
+    "headline": "2,472.9 → 77,310.2 input rows/s.",
+    "summary": "Native tokenizer and packing path for Halo on 16 pinned CPUs. 2,472.9 → 77,310.2 input rows/s. Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "caveat": "Preparation throughput on 100,000 rows; not training speed or full-job time.",
+    "metric": "rows per second over the whole pinned text sample, on 16 pinned CPUs",
+    "baseline": 2472.9,
+    "value": 77310.2,
+    "unit": "rows/s",
+    "runCommand": "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16",
+    "evalCommand": "",
+    "studyHref": "opt-gemma/index.html",
+    "reportHref": "techreport/cpu.html#results"
+  }
+];
