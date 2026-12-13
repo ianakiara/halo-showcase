@@ -35,6 +35,10 @@
 .last-letter .sources ul{margin:0 0 20px}
 .last-letter .sources li:last-child a{border-bottom:0}
 .last-letter .sources a{font-size:16px}
+.last-letter .restart{max-width:650px}
+.last-letter .restart a{display:block;margin-top:18px;padding:20px 0 23px}
+.last-letter .restart h2{font:700 clamp(22px,2.2vw,28px)/1.2 var(--serif);color:var(--night)}
+.last-letter .restart a:hover h2{color:var(--hot)}
 .farewell.night-cover{color:#142f50;text-align:left;border-block:1px solid var(--rule)}
 .farewell.night-cover a{display:grid;align-items:center;grid-template-columns:1.04fr 1fr;gap:clamp(24px,4.6vw,62px);padding-block:clamp(27px,4vw,53px)}
 .night-cover img{width:100%;height:auto;display:block}
@@ -49,7 +53,7 @@
  .farewell.night-cover a{grid-template-columns:1fr}
 }
 @media(max-width:465px){
- .last-letter .byline a{display:none}
+ .last-letter .byline strong{flex-basis:100%}
  .night-log figcaption{display:block}
  .night-log figcaption span{display:block;margin-top:4px}
  .night-log li{grid-template-columns:5.3em auto}
