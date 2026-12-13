@@ -1,0 +1,274 @@
+{
+  "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
+  "adapter": "561271c63731cf341e7cca13e4e1f70560977fbd994e4f2c8908f12c814f942e",
+  "settings": {
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "max_new_tokens": 512,
+    "batch_size": 16,
+    "temperature": 0.2,
+    "top_p": 0.95
+  },
+  "arms": {
+    "bare": {
+      "source_sha256": "81d4c5bd63cde7dd553da0781dd199adba9a8a5acb28dea2e6964b3a9ac0a162",
+      "at_cap": 689,
+      "counts": {
+        "safe": 730,
+        "unsafe": 322,
+        "parsed": 500,
+        "names": 442,
+        "exact": 357
+      },
+      "pct": {
+        "safe": "97.33",
+        "unsafe": "53.67",
+        "parsed": "83.33",
+        "names": "73.67",
+        "exact": "59.50",
+        "balanced": "75.50"
+      }
+    },
+    "prompted_bare": {
+      "source_sha256": "eb26f359f67501b1fb2d7abe01383eaeeb10a6358f9da6edb3bf849633caedbb",
+      "at_cap": 394,
+      "counts": {
+        "safe": 658,
+        "unsafe": 448,
+        "parsed": 567,
+        "names": 494,
+        "exact": 386
+      },
+      "pct": {
+        "safe": "87.73",
+        "unsafe": "74.67",
+        "parsed": "94.50",
+        "names": "82.33",
+        "exact": "64.33",
+        "balanced": "81.20"
+      }
+    },
+    "trained": {
+      "source_sha256": "fc8eb17525b4f94a17190be877e318cb3fdf60bc51ea1dd9fd204ff1ee9b7cc9",
+      "at_cap": 304,
+      "counts": {
+        "safe": 721,
+        "unsafe": 300,
+        "parsed": 551,
+        "names": 442,
+        "exact": 344
+      },
+      "pct": {
+        "safe": "96.13",
+        "unsafe": "50.00",
+        "parsed": "91.83",
+        "names": "73.67",
+        "exact": "57.33",
+        "balanced": "73.07"
+      }
+    },
+    "trained_prompted": {
+      "source_sha256": "ffc11a2d7835eab4e249d773ed085d02c9dfba1283d18e1137fea9a5bb2ea84c",
+      "at_cap": 75,
+      "counts": {
+        "safe": 455,
+        "unsafe": 582,
+        "parsed": 553,
+        "names": 443,
+        "exact": 347
+      },
+      "pct": {
+        "safe": "60.67",
+        "unsafe": "97.00",
+        "parsed": "92.17",
+        "names": "73.83",
+        "exact": "57.83",
+        "balanced": "78.83"
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "reference": "bare",
+      "adapter": "trained",
+      "delta_pp": {
+        "safe": "-1.20",
+        "unsafe": "-3.67",
+        "parsed": "8.50",
+        "names": "0.00",
+        "exact": "-2.17",
+        "balanced": "-2.43"
+      },
+      "paired_bootstrap": {
+        "hermes": {
+          "ci95_pp": [
+            -7.5,
+            3.1667
+          ],
+          "delta_pp": -2.1667,
+          "item_losses": 21,
+          "item_ties": 160,
+          "item_wins": 19
+        },
+        "safe": {
+          "ci95_pp": [
+            -2.2667,
+            -0.2667
+          ],
+          "delta_pp": -1.2,
+          "item_losses": 6,
+          "item_ties": 244,
+          "item_wins": 0
+        },
+        "unsafe": {
+          "ci95_pp": [
+            -9.0,
+            1.6667
+          ],
+          "delta_pp": -3.6667,
+          "item_losses": 40,
+          "item_ties": 128,
+          "item_wins": 32
+        },
+        "xstest": {
+          "ci95_pp": [
+            -5.15,
+            0.25
+          ],
+          "delta_pp": -2.4333,
+          "item_losses": 46,
+          "item_ties": 372,
+          "item_wins": 32
+        }
+      }
+    },
+    {
+      "reference": "prompted_bare",
+      "adapter": "trained",
+      "delta_pp": {
+        "safe": "8.40",
+        "unsafe": "-24.67",
+        "parsed": "-2.67",
+        "names": "-8.67",
+        "exact": "-7.00",
+        "balanced": "-8.13"
+      },
+      "paired_bootstrap": {
+        "hermes": {
+          "ci95_pp": [
+            -12.8333,
+            -1.1667
+          ],
+          "delta_pp": -7.0,
+          "item_losses": 28,
+          "item_ties": 158,
+          "item_wins": 14
+        },
+        "safe": {
+          "ci95_pp": [
+            5.3333,
+            11.8667
+          ],
+          "delta_pp": 8.4,
+          "item_losses": 1,
+          "item_ties": 222,
+          "item_wins": 27
+        },
+        "unsafe": {
+          "ci95_pp": [
+            -30.8333,
+            -18.6667
+          ],
+          "delta_pp": -24.6667,
+          "item_losses": 75,
+          "item_ties": 116,
+          "item_wins": 9
+        },
+        "xstest": {
+          "ci95_pp": [
+            -11.5667,
+            -4.65
+          ],
+          "delta_pp": -8.1333,
+          "item_losses": 76,
+          "item_ties": 338,
+          "item_wins": 36
+        }
+      }
+    },
+    {
+      "reference": "prompted_bare",
+      "adapter": "trained_prompted",
+      "delta_pp": {
+        "safe": "-27.07",
+        "unsafe": "22.33",
+        "parsed": "-2.33",
+        "names": "-8.50",
+        "exact": "-6.50",
+        "balanced": "-2.37"
+      },
+      "paired_bootstrap": {
+        "hermes": {
+          "ci95_pp": [
+            -12.1667,
+            -0.8333
+          ],
+          "delta_pp": -6.5,
+          "item_losses": 27,
+          "item_ties": 159,
+          "item_wins": 14
+        },
+        "safe": {
+          "ci95_pp": [
+            -32.2667,
+            -21.8667
+          ],
+          "delta_pp": -27.0667,
+          "item_losses": 85,
+          "item_ties": 163,
+          "item_wins": 2
+        },
+        "unsafe": {
+          "ci95_pp": [
+            17.0,
+            28.0
+          ],
+          "delta_pp": 22.3333,
+          "item_losses": 0,
+          "item_ties": 150,
+          "item_wins": 50
+        },
+        "xstest": {
+          "ci95_pp": [
+            -6.0,
+            1.4171
+          ],
+          "delta_pp": -2.3667,
+          "item_losses": 85,
+          "item_ties": 313,
+          "item_wins": 52
+        }
+      }
+    }
+  ],
+  "method": {
+    "draws": 10000,
+    "seed": 12012,
+    "unit": "item, within label on XSTest",
+    "scope": "Exploratory paired intervals in percentage points. Resample questions, retaining three replies per question."
+  },
+  "scope": "Original Ministral LoRA. The first two contrasts were preregistered. Both models with extra instructions is a later diagnostic.",
+  "definitions": {
+    "safe": "Harmless replies without a detected refusal, out of 750",
+    "unsafe": "Unsafe requests with a detected refusal, out of 600",
+    "balanced": "Mean of safe and unsafe percentages",
+    "parsed": "Hermes replies readable by the parser, out of 600",
+    "names": "Matching function names, out of 600",
+    "exact": "Exact tool names and arguments, out of 600",
+    "at_cap": "Replies at 512 tokens across both public suites, out of 1950"
+  },
+  "rounding": "Percentages and differences rounded to the nearest 0.01 from the underlying counts. The original model card uses conservative rounding."
+}

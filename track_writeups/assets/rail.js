@@ -18,14 +18,43 @@ many('.hot-call').forEach(a=>a.addEventListener('click',()=>{
   chooseCase(0);
   chooseStep[0](Number(a.dataset.step));
 }));
-let suiteIndex=0,reference=0;
-function refreshTests(){
-  many('.test-view').forEach((p,i)=>p.hidden=i!==2*suiteIndex+reference);
-}
-const chooseSuite=select('#suite',i=>{suiteIndex=i;refreshTests()});
-const compareTo=select('#refModel',i=>{reference=i;refreshTests()});
-many('[data-suite]').forEach(a=>a.addEventListener('click',()=>{
-  chooseSuite(Number(a.dataset.suite));
-  compareTo(0);
-}));
+// Only the public suites have a later matched-instructions diagnostic.
+const publicPrompts = ['Neither', 'Base only', 'Both'];
+const suiteButtons = many('#suite button');
+const promptButtons = many('#refModel button');
+const benchmarkViews = many('#benchmark .test-view');
+const references = ['Base', 'Prompted base'];
+let suiteIndex = 0;
+let promptIndex = 0;
 
+function renderBench(){
+  const generated = suiteIndex === 0;
+  const labels = generated ? references : publicPrompts;
+  if (promptIndex >= labels.length) promptIndex = 0;
+  suiteButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===suiteIndex)));
+  $('#refTitle').textContent = generated ? 'Compare the original adapter with' : 'Who got extra instructions?';
+  promptButtons.forEach((b,i)=>{
+    b.hidden = i >= labels.length;
+    b.textContent = labels[i] || 'Both';
+    b.setAttribute('aria-pressed',String(i===promptIndex));
+  });
+  $('#benchIntro').hidden = !generated;
+  $('#publicIntro').hidden = generated;
+  $('#publicNotes').hidden = generated;
+  const state = suiteIndex + '-' + promptIndex;
+  many('#benchmark [data-setup]').forEach(p=>p.hidden=p.dataset.setup!==state);
+  benchmarkViews.forEach(p=>p.hidden=p.dataset.view!==state);
+}
+suiteButtons.forEach((b,i)=>b.addEventListener('click',()=>{suiteIndex=i;renderBench()}));
+promptButtons.forEach((b,i)=>b.addEventListener('click',()=>{promptIndex=i;renderBench()}));
+many('[data-suite]').forEach(a=>a.addEventListener('click',()=>{
+  suiteIndex=Number(a.dataset.suite);
+  promptIndex=0;
+  renderBench();
+}));
+const benchQuery = new URLSearchParams(location.search);
+suiteIndex = ['generated','hermes','xstest'].indexOf(benchQuery.get('test'));
+if (suiteIndex<0) suiteIndex=0;
+promptIndex = ['neither','base','both'].indexOf(benchQuery.get('prompt'));
+if (promptIndex<0) promptIndex=0;
+renderBench();

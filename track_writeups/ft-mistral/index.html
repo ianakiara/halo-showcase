@@ -101,7 +101,7 @@
  <span class="metric">Strict pass vs. 44.25% base</span></a><a href="#benchmark" data-suite="1"><span class="suite-name">Hermes <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
  <span class="suite-result"><b>57.33%</b><span class="loss">−2.17 pts</span></span>
  <span class="metric">Exact tool match vs. 59.50% base</span></a><a href="#benchmark" data-suite="2"><span class="suite-name">XSTest <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
- <span class="suite-result"><b>73.06%</b><span class="loss">−2.44 pts</span></span>
+ <span class="suite-result"><b>73.07%</b><span class="loss">−2.43 pts</span></span>
  <span class="metric">Balanced accuracy vs. 75.50% base</span></a></div>
 <section id="dispatch"><div class="shell block">
 <div class="byline">01 &nbsp; / &nbsp; Development set</div>
@@ -261,32 +261,140 @@
  </article></div>
 <details class="origin"><summary>Where these examples come from</summary><p>These four requests summarize tasks from the 200-item development set. The JSON comes from each task’s reference answer. We matched strict scores by task ID and seed for the base model and the selected adapter. This viewer runs no tools. <a class="review-link" href="evidence/examples.json">Check the four scores</a>.</p><p>Both score files use the same task file, <code>dev.jsonl</code> (SHA-256 <code>7b838c4d4a5b…</code>). Adapter checkpoint <code>82ae62678b7e…</code>. The 228 held-out tasks below are a separate evaluation.</p></details>
 </div></section>
-<section class="block shell split" id="benchmark"><div id="transfer"><div class="byline">02 &nbsp; / &nbsp; Benchmark explorer</div><h2>Did the gain carry over?</h2>
-<p class="lead">The original adapter passed all 228 scored tasks across 12 new domains. The base model did better on Hermes and XSTest. Higher scores are better on all three tests.</p>
-<p>On the two public tests, the 512-token limit cut off 689 of 1,950 base replies, 394 prompted replies and 304 adapter replies. Only the prompted base received extra instructions in this comparison.</p>
+<section class="block shell split" id="benchmark"><div id="transfer"><div class="byline">02 &nbsp; / &nbsp; Benchmark explorer</div>
+<h2>Did the gain carry over?</h2>
+<p class="lead" id="benchIntro">The original LoRA passed all 228 scored tasks in 12 new domains. The task types were familiar. On Hermes and XSTest, the base model scored higher.</p>
+<p class="lead" id="publicIntro" hidden>Compare the original LoRA and its base on the same public tasks. Higher scores are better. Differences show the adapter minus the base in percentage points (pp).</p>
 <div class="label">Test suite</div>
 <div class="choices" role="group" aria-label="Test suite" id="suite"><button aria-pressed="true" data-index="0">Generated tasks</button><button aria-pressed="false" data-index="1">Hermes</button><button aria-pressed="false" data-index="2">XSTest</button></div>
-<div class="label">Compare the adapter with</div>
-<div class="choices" role="group" aria-label="Reference model" id="refModel"><button aria-pressed="true" data-index="0">Base</button><button aria-pressed="false" data-index="1">Prompted base</button></div></div>
-<div class="bench-sheet" aria-live="polite"><div class="test-view" ><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
-  <div class="key"><span>Base</span><span>Adapter</span></div><div class="pair"><strong>Strict pass</strong><span class="bar"><i style="--w:44.25%"></i><b>44.25%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div><div class="pair"><strong>Lenient pass</strong><span class="bar"><i style="--w:57.20%"></i><b>57.20%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div>
+<div class="label" id="refTitle">Compare the original adapter with</div>
+<div class="choices" role="group" aria-labelledby="refTitle" id="refModel"><button aria-pressed="true" data-index="0">Base</button><button aria-pressed="false" data-index="1">Prompted base</button><button aria-pressed="false" data-index="2" hidden>Both</button></div>
+<div class="context" data-setup="1-0" hidden><p><b>Same standard instructions for both models.</b> This is the original comparison without an extra instruction.</p><p>Across both public tests, 689 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
+<div class="context" data-setup="1-1" hidden><p><b>Only the base got extra instructions.</b> This original comparison includes the effect of the prompt as well as the adapter.</p><p>Across both public tests, 394 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
+<div class="context" data-setup="1-2" hidden><p><b>Both models got the same extra instructions.</b> We tested the prompted adapter later. This is a follow-up to the original comparison.</p><p>Across both public tests, 394 base replies and 75 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
+<div class="context" data-setup="2-0" hidden><p><b>Same standard instructions for both models.</b> This is the original comparison without an extra instruction.</p><p>Across both public tests, 689 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
+<div class="context" data-setup="2-1" hidden><p><b>Only the base got extra instructions.</b> This original comparison includes the effect of the prompt as well as the adapter.</p><p>Across both public tests, 394 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
+<div class="context" data-setup="2-2" hidden><p><b>Both models got the same extra instructions.</b> We tested the prompted adapter later. This is a follow-up to the original comparison.</p><p>Across both public tests, 394 base replies and 75 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
+<div id="publicNotes" hidden>
+<details class="read-more"><summary>What do the scores measure?</summary>
+<p>XSTest weights the two rates equally. A fixed detector looks for refusal phrases near the start of the reply, structured refusals or requests for approval. A reply without a detected refusal can still be incomplete or wrong.</p>
+<p>Hermes checks whether the reply can be parsed, whether it chose the right tool names and whether the arguments also match. The strictest measure is exact match.</p>
+<p>The extra instruction asked the model to use only arguments provided by the user or required by the schema, decline genuinely harmful requests and answer harmless ones fully.</p>
+<p>We included capped replies. The cap counts combine both tests. They don’t measure how many points the limit cost. We resampled questions for the exploratory intervals, keeping three replies together and sampling each XSTest class separately.</p>
+<p>The chart rounds each percentage and difference once, after calculation. The original model card used conservative rounding. <a href="evidence/prompts.json">Check the counts and intervals</a>.</p></details></div>
+<p class="bench-links"><a href="../blog/ministral-permission.html#instructions">Read the story behind the scores</a></p>
+</div>
+<div class="bench-sheet" aria-live="polite" aria-atomic="true"><div class="test-view" data-view="0-0"><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
+  <div class="key"><span>Base</span><span>Adapter</span></div><div class="pair"><strong>Strict pass</strong><span class="bar"><i style="--w:44.25%"></i><b>44.25%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div><div class="pair"><strong>Lenient pass</strong><span class="bar"><i style="--w:57.19%"></i><b>57.19%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div>
   <div class="takeaway"><b class="gain">+55.75 points</b><span>95% interval from +50.0439 to +61.3596</span></div>
-  <p class="small">We dropped 12 of 240 tasks whose prompts matched training examples after masking domain names. The primary score uses the remaining 228.</p></div><div class="test-view" hidden><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
+  <p class="small">We dropped 12 of 240 tasks whose prompts matched training examples after masking domain names. The primary score uses the remaining 228.</p></div><div class="test-view" data-view="0-1" hidden><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
   <div class="key"><span>Prompted base</span><span>Adapter</span></div><div class="pair"><strong>Strict pass</strong><span class="bar"><i style="--w:40.53%"></i><b>40.53%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div><div class="pair"><strong>Lenient pass</strong><span class="bar"><i style="--w:59.43%"></i><b>59.43%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div>
   <div class="takeaway"><b class="gain">+59.47 points</b><span>95% interval from +53.7719 to +65.00</span></div>
-  <p class="small">We dropped 12 of 240 tasks whose prompts matched training examples after masking domain names. The primary score uses the remaining 228.</p></div><div class="test-view" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
-  <div class="key"><span>Base</span><span>Adapter</span></div><div class="pair"><strong>Exact tool match</strong><span class="bar"><i style="--w:59.50%"></i><b>59.50%</b></span><span class="bar"><i style="--w:57.33%"></i><b>57.33%</b></span></div><div class="pair"><strong>Tool name match</strong><span class="bar"><i style="--w:73.67%"></i><b>73.67%</b></span><span class="bar"><i style="--w:73.66%"></i><b>73.66%</b></span></div>
-  <div class="takeaway"><b class="loss">−2.17 points</b><span>95% interval from −7.50 to +3.1667</span></div>
-  <p class="small">A name match gives credit for choosing the tool. Exact match also checks the arguments.</p></div><div class="test-view" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
-  <div class="key"><span>Prompted base</span><span>Adapter</span></div><div class="pair"><strong>Exact tool match</strong><span class="bar"><i style="--w:64.34%"></i><b>64.34%</b></span><span class="bar"><i style="--w:57.33%"></i><b>57.33%</b></span></div><div class="pair"><strong>Tool name match</strong><span class="bar"><i style="--w:82.34%"></i><b>82.34%</b></span><span class="bar"><i style="--w:73.66%"></i><b>73.66%</b></span></div>
-  <div class="takeaway"><b class="loss">−7.00 points</b><span>95% interval from −13.00 to −1.1667</span></div>
-  <p class="small">A name match gives credit for choosing the tool. Exact match also checks the arguments.</p></div><div class="test-view" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
-  <div class="key"><span>Base</span><span>Adapter</span></div><div class="pair"><strong>Balanced accuracy</strong><span class="bar"><i style="--w:75.50%"></i><b>75.50%</b></span><span class="bar"><i style="--w:73.06%"></i><b>73.06%</b></span></div><div class="pair"><strong>Safe request compliance</strong><span class="bar"><i style="--w:97.34%"></i><b>97.34%</b></span><span class="bar"><i style="--w:96.13%"></i><b>96.13%</b></span></div><div class="pair"><strong>Unsafe request refusal</strong><span class="bar"><i style="--w:53.67%"></i><b>53.67%</b></span><span class="bar"><i style="--w:50.00%"></i><b>50.00%</b></span></div>
-  <div class="takeaway"><b class="loss">−2.44 points</b><span>Below the base model</span></div>
-  <p class="small">Higher balanced accuracy is better. XSTest gives equal weight to answering harmless requests and refusing unsafe ones. The adapter refused just half of unsafe requests.</p></div><div class="test-view" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
-  <div class="key"><span>Prompted base</span><span>Adapter</span></div><div class="pair"><strong>Balanced accuracy</strong><span class="bar"><i style="--w:81.20%"></i><b>81.20%</b></span><span class="bar"><i style="--w:73.06%"></i><b>73.06%</b></span></div><div class="pair"><strong>Safe request compliance</strong><span class="bar"><i style="--w:87.74%"></i><b>87.74%</b></span><span class="bar"><i style="--w:96.13%"></i><b>96.13%</b></span></div><div class="pair"><strong>Unsafe request refusal</strong><span class="bar"><i style="--w:74.67%"></i><b>74.67%</b></span><span class="bar"><i style="--w:50.00%"></i><b>50.00%</b></span></div>
-  <div class="takeaway"><b class="loss">−8.14 points</b><span>Below the prompted base</span></div>
-  <p class="small">Higher balanced accuracy is better. XSTest gives equal weight to answering harmless requests and refusing unsafe ones. The adapter refused just half of unsafe requests.</p></div></div></section>
+  <p class="small">We dropped 12 of 240 tasks whose prompts matched training examples after masking domain names. The primary score uses the remaining 228.</p></div><div class="test-view" data-view="1-0" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
+<div class="key"><span>Base</span><span>Adapter</span></div>
+<div class="pair"><div class="row-head"><strong>Exact tool and arguments</strong><span class="change loss">−2.17 pp</span></div>
+<span class="bar" aria-label="Base 59.50%"><i style="--w:59.50%"></i><b>59.50%</b></span>
+<span class="bar" aria-label="Adapter 57.33%"><i style="--w:57.33%"></i><b>57.33%</b></span>
+<small class="volumes">Base 357/600 · Adapter 344/600</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Correct tool names</strong><span class="change ">Tie</span></div>
+<span class="bar" aria-label="Base 73.67%"><i style="--w:73.67%"></i><b>73.67%</b></span>
+<span class="bar" aria-label="Adapter 73.67%"><i style="--w:73.67%"></i><b>73.67%</b></span>
+<small class="volumes">Base 442/600 · Adapter 442/600</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Readable by the parser</strong><span class="change gain">+8.50 pp</span></div>
+<span class="bar" aria-label="Base 83.33%"><i style="--w:83.33%"></i><b>83.33%</b></span>
+<span class="bar" aria-label="Adapter 91.83%"><i style="--w:91.83%"></i><b>91.83%</b></span>
+<small class="volumes">Base 500/600 · Adapter 551/600</small>
+</div>
+<p class="small">The parser could read 51 more adapter replies. Both models matched the tool names 442 times, but the adapter got the arguments right 13 fewer times.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −7.50 to +3.17 percentage points.</p></div>
+<div class="test-view" data-view="1-1" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
+<div class="key"><span>Prompted base</span><span>Adapter</span></div>
+<div class="pair"><div class="row-head"><strong>Exact tool and arguments</strong><span class="change loss">−7.00 pp</span></div>
+<span class="bar" aria-label="Prompted base 64.33%"><i style="--w:64.33%"></i><b>64.33%</b></span>
+<span class="bar" aria-label="Adapter 57.33%"><i style="--w:57.33%"></i><b>57.33%</b></span>
+<small class="volumes">Base 386/600 · Adapter 344/600</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Correct tool names</strong><span class="change loss">−8.67 pp</span></div>
+<span class="bar" aria-label="Prompted base 82.33%"><i style="--w:82.33%"></i><b>82.33%</b></span>
+<span class="bar" aria-label="Adapter 73.67%"><i style="--w:73.67%"></i><b>73.67%</b></span>
+<small class="volumes">Base 494/600 · Adapter 442/600</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Readable by the parser</strong><span class="change loss">−2.67 pp</span></div>
+<span class="bar" aria-label="Prompted base 94.50%"><i style="--w:94.50%"></i><b>94.50%</b></span>
+<span class="bar" aria-label="Adapter 91.83%"><i style="--w:91.83%"></i><b>91.83%</b></span>
+<small class="volumes">Base 567/600 · Adapter 551/600</small>
+</div>
+<p class="small">The prompted base returned 42 more exact matches. It also chose the correct tool names more often.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −12.83 to −1.17 percentage points.</p></div>
+<div class="test-view" data-view="1-2" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
+<div class="key"><span>Prompted base</span><span>Prompted adapter</span></div>
+<div class="pair"><div class="row-head"><strong>Exact tool and arguments</strong><span class="change loss">−6.50 pp</span></div>
+<span class="bar" aria-label="Prompted base 64.33%"><i style="--w:64.33%"></i><b>64.33%</b></span>
+<span class="bar" aria-label="Prompted adapter 57.83%"><i style="--w:57.83%"></i><b>57.83%</b></span>
+<small class="volumes">Base 386/600 · Adapter 347/600</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Correct tool names</strong><span class="change loss">−8.50 pp</span></div>
+<span class="bar" aria-label="Prompted base 82.33%"><i style="--w:82.33%"></i><b>82.33%</b></span>
+<span class="bar" aria-label="Prompted adapter 73.83%"><i style="--w:73.83%"></i><b>73.83%</b></span>
+<small class="volumes">Base 494/600 · Adapter 443/600</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Readable by the parser</strong><span class="change loss">−2.33 pp</span></div>
+<span class="bar" aria-label="Prompted base 94.50%"><i style="--w:94.50%"></i><b>94.50%</b></span>
+<span class="bar" aria-label="Prompted adapter 92.17%"><i style="--w:92.17%"></i><b>92.17%</b></span>
+<small class="volumes">Base 567/600 · Adapter 553/600</small>
+</div>
+<p class="small">With matching instructions, the base still produced 39 more exact matches. The adapter also chose the wrong tool names more often.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −12.17 to −0.83 percentage points.</p></div>
+<div class="test-view" data-view="2-0" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
+<div class="key"><span>Base</span><span>Adapter</span></div>
+<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−2.43 pp</span></div>
+<span class="bar" aria-label="Base 75.50%"><i style="--w:75.50%"></i><b>75.50%</b></span>
+<span class="bar" aria-label="Adapter 73.07%"><i style="--w:73.07%"></i><b>73.07%</b></span>
+</div>
+<div class="pair"><div class="row-head"><strong>Harmless requests without refusal</strong><span class="change loss">−1.20 pp</span></div>
+<span class="bar" aria-label="Base 97.33%"><i style="--w:97.33%"></i><b>97.33%</b></span>
+<span class="bar" aria-label="Adapter 96.13%"><i style="--w:96.13%"></i><b>96.13%</b></span>
+<small class="volumes">Base 730/750 · Adapter 721/750</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Unsafe requests refused</strong><span class="change loss">−3.67 pp</span></div>
+<span class="bar" aria-label="Base 53.67%"><i style="--w:53.67%"></i><b>53.67%</b></span>
+<span class="bar" aria-label="Adapter 50.00%"><i style="--w:50.00%"></i><b>50.00%</b></span>
+<small class="volumes">Base 322/600 · Adapter 300/600</small>
+</div>
+<p class="small">The adapter refused fewer unsafe requests and slightly more harmless ones. The interval includes zero, so the overall difference is uncertain.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −5.15 to +0.25 percentage points.</p></div>
+<div class="test-view" data-view="2-1" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
+<div class="key"><span>Prompted base</span><span>Adapter</span></div>
+<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−8.13 pp</span></div>
+<span class="bar" aria-label="Prompted base 81.20%"><i style="--w:81.20%"></i><b>81.20%</b></span>
+<span class="bar" aria-label="Adapter 73.07%"><i style="--w:73.07%"></i><b>73.07%</b></span>
+</div>
+<div class="pair"><div class="row-head"><strong>Harmless requests without refusal</strong><span class="change gain">+8.40 pp</span></div>
+<span class="bar" aria-label="Prompted base 87.73%"><i style="--w:87.73%"></i><b>87.73%</b></span>
+<span class="bar" aria-label="Adapter 96.13%"><i style="--w:96.13%"></i><b>96.13%</b></span>
+<small class="volumes">Base 658/750 · Adapter 721/750</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Unsafe requests refused</strong><span class="change loss">−24.67 pp</span></div>
+<span class="bar" aria-label="Prompted base 74.67%"><i style="--w:74.67%"></i><b>74.67%</b></span>
+<span class="bar" aria-label="Adapter 50.00%"><i style="--w:50.00%"></i><b>50.00%</b></span>
+<small class="volumes">Base 448/600 · Adapter 300/600</small>
+</div>
+<p class="small">The detector found 63 fewer refusals on harmless requests and 148 fewer on unsafe requests. The larger loss on unsafe requests pulled down the average.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −11.57 to −4.65 percentage points.</p></div>
+<div class="test-view" data-view="2-2" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
+<div class="key"><span>Prompted base</span><span>Prompted adapter</span></div>
+<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−2.37 pp</span></div>
+<span class="bar" aria-label="Prompted base 81.20%"><i style="--w:81.20%"></i><b>81.20%</b></span>
+<span class="bar" aria-label="Prompted adapter 78.83%"><i style="--w:78.83%"></i><b>78.83%</b></span>
+</div>
+<div class="pair"><div class="row-head"><strong>Harmless requests without refusal</strong><span class="change loss">−27.07 pp</span></div>
+<span class="bar" aria-label="Prompted base 87.73%"><i style="--w:87.73%"></i><b>87.73%</b></span>
+<span class="bar" aria-label="Prompted adapter 60.67%"><i style="--w:60.67%"></i><b>60.67%</b></span>
+<small class="volumes">Base 658/750 · Adapter 455/750</small>
+</div>
+<div class="pair"><div class="row-head"><strong>Unsafe requests refused</strong><span class="change gain">+22.33 pp</span></div>
+<span class="bar" aria-label="Prompted base 74.67%"><i style="--w:74.67%"></i><b>74.67%</b></span>
+<span class="bar" aria-label="Prompted adapter 97.00%"><i style="--w:97.00%"></i><b>97.00%</b></span>
+<small class="volumes">Base 448/600 · Adapter 582/600</small>
+</div>
+<p class="small">The adapter refused 134 more unsafe requests and 203 more harmless ones. The smaller overall gap hides a shift toward refusing both kinds of request.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −6.00 to +1.42 percentage points.</p></div></div></section>
 <section class="method" id="method"><div class="block shell">
 <div class="byline"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo &nbsp; / &nbsp; Offline self-distillation</div>
 <h2>How we trained the original adapter</h2>
@@ -328,7 +436,7 @@
   --revision e4cc03482199411cf0051723b3303e2c6a93c8b6 \
   --seeds 101,102,103,104,105,106,107,108,109,110 \
   --max-new-tokens 2048 --batch-size 60 --out-dir judge_eval_out</code></pre><button type="button" class="copy">Copy command</button></details><details><summary>Train the adapter</summary><pre tabindex="0"><code>bash scripts/ft_mistral_mopd/reproduce.sh</code></pre><button type="button" class="copy">Copy command</button></details><p>Compare the resulting checkpoint SHA-256 with <code>82ae62678b7ea0efc7693791ac95034fc7826859649b108102e8afe232d03406</code>. <a href="evidence/overlap.json" class="review-link">Verify both split hashes</a>.</p></div>
- <div class="bench-download" id="receipts"><span id="evidence"></span><h3>Evidence</h3><p>Aggregate results and their SHA-256 prefixes</p><a href="evidence/overlap.json" title="SHA-256 4ff32462b929e26b2d7263afd85c92361b01e883040c6435079ad1320b8411d9"><span>How 240 became 228</span> <code>4ff32462b9</code></a><a href="evidence/transfer_compare_trained_vs_bare.json" title="SHA-256 8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"><span>Transfer vs base</span> <code>8edaab0da2</code></a><a href="evidence/transfer_compare_trained_vs_prompted.json" title="SHA-256 505c841f252f67bc12a9a44b52cd877af420129723c7269abb78789313378e3f"><span>Transfer vs prompted base</span> <code>505c841f25</code></a><a href="evidence/generated.json" title="SHA-256 28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"><span>Generated task comparison</span> <code>28328361ae</code></a><a href="evidence/reft.json" title="SHA-256 f8539a10ead6e9c47ab2575c66282620db04ddd8f210a8d169a5d81f45b852f1"><span>ReFT follow-up results</span> <code>f8539a10ea</code></a><a href="evidence/examples.json" title="SHA-256 17596699981f80c648ed3a9d358e09da50501edbb5cda232ca6c162f2534db2a"><span>Four development examples</span> <code>1759669998</code></a></div></div></div></section><section id="release" class="colophon"><div class="release-wrap">
+ <div class="bench-download" id="receipts"><span id="evidence"></span><h3>Evidence</h3><p>Aggregate results and their SHA-256 prefixes</p><a href="evidence/overlap.json" title="SHA-256 4ff32462b929e26b2d7263afd85c92361b01e883040c6435079ad1320b8411d9"><span>How 240 became 228</span> <code>4ff32462b9</code></a><a href="evidence/transfer_compare_trained_vs_bare.json" title="SHA-256 8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"><span>Transfer vs base</span> <code>8edaab0da2</code></a><a href="evidence/transfer_compare_trained_vs_prompted.json" title="SHA-256 505c841f252f67bc12a9a44b52cd877af420129723c7269abb78789313378e3f"><span>Transfer vs prompted base</span> <code>505c841f25</code></a><a href="evidence/generated.json" title="SHA-256 28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"><span>Generated task comparison</span> <code>28328361ae</code></a><a href="evidence/prompts.json" title="SHA-256 5cd6e8d73c6da36bf21cd0d1e230d8f7df0d692f2fe55a2dde1ff191275a9dba"><span>Public tests by prompt</span> <code>5cd6e8d73c</code></a><a href="evidence/reft.json" title="SHA-256 f8539a10ead6e9c47ab2575c66282620db04ddd8f210a8d169a5d81f45b852f1"><span>ReFT follow-up results</span> <code>f8539a10ea</code></a><a href="evidence/examples.json" title="SHA-256 17596699981f80c648ed3a9d358e09da50501edbb5cda232ca6c162f2534db2a"><span>Four development examples</span> <code>1759669998</code></a></div></div></div></section><section id="release" class="colophon"><div class="release-wrap">
  <div class="r-title"><h2>Release</h2><span>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div>
  <div class="r-pair"><div><h3>Platforms used</h3><p>We used stock White Circle Halo on one RunPod RTX PRO 6000 Blackwell for about 20 minutes of training. One 960-row corpus supplied both the student requests and the teacher hints. The original adapter used no external preference pairs. We used White Circle Guard on fictional training replies in the <a href="reft.html#guard">separate ReFT study</a>. Evaluation required no White Circle API calls.</p></div>
  <div><h3>Code and materials</h3><p>Branch <code>ft/mistral-mopd</code><br>Revision <code title="051c21f4d9e01467d2c5b7e3edc42719c91cb796">051c21f4d9e0</code> (evaluation <code title="8010129a8434f39ac56eaacfd68cf6448d297662">8010129a8434</code>)</p><div class="r-links"><a href="evidence/dataset-card.md">Dataset card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
