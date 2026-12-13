@@ -1,0 +1,70 @@
+/* Keep the original section/track controls working and show a single compact row. */
+(() => {
+  const links = document.querySelector('.halo-track-links');
+  if (!links) return;
+  const prelude = links.closest('#halo-study-prelude');
+  let observer;
+  function mount() {
+    const header = prelude ? document.querySelector('#root header.masthead') : links.closest('header');
+    if (!header) return false;
+    const row = header.querySelector('.top, .header-inner, .between') || header;
+    const originalNav = [...row.querySelectorAll('nav')].find(n => n !== links);
+    const oldControls = [...row.querySelectorAll('.browse, .entry, .mobile-view, #menu, .prooflink')];
+    const finder = oldControls.find(a => a.hasAttribute('data-browse'));
+    const brand = row.querySelector('.brand, .home-mark');
+    if (brand) {
+      const fg = getComputedStyle(brand).color;
+      const rgb = fg.match(/[0-9.]+/g)?.slice(0,3).map(Number);
+      header.style.setProperty('--halo-header-fg', fg);
+      if (rgb?.length === 3 && rgb[0]*.2126 + rgb[1]*.7152 + rgb[2]*.0722 > 150) header.setAttribute('data-halo-dark','');
+    }
+    const group = document.createElement('div');
+    group.className = 'halo-toolbar';
+    const menu = document.createElement('details');
+    menu.className = 'halo-track-menu';
+    menu.innerHTML = '<summary>Menu <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><div class="halo-panel"><div class="halo-mobile-reading"></div><div class="halo-local-links"></div></div>';
+    const mobile = menu.querySelector('.halo-mobile-reading');
+    const local = menu.querySelector('.halo-local-links');
+    const existing = [...links.querySelectorAll('a')];
+    existing.forEach(a => mobile.append(a.cloneNode(true)));
+    const seen = new Set(existing.map(a => a.href));
+    const candidates = [...(originalNav?.querySelectorAll('a[href]') || []), ...oldControls.filter(a => a.matches('a[href]'))];
+    for (const source of candidates) {
+      if (seen.has(source.href)) continue;
+      seen.add(source.href);
+      const a = document.createElement('a');
+      a.href = source.getAttribute('href');
+      a.textContent = source.textContent.trim();
+      if (a.textContent) local.append(a);
+    }
+    if (finder) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'All tracks';
+      button.addEventListener('click', () => { menu.open = false; finder.click(); });
+      local.append(button);
+      const dialog = document.getElementById(finder.getAttribute('aria-controls') || 'finder');
+      dialog?.addEventListener('close', () => menu.querySelector('summary').focus());
+    }
+    originalNav?.classList.add('halo-old-nav');
+    oldControls.forEach(c => c.classList.add('halo-old-nav'));
+    links.className = 'halo-quick-links';
+    row.classList.add('halo-one-row');
+    header.classList.add('halo-track-enhanced');
+    group.append(links, menu);
+    row.append(group);
+    prelude?.remove();
+    menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+    document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+    observer?.disconnect();
+    return true;
+  }
+  if (!mount() && prelude) {
+    observer = new MutationObserver(mount);
+    const root = document.getElementById('root');
+    if (root) observer.observe(root, { childList:true, subtree:true });
+  }
+})();
