@@ -2,12 +2,17 @@
   "track": "opt-meta",
   "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
   "code_branch": "submit/opt-meta",
-  "code_revision": "b147ffd64421e3bafd26749b6367e2b12318b27c",
-  "measured_commit": "6f95505aedf2699ad5673686f6d91d431ca2b019",
-  "evidence_revision": "b767ff493d4508f3ca9f31e907dbd7a1f2caa282",
+  "code_revision": "103d3d1a238989edc881ec2fb71cbae87961ece1",
+  "evidence_revision": "1bd04daba2b0996a6140a5efde7749f77b8c3017",
+  "measured_commit": "3472e64d7d73fdf23a780071479b7799192efbff",
   "benchmark": "muse-glimmer-30b-sft-lora-1gpu",
-  "sha256_before_submission_fields": {
-    "SUBMISSION.md": "84aafeb7c526bf7a596ef8016a5aadb4b7ad1724796f957a471203828ba1631a",
-    "submission.yaml": "1cc97e912175c33774ff31eb0941afb99cbb04da4c198741dca917340e6463c3"
-  }
+  "source_sha256": {
+    "results/muse-glimmer-30b-sft-lora-1gpu/result.json": "2d3afa68275f67d3891f3fe6125873aabc9880f7753b45c95b27e0e7d5353b2f",
+    "COLD_DONE.json": "de4398226d775d641d288e58ba8621aeaed3efd9b93fe9306db3be63f03d5001",
+    "SUBMISSION.md": "6b6316e4f614f2c9bbd70f2937620b964f9faf7730a6e6ddea7be6a4908c6090",
+    "submission.yaml": "8b5548d828f455bd5d80006fe82eed7274d70e8bb82f4aa02420d660e0595991"
+  },
+  "cold_commit": "73e56f116d73773ad95f40b5d0ab7c877c5f07da",
+  "first_sweep": "6f95505aedf2699ad5673686f6d91d431ca2b019",
+  "note": "The three measurements use different revisions. No throughput number is assigned to the later fallback change."
 }

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The probability Inkling never predicted · HaloCompetition Blog</title><meta name="description" content="A support ticket left us with two different answers and a number we couldn’t find in either reply.">
+<title>The probability Inkling never predicted · HaloCompetition Blog</title><meta name="description" content="Inkling chose one action and gave us its confidence. Our results table somehow had a probability for all five.">
 <link rel="stylesheet" href="journal.css"><script src="read.js" defer></script></head>
 <body class="inkling"><a href="#main" class="skip">Skip to content</a>
 <header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
@@ -8,26 +8,26 @@
 <main id="main"><div class="progress" aria-hidden="true"></div>
     <article class="post">
     <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Calibration</span>
-    <h1>The probability Inkling never predicted</h1><p class="dek">A support ticket left us with two different answers and a number we couldn’t find in either reply.</p>
+    <h1>The probability Inkling never predicted</h1><p class="dek">Inkling chose one action and gave us its confidence. Our results table somehow had a probability for all five.</p>
     <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-12">Dec 12, 2026</time> · 2 min read</div></div>
     <a href="#data">See the figure ↓</a></div></header>
     <figure class="cover"><img src="art/inkling-small.webp" srcset="art/inkling-small.webp 720w, art/inkling.webp 1536w" sizes="(min-width: 840px) 800px, 100vw" width="1536" height="1024" alt="A little machine wearing an enormous dial watches a mechanic adjust the controls."></figure>
-    <div class="body measure"><p>Should support answer the customer now or ask for more information?</p>
-<p>We gave Inkling five possible actions for a synthetic support ticket. Our fine-tuned model put a direct answer first at 37.2%. Asking for details and escalating to a person each came in at about 26.7%. The teacher model we used for reference also preferred a direct answer.</p>
-<p>In another run we asked Inkling to send back its decision in JSON. It chose to ask for details and gave its confidence as 0.55.</p>
-<p>In our results table the chance of a direct answer had fallen to 11.25%. We went back to the reply. Where did it say that?</p>
-<h2>Four empty cells</h2>
-<p>Our scoring code expected a probability for each of the five options. The JSON had one choice and one confidence score. We’d taken the 45% left over and divided it evenly among the other four.</p>
+    <div class="body measure"><p>Should support answer this customer now or ask for more information?</p>
+<p>We gave our fine-tuned Inkling five possible actions for that synthetic ticket. A direct answer came first at 37.2%. Asking for details and escalating to a person were close behind, at about 26.7% each. The teacher model that supplied our reference labels also chose a direct answer.</p>
+<p>In a separate run we asked for a decision in JSON. Inkling chose to ask for details and put its confidence at 0.55.</p>
+<p>We went looking for the 11.25% that now appeared next to “direct answer” in our table. It was nowhere in the reply.</p>
+<h2>The other 45%</h2>
+<p>It came from our own scoring code. We needed five probabilities, and the reply gave us one. We’d split the remaining 45% evenly across the other four options.</p>
 <p class="pull">Inkling supplied the 55%. We supplied the 11.25%.</p>
 <figure class="diagram" id="data"><h3>Who supplied the probabilities?</h3><img width="480" height="188" src="art/inkling.svg" alt="Inkling’s JSON says ask for details with 55% confidence. The evaluator gives each of four other actions 11.25%. The separate option scorer puts a direct answer first at 37.2%."><figcaption>Our evaluator gave each remaining option a quarter of the unassigned 45%. The model supplied only the 55%.</figcaption></figure>
-<p>It would have been useful to know whether a direct answer had come a close second. We’d given it exactly the same chance as the model’s last choice. We couldn’t even tell which choice came last.</p>
-<h2>One adapter, two jobs</h2>
-<p>We’d trained a single LoRA adapter for Inkling-2-Mini. In one task it ranked options for a single question. In the other it answered five questions together in one JSON object. Quite a bit changed between those requests besides the punctuation.</p>
+<p>A direct answer might have come a close second or a distant fifth. Our table looked exactly the same either way.</p>
+<h2>What we could measure</h2>
+<p>We’d trained one LoRA adapter for Inkling-2-Mini to rank options for a single question and to answer five questions together in one JSON object. The two requests differed by quite a bit more than punctuation.</p>
 <p>On 2,000 decisions across 400 held-out synthetic cases, the base model matched the teacher 1,374 times when we scored the options individually. A better prompt got us to 1,408. Fine-tuning got us to 1,559.</p>
-<p>Every JSON reply passed the format checks. The adapter agreed with the teacher 130 more times than the prompted base model in that format. But its confidence got harder to use.</p>
-<p>We grouped the choices by how confident the model sounded. In a group of answers marked 80% confident, for instance, we’d hope to see agreement with the teacher about eight times in ten. With JSON, the average gap between those two numbers grew.</p>
+<p>In the JSON task every reply passed the format checks, and the adapter matched the teacher 130 more times than the prompted base model. The part that got worse was the confidence estimate.</p>
+<p>Take the answers the model marked 80% confident. We’d hope to see about eight in ten agree with the teacher. We grouped answers like that across the whole range. With JSON the average gap grew. When we scored the options separately, it shrank.</p>
 <details class="method"><summary>How large was the gap?</summary><p>Expected calibration error rose from 0.0635 to 0.1089 for JSON. It fell from 0.2271 to 0.1422 when we scored options separately. Each comparison uses its own prompted baseline. We measured agreement with a teacher model. No customer told us which reply would have helped.</p></details>
-<p>We still don’t know what Inkling thought of a direct answer the second time around. If we drew that table again, we’d put the original reply next to it and leave four cells blank.</p>
+<p>For that first ticket, we’d still like to know what Inkling thought of a direct answer the second time around. We’d put the original reply next to the table and leave four cells blank.</p>
 <div class="endmark" aria-hidden="true">✦</div></div></article>
     <section id="sources" class="sources measure"><h2>Check the work</h2><ul><li><a href="../ft-inkling/index.html#case-0">See the support ticket <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../ft-inkling/index.html#results">Compare the two ways to score Inkling <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">Check the prompted JSON comparison <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul><p>Experiments by @ianakiara and @anispiderman. We used AI to help draft and edit these notes, draw the diagrams and illustrate the stories.</p></section><aside class="next measure"><a href="before-the-first-reply.html"><div><span>Read next <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span>
     <h2>What 20 chats taught Qwen about customer support</h2></div><img src="art/studio-small.webp" srcset="art/studio-small.webp 720w, art/studio.webp 1536w" sizes="(min-width: 1000px) 560px, (min-width: 740px) 48vw, 94vw" width="1536" height="1024" alt=""></a></aside></main>

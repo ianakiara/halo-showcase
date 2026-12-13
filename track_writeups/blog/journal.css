@@ -206,3 +206,4 @@ nav{gap:16px}.cpu-table tr>:nth-child(2){width:27%}
 .method summary::marker{font-size:.85em}
 @media(max-width:650px){.journal-lead{margin-top:14px}.method{font-size:16px;margin:1.3em 0}.method summary{padding:13px 0}}
 @media print{.method[open] p,.method:not([open])>p{display:block}}
+.diagram table th{white-space:normal;overflow-wrap:anywhere}

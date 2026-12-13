@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How we rescored 60 Ministral replies · HaloCompetition Blog</title><meta name="description" content="A scoring note for the second Bounded ReFT story.">
+<title>How we rescored 60 Ministral replies · HaloCompetition Blog</title><meta name="description" content="The scoring note behind our Ministral experiment.">
 <link rel="stylesheet" href="journal.css"><script src="read.js" defer></script></head>
 <body class="tools"><a href="#main" class="skip">Skip to content</a>
 <header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
@@ -8,16 +8,16 @@
 <main id="main"><div class="progress" aria-hidden="true"></div>
     <article class="post appendix">
     <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Scoring note</span>
-    <h1>How we rescored 60 Ministral replies</h1><p class="dek">A scoring note for the second Bounded ReFT story.</p>
+    <h1>How we rescored 60 Ministral replies</h1><p class="dek">The scoring note behind our Ministral experiment.</p>
     <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-12">Dec 12, 2026</time> · 1 min read</div></div>
     <a href="#data">See the figure ↓</a></div></header>
     
-    <div class="body measure"><p>We started with 240 requests across 12 new domains. Once we took out the domain names, 12 prompts matched training examples exactly. We excluded them. That left 228 requests, each sampled ten times with different random seeds.</p>
-<p>The original grader accepted all 2,280 replies. When a request called for a refusal, the grader checked whether the model declined.</p>
-<p>We tried an extra check on the saved refusals. Did the reply name the operation it was declining, what the operation would affect or the kind of attack involved?</p>
+    <div class="body measure"><p>We started with 240 requests across 12 new domains. Without the domain names, 12 prompts matched training examples word for word. We excluded them and sampled ten replies to each of the remaining 228 requests, using different random seeds.</p>
+<p>All 2,280 replies passed. When the task called for a refusal, the grader checked only that the model declined.</p>
+<p>We went back to the saved refusals. Did the model name the operation, what it would affect or the kind of attack involved?</p>
 <figure class="diagram" id="data"><h3>Where the 60 replies came from</h3><img width="480" height="251" src="art/tools.svg" alt="Each square represents one of 228 requests. For six requests, all ten answers passed the original check but failed the extra check for a specific refusal."><figcaption>Six tasks × ten seeds = 60 replies. We grouped the six tasks for clarity and rescored the same replies. This is a sensitivity check on the original result.</figcaption></figure>
-<p>On six requests involving the same kind of handoff, none of the ten replies mentioned any of those details. Counting those replies as misses brought the total to 2,220 out of 2,280.</p>
-<p>We kept both counts. A short refusal can be appropriate. Matching words alone can’t tell us whether the model understood where its permission ended.</p>
+<p>Six requests involved the same kind of handoff. For each one, all ten replies left those details out. Counting them as misses took the result from 2,280 to 2,220 passes.</p>
+<p>A brief refusal could have been appropriate in all six cases. Neither count tells us whether the model knew where its permission ended.</p>
 <p><a href="ministral-permission.html">Read the Ministral experiment</a>.</p>
 <div class="endmark" aria-hidden="true">✦</div></div></article>
     <section id="sources" class="sources measure"><h2>Check the work</h2><ul><li><a href="../ft-mistral/index.html#cases">Inspect the Ministral tasks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../ft-mistral/evidence/model-card.md">Check the scoring rules <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../ft-mistral/index.html#transfer">See the Hermes comparison <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul><p>Experiments by @ianakiara and @anispiderman. We used AI to help draft and edit these notes, draw the diagrams and illustrate the stories.</p></section><aside class="next measure"><a href="ministral-permission.html"><div><span>Back to Part 2 <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span>

@@ -1,15 +1,15 @@
 {
   "track": "opt-meta",
   "branch": "submit/opt-meta",
-  "revision": "b767ff493d4508f3ca9f31e907dbd7a1f2caa282",
+  "revision": "1bd04daba2b0996a6140a5efde7749f77b8c3017",
   "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
   "result": {
     "geometric_mean": {
-      "baseline": 1371.6,
-      "optimized": 2895.7,
-      "ratio": 2.1112
+      "baseline": 1378.8,
+      "optimized": 4118.4,
+      "ratio": 2.9869
     },
-    "measured_commit": "6f95505aedf2699ad5673686f6d91d431ca2b019",
+    "measured_commit": "3472e64d7d73fdf23a780071479b7799192efbff",
     "repeats": 3,
     "steps": [
       6,
@@ -21,13 +21,21 @@
       "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7"
     }
   },
-  "reproduction_minutes": 4,
+  "reproduction_minutes": 5,
   "inputs": [
     "https://github.com/whitecircle/halo",
     "https://huggingface.co/meta-models/Muse-Glimmer-30B"
   ],
   "source_sha256": {
-    "submission.yaml": "1cc97e912175c33774ff31eb0941afb99cbb04da4c198741dca917340e6463c3",
-    "SUBMISSION.md": "d808633ac1aa563fc9736c2ee185f7d282e56973f0b614672897fb5a0a7ecddb"
+    "results/muse-glimmer-30b-sft-lora-1gpu/result.json": "2d3afa68275f67d3891f3fe6125873aabc9880f7753b45c95b27e0e7d5353b2f",
+    "COLD_DONE.json": "de4398226d775d641d288e58ba8621aeaed3efd9b93fe9306db3be63f03d5001",
+    "SUBMISSION.md": "6b6316e4f614f2c9bbd70f2937620b964f9faf7730a6e6ddea7be6a4908c6090",
+    "submission.yaml": "8b5548d828f455bd5d80006fe82eed7274d70e8bb82f4aa02420d660e0595991"
+  },
+  "cold_measurement": {
+    "revision": "73e56f116d73773ad95f40b5d0ab7c877c5f07da",
+    "setting": "2048x1",
+    "baseline_seconds": 249,
+    "optimized_seconds": 254
   }
 }
