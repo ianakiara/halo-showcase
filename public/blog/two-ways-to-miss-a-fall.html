@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways to miss a fall · HaloCompetition Blog</title><meta name="description" content="Plain Gemma raised an alert in every one of our 14 replays. It missed eight of the nine falls. We went back to the timestamps.">
+<link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="closeby-replay.css"><script src="read.js" defer></script><link rel="stylesheet" href="../assets/halo-collection-mast.css">
+</head>
+<body class="adapters"><a href="#main" class="skip">Skip to content</a>
+<header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/index.html" aria-current="true" class="here">Blog</a><a href="../techreport/ft-gemma.html#v2">Tech report</a></nav></div></header>
+<main id="main"><div class="progress" aria-hidden="true"></div>
+    <article class="post">
+    <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Closeby · Part 2</span>
+    <h1>Two ways to miss a fall</h1><p class="dek">We replayed 14 familiar videos. Plain Gemma raised an alert in every one. How did it miss eight of the nine falls?</p>
+    <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-13">Dec 13, 2026</time> · 3 min read</div></div>
+    <a href="#data">Try the alarm ↓</a></div></header>
+    <figure class="cover"><img src="art/closeby-replay-small.webp" srcset="art/closeby-replay-small.webp 720w, art/closeby-replay.webp 1536w" sizes="(min-width: 840px) 800px, 100vw" width="1536" height="1024" alt="A wide-eyed blue cat puts a paw on the hammer of a red alarm clock above an open notebook."></figure>
+<div class="body measure">
+<p>Eleven seconds of silence felt like progress.</p>
+<p>In <a href="the-always-alert-test.html">our first Closeby story</a>, someone sat down on a red checked mat to write and our fall detector raised an alert two seconds into the video. We played <a href="../ft-gemma/gallery.html#clip-19">the same eleven seconds</a> for Closeby v2. This time the whole clip went by quietly.</p>
+<p>We’d trained v2 on a different set of videos. We wanted to see what it would do with all 14 clips we’d used while building v1. We scored them with plain Gemma 4 E2B too. It gave us the same timestamp 14 times.</p>
+
+<h2>Six seconds early</h2>
+<p>Take <a href="../ft-gemma/gallery.html#clip-19-2">the fall by the bed</a>. Plain Gemma raised an alert at the first opportunity, two seconds in. The person didn’t start to fall until 8.18 seconds. By then, the alarm had been on for more than six seconds.</p>
+<figure class="replay-clock">
+  <div class="clock-label">Clip 19-2 <span>First ten seconds</span></div>
+  <div class="clock-track" aria-hidden="true">
+    <span class="early"><b>2.00 s</b>Base alert</span>
+    <span class="onset"><b>8.18 s</b>Fall starts</span>
+    <span class="caught"><b>9.25 s</b>v2 alert</span>
+  </div>
+  <figcaption>Closeby v2 raised its first alert at 9.25 seconds, 1.07 seconds into the fall.</figcaption>
+</figure>
+<p>Imagine you’d checked in at two seconds. Everything looked fine, so you hung up. What would have made you call back?</p>
+<p>Our scoring rule asks for a <em>new</em> alert during the fall or within two seconds after it ends. The detector needs ten seconds below its alert threshold to reset. Plain Gemma never raised a second alert in this clip.</p>
+<details class="method"><summary>Why did plain Gemma take four seconds in Part 1?</summary>
+<p>We changed the alarm rule. In the first replay, we checked every half second and waited for five scores before deciding. At least three had to reach the threshold. Depending on when we started, the first possible alert came at 4.00 or 4.25 seconds.</p>
+<p>In this replay both systems look at four frames from the previous two seconds, every quarter second. A single score can trigger the alarm. Plain Gemma’s threshold is 0.875. The model with our adapter uses 4.375. We’re comparing each model with its own alert rule. The times here come from recorded runs. No phone actually rang.</p></details>
+
+<h2>The clip outside the highlights</h2>
+<p>You can <a href="../ft-gemma/gallery.html">watch eight clips where v2 did better than plain Gemma</a>. It caught five falls Gemma missed and stayed quiet in three clips of people writing, walking and eating. Across all 14 clips, plain Gemma caught one of nine falls and flagged all five ordinary activities. Closeby v2 caught six and flagged two.</p>
+<p>Then we compared the two versions of Closeby. On these same clips, v1 caught <em>seven</em> falls and flagged four ordinary activities. Which fall did we lose?</p>
+<p>In <a href="../ft-gemma/gallery.html#clip-24">clip 24</a>, someone slips sideways off the edge of a bed. At five seconds, v1 raised an alert. At that very same moment v2 gave its strongest vote for a fall. Its score peaked at 4.359, just 0.016 below the line.</p>
+<p>We ask whether a fall happened. We take Gemma’s score for <code>true</code> and subtract its score for <code>false</code>. Try lowering the line for that fall and for our writer on the mat.</p>
+
+<figure class="threshold" id="data">
+  <fieldset>
+    <legend>Where would you set the alarm?</legend>
+    <input class="sr" type="radio" name="threshold" id="recorded" value="4.375" checked>
+    <label for="recorded">4.375<small>Recorded</small></label>
+    <input class="sr" type="radio" name="threshold" id="lower" value="4.35">
+    <label for="lower">4.35<small>What if?</small></label>
+    <input class="sr" type="radio" name="threshold" id="lowest" value="3.80">
+    <label for="lowest">3.80<small>What if?</small></label>
+    <div class="score-plot" aria-live="polite" aria-atomic="true">
+      <div class="score-row writer">
+        <div><b>Sitting down to write</b><span>Peak 3.836</span></div>
+        <div class="score-track" aria-hidden="true"><i></i></div>
+        <div class="outcome"><span class="kept">Quiet</span><span class="rings">False alarm at 2.25 s</span></div>
+      </div>
+      <div class="score-row fall">
+        <div><b>Sideways fall</b><span>Peak 4.359</span></div>
+        <div class="score-track" aria-hidden="true"><i></i></div>
+        <div class="outcome"><span class="kept">Missed</span><span class="rings">Caught at 5.00 s</span></div>
+      </div>
+      <div class="scale" aria-hidden="true"><span>3.75</span><span>4.00</span><span>4.25</span><span>4.50</span></div>
+    </div>
+  </fieldset>
+  <figcaption>The dot marks each clip’s highest score. A score on or to the right of the line triggers an alert. Both what-ifs use only these two clips’ saved v2 scores.</figcaption>
+</figure>
+<p>At 4.35, we get the fall back. At 3.80, we’re interrupting the writer again. It’s easy to pick a number once you know how both videos end. We kept the recorded setting for our results.</p>
+
+<h2>And the other two misses?</h2>
+<p>One fall starts 83 seconds into its recording. The other starts at 134 seconds. Neither version of Closeby caught either one. You can find both in <a href="../ft-gemma/gallery.html#all">the full set of replays</a>.</p>
+<p>Those misses might surprise you if you’ve seen <a href="../ft-gemma-v2/index.html#results">the UP-Fall lab results</a>. Both systems caught all 114 clips with a labeled fall there. That was a separate test with four people we’d kept out of training and two camera views per trial. Here we went back to development footage we already knew.</p>
+<p>Freeze the last frame of the writing clip and the sideways fall. In both, someone is on the floor. One sat down to write. The other fell off the bed. We want the phone to ring for just one of them.</p>
+<div class="endmark" aria-hidden="true">✦</div></div></article>
+<section id="sources" class="sources measure"><h2>Check the work</h2><ul>
+<li><a href="../ft-gemma-v2/index.html#film">Watch the 72-second Closeby film <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../ft-gemma/gallery.html#all">Replay all 14 development clips <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../ft-gemma-v2/evidence/gallery_v2.json">Inspect the recorded v2 and base Gemma scores <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../ft-gemma/evidence/gallery.json">Compare the original v1 scores and alert rules <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../ft-gemma-v2/evidence/sealed_r3_aggregate.json">Check the separate UP-Fall lab results <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../techreport/ft-gemma.html#v2">Read the method and limitations <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+</ul><p>Experiments by @ianakiara and @anispiderman. We used AI to help draft and edit these notes, draw the diagrams and illustrate the stories.</p></section>
+<aside class="next measure"><a href="one-ticket-two-answers.html"><div><span>Read next <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span>
+    <h2>The probability Inkling never predicted</h2></div><img src="art/inkling-small.webp" srcset="art/inkling-small.webp 720w, art/inkling.webp 1536w" sizes="(min-width: 1000px) 560px, (min-width: 740px) 48vw, 94vw" width="1536" height="1024" alt=""></a></aside></main>
+<footer class="wrap"><a class="signature" href="index.html"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg> Field notes</a><a href="../index.html#writeups">All tracks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></footer>
+</body></html>
