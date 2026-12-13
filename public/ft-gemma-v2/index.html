@@ -65,11 +65,7 @@ main,footer {overflow-wrap:anywhere}
 .cb-intro figure { min-width:0; margin:0; }
 .cb-intro video { width:100%; height:auto; display:block; aspect-ratio:16/9; background:#071329; border-radius:15px; box-shadow:0 12px 24px -14px #102c2959; }
 .cb-intro video:focus-visible { outline:3px solid var(--good); outline-offset:4px; }
-.cb-intro figcaption { display:flex; justify-content:space-between; gap:.25rem .75rem; flex-wrap:wrap; font-size:.82rem; margin:.75rem 0 0; color:var(--muted); }
-.cb-intro figcaption details[open] { flex-basis:100%; }
-.cb-intro figcaption summary { cursor:pointer; }
-.cb-intro figcaption details p { margin-top:.5rem; }
-.cb-intro a,.cb-win a,.cb-intro figcaption summary { color:var(--good); font-weight:700; }
+.cb-intro a,.cb-win a { color:var(--good); font-weight:700; }
 .cb-win { border-top:1px solid var(--border); padding:1.65rem 0 0; margin-top:2rem; display:grid; grid-template-columns:minmax(0,42fr) minmax(0,55fr); column-gap:3%; align-items:center; }
 .cb-win h2 { margin:0; font-size:clamp(1.32rem,2.37vw,2rem); letter-spacing:-.035em; }
 .cb-win strong { color:var(--good); }
@@ -97,14 +93,10 @@ main,footer {overflow-wrap:anywhere}
         <p class="cb-story">Our goal is to keep video on his device and send you just the alert. <a href="../blog/the-always-alert-test.html#second-study">Read our field notes</a></p>
       </div>
       <figure>
-        <video id="closeby-film" width="1920" height="1080" controls playsinline preload="none" poster="media/closeby.jpg" src="media/closeby.mp4" aria-label="Closeby, when to call Dad" aria-describedby="film-caption">
+        <video id="closeby-film" width="1920" height="1080" controls playsinline preload="none" poster="media/closeby.jpg" src="media/closeby.mp4" aria-label="Closeby, when to call Dad. A 72-second film with staged scenes.">
           <track kind="captions" label="English" srclang="en" src="media/closeby.en.vtt">
-          <track kind="captions" label="Português (Brasil)" srclang="pt-BR" src="media/closeby.pt-BR.vtt">
           <a href="media/closeby.mp4">Open the Closeby film</a>
         </video>
-        <figcaption id="film-caption"><span>1:12 · Staged scenes · English / Português CC</span>
-          <details><summary>Film credits</summary><p>The family story and phone alert illustrate the idea. The staged clips come from <a href="https://zenodo.org/records/13354453">E. Alam et al.</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos and Voxel51</a> (GMNCSA24-FO, MIT). We edited clips 19 and 19-2 for time, framing and color, and added illustrations. The results come from a separate UP-Fall test. Music by HaloCompetition, “Porch Light”. English narration synthesized with Kokoro.</p></details>
-        </figcaption>
       </figure>
     </div>
     <div class="cb-win">
@@ -199,6 +191,7 @@ EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall
       <a href="evidence/manifest.json">manifest.json</a>
       <a href="evidence/dev_g1_ckpt246_report.json">dev_g1_ckpt246_report.json</a>
     </div>
+    <details class="cb-story"><summary style="cursor:pointer">Film credits</summary><p>The family story and phone alert illustrate the idea. The staged clips come from <a href="https://zenodo.org/records/13354453">E. Alam et al.</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos and Voxel51</a> (GMNCSA24-FO, MIT). We edited clips 19 and 19-2 for time, framing and color, and added illustrations. The results come from a separate UP-Fall test. Music by HaloCompetition, “Porch Light”. English narration synthesized with Kokoro.</p></details>
   </section>
 </main>
 
@@ -215,11 +208,9 @@ EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall
     return;
   }
   // A local page cannot always read an adjacent VTT. Use the same captions offline.
-  const captions = {"en": "WEBVTT\n\n1\n00:00:00.080 --> 00:00:05.123\nDad loves living on his own.\nYou want that for him, too.\n\n2\n00:00:05.202 --> 00:00:07.447\nBut what if he falls?\n\n3\n00:00:07.662 --> 00:00:11.861\nWe built Closeby to help you know\nwhen to call.\n\n4\n00:00:12.695 --> 00:00:16.134\nAt first, he could just be sitting down.\n\n5\n00:00:16.345 --> 00:00:18.868\nThen he loses his balance.\n\n6\n00:00:19.379 --> 00:00:23.523\nFrom one picture, it’s hard\nto tell the difference.\n\n7\n00:00:23.689 --> 00:00:27.685\nSo Closeby follows the movement\nfor two seconds.\n\n8\n00:00:27.785 --> 00:00:31.956 line:11%\nWe trained it with everyday scenes\nand staged falls.\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nWhen Dad sits down to write,\nyour phone should stay quiet.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nNow this is when you’d want\nyour phone to buzz.\n\n11\n00:00:43.543 --> 00:00:48.394 line:11%\nIn our test, Closeby spotted\nevery staged fall.\n\n12\n00:00:49.434 --> 00:00:54.048 line:11%\nAnd we cut false alarms\nby more than ninety percent.\n\n13\n00:00:55.215 --> 00:00:59.716 line:11%\nWe plan to run everything\non Dad’s phone or tablet.\n\n14\n00:00:59.932 --> 00:01:02.884 line:11%\nPhotos and videos would stay there.\n\n15\n00:01:03.230 --> 00:01:05.600 line:11%\nYou’d only get the alert.\n", "pt-BR": "WEBVTT\n\n1\n00:00:00.080 --> 00:00:05.123\nSeu pai adora morar sozinho.\nVocê também quer isso pra ele.\n\n2\n00:00:05.202 --> 00:00:07.447\nMas e se ele cair?\n\n3\n00:00:07.662 --> 00:00:11.861\nCriamos o Closeby para ajudar você\na saber quando ligar.\n\n4\n00:00:12.695 --> 00:00:16.134\nDe início, parece que ele\nsó vai se sentar.\n\n5\n00:00:16.345 --> 00:00:18.868\nAí ele perde o equilíbrio.\n\n6\n00:00:19.379 --> 00:00:23.523\nCom uma foto só, é difícil\nperceber a diferença.\n\n7\n00:00:23.689 --> 00:00:27.685\nPor isso, o Closeby acompanha\no movimento por dois segundos.\n\n8\n00:00:27.785 --> 00:00:31.956 line:11%\nUsamos cenas do cotidiano e quedas\nsimuladas para treinar o Closeby.\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nQuando seu pai senta para escrever,\no celular deveria ficar em silêncio.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nÉ agora que você gostaria\nque o celular vibrasse.\n\n11\n00:00:43.543 --> 00:00:48.394 line:11%\nNo nosso teste, o Closeby identificou\ntodas as quedas encenadas.\n\n12\n00:00:49.434 --> 00:00:54.048 line:11%\nE reduzimos os falsos alarmes\nem mais de noventa por cento.\n\n13\n00:00:55.215 --> 00:00:59.716 line:11%\nA ideia é que tudo rode\nno celular ou tablet do seu pai.\n\n14\n00:00:59.932 --> 00:01:02.884 line:11%\nFotos e vídeos ficariam no aparelho.\n\n15\n00:01:03.230 --> 00:01:05.600 line:11%\nVocê receberia só o alerta.\n"};
-  for (const track of document.querySelectorAll('#closeby-film track')) {
-    const text = captions[track.getAttribute('srclang')];
-    if (text) track.src = URL.createObjectURL(new Blob([text], {type:'text/vtt'}));
-  }
+  const track = document.querySelector('#closeby-film track[srclang="en"]');
+  const english = "WEBVTT\n\n1\n00:00:00.080 --> 00:00:05.123\nDad loves living on his own.\nYou want that for him, too.\n\n2\n00:00:05.202 --> 00:00:07.447\nBut what if he falls?\n\n3\n00:00:07.662 --> 00:00:11.861\nWe built Closeby to help you know\nwhen to call.\n\n4\n00:00:12.695 --> 00:00:16.134\nAt first, he could just be sitting down.\n\n5\n00:00:16.345 --> 00:00:18.868\nThen he loses his balance.\n\n6\n00:00:19.379 --> 00:00:23.523\nFrom one picture, it’s hard\nto tell the difference.\n\n7\n00:00:23.689 --> 00:00:27.685\nSo Closeby follows the movement\nfor two seconds.\n\n8\n00:00:27.785 --> 00:00:31.956 line:11%\nWe trained it with everyday scenes\nand staged falls.\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nWhen Dad sits down to write,\nyour phone should stay quiet.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nNow this is when you’d want\nyour phone to buzz.\n\n11\n00:00:43.543 --> 00:00:48.394 line:11%\nIn our test, Closeby spotted\nevery staged fall.\n\n12\n00:00:49.434 --> 00:00:54.048 line:11%\nAnd we cut false alarms\nby more than ninety percent.\n\n13\n00:00:55.215 --> 00:00:59.716 line:11%\nWe plan to run everything\non Dad’s phone or tablet.\n\n14\n00:00:59.932 --> 00:01:02.884 line:11%\nPhotos and videos would stay there.\n\n15\n00:01:03.230 --> 00:01:05.600 line:11%\nYou’d only get the alert.\n";
+  if (track) track.src = URL.createObjectURL(new Blob([english], {type:'text/vtt'}));
 })();
 </script>
 </body>
