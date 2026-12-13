@@ -1109,12 +1109,12 @@
         {
           "path": "opt-inkling/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "02801287d48f9525d4b977ac53ccbe82f883cec725b74b5fce73be69f1acf3d6"
+          "sha256": "aec99c08cc7f569fe11a9fd41c5dc63d2f69dcd8242e71be3c6a21bd4636b49f"
         },
         {
           "path": "opt-inkling/evidence/versions.json",
           "label": "Versions",
-          "sha256": "087d06aaef566337bde9cade28e37224d23c78a1a4b6e9d45dcdad7b71077b85"
+          "sha256": "5632953fb39ffcc0aeedef50cceff9437f0ce4137799ff72ab0dd2cf373a9b4a"
         },
         {
           "path": "opt-inkling/evidence/earlier-engine.json",
@@ -1124,13 +1124,13 @@
       ],
       "implementation": [
         {
-          "revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+          "revision": "b9cddf05e6e867f22aab0b692691244c161b6833",
           "path": "halo/data/pipeline/fast_text_prep.py",
           "lines": "1036\u20131095",
           "sha256": "24244f816d7b934a551f48b2eebe68be384cabe282f643be10e37cd33647b627"
         },
         {
-          "revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+          "revision": "b9cddf05e6e867f22aab0b692691244c161b6833",
           "path": "scripts/benchmarks/reference/preparation.py",
           "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
@@ -1142,20 +1142,20 @@
         "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
       },
       "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
-      "timed_revision": "1743e2c1daebed36abdc717e320ee516a4999f3d",
+      "timed_revision": "62bd9837faa16d347dc00ca6c3275a62dee6c85e",
       "median_input_rows_per_second": [
-        2587.9245030999436,
-        100250.6517548638
+        2642.109757467,
+        101677.708028352
       ],
       "median_launch_seconds": [
-        47.95,
-        10.3
+        47.05,
+        10.1
       ],
-      "preparation_ratio": 38.73785793781025,
-      "showcase_code_snapshot": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+      "preparation_ratio": 38.48352921031304,
+      "showcase_code_snapshot": "b9cddf05e6e867f22aab0b692691244c161b6833",
       "recipe": {
         "branch": "submit/opt-inkling",
-        "source_revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+        "source_revision": "b9cddf05e6e867f22aab0b692691244c161b6833",
         "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
         "model": "thinkingmachines/Inkling-2-Small",
         "configuration": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
@@ -1163,7 +1163,7 @@
         "platforms": [],
         "hardware": "16 pinned AMD EPYC 7B13 logical CPUs",
         "compare": "taskset -c 0-15 python scripts/benchmarks/reference/compare.py run inkling2-small-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10",
-        "timed_revision": "1743e2c1daebed36abdc717e320ee516a4999f3d",
+        "timed_revision": "62bd9837faa16d347dc00ca6c3275a62dee6c85e",
         "row": "inkling2-small-data-processing-cpu16",
         "repeats_per_arm": 10
       }

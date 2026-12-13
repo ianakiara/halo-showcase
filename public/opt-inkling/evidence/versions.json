@@ -2,12 +2,12 @@
   "track": "opt-inkling",
   "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
   "code_branch": "submit/opt-inkling",
-  "code_revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
-  "measured_commit": "1743e2c1daebed36abdc717e320ee516a4999f3d",
-  "evidence_revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+  "code_revision": "b9cddf05e6e867f22aab0b692691244c161b6833",
+  "measured_commit": "62bd9837faa16d347dc00ca6c3275a62dee6c85e",
+  "evidence_revision": "b9cddf05e6e867f22aab0b692691244c161b6833",
   "benchmark": "inkling2-small-data-processing-cpu16",
   "sha256_before_submission_fields": {
-    "SUBMISSION.md": "ccd14276c6798ec183d7145816c6ae1efdabacd16a303a31160f4f1f2421ed6f",
-    "submission.yaml": "44ba72f31035b1bd783befeffca5df1369da4bcf36958fd835d0c64ee46c739d"
+    "SUBMISSION.md": "9ddafe381c696cfa946cd4ca77cc57c738a90a84c60e2dce08e22c5f00272f78",
+    "submission.yaml": "d9cca9894b03691a33437186f980048366a39cf1fe5c81ace819fa38cff842d8"
   }
 }

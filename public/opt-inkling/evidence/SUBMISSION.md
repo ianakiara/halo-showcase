@@ -7,11 +7,13 @@
 - Category (optimization tracks): `data-processing`
 - Reference row (optimization tracks): `inkling2-small-data-processing-cpu16`
 - Best-use tracks: none (no partner API used; `partner_tracks: []`)
-- Team lead: <!-- @github-handle -->
+- Team lead: @ianakiara
+- Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-inkling`
-- Shared-code disclosure: the engine code on this branch (its `halo/` git tree,
-  `results/inkling2-small-data-processing-cpu16/receipts/source_trees.json`) is identical to `submit/opt-nemotron`,
-  `submit/opt-gemma`, `submit/opt-gpt-oss`, `submit/opt-hf` and `submit/opt-mistral`. This entry reports the
+- Shared-code disclosure: this branch's `halo/` git tree (`fca8e3a3`) is identical to
+  `submit/opt-nemotron` and `submit/opt-mistral`; `submit/opt-gemma` (its V3 engine), `submit/opt-gpt-oss` (Python `noexec`
+  relocation in `native_bpe/engine.py`) and `submit/opt-hf` (also `native_bpe/csrc/`) have different `halo/` trees
+  (`results/inkling2-small-data-processing-cpu16/receipts/source_trees.json`). This entry reports the
   `inkling2-small-data-processing-cpu16` reference row.
 
 ## What changed and why
@@ -40,20 +42,23 @@ compiler, a gated run warns (`native_bpe/engine.py:415-422`), encodes with the R
 
 ## Result
 
-Headline: rows/s over the whole pinned text sample on 16 pinned CPUs: base **2588.0**, measured head **100250.6** =
-**38.7378x (+3773.78%)**, noise ±5.19%, 1 of 1 points outside noise, all four kit checks passed (batch digests on
+Headline, measured on checkout `62bd9837faa1` with this branch's `halo/` tree in the kit's clock (the whole bake;
+imports and config parse run before it): rows/s over the whole pinned text sample on 16 pinned CPUs: base
+**2642.2**, this branch **101677.7** = **38.4835x (+3748.35%)**, noise ±4.11%,
+1 of 1 points outside noise, all four kit checks passed (batch digests on
 every repeat). Conditions: row `inkling2-small-data-processing-cpu16`, one discarded warm-up and 10 interleaved cold
 launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, Colab x86_64 host `33d4e98388da` (AMD EPYC 7B13,
-16 pinned vCPUs 0-15; `receipts/host_info.txt`). Median seconds from launch to exit: base 47.95, measured head 10.3.
+16 pinned vCPUs 0-15; `receipts/host_info.txt`). Median seconds from launch to exit: base 47.05, this branch 10.1 (4.65x)
+([receipt](../results/inkling2-small-data-processing-cpu16/receipts/landing_tree_c92e27e7_vs_db5cca3f_result.json)).
 
-- Headline and lock runs: Colab commit `1743e2c1daebed36abdc717e320ee516a4999f3d`, outside this branch's history; this
+- Earlier-revision and lock runs: Colab commit `1743e2c1daebed36abdc717e320ee516a4999f3d`, outside this branch's history; this
   branch has the same C source tree plus Python hardening (`receipts/source_trees.json`). Checkout `62bd9837faa1` with
   this branch's `halo/` tree vs that commit, 3 repeats per side: median-rate ratio 0.9630x, within noise ±11.70%, kit
   checks passed ([receipt](../results/inkling2-small-data-processing-cpu16/receipts/final_tree_x3_result.json)).
-- Against the parent lock `f4a681f4508f2c9706a60eec80d634bcecf521b0`, measured head, same host: 73747.8 -> 101833.0
+- Against the parent lock `f4a681f4508f2c9706a60eec80d634bcecf521b0`, commit `1743e2c1`, same host: 73747.8 -> 101833.0
   rows/s = 1.3808x (+38.08%), noise ±6.52%, 10/10 batch digests matched.
-- 3 x10 runs passed the kit: 38.4835x ±4.11%, 38.7378x ±5.19%, 42.9083x ±71.11% noise; the headline is the median run
-  by kit gain ([details](SUBMISSION_DETAILS.md#result)).
+- 3 x10 runs passed the kit. The headline is the only one of this branch's code; the two earlier-revision runs on
+  `1743e2c1` read 38.7378x ±5.19% (`result.json`) and 42.9083x ±71.11% noise ([details](SUBMISSION_DETAILS.md#result)).
 - `run.minutes` 2: one cold `run.command` launch on CPUs 0-15, including download and data build, took 95.204 s on
   this branch's halo tree (head `5daf9d989eed`; `receipts/cold_pinned_summary.json`).
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
@@ -92,7 +97,16 @@ python scripts/benchmarks/reference/compare.py run inkling2-small-data-processin
   falls back as above.
 - One existing test helper also stubs both fast text entry points
   ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
+- Known issue, not fixed here: for tokenizers with the o200k pre-tokenizer pattern, the C pre-tokenizer does not
+  treat `'ſ` (U+017F) as a contraction, unlike Hugging Face `tokenizers` (`native_bpe/csrc/hbpe_ascii_inl.h:6-14`);
+  `opt-hf` carries the fix.
+- Known issue, not fixed here: the native tokenize path loads `tokenizer.json` without the added-token check that
+  `try_load_fast_text_tokenizer` runs (`fast_text_prep.py:740-760` against `fast_text_prep.py:284`), so rows with
+  tokens added only by the tokenizer config can get different IDs.
+- Known issue, not fixed here: for local Parquet, the column hint narrows the lazy schema to the text column
+  (`fast_text_prep.py:518-521`) before the image-column check runs (`preparation.py:100-110`, called at `:204`), so
+  an image column can go unreported and the bake keeps only the text.
 
 ## Acknowledgment
 
-Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by: @ianakiara, 2026-12-12; @anispiderman, 2026-12-12
