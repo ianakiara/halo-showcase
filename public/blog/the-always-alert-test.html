@@ -56,7 +56,7 @@
 <h2 id="second-study">The other 148 clips</h2>
 <p>For <a href="../ft-gemma-v2/index.html">Closeby v2</a>, we changed the training data. We still gave Gemma four frames at a time and a short description of the person’s pose. This time we drew 1,965 two-second examples from UP-Fall. The labels marked a fall in 945 of them. The other 1,020 gave the model practice recognizing moments when it could stay quiet.</p>
 <p>Then we tried it on four people we’d kept out of training and tuning. Two cameras filmed each trial in the same lab. We scored 262 clips, counting each camera view separately.</p>
-<p>Both versions of Gemma caught all 114 clips with a labeled fall. The other 148 told us more. The original model raised an alert in every one of them. With training and a new alert threshold, that number fell to 12.</p>
+<p>Both versions of Gemma caught all 114 clips with a labeled fall. The other 148 told us more. The original model raised an alert in every one of them. With training and a new alert threshold, that number fell to 12. The threshold was reported as chosen on separate development clips; when it was locked can’t be independently verified.</p>
 <p>We wanted to know which 12. One showed walking and five showed someone lying down. The other six came from the empty-chair exercise. The labels gave us no time span for a fall in those clips, so the test counted the alerts as mistakes. Those are the labels we’d review first.</p>
 <p>We learned to compare each trained model with plain Gemma on the same footage. A direct comparison between v1 and v2 would mix the effect of training with the change in dataset.</p>
 <h2 id="the-rest-of-the-afternoon">The rest of the afternoon</h2>
