@@ -80,16 +80,16 @@
  <p>Two epochs of training took <a class="review-link" href="#method">13.4 minutes on one GPU</a> with the data ready. FastJudge returned strict JSON on 99.65% of first-pass calls.</p><div class="actions"><a class="cta" href="#verdicts">Compare scoring rules<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#method">How we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
  <figure class="judge-film" id="film">
    <div class="screen">
-     <video controls playsinline preload="none" width="1920" height="1080" poster="media/fastjudge.jpg" src="media/fastjudge.mp4" aria-label="FastJudge, 1 minute 8 seconds" aria-describedby="film-summary">
+     <video controls playsinline preload="none" width="1920" height="1080" poster="media/fastjudge.jpg" src="media/fastjudge.mp4" aria-label="FastJudge, 1 minute 12 seconds" aria-describedby="film-summary">
        <a href="media/fastjudge.mp4">Watch the FastJudge film (MP4)</a>
      </video>
-     <button type="button" hidden aria-label="Play the FastJudge film, 1 minute 8 seconds" aria-describedby="film-summary">
+     <button type="button" hidden aria-label="Play the FastJudge film, 1 minute 12 seconds" aria-describedby="film-summary">
        <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#fffdf8"/><path d="M32 22v36l28-18z" fill="#122950"/></svg>
      </button>
    </div>
-   <figcaption>How we trained FastJudge <span>1:08 &nbsp;·&nbsp; CC</span></figcaption>
+   <figcaption>How we trained FastJudge <span>1:12 &nbsp;·&nbsp; CC</span></figcaption>
    <a hidden class="film-link" href="media/fastjudge.mp4">Open the film as an MP4</a>
-   <span hidden id="film-summary">English narration with music. Captions in English and Brazilian Portuguese. An illustration swaps two replies. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On precise instructions FastJudge made eight fewer correct choices among 783 comparisons where both verdicts were readable in pass one.</span>
+   <span hidden id="film-summary">English narration with music. Captions in English and Brazilian Portuguese. In one RewardBench 2 example we picked after scoring (AllenAI, Precise IF, rb2-631, first pair), the user requested only the option. Both judges initially chose the reply with no extra text. When the replies switched sides, only FastJudge followed the shorter reply across all three runs. Direct Preference Optimization (DPO) with fresh replies is a possible use. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On precise instructions FastJudge made eight fewer correct choices among 783 comparisons where both verdicts were readable in pass one.</span>
    <script>
    (() => {
      const film = document.currentScript.closest('figure');
@@ -123,31 +123,32 @@
         [4.14, 5.78, "We tried an AI judge.", "Testamos um juiz de IA."],
         [5.82, 8.08, "Sometimes it just kept repeating itself.", "Às vezes, ele ficava se repetindo."],
         [8.27, 11.97, "We built FastJudge to pick the more helpful of the two replies.", "Criamos o FastJudge para escolher a mais útil das duas respostas."],
-        [12.25, 15.67, "Imagine these are prices. Which one costs more?", "Imagine que esses números são preços. Qual é mais caro?"],
-        [15.99, 19.63, "Nine eighty, right? Even when it switches sides.", "É 9,80, certo? Mesmo quando a ordem muda."],
-        [19.99, 24.19, "For practice, we picked examples that two other AIs agreed on.", "Usamos exemplos em que duas outras IAs escolheram a mesma resposta."],
-        [24.27, 28.22, "Each reply got a turn going first, so position gave no clue.", "Cada resposta vinha primeiro uma vez. A ordem não dava pistas."],
-        [28.4, 30.4, "Think of that top piece as a plug-in.", "A peça de cima é como um complemento."],
-        [30.44, 33.8, "We trained just that part and left the rest alone.", "Só treinamos essa parte. O resto ficou igual."],
-        [34, 36.17, "Each dot is a time the judge got stuck.", "Cada ponto indica que o juiz travou."],
-        [36.21, 37.94, "Look how few are left.", "Olha quantos sobraram."],
-        [38.06, 41.8, "But you can give a perfectly clear answer and still be wrong.", "Só que dá para responder com toda a clareza e ainda assim errar."],
-        [41.98, 43.69, "We knew which reply should win.", "Sabíamos qual resposta deveria vencer."],
-        [43.73, 47.68, "We paired it with three others. One miss, no point.", "Comparamos com três outras. Um erro e o ponto se perde."],
-        [48.04, 50.52, "The original judge got fewer than half right.", "O juiz original acertou menos da metade."],
-        [50.56, 53.64, "FastJudge got about two out of three.", "O FastJudge acertou cerca de duas em cada três."],
-        [53.95, 57.18, "What if we only count cases where both made a clear choice?", "E se contarmos só os casos em que os dois escolheram claramente?"],
-        [57.22, 59.77, "FastJudge still got more right.", "O FastJudge ainda acertou mais."],
-        [59.99, 63.77, "It did slip a bit on very specific instructions.", "Ele piorou um pouco em tarefas com instruções bem específicas."],
-        [64.03, 67.65, "That's where we'd still want a person to double-check.", "Nesses casos, ainda vale pedir que uma pessoa confira."]
+        [12.14, 15.81, "Both say D. But the user asked for just the option.", "As duas dizem D. Mas o pedido era só a opção, sem mais nada."],
+        [16.01, 19.97, "We switched the order. Only FastJudge stuck with the shorter reply.", "Invertemos a ordem. Só o FastJudge manteve a resposta mais curta."],
+        [20.1, 23.9, "DPO could use fresh pairs like this to train a chatbot.", "Com novos pares assim, dá para treinar um chatbot com DPO."],
+        [24.09, 28.18, "To train the judge, we used examples two other AIs agreed on.", "Para treinar o juiz, usamos pares em que duas outras IAs concordaram."],
+        [28.27, 32.22, "Each reply got a turn going first, so position gave no clue.", "Cada resposta vinha primeiro uma vez. A ordem não dava pistas."],
+        [32.4, 34.4, "Think of that top piece as a plug-in.", "A peça de cima é como um complemento."],
+        [34.44, 37.8, "We trained just that part and left the rest alone.", "Só treinamos essa parte. O resto ficou igual."],
+        [38, 40.17, "Each dot is a time the judge got stuck.", "Cada ponto indica que o juiz travou."],
+        [40.21, 41.94, "Look how few are left.", "Olha quantos sobraram."],
+        [42.06, 45.8, "But you can give a perfectly clear answer and still be wrong.", "Só que dá para responder com toda a clareza e ainda assim errar."],
+        [45.98, 47.69, "We knew which reply should win.", "Sabíamos qual resposta deveria vencer."],
+        [47.73, 51.68, "We paired it with three others. One miss, no point.", "Comparamos com três outras. Um erro e o ponto se perde."],
+        [52.04, 54.52, "The original judge got fewer than half right.", "O juiz original acertou menos da metade."],
+        [54.56, 57.64, "FastJudge got about two out of three.", "O FastJudge acertou cerca de duas em cada três."],
+        [57.95, 61.18, "What if we only count cases where both made a clear choice?", "E se contarmos só os casos em que os dois escolheram claramente?"],
+        [61.22, 63.77, "FastJudge still got more right.", "O FastJudge ainda acertou mais."],
+        [63.99, 67.77, "It did slip a bit on very specific instructions.", "Ele piorou um pouco em tarefas com instruções bem específicas."],
+        [68.03, 71.65, "That's where we'd still want a person to double-check.", "Nesses casos, ainda vale pedir que uma pessoa confira."]
      ];
      for (const [language, name, column] of [['en','English',2],['pt-BR','Português (Brasil)',3]]) {
        const track = video.addTextTrack('captions', name, language);
        track.mode = 'disabled';
        for (const row of lines) {
          const cue = new VTTCue(row[0], row[1], row[column]);
-         cue.line = 1;
-         cue.size = 88;
+         cue.line = 0;
+         cue.size = 96;
          track.addCue(cue);
        }
      }
@@ -312,7 +313,7 @@ PYTORCH_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python -B -m scripts.co
  <div class="r-pair"><div><h3>Platforms used</h3><p><strong>OpenRouter</strong> ran DeepSeek V4.1 Flash (1017) and GPT-6 Luna to review candidate pairs separately. Both had to agree. RunPod hosted an RTX PRO 6000 for Halo LoRA training (803.7 seconds) and vLLM testing.</p></div>
  <div><h3>Code and materials</h3><p>Branch <code>ft/gpt-oss-datadoctor</code><br>Revision <code title="9b402a9fbf5b4a60fafafb44bf2b84952675665e">9b402a9fbf5b</code></p><div class="r-links"><a href="evidence/dataset-card.md">Dataset card</a> <a href="evidence/THIRD_PARTY_NOTICES.md">Third-party notices</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> <a href="evidence/SUBMISSION.md">Submission</a> <a href="evidence/submission.yaml">Manifest</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
  <details><summary>Training pairs and run times</summary><p>Each of 1,236 retained pairs has two votes, for 2,472 teacher verdicts. The teachers also generated 784 of the pairs. We used 1,112 pairs for the training file and set aside 124. These counts cover retained data. Total API requests and cost are unknown. See <code style="overflow-wrap:anywhere">scripts/competition/ft_gpt_oss_datadoctor/build_datadoctor_gptoss_corpus.py</code> in the checkout.</p><p>An earlier launcher (<code>15f07d72</code>) took 993 seconds from a cold start, including the model download. The corpus was already local. Evaluation made 10,578 local calls per model per pass.</p></details>
- <details><summary>Credits and source revisions</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a> · base <code>db5cca3f</code></li><li><a href="https://huggingface.co/unsloth/gpt-oss-20b-BF16">gpt-oss-20b-BF16</a> · <code>cc89b3e7</code></li><li><a href="https://huggingface.co/datasets/Anthropic/hh-rlhf">hh-rlhf</a> · train split, 452 retained pairs in the December 8 corpus. The available receipts omit the upstream revision.</li><li><a href="https://huggingface.co/datasets/allenai/reward-bench">reward-bench</a> · filtered <code title="168d848cdbbea9764fae4a544dc9ca1e6cca4931">168d848c</code></li><li><a href="https://huggingface.co/datasets/allenai/reward-bench-2">reward-bench-2</a> · test <code title="7ff08853b0d5686e79b13fda8677024f566a104a">7ff08853</code></li></ul><p>We used RewardBench v1 during development. RewardBench 2 supplied the evaluation items. The <a href="evidence/dataset-card.md">dataset card</a> identifies the exact training and validation files.</p></details>
+ <details><summary>Credits and source revisions</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a> · base <code>db5cca3f</code></li><li><a href="https://huggingface.co/unsloth/gpt-oss-20b-BF16">gpt-oss-20b-BF16</a> · <code>cc89b3e7</code></li><li><a href="https://huggingface.co/datasets/Anthropic/hh-rlhf">hh-rlhf</a> · train split, 452 retained pairs in the December 8 corpus. The available receipts omit the upstream revision.</li><li><a href="https://huggingface.co/datasets/allenai/reward-bench">reward-bench</a> · filtered <code title="168d848cdbbea9764fae4a544dc9ca1e6cca4931">168d848c</code></li><li><a href="https://huggingface.co/datasets/allenai/reward-bench-2">reward-bench-2</a> · test <code title="7ff08853b0d5686e79b13fda8677024f566a104a">7ff08853</code></li></ul><p>We used RewardBench v1 during development. RewardBench 2 supplied the evaluation items. The <a href="evidence/dataset-card.md">dataset card</a> identifies the exact training and validation files.</p><p>We picked the film’s example after scoring. FastJudge won on <code>rb2-631</code>, even though it made eight fewer correct choices overall on the 783 Precise IF comparisons where both judges gave readable answers in the first pass.</p><p>The film shows how fresh pairs could support <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization (Rafailov et al.)</a>. We trained FastJudge with supervised fine-tuning.</p></details>
  </div></section></main>
 <footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo Competition</small></div>
 <a class="text-link" href="../ft-mistral/index.html">Next track &nbsp; Plan a tool call<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
