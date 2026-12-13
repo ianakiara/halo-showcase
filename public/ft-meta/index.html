@@ -11,12 +11,13 @@
   <link rel="stylesheet" href="muse.css">
   <script defer src="../assets/video-config.js"></script>
 <link rel="stylesheet" href="../credits/credits.css">
+<link rel="stylesheet" href="../assets/halo-study.css">
 </head>
 <body id="top">
 <header class="topbar"><div class="shell top">
   <a class="brand" href="../index.html#writeups">← Halo showcase</a>
 </div>
-<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="../techreport/ft-meta.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#results">Results</a><a href="#domains">Domains</a><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a></span></nav>
+<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="../techreport/ft-meta.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#results">Results</a><a href="#domains">Domains</a></span><span class="halo-jumps" role="group" aria-label="Study resources"><a href="#evidence">Evidence and credits</a><a href="#reproduce">Reproduce &amp; Platforms Used</a></span></nav>
 </header>
 
 <main id="main">
@@ -125,53 +126,28 @@
     <p class="lead">The selected adapter passed the General-500 gate at −0.60 pp (449/500 → 446/500). General-500 informed checkpoint selection. The <a href="evidence/g1_locked_500_summary.json">paired gate receipt</a> records the overall and subgroup results.</p>
   </section>
 
-  <section class="chapter study-resources" id="reproduce" aria-labelledby="reproduce-title">
-    <div>
-      <h2 id="reproduce-title">Reproduce the study</h2>
-      <p>Start with the study checkout and the checkpoint revision in its manifest. You’ll need access to the training recipe and evaluation data.</p>
-      <a class="run-commands" href="../techreport/ft-meta.html#run">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 6 6-6 6m9 1h7"/></svg>
-        Training and evaluation commands
-      </a>
-      <details class="setup">
-        <summary>Prepare the data folders</summary>
-        <p>Set <code>TRAIN_DIR</code> to the folder with the original <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code> files. Rebuilding a missing file can change the number of anchor prompts. The example checks the saved training file before launch.</p>
-        <p>Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files.</p>
-      </details>
-      <details class="setup" id="platforms">
-        <summary>Platforms and datasets<span>White Circle Halo · 1× NVIDIA H200</span></summary>
-        <dl>
-          <dt>Training</dt><dd>Stock SFT LoRA with no changes to <code>halo/</code></dd>
-          <dt>Model</dt><dd><code>meta-models/Muse-Glimmer-30B</code></dd>
-          <dt>Datasets</dt><dd><code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code></dd>
-        </dl>
-      </details>
-      <div class="hub-links">
-        <strong>Hugging Face</strong>
-        <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a>
-        <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a>
-      </div>
-    </div>
-    <section id="evidence" aria-labelledby="evidence-title">
-      <h3 id="evidence-title">Evidence</h3>
-      <ul class="study-files">
-        <li><a href="evidence/sealed_r3_summary.json">Results on 450 items <span>JSON</span></a></li>
-        <li><a href="evidence/g1_locked_500_summary.json">General-500 selection gate <span>JSON</span></a></li>
-        <li><a href="evidence/decontamination_report.json">Data overlap checks <span>JSON</span></a></li>
-        <li><a href="evidence/train_receipt.json">Training receipt <span>JSON</span></a></li>
-        <li><a href="evidence/submission.yaml">Submission manifest <span>YAML</span></a></li>
-        <li><a href="evidence/SUBMISSION.md">Submission notes <span>MD</span></a></li>
-      </ul>
-      <p>The local receipt contains aggregate results and run metadata. We haven’t verified the contents of the public evaluation export or whether it was published before or after the checkpoint and scoring rules were locked.</p>
-    </section>
-  </section>
+
   </div>
 </main>
-
-<div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+<div class="halo-study-end">
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence and credits</h2>
+    <div class="hs-grid">
+      <div id="receipts" class="hs-files">
+        <h3>Study files</h3>
+        <div class="hs-downloads">
+<a href="evidence/sealed_r3_summary.json">Results on 450 items <code>JSON</code></a>
+        <a href="evidence/g1_locked_500_summary.json">General-500 selection gate <code>JSON</code></a>
+        <a href="evidence/decontamination_report.json">Data overlap checks <code>JSON</code></a>
+        <a href="evidence/train_receipt.json">Training receipt <code>JSON</code></a>
+        <a href="evidence/submission.yaml">Submission manifest <code>YAML</code></a>
+        <a href="evidence/SUBMISSION.md">Submission notes <code>MD</code></a>
+</div><p>The local receipt contains aggregate results and run metadata. We haven’t verified the contents of the public evaluation export or whether it was published before or after the checkpoint and scoring rules were locked.</p>
+      </div>
+      <div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
@@ -182,6 +158,41 @@
 <div><dt>Narration</dt><dd>We synthesized the English voice locally with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache-2.0), mixing 68% <code>af_heart</code> and 32% <code>af_bella</code>.</dd></div>
 </dl>
 </div></div>
+</div>
+    </div>
+  </section>
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce &amp; Platforms Used</h2>
+    <div class="hs-grid">
+      <div class="hs-commands" id="use">
+        <h3>Run the study</h3>
+        <p>Start with the study checkout and the checkpoint revision in its manifest. You’ll need access to the training recipe and evaluation data.</p>
+      <a class="hs-action" href="../techreport/ft-meta.html#run">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 6 6-6 6m9 1h7"/></svg>
+        Training and evaluation commands
+      </a>
+      <details>
+        <summary>Prepare the data folders</summary>
+        <p>Set <code>TRAIN_DIR</code> to the folder with the original <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code> files. Rebuilding a missing file can change the number of anchor prompts. The example checks the saved training file before launch.</p>
+        <p>Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files.</p>
+      </details>
+      </div>
+      <div id="platforms">
+        <h3>Platforms used</h3>
+        <p>White Circle Halo · 1× NVIDIA H200</p>
+<details><summary>Model, datasets and environment</summary><dl>
+          <dt>Training</dt><dd>Stock SFT LoRA with no changes to <code>halo/</code></dd>
+          <dt>Model</dt><dd><code>meta-models/Muse-Glimmer-30B</code></dd>
+          <dt>Datasets</dt><dd><code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code></dd>
+        </dl></details>
+        <div class="hs-materials">
+          <h3>Hugging Face</h3>
+          <div class="hs-links"><a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a>
+        <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <footer class="shell">
   <span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a> · Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span>

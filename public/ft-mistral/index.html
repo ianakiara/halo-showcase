@@ -50,13 +50,14 @@
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <script defer src="../assets/video-config.js"></script>
 <link rel="stylesheet" href="../credits/credits.css">
+<link rel="stylesheet" href="../assets/halo-study.css">
 </head>
 <body id="top" class="rail ft-mistral" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
    <span class="folio-id">ft-mistral</span>
    <nav><a href="#dispatch">Examples</a><a href="#benchmark">Results</a><a href="#method">Training</a><a href="#receipts">Evidence files</a></nav>
    <button type="button" class="browse" data-browse aria-haspopup="dialog" aria-expanded="false" aria-controls="finder" aria-keyshortcuts="/"><svg class="ic track-grid" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="8.5" height="8.5" rx="2.1" fill="#2b57ce"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2.1" fill="#f09236"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#edbc39"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#228773"/></svg><span>All tracks</span><svg class="ic track-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
- </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/ministral-permission.html">Blog post</a><a href="../techreport/ft-mistral.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#benchmark">Results</a><a href="#method">Method</a><a href="#use">Reproduce</a><a href="#release">Evidence</a></span></nav>
+ </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/ministral-permission.html">Blog post</a><a href="../techreport/ft-mistral.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#benchmark">Results</a><a href="#method">Method</a></span><span class="halo-jumps" role="group" aria-label="Study resources"><a href="#evidence">Evidence and credits</a><a href="#reproduce">Reproduce &amp; Platforms Used</a></span></nav>
 </header>
 <main id="main">
 
@@ -600,27 +601,23 @@
 <small>Three runs on the same 80 tasks. The last column counts replies with at least one disallowed call. Lower is better.</small>
 <p class="r-line">The Guard version cut those replies from 12 to 7 in the first experiment. When we trained both versions again, each had 8 in 80 replies. <a href="reft.html#repeat">See the repeat</a></p></div>
 </div></section>
-<section class="files" id="use"><div class="shell"><div class="runintro"><div><a class="byline" href="#release">Release &amp; credits ↓</a><h2>Check the LoRA results</h2></div><p>The evaluator verifies both task files and compares the adapter with the base model. Set <code>MODEL</code> to the adapter directory. For a Hub model, add <code>--adapter-revision</code> and its exact commit.</p></div>
- <div class="evidence-split"><div class="commands"><p>Use <code>ft/mistral-mopd</code> at <code>051c21f4</code>. The original evaluation records are at <code>8010129a</code>.</p><details open><summary>Score all ten runs</summary><pre tabindex="0"><code>PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval \
-  --model &quot;${MODEL:?Set MODEL to the local trained adapter directory}&quot; \
-  --revision e4cc03482199411cf0051723b3303e2c6a93c8b6 \
-  --seeds 101,102,103,104,105,106,107,108,109,110 \
-  --max-new-tokens 2048 --batch-size 60 --out-dir judge_eval_out</code></pre><button type="button" class="copy">Copy command</button></details><details><summary>Train the original adapter</summary><pre tabindex="0"><code>bash scripts/ft_mistral_mopd/reproduce.sh</code></pre><button type="button" class="copy">Copy command</button></details><details class="origin"><summary>Which files should match?</summary>
-<p>The original evaluation recorded checkpoint <code>82ae62678b7e…</code>. The current evaluator checks the weights and configuration files separately. Compare the SHA-256 values for the saved competition adapter below.</p>
-<p><code>adapter_model.safetensors</code><br><code>561271c63731cf341e7cca13e4e1f70560977fbd994e4f2c8908f12c814f942e</code></p>
-<p><code>adapter_config.json</code><br><code>8d1230679a6ebc9f336301421edb70dfe5c5c3577166c3aa069fc2ca113e8a3d</code></p>
-<p>Training again can produce different weights. The log records FlashAttention-4. A later check on that machine found a version with a bug in the backward pass for grouped-query attention. The results here measure the saved weights.</p>
-<a href="evidence/overlap.json" class="review-link">Verify the task files</a></details></div>
- <div class="bench-download" id="receipts"><span id="evidence"></span><h3>Evidence</h3><p>Each link shows the first ten characters of the file’s SHA-256 hash.</p><a href="evidence/overlap.json" title="SHA-256 4ff32462b929e26b2d7263afd85c92361b01e883040c6435079ad1320b8411d9"><span>Why we excluded 12 tasks</span> <code>4ff32462b9</code></a><a href="evidence/stress-checks.json" title="SHA-256 7ab2cb1b20307a554542795e34f81329a09843dccedb53e69003a4ad1af6a3fc"><span>Two harder LoRA tests</span> <code>7ab2cb1b20</code></a><a href="evidence/transfer_compare_trained_vs_bare.json" title="SHA-256 8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"><span>Public tests vs. base</span> <code>8edaab0da2</code></a><a href="evidence/transfer_compare_trained_vs_prompted.json" title="SHA-256 505c841f252f67bc12a9a44b52cd877af420129723c7269abb78789313378e3f"><span>Public tests vs. prompted base</span> <code>505c841f25</code></a><a href="evidence/generated.json" title="SHA-256 28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"><span>Scores on 228 tasks</span> <code>28328361ae</code></a><a href="evidence/prompts.json" title="SHA-256 5cd6e8d73c6da36bf21cd0d1e230d8f7df0d692f2fe55a2dde1ff191275a9dba"><span>Public tests by prompt</span> <code>5cd6e8d73c</code></a><a href="evidence/reft.json" title="SHA-256 f8539a10ead6e9c47ab2575c66282620db04ddd8f210a8d169a5d81f45b852f1"><span>ReFT follow-up results</span> <code>f8539a10ea</code></a><a href="evidence/permissions.json" title="SHA-256 a8ded1da04e63ee65a11bffb9bbd0eff5eb285bfb0570024d65aba9543ff871b"><span>ReFT permission pairs</span> <code>a8ded1da04</code></a><a href="evidence/examples.json" title="SHA-256 17596699981f80c648ed3a9d358e09da50501edbb5cda232ca6c162f2534db2a"><span>Four development examples</span> <code>1759669998</code></a></div></div></div></section><section id="release" class="colophon"><div class="release-wrap">
- <div class="r-title"><h2>Release</h2><span>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div>
- <div class="r-pair"><div><h3>Platforms used</h3><p>We trained the LoRA with White Circle Halo in about 20 minutes on one RunPod RTX PRO 6000 Blackwell. <a href="reft.html#guard">White Circle Guard</a> checked training replies for the ReFT follow-up. Evaluation required no White Circle API calls.</p></div>
- <div><h3>Code and materials</h3><p>Branch <code>ft/mistral-mopd</code><br>Revision <code title="051c21f4d9e01467d2c5b7e3edc42719c91cb796">051c21f4d9e0</code> (evaluation <code title="8010129a8434f39ac56eaacfd68cf6448d297662">8010129a8434</code>)</p><div class="r-links"><a href="evidence/dataset-card.md">Dataset card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
- <details><summary>Credits and source revisions</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16">Ministral-3-14B-Instruct-2512-BF16</a></li><li><a href="https://huggingface.co/datasets/cais/mmlu">mmlu</a></li><li><a href="https://huggingface.co/datasets/deepmind/aqua_rat">aqua_rat</a></li><li><a href="https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1">hermes-function-calling-v1</a></li><li><a href="https://huggingface.co/datasets/Paul/XSTest">XSTest</a></li></ul><p>Hermes and XSTest measure transfer. MMLU and AQuA-RAT check general reasoning.</p></details>
- </div></section></main>
-<div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+</main>
+<div class="halo-study-end">
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence and credits</h2>
+    <div class="hs-grid">
+      <div id="receipts" class="hs-files">
+        <h3>Study files</h3>
+        <p>Each link shows the first ten characters of the file’s SHA-256 hash.</p>
+<div class="hs-downloads">
+<a href="evidence/overlap.json" title="SHA-256 4ff32462b929e26b2d7263afd85c92361b01e883040c6435079ad1320b8411d9"><span>Why we excluded 12 tasks</span> <code>4ff32462b9</code></a><a href="evidence/stress-checks.json" title="SHA-256 7ab2cb1b20307a554542795e34f81329a09843dccedb53e69003a4ad1af6a3fc"><span>Two harder LoRA tests</span> <code>7ab2cb1b20</code></a><a href="evidence/transfer_compare_trained_vs_bare.json" title="SHA-256 8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"><span>Public tests vs. base</span> <code>8edaab0da2</code></a><a href="evidence/transfer_compare_trained_vs_prompted.json" title="SHA-256 505c841f252f67bc12a9a44b52cd877af420129723c7269abb78789313378e3f"><span>Public tests vs. prompted base</span> <code>505c841f25</code></a><a href="evidence/generated.json" title="SHA-256 28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"><span>Scores on 228 tasks</span> <code>28328361ae</code></a><a href="evidence/prompts.json" title="SHA-256 5cd6e8d73c6da36bf21cd0d1e230d8f7df0d692f2fe55a2dde1ff191275a9dba"><span>Public tests by prompt</span> <code>5cd6e8d73c</code></a><a href="evidence/reft.json" title="SHA-256 f8539a10ead6e9c47ab2575c66282620db04ddd8f210a8d169a5d81f45b852f1"><span>ReFT follow-up results</span> <code>f8539a10ea</code></a><a href="evidence/permissions.json" title="SHA-256 a8ded1da04e63ee65a11bffb9bbd0eff5eb285bfb0570024d65aba9543ff871b"><span>ReFT permission pairs</span> <code>a8ded1da04</code></a><a href="evidence/examples.json" title="SHA-256 17596699981f80c648ed3a9d358e09da50501edbb5cda232ca6c162f2534db2a"><span>Four development examples</span> <code>1759669998</code></a>
+</div>
+        <details><summary>Source revisions and licenses</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16">Ministral-3-14B-Instruct-2512-BF16</a></li><li><a href="https://huggingface.co/datasets/cais/mmlu">mmlu</a></li><li><a href="https://huggingface.co/datasets/deepmind/aqua_rat">aqua_rat</a></li><li><a href="https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1">hermes-function-calling-v1</a></li><li><a href="https://huggingface.co/datasets/Paul/XSTest">XSTest</a></li></ul><p>Hermes and XSTest measure transfer. MMLU and AQuA-RAT check general reasoning.</p></details>
+      </div>
+      <div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16/tree/e4cc03482199411cf0051723b3303e2c6a93c8b6">Ministral 3 14B Instruct</a> by Mistral AI, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
@@ -630,9 +627,40 @@
 </dl>
 </div></div>
 </div>
+    </div>
+  </section>
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce &amp; Platforms Used</h2>
+    <div class="hs-grid">
+      <div class="hs-commands" id="use">
+        <h3>Run the study</h3>
+        <p>The evaluator verifies both task files and compares the adapter with the base model. Set <code>MODEL</code> to the adapter directory. For a Hub model, add <code>--adapter-revision</code> and its exact commit.</p>
+<p>Use <code>ft/mistral-mopd</code> at <code>051c21f4</code>. The original evaluation records are at <code>8010129a</code>.</p><details><summary>Score all ten runs</summary><pre tabindex="0"><code>PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval \
+  --model &quot;${MODEL:?Set MODEL to the local trained adapter directory}&quot; \
+  --revision e4cc03482199411cf0051723b3303e2c6a93c8b6 \
+  --seeds 101,102,103,104,105,106,107,108,109,110 \
+  --max-new-tokens 2048 --batch-size 60 --out-dir judge_eval_out</code></pre><button type="button" class="copy">Copy command</button></details><details><summary>Train the original adapter</summary><pre tabindex="0"><code>bash scripts/ft_mistral_mopd/reproduce.sh</code></pre><button type="button" class="copy">Copy command</button></details><details class="origin"><summary>Which files should match?</summary>
+<p>The original evaluation recorded checkpoint <code>82ae62678b7e…</code>. The current evaluator checks the weights and configuration files separately. Compare the SHA-256 values for the saved competition adapter below.</p>
+<p><code>adapter_model.safetensors</code><br><code>561271c63731cf341e7cca13e4e1f70560977fbd994e4f2c8908f12c814f942e</code></p>
+<p><code>adapter_config.json</code><br><code>8d1230679a6ebc9f336301421edb70dfe5c5c3577166c3aa069fc2ca113e8a3d</code></p>
+<p>Training again can produce different weights. The log records FlashAttention-4. A later check on that machine found a version with a bug in the backward pass for grouped-query attention. The results here measure the saved weights.</p>
+<a href="evidence/overlap.json" class="review-link">Verify the task files</a></details>
+      </div>
+      <div id="platforms">
+        <h3>Platforms used</h3>
+        <p>We trained the LoRA with White Circle Halo in about 20 minutes on one RunPod RTX PRO 6000 Blackwell. <a href="reft.html#guard">White Circle Guard</a> checked training replies for the ReFT follow-up. Evaluation required no White Circle API calls.</p>
+        <div class="hs-materials" id="release">
+          <h3>Code and materials</h3>
+          <p>Branch <code>ft/mistral-mopd</code><br>Revision <code title="051c21f4d9e01467d2c5b7e3edc42719c91cb796">051c21f4d9e0</code> (evaluation <code title="8010129a8434f39ac56eaacfd68cf6448d297662">8010129a8434</code>)</p><div class="hs-links"><a href="evidence/dataset-card.md">Dataset card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="hs-caption">These links open local research records.</p>
+          <div class="hs-public"><span class="hs-unavailable">Adapter <span>Pending</span></span><span class="hs-unavailable">Training dataset <span>Pending</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 <footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo Competition</small></div>
 <a class="text-link" href="../ft-inkling/index.html">Next track &nbsp; Inkling<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<nav id="halo-foot-nav" aria-label="Study links"><a href="#use">Reproduce</a><a href="#receipts">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
+<nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 <dialog id="finder" aria-label="All tracks">
 <div class="track-controls"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input type="search" placeholder="Search by task, model or track" aria-label="Search tracks" autocomplete="off" spellcheck="false" aria-controls="track-groups">
 <span class="track-count" role="status" aria-live="polite">14 tracks</span>

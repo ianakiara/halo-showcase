@@ -100,13 +100,14 @@
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <script defer src="../assets/video-config.js"></script>
 <link rel="stylesheet" href="../credits/credits.css">
+<link rel="stylesheet" href="../assets/halo-study.css">
 </head>
 <body id="top" class="catalog ft-nemotron" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
    <span class="folio-id">ft-nemotron</span>
    <nav><a href="#example">Repair lab</a><a href="#benchmark">Benchmarks</a><a href="#guard">White Circle</a><a href="#use">Use it</a></nav>
    <button type="button" class="browse" data-browse aria-haspopup="dialog" aria-expanded="false" aria-controls="finder" aria-keyshortcuts="/"><svg class="ic track-grid" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="8.5" height="8.5" rx="2.1" fill="#2b57ce"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2.1" fill="#f09236"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#edbc39"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#228773"/></svg><span>All tracks</span><svg class="ic track-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
- </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-missing-letter.html">Blog post</a><a href="../techreport/ft-nemotron.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#sealed">Results</a><a href="#method">Method</a><a href="#use">Reproduce</a><a href="#release">Evidence</a></span></nav>
+ </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-missing-letter.html">Blog post</a><a href="../techreport/ft-nemotron.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#sealed">Results</a><a href="#method">Method</a></span><span class="halo-jumps" role="group" aria-label="Study resources"><a href="#evidence">Evidence and credits</a><a href="#reproduce">Reproduce &amp; Platforms Used</a></span></nav>
 </header>
 <main id="main">
 
@@ -277,18 +278,24 @@
     <p>We discarded the teacher and trained a 17 MB adapter for 320 steps. It limits the size of each update in eight late layers. The frozen model still handles the prompt and scores the first token.</p>
   </li>
 </ol></section>
-<section class="shell block" id="use"><div class="byline">Native Halo training · 320 steps</div><h2>Use Bounded ReFT</h2><ol class="process"><li><h3>Start with the checkpoint</h3><p>Use Nemotron 3.5 Lightning 30B-A3B BF16 and the native Halo loader. Keep thinking mode off for this task.</p></li><li><h3>Select the adapter</h3><p>Set MODEL to the local file, adapter directory or model repository. Compare with the bare model using the same seeds.</p></li><li><h3>Check execution</h3><p>On your own schemas, verify results using a read-only runner. Replaying all 1,080 held-out outputs here produced zero mismatches.</p></li></ol>
-<div id="evidence" class="actions"><a class="cta" href="../bounded-reft/evidence.html#reproduce">Reproduce the evaluation<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="../bounded-reft/assets/model-card.md">Model card<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="../bounded-reft/evidence.html#receipt-index">Evidence and receipts<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="../bounded-reft/index.html">Full study<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section><section id="release" class="colophon"><div class="release-wrap">
- <div class="r-title"><h2>Release</h2><span>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div>
- <div class="r-pair"><div><h3>Platforms used</h3><p>We used <b>White Circle Guard</b> in the US region to select SQL training examples and review development replies. No test items went to Guard. One RunPod RTX PRO 6000 ran training and evaluation.</p></div>
- <div><h3>Code and materials</h3><p>Branch <code>ft/nemotron-brick-arm</code><br>Revision <code title="1db2c5e9f147654bcc04d5465a9cf8aa5849b485">1db2c5e9f147</code></p><div class="r-links"><a href="../bounded-reft/assets/dataset-card.md">Dataset card</a> <a href="../bounded-reft/assets/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
- <details><summary>Guard checks and training time</summary><p>Four policies checked SQL flaws in 895 curation calls and 670 unique development completions across 1,000 checks. See <code style="overflow-wrap:anywhere">scripts/ft_nemotron_bounded_reft/wc_audit_disagreements.py</code> in the checkout.</p><p>Cold training took 2,279 seconds with the corpus already staged. Allow 39 minutes with a fetch under 60 seconds.</p></details>
- <details><summary>Credits and source revisions</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16">NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</a></li><li><a href="https://yale-lily.github.io/spider">spider</a></li><li><a href="https://bird-bench.github.io/">BIRD</a></li><li><a href="https://huggingface.co/datasets/cais/mmlu">mmlu</a></li><li><a href="https://huggingface.co/datasets/deepmind/aqua_rat">aqua_rat</a></li></ul><p>The trainer uses the Halo License. Standalone scripts use Apache 2.0. The model follows OpenMDW 1.1. The training mix is CC BY-SA 4.0. See the dataset card for component terms. We build on LoRA and representation fine-tuning (ReFT).</p></details>
- </div></section></main>
-<div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+</main>
+<div class="halo-study-end">
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence and credits</h2>
+    <div class="hs-grid">
+      <div id="receipts" class="hs-files">
+        <h3>Study files</h3>
+        <div class="hs-downloads">
+<a href="../bounded-reft/evidence.html#receipt-index">Evaluation receipts</a>
+<a href="../bounded-reft/assets/model-card.md">Model card</a>
+<a href="../bounded-reft/index.html">Full study</a>
+</div>
+        <details><summary>Source revisions and licenses</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16">NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</a></li><li><a href="https://yale-lily.github.io/spider">spider</a></li><li><a href="https://bird-bench.github.io/">BIRD</a></li><li><a href="https://huggingface.co/datasets/cais/mmlu">mmlu</a></li><li><a href="https://huggingface.co/datasets/deepmind/aqua_rat">aqua_rat</a></li></ul><p>The trainer uses the Halo License. Standalone scripts use Apache 2.0. The model follows OpenMDW 1.1. The training mix is CC BY-SA 4.0. See the dataset card for component terms. We build on LoRA and representation fine-tuning (ReFT).</p></details>
+      </div>
+      <div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9">Nemotron 3.5 Lightning 30B A3B</a> by NVIDIA. White Circle Guard screened repairs and SQLite checked their results.</dd></div>
@@ -299,9 +306,33 @@
 </dl>
 </div></div>
 </div>
+    </div>
+  </section>
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce &amp; Platforms Used</h2>
+    <div class="hs-grid">
+      <div class="hs-commands" id="use">
+        <h3>Run the study</h3>
+        <p>Native Halo training · 320 steps</p>
+<ol class="hs-steps"><li><strong>Start with the checkpoint</strong><p>Use Nemotron 3.5 Lightning 30B-A3B BF16 and the native Halo loader. Keep thinking mode off for this task.</p></li><li><strong>Select the adapter</strong><p>Set MODEL to the local file, adapter directory or model repository. Compare with the bare model using the same seeds.</p></li><li><strong>Check execution</strong><p>On your own schemas, verify results using a read-only runner. Replaying all 1,080 held-out outputs here produced zero mismatches.</p></li></ol>
+<a class="hs-action" href="../bounded-reft/evidence.html#reproduce">Reproduce the evaluation</a>
+      </div>
+      <div id="platforms">
+        <h3>Platforms used</h3>
+        <p>We used <b>White Circle Guard</b> in the US region to select SQL training examples and review development replies. No test items went to Guard. One RunPod RTX PRO 6000 ran training and evaluation.</p>
+        <details><summary>Guard checks and training time</summary><p>Four policies checked SQL flaws in 895 curation calls and 670 unique development completions across 1,000 checks. See <code style="overflow-wrap:anywhere">scripts/ft_nemotron_bounded_reft/wc_audit_disagreements.py</code> in the checkout.</p><p>Cold training took 2,279 seconds with the corpus already staged. Allow 39 minutes with a fetch under 60 seconds.</p></details>
+        <div class="hs-materials" id="release">
+          <h3>Code and materials</h3>
+          <p>Branch <code>ft/nemotron-brick-arm</code><br>Revision <code title="1db2c5e9f147654bcc04d5465a9cf8aa5849b485">1db2c5e9f147</code></p><div class="hs-links"><a href="../bounded-reft/assets/dataset-card.md">Dataset card</a> <a href="../bounded-reft/assets/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="hs-caption">These links open local research records.</p>
+          <div class="hs-public"><span class="hs-unavailable">Adapter <span>Pending</span></span><span class="hs-unavailable">Training dataset <span>Pending</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 <footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo Competition</small></div>
 <a class="text-link" href="../ft-gpt-oss/index.html">Next track &nbsp; FastJudge<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<nav id="halo-foot-nav" aria-label="Study links"><a href="#use">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
+<nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 <dialog id="finder" aria-label="All tracks">
 <div class="track-controls"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input type="search" placeholder="Search by task, model or track" aria-label="Search tracks" autocomplete="off" spellcheck="false" aria-controls="track-groups">
 <span class="track-count" role="status" aria-live="polite">14 tracks</span>

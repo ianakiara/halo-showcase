@@ -7,6 +7,20 @@
   function mount() {
     const header = prelude ? document.querySelector('#root header.masthead') : links.closest('header');
     if (!header) return false;
+    // Classifier Studio also renders a standalone recipe and team footer.
+    // Use its full instructions in place of the static no-script version.
+    if (prelude) {
+      const kit = document.querySelector('#root .cs-run#reproduce');
+      const fallback = document.querySelector('[data-studio-kit]');
+      if (kit && fallback) {
+        kit.id = 'studio-kit';
+        kit.querySelectorAll('details').forEach(detail => { detail.open = false; });
+        fallback.replaceWith(kit);
+      }
+      const footer = document.querySelector('#root .cs-team')?.closest('footer');
+      const end = document.getElementById('halo-foot-nav');
+      if (footer && end) end.before(footer);
+    }
     const row = header.querySelector('.top, .header-inner, .between') || header;
     const originalNav = [...row.querySelectorAll('nav')].find(n => n !== links);
     const oldControls = [...row.querySelectorAll('.browse, .entry, .mobile-view, #menu, .prooflink')];
@@ -27,6 +41,9 @@
     const local = menu.querySelector('.halo-local-links');
     // Keep the track's own destinations, even when its original menu uses other labels.
     const seen = new Set([...links.querySelectorAll('a[href]')].map(a => a.href));
+    // Both reference links stay on the header even when reading links move into Menu.
+    const jumps = links.querySelector('.halo-jumps');
+    jumps?.remove();
     const study = links.querySelector('.halo-study-links');
     if (study) local.before(study);
     // Move the existing collection link before copying the remaining shortcuts for mobile.
@@ -40,6 +57,7 @@
     const candidates = [...(originalNav?.querySelectorAll('a[href]') || []), ...oldControls.filter(a => a.matches('a[href]'))];
     for (const source of candidates) {
       if (seen.has(source.href)) continue;
+      if (jumps && ['#use', '#receipts'].includes(source.getAttribute('href'))) continue;
       seen.add(source.href);
       const a = document.createElement('a');
       a.href = source.getAttribute('href');
@@ -62,6 +80,7 @@
     row.classList.add('halo-one-row');
     header.classList.add('halo-track-enhanced');
     group.append(links, menu);
+    if (jumps) row.append(jumps);
     row.append(group);
     prelude?.remove();
     menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });

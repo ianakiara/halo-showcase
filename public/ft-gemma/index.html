@@ -15,6 +15,7 @@
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <script defer src="../assets/video-config.js"></script>
 <link rel="stylesheet" href="../credits/credits.css">
+<link rel="stylesheet" href="../assets/halo-study.css">
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to the showcase</a>
@@ -42,7 +43,7 @@
     <a class="entry" href="#research">Research notes <svg class="icon"><use href="#arrow"/></svg></a>
     <button type="button" id="menu" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
-<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-always-alert-test.html">Blog</a><a href="../techreport/ft-gemma.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#research">Reproduce</a><a href="#release">Evidence</a></span></nav>
+<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-always-alert-test.html">Blog</a><a href="../techreport/ft-gemma.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#results">Results</a><a href="#method">Method</a></span><span class="halo-jumps" role="group" aria-label="Study resources"><a href="#evidence">Evidence and credits</a><a href="#reproduce">Reproduce &amp; Platforms Used</a></span></nav>
 </header>
 <main id="content">
 
@@ -287,26 +288,7 @@
       </section>
     </div>
     <div class="notes">
-      <details open>
-        <summary>Reproduce the run <svg class="icon"><use href="#chevron"/></svg></summary>
-        <div class="detail-content">
-          <p>Use the Halo entry branch <code>ft/gemma-fall-stream</code>, revision <code>220a884a</code>, on Linux x86. Training downloads 62 pinned public videos and rebuilds their frames and poses. A cold run took <a href="evidence/timing.json">1,873 seconds (32 minutes)</a> on one RTX PRO 6000 Blackwell.</p>
-          <div class="code-block">
-            <div class="code-header">Train <button type="button" data-copy="train"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
-            <pre><code id="train">bash scripts/fall_stream/train.sh</code></pre>
-          </div>
-          <p>Point <code>ADAPTER</code> to the trained directory and <code>EVAL_DATA</code> to the held-out evaluation bundle. Leave the adapter empty to run the base rule.</p>
-          <div class="code-block">
-            <div class="code-header">Evaluate both models <button type="button" data-copy="eval"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
-            <pre><code id="eval">set -eu
-: "${EVAL_DATA:?Set EVAL_DATA to the directory with clips.jsonl and videos}"
-: "${ADAPTER:?Set ADAPTER to the local trained adapter}"
-EVAL_DATA="$EVAL_DATA" ADAPTER="$ADAPTER" SEED=42 bash scripts/fall_stream/eval.sh
-EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code></pre>
-          </div>
-          <p class="small">These commands require the entry checkout and evaluation bundle. See <a href="#release">Release</a> for the model and data cards.</p>
-        </div>
-      </details>
+
       <details>
         <summary>What we trained and why <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
@@ -333,7 +315,7 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
           <div class="refs"><a href="media/demo_fall_19-2.mp4">Annotated fall</a><a href="media/demo_no_fall_19.mp4">Annotated false alarm</a></div>
         </div>
       </details>
-      <details id="platforms">
+      <details id="label-review">
         <summary>Label review and development tools <svg class="icon"><use href="#chevron"/></svg></summary>
         <div class="detail-content">
           <p><strong>White Circle Halo.</strong> We built the video pipeline and evaluation scripts in <code>scripts/fall_stream/</code> and used Halo’s standard supervised fine-tuning trainer.</p>
@@ -355,13 +337,7 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
       </details>
     </div>
   </section>
-<section id="release" class="colophon"><div class="release-wrap">
- <div class="r-title"><h2>Release</h2><span>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div>
- <div class="r-pair"><div><h3>Platforms used</h3><p>One RunPod RTX PRO 6000 Blackwell ran the cold training command in 1,873 seconds (32 minutes) and scored both arms three times. An A100 checked offline operation after setup.</p><p>Three AI reviewers checked the training labels. No human reviewed their votes.</p></div>
- <div><h3>Code and materials</h3><p>Branch <code>ft/gemma-fall-stream</code><br>Revision <code title="220a884a815f59b8e877ece16942b3f35d1b584f">220a884a815f</code></p><div class="r-links"><a href="evidence/dataset-card-eval.md">Evaluation card</a> <a href="evidence/dataset-card-train.md">Training card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="pending">Public release pending. The links above open local research records.</p></div></div>
- <details><summary>How we reviewed the labels</summary><p>OpenRouter (Jev 1.14), Google Antigravity (Gemini 4 Hydrogen) and OpenAI Codex (GPT-6.2 Sol) supplied three independent label reviews. The broader review pool has 1,645 label records from each provider. These count labels, not API calls. Two votes could change a label. There were 22 changes and exclusions in five clips. The resulting training set has 363 windows. These votes had no human review.</p></details>
- <details><summary>Credits and source revisions</summary><ul><li>whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e</li><li>google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)</li><li>Voxel51/GMNCSA24-FO rev 2c010888a9f01f567c03805c316ed12cf7fc3844 (Hub card: MIT; upstream GMDCSA24 video deposit: CC BY 4.0; Paula Ramos (Voxel51), E. Alam et al.)</li><li>yhqs06/fall-detection-posture-classification rev c63c62ed0f11905e66cfe3fa44903f9195ce5930 (CC BY 4.0, Patrick O. Ogbuitepu, University of Essex MSc dissertation, 2024)</li><li>PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0, person detector of the frozen pose step)</li><li>usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0, keypoints of the frozen pose step)</li></ul><p>RT-DETR locates a person. ViTPose supplies the body landmarks. The original dataset labels were retained for testing.</p></details>
- </div></section>
+
   <section id="roadmap">
     <div class="wrap chapter future">
       <figure class="art">
@@ -388,10 +364,23 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
     </div>
   </section>
 </main>
-<div role="region" id="halo-credits" class="hc-closeby" aria-labelledby="halo-credits-heading">
+<div class="halo-study-end closeby-study">
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence and credits</h2>
+    <div class="hs-grid">
+      <div id="receipts" class="hs-files">
+        <h3>Study files</h3>
+        <div class="hs-downloads">
+<a href="evidence/repeats.json">Three scoring runs <code>JSON</code></a>
+<a href="evidence/split-audit.json">Split audit <code>JSON</code></a>
+<a href="#research">Research notes</a>
+</div>
+        <details><summary>Source revisions and licenses</summary><ul><li>whitecircle/halo competition branch f46dfdbb0bd1217101ed308fd449485d0602d01e</li><li>google/gemma-4-E2B rev 433813a669639fd7eaa83155828e9000ed357d53 (Apache 2.0)</li><li>Voxel51/GMNCSA24-FO rev 2c010888a9f01f567c03805c316ed12cf7fc3844 (Hub card: MIT; upstream GMDCSA24 video deposit: CC BY 4.0; Paula Ramos (Voxel51), E. Alam et al.)</li><li>yhqs06/fall-detection-posture-classification rev c63c62ed0f11905e66cfe3fa44903f9195ce5930 (CC BY 4.0, Patrick O. Ogbuitepu, University of Essex MSc dissertation, 2024)</li><li>PekingU/rtdetr_r50vd_coco_o365 rev 457857cec8ac28ddede40ecee9eed2beca321af8 (Apache 2.0, person detector of the frozen pose step)</li><li>usyd-community/vitpose-base-simple rev a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45 (Apache 2.0, keypoints of the frozen pose step)</li></ul><p>RT-DETR locates a person. ViTPose supplies the body landmarks. The original dataset labels were retained for testing.</p></details>
+      </div>
+      <div role="region" id="halo-credits" class="hc-closeby" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd>Google’s <a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
@@ -401,9 +390,50 @@ EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code><
 </dl>
 </div></div>
 </div>
+    </div>
+  </section>
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce &amp; Platforms Used</h2>
+    <div class="hs-grid">
+      <div class="hs-commands" id="use">
+        <h3>Run the study</h3>
+        <p>Use the original Closeby training and evaluation setup for this earlier study.</p><details>
+        <summary>Training and evaluation commands <svg class="icon"><use href="#chevron"/></svg></summary>
+        <div class="detail-content">
+          <p>Use the Halo entry branch <code>ft/gemma-fall-stream</code>, revision <code>220a884a</code>, on Linux x86. Training downloads 62 pinned public videos and rebuilds their frames and poses. A cold run took <a href="evidence/timing.json">1,873 seconds (32 minutes)</a> on one RTX PRO 6000 Blackwell.</p>
+          <div class="code-block">
+            <div class="code-header">Train <button type="button" data-copy="train"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
+            <pre><code id="train">bash scripts/fall_stream/train.sh</code></pre>
+          </div>
+          <p>Point <code>ADAPTER</code> to the trained directory and <code>EVAL_DATA</code> to the held-out evaluation bundle. Leave the adapter empty to run the base rule.</p>
+          <div class="code-block">
+            <div class="code-header">Evaluate both models <button type="button" data-copy="eval"><svg class="icon"><use href="#copy"/></svg><span>Copy</span></button></div>
+            <pre><code id="eval">set -eu
+: "${EVAL_DATA:?Set EVAL_DATA to the directory with clips.jsonl and videos}"
+: "${ADAPTER:?Set ADAPTER to the local trained adapter}"
+EVAL_DATA="$EVAL_DATA" ADAPTER="$ADAPTER" SEED=42 bash scripts/fall_stream/eval.sh
+EVAL_DATA="$EVAL_DATA" ADAPTER= SEED=42 bash scripts/fall_stream/eval.sh</code></pre>
+          </div>
+          <p class="small">These commands require the entry checkout and evaluation bundle. See <a href="#release">Release</a> for the model and data cards.</p>
+        </div>
+      </details>
+      </div>
+      <div id="platforms">
+        <h3>Platforms used</h3>
+        <p>One RunPod RTX PRO 6000 Blackwell ran the cold training command in 1,873 seconds (32 minutes) and scored both arms three times. An A100 checked offline operation after setup.</p><p>Three AI reviewers checked the training labels. No human reviewed their votes.</p>
+        <details><summary>How we reviewed the labels</summary><p>OpenRouter (Jev 1.14), Google Antigravity (Gemini 4 Hydrogen) and OpenAI Codex (GPT-6.2 Sol) supplied three independent label reviews. The broader review pool has 1,645 label records from each provider. These count labels, not API calls. Two votes could change a label. There were 22 changes and exclusions in five clips. The resulting training set has 363 windows. These votes had no human review.</p></details>
+        <div class="hs-materials" id="release">
+          <h3>Code and materials</h3>
+          <p>Branch <code>ft/gemma-fall-stream</code><br>Revision <code title="220a884a815f59b8e877ece16942b3f35d1b584f">220a884a815f</code></p><div class="hs-links"><a href="evidence/dataset-card-eval.md">Evaluation card</a> <a href="evidence/dataset-card-train.md">Training card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="hs-caption">These links open local research records.</p>
+          <div class="hs-public"><span class="hs-unavailable">Adapter <span>Pending</span></span><span class="hs-unavailable">Training dataset <span>Pending</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 <footer><div class="wrap"><a href="#top" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a>
   <div class="track"><img src="../assets/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma</div>
   <a class="text-action" href="../ft-nemotron/index.html">Next track &nbsp; SQLite repair →</a>
-  <nav id="halo-foot-nav" aria-label="Study links"><a href="#research">Reproduce</a><a href="#release">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
+  <nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 </body>
 </html>

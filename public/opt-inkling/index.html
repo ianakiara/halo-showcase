@@ -6,13 +6,14 @@
 <link rel="stylesheet" href="../assets/opt-stories.css"><link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <link rel="stylesheet" href="../credits/credits.css">
+<link rel="stylesheet" href="../assets/halo-study.css">
 </head>
 <body id="top" class="cpu opt-inkling" style="--tone:#19644c;--tint:#e2f2ee"><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
    <span class="folio-id">opt-inkling</span>
    <nav><a href="../cpu/index.html?track=opt-inkling">CPU atlas</a><a href="#runs">Runs</a><a href="#use">Reproduce</a></nav>
    <button type="button" class="browse" data-browse aria-haspopup="dialog" aria-expanded="false" aria-controls="finder" aria-keyshortcuts="/"><svg class="ic track-grid" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="8.5" height="8.5" rx="2.1" fill="#2b57ce"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2.1" fill="#f09236"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#edbc39"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#228773"/></svg><span>All tracks</span><svg class="ic track-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
- </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../techreport/cpu.html#opt-inkling">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#runs">Results</a><a href="#method">Method</a><a href="#use">Reproduce</a><a href="#release">Evidence</a></span></nav>
+ </div><nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../techreport/cpu.html#opt-inkling">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#runs">Results</a><a href="#method">Method</a></span><span class="halo-jumps" role="group" aria-label="Study resources"><a href="#evidence">Evidence and credits</a><a href="#reproduce">Reproduce &amp; Platforms Used</a></span></nav>
 </header>
 <main id="main">
 
@@ -37,7 +38,7 @@
  <section class="story shell" id="story"><div><div class="byline">Field notes &nbsp; / &nbsp; opt-inkling</div><h2>The same examples in the same batches</h2></div><div><p>Two pipelines can finish with the same row count yet disagree about token boundaries. Even one changed token can move an example into another packed sequence. That changes the training input.</p><p>We fixed the text sample and tokenizer revision, then compared the benchmark’s batch digests on every repeat. All ten comparisons matched. Separate test fixtures checked token IDs and sequence lengths.</p><p>These checks cover the recorded sample and fixtures. For a new tokenizer, verify the output before using the speedup to plan a training run. Unsupported inputs can take the standard path.</p></div></section>
 <section id="lens" class="shell split block"><div><div class="byline">Input and output checks &nbsp; / &nbsp; Inkling 2 Small</div><h2>Did the packed batches match?</h2><p class="lead">Check the input sample, tokenizer and packed output in turn. The benchmark compared the packed batches and reported a match for this run.</p>
  <div class="choices" role="group" aria-label="Input and output checks" id="view"><button aria-pressed="true" data-index="0">Sample</button><button aria-pressed="false" data-index="1">Tokenizer</button><button aria-pressed="false" data-index="2">Output</button></div>
- 
+
  <p id="explanation"></p></div><div class="work"><div class="number-label">Batch checks &nbsp; 05</div><div id="display" aria-live="polite"></div></div></section>
  <section id="runs" class="block band"><span id="benchmark" class="anchor"></span><div class="shell">
  <div class="run-title"><div><div class="byline">White Circle Halo &nbsp; / &nbsp; opt-inkling</div><h2>Ten runs per engine</h2></div>
@@ -68,19 +69,23 @@
  <p class="caution"><b>Where time goes.</b> A fresh C99 library compiles on each launch. In <code>halo/data/pipeline/fast_text_prep.py</code>, the fast path combines Parquet reading, parallel BPE tokenization and packing for one text process. It saves time on repeated dataset builds. Training steps are outside the clock.</p>
   <p class="caution"><b>What matched.</b> The kit checked inputs, batch digests, cold launches and whole-launch timing on every repeat. Separate fixtures checked exact token IDs and sequence lengths.</p>
   <p class="caution"><b>Limits.</b> Local Parquet and supported BPE tokenizers qualify. Ineligible splits use stock Halo. Unsupported pages can use PyArrow in process. Without a compiler, Rust and TRL can encode and pack. The current Rust fallback clears saved truncation and padding before encoding. The run’s length settings still apply.</p><p class="caution"><b>Against the previous native engine.</b> On the same host, throughput rose from 73747.8 to 101833.0 rows/s (1.3808×, noise margin ±6.52%). These are ten separate repeats with the previous engine as the baseline.</p><details class="caution"><summary>Measurement conditions and code revisions</summary><p>The headline comparison used revision <code>1743e2c1daeb</code>. The submitted engine has the same C code plus Python changes. Comparing those versions over three repeats gave 0.9630× (noise ±11.70%). The reported result is the middle of three ten-repeat comparisons, 38.4835× (±4.11%), 38.7378× (±5.19%), 42.9083× (±71.11%).</p><p>The kit reports ±5.19% noise on the stock comparison. One cold measurement with data download and preparation took 95.204 seconds. Repeating the full comparison takes longer.</p></details></section><div class="shell proof-related"><h2>Does it work with other tokenizers?</h2><p>We used the same C99 engine across six model families. <a href="../cpu/index.html?track=opt-inkling#reuse">Compare the six version checks</a> to see how the Python changes affected each tokenizer. We also <a href="../cpu/index.html#muse">tested two Muse tokenizers</a> on a separate CPU host.</p></div>
-<section class="files" id="use"><div class="shell"><div class="runintro"><div><a class="byline" href="#release">Release &amp; credits ↓</a><h2>Reproduce the run</h2></div><div><p>Use CPU threads 0–15 and local scratch space.</p><details class="requirements"><summary>Software, tokenizer and data versions</summary><p>Linux x86-64, GCC 13.3, Python 3.12.3, datasets 5.0.1, tokenizers 0.23.1, transformers 5.24.1 and PyArrow 24. Cache the pinned <code>thinkingmachines/Inkling-2-Small</code> revision <code>885d78bfca61a7e9a498e33cfa7ad35850533b8c</code> and FineWeb-Edu sample-10BT <code>87f09149ef4734204d70ed1d046ddc9ca3f2b8f9</code>.</p></details></div></div>
- <div class="evidence-split"><div class="commands"><p>We measured <code>1743e2c1</code>. The commands below use <code>submit/opt-inkling</code> at <code>4b7bdc0c</code>. <a href="../cpu/index.html?track=opt-inkling#reuse"><u>Compare versions</u></a></p><details open><summary>Compare both engines</summary><pre tabindex="0"><code>taskset -c 0-15 python scripts/benchmarks/reference/compare.py run inkling2-small-data-processing-cpu16 \
-  --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10</code></pre><button type="button" class="copy">Copy command</button></details><details><summary>Measure this branch alone</summary><pre tabindex="0"><code>python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16</code></pre><button type="button" class="copy">Copy command</button></details></div>
- <div class="bench-download" id="receipts"><h3>Evidence</h3><p>Aggregate results and their SHA-256 prefixes</p><a href="evidence/result.json" title="SHA-256 02801287d48f9525d4b977ac53ccbe82f883cec725b74b5fce73be69f1acf3d6"><span>Stock and native runs</span> <code>02801287d4</code></a><a href="evidence/timings.json" title="SHA-256 060e0d57b8109832cd6af0304c6d34e27615ce2a7cc2f620acfb88f3619edb04"><span>Timing and version checks</span> <code>060e0d57b8</code></a><a href="evidence/earlier-engine.json" title="SHA-256 d969df227a5074ea18da4ca6451b20eb0428aa3a2d4b8022d641648601953e85"><span>Earlier native engine</span> <code>d969df227a</code></a></div></div></div></section><section id="release" class="colophon"><div class="release-wrap">
- <div class="r-title"><h2>Release</h2><span>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div>
- <div class="r-pair"><div><h3>Platforms used</h3><p>Google Colab ran the comparison on 16 pinned vCPUs of an AMD EPYC 7B13. Ten interleaved cold runs per engine followed a discarded warm-up. The kit budgets two minutes for a single cold measurement. No GPU was used.</p></div>
- <div><h3>Code and materials</h3><p>Branch <code>submit/opt-inkling</code><br>Revision <code title="4b7bdc0c85b15c880e24a21a36879de5f8f23369">4b7bdc0c85b1</code></p><div class="r-links"><a href="evidence/study.json">Measurement record</a> </div><p class="proof-ref">Main measurement <code>1743e2c1daeb</code> <a href="evidence/versions.json">Code and evidence revisions</a></p></div></div>
- <details><summary>Credits and source revisions</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">Inkling-2-Small</a></li><li><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">HuggingFaceFW/fineweb-edu</a> · sample-10BT, revision 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9</li></ul><p>PyArrow reads unsupported Parquet pages. Hugging Face Tokenizers and TRL supply the fallback encoding and packing paths.</p></details>
- </div></section></main>
-<div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
+</main>
+<div class="halo-study-end">
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence and credits</h2>
+    <div class="hs-grid">
+      <div id="receipts" class="hs-files">
+        <h3>Study files</h3>
+        <p>Aggregate results and their SHA-256 prefixes</p>
+<div class="hs-downloads">
+<a href="evidence/result.json" title="SHA-256 02801287d48f9525d4b977ac53ccbe82f883cec725b74b5fce73be69f1acf3d6"><span>Stock and native runs</span> <code>02801287d4</code></a><a href="evidence/timings.json" title="SHA-256 060e0d57b8109832cd6af0304c6d34e27615ce2a7cc2f620acfb88f3619edb04"><span>Timing and version checks</span> <code>060e0d57b8</code></a><a href="evidence/earlier-engine.json" title="SHA-256 d969df227a5074ea18da4ca6451b20eb0428aa3a2d4b8022d641648601953e85"><span>Earlier native engine</span> <code>d969df227a</code></a>
+</div>
+        <details><summary>Source revisions and licenses</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">Inkling-2-Small</a></li><li><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">HuggingFaceFW/fineweb-edu</a> · sample-10BT, revision 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9</li></ul><p>PyArrow reads unsupported Parquet pages. Hugging Face Tokenizers and TRL supply the fallback encoding and packing paths.</p></details>
+      </div>
+      <div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Tokenizer</dt><dd>Tokenizer and configuration files only. <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c">Thinking Machines Inkling-2-Small</a>.</dd></div>
@@ -89,9 +94,32 @@
 </dl>
 </div></div>
 </div>
+    </div>
+  </section>
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce &amp; Platforms Used</h2>
+    <div class="hs-grid">
+      <div class="hs-commands" id="use">
+        <h3>Run the study</h3>
+        <p>Use CPU threads 0–15 and local scratch space.</p><details><summary>Software, tokenizer and data versions</summary><p>Linux x86-64, GCC 13.3, Python 3.12.3, datasets 5.0.1, tokenizers 0.23.1, transformers 5.24.1 and PyArrow 24. Cache the pinned <code>thinkingmachines/Inkling-2-Small</code> revision <code>885d78bfca61a7e9a498e33cfa7ad35850533b8c</code> and FineWeb-Edu sample-10BT <code>87f09149ef4734204d70ed1d046ddc9ca3f2b8f9</code>.</p></details>
+<p>We measured <code>1743e2c1</code>. The commands below use <code>submit/opt-inkling</code> at <code>4b7bdc0c</code>. <a href="../cpu/index.html?track=opt-inkling#reuse"><u>Compare versions</u></a></p><details><summary>Compare both engines</summary><pre tabindex="0"><code>taskset -c 0-15 python scripts/benchmarks/reference/compare.py run inkling2-small-data-processing-cpu16 \
+  --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10</code></pre><button type="button" class="copy">Copy command</button></details><details><summary>Measure this branch alone</summary><pre tabindex="0"><code>python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16</code></pre><button type="button" class="copy">Copy command</button></details>
+      </div>
+      <div id="platforms">
+        <h3>Platforms used</h3>
+        <p>Google Colab ran the comparison on 16 pinned vCPUs of an AMD EPYC 7B13. Ten interleaved cold runs per engine followed a discarded warm-up. The kit budgets two minutes for a single cold measurement. No GPU was used.</p>
+        <div class="hs-materials" id="release">
+          <h3>Code and materials</h3>
+          <p>Branch <code>submit/opt-inkling</code><br>Revision <code title="4b7bdc0c85b15c880e24a21a36879de5f8f23369">4b7bdc0c85b1</code></p><div class="hs-links"><a href="evidence/study.json">Measurement record</a> </div><p class="hs-revision">Main measurement <code>1743e2c1daeb</code> <a href="evidence/versions.json">Code and evidence revisions</a></p>
+          <div class="hs-public"><span class="hs-unavailable">Public code <span>Pending</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 <footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo Competition</small></div>
 <a class="text-link" href="../opt-hf/index.html">Next track &nbsp; Qwen3 4B Instruct<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<nav id="halo-foot-nav" aria-label="Study links"><a href="#use">Reproduce</a><a href="#receipts">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
+<nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 <dialog id="finder" aria-label="All tracks">
 <div class="track-controls"><svg class="ic " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input type="search" placeholder="Search by task, model or track" aria-label="Search tracks" autocomplete="off" spellcheck="false" aria-controls="track-groups">
 <span class="track-count" role="status" aria-live="polite">14 tracks</span>

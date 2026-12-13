@@ -14,6 +14,7 @@
   <script defer src="../ft-gemma/gallery-v2-data.js"></script>
   <script defer src="closeby-v2.js"></script>
 <link rel="stylesheet" href="../credits/credits.css">
+<link rel="stylesheet" href="../assets/halo-study.css">
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to the showcase</a>
@@ -40,8 +41,8 @@
     <span class="halo-study-links" role="group" aria-label="Study sections">
       <a href="../ft-gemma/gallery.html">Video gallery</a>
       <a href="#method">How it works</a>
-      <a href="#reproduce">Reproduce</a><a href="#evidence">Evidence &amp; credits</a>
-    </span>
+
+    </span><span class="halo-jumps" role="group" aria-label="Study resources"><a href="#evidence">Evidence and credits</a><a href="#reproduce">Reproduce &amp; Platforms Used</a></span>
   </nav>
 </header>
 <main id="content">
@@ -266,7 +267,7 @@
     <p id="upgrade" class="study-scope"><a href="../ft-gemma/index.html#results">Earlier study · Closeby v1</a> used 83 other staged clips. Clip F1 rose from 0.4601 to 0.6666 in that study and from 0.6064 to 0.9500 here. Each comparison applies to its own test set.</p>
   </section>
 
-  <section id="reproduce" class="wrap chapter">
+  <section id="gemma-training" class="wrap chapter">
     <div class="label"><span class="chapter-mark"></span>Supervised fine-tuning</div>
     <h2>How we trained <em>Gemma.</em></h2>
     <p class="study-scope cohort">We split 1,084 camera clips by person so that everyone in the test was new to the model.</p>
@@ -276,44 +277,7 @@
       <div><h3>4 for the final test</h3><p>We reserved participants 2, 4, 15 and 16 for the test. Their 262 clips gave us 9,590 windows to score. The split audit found no shared people, clips or frames.</p></div>
     </div>
     <p class="study-scope">At a threshold of zero, the trained model still flagged 46 of 148 clips without a labeled fall. Its clip F1 was 0.8321. The choice of threshold explains part of the improvement.</p>
-    <div class="research-notes">
-      <div id="platforms">
-        <h3>Tools and data</h3>
-        <p>We ran White Circle Halo 1.3.1 with its standard LoRA trainer on one NVIDIA H200. The replay clock measures time in the video. We have yet to measure processing time on a phone.</p>
-        <p><strong>Hugging Face repositories</strong> <a href="https://huggingface.co/Anivashisht/halo-gemma-4-e2b-upfall-v2-lora">LoRA adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-upfall-stream-v2-train">Training dataset</a></p>
-      </div>
-      <details class="note"><summary>Training and evaluation commands <svg aria-hidden="true" class="icon"><use href="#chevron"/></svg></summary>
-        <p><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), Hugging Face models and datasets (<code>google/gemma-4-E2B</code>, <code>hanhutdev/UP_fall_dataset</code>, <code>simplexsigil2/omnifall</code> <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>, <code>PekingU/rtdetr_r50vd_coco_o365</code>, <code>usyd-community/vitpose-base-simple</code>).</p>
-        <pre><code># Training (stock Halo SFT, zero halo/ edits)
-bash scripts/fall_stream_v2/train_v2.sh
 
-# Held-out evaluation (uses rules selected on development data per arm)
-EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER=/path/to/checkpoint-246 bash scripts/fall_stream_v2/eval_v2.sh
-EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall_stream_v2/eval_v2.sh</code></pre>
-      </details>
-      <div id="evidence">
-        <h3>Evidence and credits</h3>
-        <p>The development reports list both rules. We could not independently verify when the rules were selected, or the contents and publication date of the public evaluation export.</p>
-        <div class="sources">
-          <a href="evidence/submission.yaml">Submission YAML <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/SUBMISSION.md">Study notes <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/sealed_r3_aggregate.json">Test scores <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/manifest.json">Data splits <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/dev_g1_ckpt246_report.json">Adapter rule <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/dev_bare_report.json">Base rule <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/demo_pick.json">Replay selection <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-          <a href="evidence/gallery_v2.json">Gallery scores <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
-        </div>
-        <p>Team lead <strong>@ianakiara</strong> · Contributors <strong>@ianakiara</strong> and <strong>@anispiderman</strong></p>
-        <details class="note" id="film-credits">
-          <summary>Film credits <svg aria-hidden="true" class="icon"><use href="#chevron"/></svg></summary>
-          <p><strong>Training and testing.</strong> We trained and evaluated Closeby v2 on <a href="https://doi.org/10.3390/s19091988">UP-Fall, by Lourdes Martínez-Villaseñor and colleagues</a>. The lab results come from four people whose recordings we held back for testing. No UP-Fall footage appears in the film or the replays.</p>
-          <p><strong>Fall timing.</strong> We used <a href="https://arxiv.org/abs/2505.19889">OmniFall, by David Schneider and colleagues</a>, to identify when each labeled fall began and ended. The <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">dataset README</a> specifies <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for annotations and splits. Its metadata lists CC BY-NC 4.0.</p>
-          <p><strong>Staged footage.</strong> Clips 19 and 19-2 come from <a href="https://zenodo.org/records/13354453">GMDCSA24, by Ekram Alam and colleagues</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos at Voxel51</a> (GMNCSA24-FO, MIT). We trimmed, reframed and color graded these earlier development clips, removed their audio and added illustrations. The alert times come from the recorded v2 replay.</p>
-          <p><strong>Sound.</strong> HaloCompetition created “Porch Light” using Logic instruments and Apple Loops. We synthesized the English narration locally with Kokoro 82M and MLX Audio.</p>
-        </details>
-      </div>
-    </div>
   </section>
 
   <section id="roadmap">
@@ -342,10 +306,34 @@ EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall
     </div>
   </section>
 </main>
-<div role="region" id="halo-credits" class="hc-closeby" aria-labelledby="halo-credits-heading">
+<div class="halo-study-end closeby-study">
+  <section id="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence and credits</h2>
+    <div class="hs-grid">
+      <div id="receipts" class="hs-files">
+        <h3>Study files</h3>
+        <div class="hs-downloads">
+<a href="evidence/submission.yaml">Submission YAML</a>
+          <a href="evidence/SUBMISSION.md">Study notes</a>
+          <a href="evidence/sealed_r3_aggregate.json">Test scores</a>
+          <a href="evidence/manifest.json">Data splits</a>
+          <a href="evidence/dev_g1_ckpt246_report.json">Adapter rule</a>
+          <a href="evidence/dev_bare_report.json">Base rule</a>
+          <a href="evidence/demo_pick.json">Replay selection</a>
+          <a href="evidence/gallery_v2.json">Gallery scores</a>
+</div><p>The development reports list both rules. We could not independently verify when the rules were selected, or the contents and publication date of the public evaluation export.</p>
+        <details id="film-credits">
+          <summary>Film credits <svg aria-hidden="true" class="icon"><use href="#chevron"/></svg></summary>
+          <p><strong>Training and testing.</strong> We trained and evaluated Closeby v2 on <a href="https://doi.org/10.3390/s19091988">UP-Fall, by Lourdes Martínez-Villaseñor and colleagues</a>. The lab results come from four people whose recordings we held back for testing. No UP-Fall footage appears in the film or the replays.</p>
+          <p><strong>Fall timing.</strong> We used <a href="https://arxiv.org/abs/2505.19889">OmniFall, by David Schneider and colleagues</a>, to identify when each labeled fall began and ended. The <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">dataset README</a> specifies <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for annotations and splits. Its metadata lists CC BY-NC 4.0.</p>
+          <p><strong>Staged footage.</strong> Clips 19 and 19-2 come from <a href="https://zenodo.org/records/13354453">GMDCSA24, by Ekram Alam and colleagues</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos at Voxel51</a> (GMNCSA24-FO, MIT). We trimmed, reframed and color graded these earlier development clips, removed their audio and added illustrations. The alert times come from the recorded v2 replay.</p>
+          <p><strong>Sound.</strong> HaloCompetition created “Porch Light” using Logic instruments and Apple Loops. We synthesized the English narration locally with Kokoro 82M and MLX Audio.</p>
+        </details>
+      </div>
+      <div role="region" id="halo-credits" class="hc-closeby" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h2 id="halo-credits-heading">Research credits</h2><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead <a href="https://github.com/ianakiara">@ianakiara</a></span><span>Co-author <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd>Google’s <a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
@@ -355,6 +343,33 @@ EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall
 <div><dt>Sound</dt><dd>HaloCompetition created “Porch Light” with Logic instruments and Apple Loops. The English voice uses <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> and <a href="https://github.com/Blaizzy/mlx-audio">MLX Audio</a>.</dd></div>
 </dl>
 </div></div>
+</div>
+    </div>
+  </section>
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">Reproduce &amp; Platforms Used</h2>
+    <div class="hs-grid">
+      <div class="hs-commands" id="use">
+        <h3>Run the study</h3>
+        <p>Use the stock Halo trainer, then apply the rules selected on development data for each model.</p>
+<details><summary>Training and evaluation commands</summary><pre><code># Training (stock Halo SFT, zero halo/ edits)
+bash scripts/fall_stream_v2/train_v2.sh
+
+# Held-out evaluation (uses rules selected on development data per arm)
+EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER=/path/to/checkpoint-246 bash scripts/fall_stream_v2/eval_v2.sh
+EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall_stream_v2/eval_v2.sh</code></pre></details>
+      </div>
+      <div id="platforms">
+        <h3>Platforms used</h3>
+        <p>We ran White Circle Halo 1.3.1 with its standard LoRA trainer on one NVIDIA H200. The replay clock measures time in the video. We have yet to measure processing time on a phone.</p>
+<details><summary>Model, datasets and environment</summary><p>White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), Hugging Face models and datasets (<code>google/gemma-4-E2B</code>, <code>hanhutdev/UP_fall_dataset</code>, <code>simplexsigil2/omnifall</code> <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>, <code>PekingU/rtdetr_r50vd_coco_o365</code>, <code>usyd-community/vitpose-base-simple</code>).</p></details>
+        <div class="hs-materials">
+          <h3>Hugging Face</h3>
+          <div class="hs-links"><a href="https://huggingface.co/Anivashisht/halo-gemma-4-e2b-upfall-v2-lora">LoRA adapter</a><a href="https://huggingface.co/datasets/Anivashisht/halo-upfall-stream-v2-train">Training dataset</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <footer><div class="wrap"><a href="#top" class="brand"><img width="34" height="34" src="../ft-gemma/media/closeby.svg" alt="">Closeby</a>
   <div class="track"><img src="../assets/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma v2</div>
