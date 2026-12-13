@@ -44,6 +44,20 @@
 .auditbars>div{display:grid;grid-template-columns:13.5em 1fr 6em;align-items:center;gap:12px;padding:7px 0;font-variant-numeric:tabular-nums}
 .gaintrack{background:#e1e6ec;height:11px}.gaintrack i{display:block;height:100%;background:#214fbc}.auditbars b{text-align:right}
 @media(max-width:580px){.auditbars>div{grid-template-columns:1fr auto;gap:6px}.gaintrack{grid-area:2/1/3/3}.auditbars b{grid-area:1/2}}
+
+.judge .proof .judge-film{width:100%;margin:0 auto;min-width:0}
+@media(min-width:801px){.judge .proof{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:800px){.judge .proof .judge-film{width:min(100%,595px);margin-top:12px}}
+.judge-film .screen{position:relative}
+.judge-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#070c19;box-shadow:0 10px 22px #10294919}
+.judge-film button{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;border-radius:12px}
+.judge-film button svg{display:block;width:clamp(46px,13%,76px);filter:drop-shadow(0 3px 12px #06123670)}
+.judge-film button:focus-visible,.judge-film video:focus-visible{outline:3px solid var(--royal);outline-offset:4px}
+.judge-film button:hover circle{fill:#c3f8ff}
+.judge-film figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px}
+.judge-film figcaption span{font:13px var(--mono);white-space:nowrap}
+.judge-film .film-link{color:var(--royal);text-decoration:underline}
+@media(max-width:390px){.judge-film figcaption{font-size:13px}.judge-film figcaption span{font-size:12px}}
 </style></head>
 <body id="top" class="judge ft-gpt-oss" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
@@ -57,7 +71,76 @@
  <h1><span>13 minutes</span> to train a better AI judge.</h1>
  <p class="lead">FastJudge compares two replies. On RewardBench 2 it picked the preferred reply over all three alternatives <b>68.10%</b> of the time, up from <b>46.21%</b> for the base model. We tested the same 1,763 items three times.</p>
  <p>Two epochs of training took <a class="review-link" href="#method">13.4 minutes on one GPU</a> with the data ready. FastJudge returned strict JSON on 99.65% of first-pass calls.</p><div class="actions"><a class="cta" href="#verdicts">Compare scoring rules<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#method">How we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
- <figure><img src="../assets/proof.webp" width="1536" height="1024" alt="Two answer sheets and a red pencil" decoding="async"></figure>
+ <figure class="judge-film" id="film">
+   <div class="screen">
+     <video controls playsinline preload="none" width="1920" height="1080" poster="media/fastjudge.jpg" src="media/fastjudge.mp4" aria-label="FastJudge, 1 minute 8 seconds" aria-describedby="film-summary">
+       <a href="media/fastjudge.mp4">Watch the FastJudge film (MP4)</a>
+     </video>
+     <button type="button" hidden aria-label="Play the FastJudge film, 1 minute 8 seconds" aria-describedby="film-summary">
+       <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#fffdf8"/><path d="M32 22v36l28-18z" fill="#122950"/></svg>
+     </button>
+   </div>
+   <figcaption>How we trained FastJudge <span>1:08 &nbsp;·&nbsp; CC</span></figcaption>
+   <a hidden class="film-link" href="media/fastjudge.mp4">Open the film as an MP4</a>
+   <span hidden id="film-summary">Music only. An illustration swaps two replies. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On precise instructions FastJudge made eight fewer correct choices among 783 comparisons where both verdicts were readable in pass one.</span>
+   <script>
+   (() => {
+     const film = document.currentScript.closest('figure');
+     const video = film.querySelector('video');
+     const play = film.querySelector('button');
+     function showControls() {
+       play.hidden = true;
+       video.controls = true;
+     }
+     function fallback() {
+       showControls();
+       film.querySelector('.film-link').hidden = false;
+     }
+     video.addEventListener('error', fallback, {once:true});
+     video.addEventListener('play', showControls, {once:true});
+     play.addEventListener('click', () => {
+       showControls();
+       video.play().catch(fallback);
+       video.focus({preventScroll:true});
+     });
+     if (!video.canPlayType('video/mp4') || video.error) {
+       fallback();
+       return;
+     }
+     video.controls = false;
+     play.hidden = false;
+     // Inline cues also work when the page is opened from a local file.
+     if (!window.VTTCue || !video.addTextTrack) return;
+     const lines = [
+        [0.22, 3.85, "We asked an AI judge to pick A or B. It got stuck.", "Pedimos a um juiz de IA que escolhesse A ou B. Ele travou."],
+        [4.12, 7.92, "On the first pass, it looped a hundred and ninety-four times.", "Na primeira rodada, ele entrou em loop 194 vezes."],
+        [8.18, 11.83, "So we trained a small adapter. We called it FastJudge.", "Treinamos um pequeno adaptador e o chamamos de FastJudge."],
+        [12.18, 15.96, "In this illustration, 9.8 is larger than 9.11.", "Nesta ilustração, 9,8 é maior que 9,11."],
+        [16.13, 19.91, "Swap the replies. The right answer moves from A to B.", "Ao inverter a ordem das respostas, a correta passa de A para B."],
+        [20.17, 23.92, "We kept pairs where two teacher models agreed on the winner.", "Mantivemos os pares em que os dois modelos escolheram o mesmo vencedor."],
+        [24.12, 27.96, "We put each training pair in the file twice, once in each order.", "Cada par entrou duas vezes no arquivo de treino, uma em cada ordem."],
+        [28.15, 33.85, "With the data ready, training took just over thirteen minutes on one GPU.", "Com os dados prontos, o treino levou pouco mais de 13 minutos em uma GPU."],
+        [34.14, 37.86, "How many loops did we get with FastJudge? Just five.", "Quantos loops sobraram com o FastJudge? Apenas cinco."],
+        [38.22, 41.8, "It could finish. But could it pick the better reply?", "Ele conseguia terminar. Mas escolhia melhor?"],
+        [42.1, 47.83, "On RewardBench 2, the preferred reply must win three comparisons to earn a point.", "No RewardBench 2, a resposta preferida precisa vencer as três alternativas para ganhar um ponto."],
+        [48.13, 53.87, "Across three passes on the same items, our score rose from 46.21% to 68.10%.", "Em três rodadas com os mesmos itens, a pontuação subiu de 46,21% para 68,10%."],
+        [54.14, 59.87, "On 9,348 comparisons with two readable verdicts, accuracy rose from 81.18% to 86.01%.", "Nas 9.348 comparações com dois vereditos legíveis, o acerto subiu de 81,18% para 86,01%."],
+        [60.08, 63.87, "One exception? Following precise instructions got a little worse.", "Uma exceção foi seguir instruções precisas. O desempenho caiu um pouco."],
+        [64.15, 67.68, "Explore the FastJudge results below.", "Explore os resultados do FastJudge abaixo."]
+     ];
+     for (const [language, name, column] of [['en','English',2],['pt-BR','Português (Brasil)',3]]) {
+       const track = video.addTextTrack('captions', name, language);
+       track.mode = 'disabled';
+       for (const row of lines) {
+         const cue = new VTTCue(row[0], row[1], row[column]);
+         cue.line = 1;
+         cue.size = 88;
+         track.addCue(cue);
+       }
+     }
+   })();
+   </script>
+ </figure>
 </section>
 <div class="shell changes" aria-label="RewardBench 2 results" role="group">
 <a href="#verdicts"><strong>+21.89</strong><b>percentage points in accuracy</b><small>Three passes on the same 1,763 items</small></a>
