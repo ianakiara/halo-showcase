@@ -35,6 +35,8 @@ type HardwareFilter = "all" | "gpu" | "cpu";
 type PartnerFilter = "all" | "white-circle" | "openrouter";
 type TabMode = "recipes" | "compare";
 
+const fineTuningTracks = TRACKS.filter((track) => track.lane === "ft");
+
 function normalizeReceiptHref(rawPath: string): string {
   const clean = rawPath.replace(/^\.\.\/hf_space_bounded_reft_writeup\//, "bounded-reft/");
   return clean.startsWith("/") ? clean : `/${clean}`;
@@ -184,11 +186,11 @@ export function HaloWorkbench() {
     const q = query.trim().toLowerCase();
     return TRACKS.filter((t) => {
       if (lane !== "all" && t.lane !== lane) return false;
-      if (hardware === "gpu" && t.hardware !== "1x RTX PRO 6000") return false;
+      if (hardware === "gpu" && t.hardware === "16 CPUs") return false;
       if (hardware === "cpu" && t.hardware !== "16 CPUs") return false;
       if (partner !== "all" && !t.partnerTracks.includes(partner)) return false;
       if (!q) return true;
-      const hay = `${t.id} ${t.shortTitle} ${t.model} ${t.branch} ${t.summary} ${t.partnerTracks.join(" ")}`.toLowerCase();
+      const hay = `${t.id} ${t.shortTitle} ${t.model} ${t.branch ?? ""} ${t.summary} ${t.partnerTracks.join(" ")}`.toLowerCase();
       return hay.includes(q);
     });
   }, [hardware, lane, partner, query]);
@@ -243,7 +245,7 @@ export function HaloWorkbench() {
           <rect x="2" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#edbc39" />
           <rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.1" fill="#228773" />
         </svg>
-        <span className="hwb-launcher-full">Halo Workbench · 13 recipes</span>
+        <span className="hwb-launcher-full">Halo Workbench · {TRACKS.length} recipes</span>
         <span className="hwb-launcher-short">Workbench</span>
         <span className="hwb-launcher-badge" aria-hidden="true">⌘K</span>
       </button>
@@ -273,7 +275,7 @@ export function HaloWorkbench() {
                 </svg>
                 <div>
                   <h2 className="hwb-brand-title">Halo Workbench</h2>
-                  <p className="hwb-brand-sub">Filter all 13 verified entries, copy reproduce commands, and open raw receipts</p>
+                  <p className="hwb-brand-sub">Filter all {TRACKS.length} entries, copy reproduce commands, and open raw receipts</p>
                 </div>
               </div>
 
@@ -301,7 +303,7 @@ export function HaloWorkbench() {
                       syncHash(true, "compare", selected.id);
                     }}
                   >
-                    Compare all 13
+                    Compare all {TRACKS.length}
                   </button>
                 </div>
 
@@ -428,7 +430,7 @@ export function HaloWorkbench() {
                     </div>
                     <h3 className="hwb-detail-title">{selected.shortTitle}</h3>
                     <p className="hwb-model">
-                      Model: {selected.model} · Branch: {selected.branch}
+                      Model: {selected.model}{selected.branch && <> · Branch: {selected.branch}</>}
                     </p>
                     <div className="hwb-actions">
                       <a className="hwb-btn-primary" href={`/${selected.studyHref}`}>
@@ -540,10 +542,10 @@ export function HaloWorkbench() {
               <div className="hwb-compare">
                 <div>
                   <p className="hwb-card-kicker" style={{ marginBottom: "10px" }}>
-                    Fine-tuning — 6 adapters (click any card to inspect receipts &amp; commands)
+                    Fine-tuning · {fineTuningTracks.length} adapters
                   </p>
                   <div className="hwb-compare-grid">
-                    {TRACKS.filter((t) => t.lane === "ft").map((t) => (
+                    {fineTuningTracks.map((t) => (
                       <button
                         key={t.id}
                         type="button"
@@ -552,7 +554,7 @@ export function HaloWorkbench() {
                       >
                         <div className="hwb-item-top">
                           <span className="hwb-item-id">{t.id}</span>
-                          <span className="hwb-item-hw">~{t.minutes} min cold</span>
+                          <span className="hwb-item-hw">~{t.minutes} min</span>
                         </div>
                         <span className="hwb-item-title">{t.shortTitle}</span>
                         <strong style={{ fontSize: "14px", color: "#132642" }}>{t.headline}</strong>

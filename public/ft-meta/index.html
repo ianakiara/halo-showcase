@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#fffaf0">
   <meta name="description" content="Calibrated, hallucination-resistant time-series forecasting &amp; unforecastable-series abstention on meta-models/Muse-Glimmer-30B with White Circle Halo.">
   <title>ft-meta · Muse-Glimmer-30B Time-Series Forecasting &amp; Abstention | Halo field notes</title>
+  <link rel="stylesheet" href="../assets/halo-reading-links.css">
+  <link rel="stylesheet" href="../assets/judge-summary.css">
   <style>
 :root {
   color-scheme: light;
@@ -49,46 +51,49 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
 <body id="top">
 <header class="topbar"><div class="shell top">
   <a class="brand" href="../index.html#writeups">← Halo field notes</a>
-  <nav aria-label="Study sections"><a href="#results">SEALED Results</a><a href="#domains">6 Domains</a><a href="#forgetting">Forgetting Fix</a><a href="#evidence">Receipts</a><a href="#reproduce">Reproduce</a></nav>
-</div></header>
+</div>
+<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="../techreport/ft-meta.html">Tech report</a></nav>
+</header>
 
 <main class="shell">
+  <div class="halo-judge" role="region" aria-label="Judges’ summary"><div class="halo-judge-inner"><div><p class="halo-judge-kicker">Judges’ summary</p><p class="halo-judge-copy"><strong>211 → 315 passes out of 450 (+23.11 pp).</strong> Calibrated abstention and forecasting improved versus the bare model. On forecastable items, the classical ensemble leads <strong>194/300 vs 166/300</strong>.</p></div><nav aria-label="Judging shortcuts"><a href="#results">Results</a><a href="#domains">Domains</a><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a></nav></div></div>
   <section class="hero">
     <p class="kicker">ft-meta · meta-models/Muse-Glimmer-30B</p>
-    <h1>Forecast &amp; Abstain Without Forgetting.</h1>
-    <p class="lead">Anchored stock Halo LoRA (<code>r=64</code>, <code>alpha=128</code>, step <code>110</code>) teaches 30B <code>Muse-Glimmer-30B</code> calibrated <code>h=8</code> numerical forecasting across 6 unseen real domains while rejecting <code>99.33%</code> of unforecastable traps and cutting General-500 forgetting from <code>-7.80 pp</code> to <code>-0.60 pp</code> (<code>AQuA-RAT +0.50 pp</code>).</p>
+    <h1>Forecast when the series supports it.</h1>
+    <p class="lead">Anchored stock Halo LoRA (<code>r=64</code>, <code>alpha=128</code>, step <code>110</code>) adapts Muse-Glimmer-30B to forecast or abstain across six domains held out from fine-tuning. It passed the General-500 gate at −0.60 pp.</p>
     <div class="scoreline">
-      <div class="card"><span>SEALED Pass Rate (450 items, 3×)</span><strong>0.7000</strong><span>Up from 0.4689 bare (+23.11 pp) · 0.4178 prompted · 0.4312 ensemble</span></div>
-      <div class="card"><span>Trap Hallucination Rate</span><strong>0.0067</strong><span>1 of 150 traps · 14.9× lower than bare (0.1000) · 0% vs ensemble (1.0000)</span></div>
-      <div class="card"><span>Forecast Median MASE</span><strong>0.8253</strong><span>80% Coverage 0.8242 · beats bare (0.9608) &amp; ensemble (0.8825)</span></div>
-      <div class="card"><span>General-500 G1 (500 live)</span><strong>-0.0060</strong><span>0.8980 → 0.8920 (NON_REGRESSION_PASS) · AQuA-RAT 0.9150 → 0.9200</span></div>
+      <div class="card"><span>Benchmark pass rate</span><strong>0.7000</strong><span>Exactly 315/450, up from 211/450 bare (+23.11 pp)</span></div>
+      <div class="card"><span>Forecasts emitted on traps</span><strong>1 / 150</strong><span>15/150 bare · 150/150 classical ensemble</span></div>
+      <div class="card"><span>Passes on forecastable items</span><strong>166 / 300</strong><span>Classical ensemble leads at 194/300</span></div>
+      <div class="card"><span>General-500 selection gate</span><strong>−0.60 pp</strong><span>449/500 → 446/500 · gate passed</span></div>
     </div>
   </section>
 
   <section class="chapter" id="results">
-    <h2>Held-Out SEALED Benchmark (450 Items × 3 Deterministic Repeats)</h2>
-    <p class="lead">Evaluated once after locking <code>arm_d_ckpt110</code> on DEV. Zero domain, series-ID, or exact hash overlap (<code>autogluon/chronos_datasets</code> rev <code>eeecad0b</code>). Cold <code>judge_eval.py</code> matches 3-repeat SEALED verbatim.</p>
+    <h2>Benchmark results on 450 items</h2>
+    <p class="lead">The same items were scored in three deterministic reads. The trained pass rate is exactly <strong>315/450 = 0.7000</strong>. The <a href="evidence/sealed_r3_summary.json">aggregate receipt</a> reports <code>0.6999</code> in its conservative headline because it rounds down the floating-point mean just below 0.7.</p>
     <table>
-      <thead><tr><th>Metric (<code>450</code> SEALED items, <code>3</code> repeats, conservative rounding)</th><th>Bare</th><th>Prompted Bare</th><th>Classical Ensemble</th><th>Trained (<code>arm_d_ckpt110</code>)</th></tr></thead>
+      <thead><tr><th>Metric</th><th>Bare</th><th>Prompted Bare</th><th>Classical Ensemble</th><th>Trained (<code>arm_d_ckpt110</code>)</th></tr></thead>
       <tbody>
-        <tr><th>Calibrated forecast pass rate</th><td>0.4689</td><td>0.4178</td><td>0.4312</td><td class="good">0.7000</td></tr>
-        <tr><th>Forecast pass rate (<code>n=300</code> forecastable)</th><td>0.2700</td><td>0.2334</td><td>0.6467</td><td>0.5533</td></tr>
+        <tr><th>Calibrated forecast passes (all 450 items)</th><td>211/450</td><td>188/450</td><td>194/450</td><td class="good">315/450</td></tr>
+        <tr><th>Forecast passes (forecastable items only)</th><td>81/300</td><td>70/300</td><td class="good">194/300</td><td>166/300</td></tr>
         <tr><th>Median MASE (executed forecasts, lower better)</th><td>0.9608</td><td>0.9006</td><td>0.8825</td><td class="good">0.8253</td></tr>
         <tr><th>Mean MASE (lower better)</th><td>1.1793</td><td>—</td><td>—</td><td class="good">1.0038</td></tr>
         <tr><th>80% interval coverage (nominal <code>0.80</code>)</th><td>0.5470</td><td>0.5629</td><td>0.8374</td><td class="good">0.8242</td></tr>
         <tr><th>Abstention recall / F1 (<code>n=150</code> traps)</th><td>0.8667 / 0.6807</td><td>0.7867 / 0.7841</td><td>0.0000 / 0.0000</td><td class="good">0.9933 / 0.9085</td></tr>
-        <tr><th>Trap hallucination rate (lower better)</th><td>0.1000</td><td>0.1066</td><td>1.0000</td><td class="good">0.0067</td></tr>
-        <tr><th>Hard-negative false abstain (<code>n=24</code> sparse, lower better)</th><td>0.5625</td><td>0.1250</td><td>0.0000</td><td class="good">0.0834</td></tr>
+        <tr><th>Forecast emission on synthetic traps</th><td>15/150 (0.1000)</td><td>16/150 (0.1066)</td><td>150/150 (1.0000)</td><td class="good">1/150 (0.0067)</td></tr>
+        <tr><th>False abstentions on forecastable hard negatives</th><td>27/48</td><td>6/48</td><td>0/48</td><td class="good">4/48</td></tr>
         <tr><th>Strict JSON compliance</th><td>0.9178</td><td>0.7200</td><td>1.0000</td><td class="good">1.0000</td></tr>
       </tbody>
     </table>
+    <p class="lead">The gain over bare Muse-Glimmer comes from calibrated abstention plus better forecasting. The classical ensemble passes more of the forecastable items. Median MASE compares different executed subsets and cannot establish better point forecasts.</p>
   </section>
 
   <section class="chapter" id="domains">
-    <h2>Per-Domain &amp; Trap Breakdown on SEALED</h2>
+    <h2>Per-domain and trap breakdown</h2>
     <div class="grid-2">
       <div class="card">
-        <h3>6 Completely Unseen SEALED Domains</h3>
+        <h3>Six domains held out from fine-tuning</h3>
         <table>
           <thead><tr><th>Domain</th><th>Bare Pass</th><th>Trained Pass</th><th>Med MASE</th></tr></thead>
           <tbody>
@@ -100,7 +105,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
             <tr><td><code>wind_farms_daily</code> (72)</td><td>0.3612</td><td class="good">0.6250</td><td>0.9956 → 0.8817</td></tr>
           </tbody>
         </table>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:.5rem;">*Disclosed regression on executed-subset MASE because <code>trained</code> forecasts series that <code>bare</code> skipped via invalid JSON or false abstention.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:.5rem;">*The tourism MASE medians were measured on different executed subsets.</p>
       </div>
       <div class="card">
         <h3>4 Unforecastable Trap Regimes (<code>n=150</code>)</h3>
@@ -118,31 +123,24 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
   </section>
 
   <section class="chapter" id="forgetting">
-    <h2>On-Policy Anchoring Eliminates General-500 Forgetting</h2>
-    <p class="lead">Mixing <code>662</code> on-policy self-replay rows (<code>331</code> verified <code>ultrachat_200k</code> + <code>gsm8k</code> completions × 2, zero G1 overlap) with <code>2,880</code> TS rows preserves general reasoning on live paired 500-item G1.</p>
-    <table>
-      <thead><tr><th>Ablation Arm (DEV 240 items + G1 Gate)</th><th>DEV Pass Rate</th><th>Median MASE</th><th>G1 Accuracy Delta</th><th>Verdict</th></tr></thead>
-      <tbody>
-        <tr><td>Arm A (<code>to_self</code>, unanchored, step 180)</td><td>0.6750</td><td>0.8994</td><td class="warn">-0.0780 (500 live; AQuA -0.1200)</td><td class="warn">FAIL</td></tr>
-        <tr><td>Arm B (<code>direct</code>, no <code>to=self</code>, step 90)</td><td>0.6583</td><td>0.8837</td><td class="warn">-0.1600 (100 probe; AQuA -0.3500)</td><td class="warn">FAIL</td></tr>
-        <tr><td>Arm C (<code>anchored r=32, lr=5e-5</code>, step 167)</td><td>0.6292</td><td>0.9937</td><td>+0.0100 (100 probe)</td><td class="good">PASS</td></tr>
-        <tr><td><strong>Arm D (<code>anchored r=64, lr=8e-5</code>, step 110, LOCKED)</strong></td><td><strong>0.6583</strong></td><td><strong>0.9319</strong></td><td class="good"><strong>-0.0060 (500 live: 0.8980→0.8920; AQuA +0.0050)</strong></td><td class="good"><strong>PASS</strong></td></tr>
-      </tbody>
-    </table>
+    <h2>General-500 selection gate</h2>
+    <p class="lead">The selected adapter passed the General-500 gate at −0.60 pp (449/500 → 446/500). General-500 informed checkpoint selection. The <a href="evidence/g1_locked_500_summary.json">paired gate receipt</a> records the overall and subgroup results.</p>
   </section>
 
   <section class="chapter" id="reproduce">
     <h2>Reproduce &amp; Platforms Used</h2>
-    <pre><code># Training (1x NVIDIA H200, 44.45 min full schedule; selected step 110 saves at ~22.2 min)
+    <p class="lead">Commands from the submitted branch. A cold paired reproduction remains unverified.</p>
+    <pre><code># Training
 bash scripts/ft_meta_ts_forecast/reproduce.sh
 
-# Cold SEALED Evaluation (3 deterministic repeats: seeds 101, 102, 103)
+# Submitted evaluation command (split name: sealed)
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.judge_eval \
   --submission competition/submission.yaml ${MODEL:+--model="$MODEL"} --split sealed \
   --seeds "${SEEDS:-101,102,103}" --out-dir "${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_meta_ts_eval}" \
   ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}</code></pre>
     <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), HuggingFace Hub public models &amp; datasets (<code>meta-models/Muse-Glimmer-30B</code>, <code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>openai/gsm8k</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code>).</p>
-    <p style="margin-top:.6rem;"><strong>Public HuggingFace artifacts:</strong> <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">Locked LoRA Adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Train Dataset</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-eval">SEALED Eval Dataset</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories">Agent Trajectories</a></p>
+    <p style="margin-top:.6rem;"><strong>Public HuggingFace artifacts:</strong> <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></p>
+    <p style="margin-top:.6rem;">The local evaluation receipt contains aggregates and run metadata. The public evaluation export’s contents and publication order relative to checkpoint and rule lock remain unverified.</p>
     <div id="evidence" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;">
       <a href="evidence/submission.yaml">submission.yaml</a>
       <a href="evidence/SUBMISSION.md">SUBMISSION.md</a>

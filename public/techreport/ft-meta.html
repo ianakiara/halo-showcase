@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecasting and abstention with Muse Glimmer · Halo technical reports</title>
+  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="../assets/halo-collection-mast.css">
+</head>
+<body class="paper">
+<a class="skip" href="#paper">Skip to report</a>
+<header class="mast"><div class="width"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="index.html" aria-current="true" class="here">Tech report</a></nav></div></header>
+<div class="width layout">
+  <aside><nav aria-label="Contents"><a href="#abstract">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#evidence">Evidence</a></nav></aside>
+  <main id="paper"><article>
+    <header id="abstract">
+      <div class="prelude"><span>Technical report</span></div>
+      <h1>Forecasting and abstention with Muse Glimmer</h1>
+      <p class="abstract">Anchored LoRA raised calibrated passes from 211/450 to 315/450 (+23.11 pp) versus bare Muse-Glimmer-30B. The classical ensemble retained the lead on forecastable items.</p>
+    </header>
+    <section id="method">
+      <h2>Method</h2>
+      <p>The adapter uses stock Halo LoRA at rank 64 with on-policy anchor replay. The evaluation includes 300 forecastable series and 150 synthetic unforecastable traps across six domains held out from fine-tuning. Forecast horizons vary by item. Conformal calibration claims apply to fitted horizons.</p>
+    </section>
+    <section id="results">
+      <h2>Results</h2>
+      <p>The classical ensemble passed 194/300 forecastable items versus 166/300 trained. The trained model issued forecasts on 1/150 traps, compared with 15/150 bare and 150/150 for the classical ensemble. On 48 forecastable hard negatives, the trained model abstained on four, bare on 27, and prompted bare on six.</p>
+      <p>Median MASE was calculated on each arm’s executed subset, including for the tourism domain. The selected checkpoint passed the General-500 gate at −0.60 pp (449/500 → 446/500).</p>
+    </section>
+    <section id="evidence">
+      <h2>Evidence and limits</h2>
+      <p>Three deterministic reads used the same 450 items. Pass-rate intervals that pooled the reads are omitted. The public evaluation export’s contents and release timing relative to checkpoint and rule lock remain unverified.</p>
+      <p><a href="../ft-meta/evidence/sealed_r3_summary.json">Aggregate receipt</a> · <a href="../ft-meta/evidence/g1_locked_500_summary.json">General-500 receipt</a> · <a href="../ft-meta/index.html#reproduce">Submitted reproduction commands</a></p>
+    </section>
+  </article></main>
+</div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model adaptation and training efficiency in Halo · Technical report</title>
-<meta name="description" content="A technical report on six model adaptation studies, one GPU training recipe and six CPU data pipelines in White Circle Halo. Read the methods, change the baseline and inspect the evidence.">
+<meta name="description" content="A technical report on seven model adaptation studies, one GPU training recipe and six CPU data pipelines in White Circle Halo. Read the methods, change the baseline and inspect the evidence.">
 <link rel="stylesheet" href="report.css">
 <script defer src="report.js"></script>
 <link rel="stylesheet" href="../assets/halo-collection-mast.css">
@@ -25,6 +25,7 @@
 <a href="#sql">SQL repair</a>
 <a href="#plans">Tool planning</a>
 <a href="#closeby">Video alerts</a>
+<a href="#ft-meta">Forecasting and abstention</a>
 <a href="#glimmer">GPU training</a>
 <a href="#cpu">CPU preparation</a>
 <a href="#reproduce">Reproducibility</a>
@@ -43,12 +44,13 @@
 <a href="#sql">SQL repair</a>
 <a href="#plans">Tool planning</a>
 <a href="#closeby">Video alerts</a>
+<a href="#ft-meta">Forecasting and abstention</a>
 <a href="#glimmer">GPU training</a>
 <a href="#cpu">CPU preparation</a>
 <a href="#reproduce">Reproducibility</a>
 </nav></details>
-<p class="abstract"><b>Abstract.</b> We evaluate six model adaptations and seven systems optimizations in Halo. On <a href="#inkling">2,000 decisions</a>, one adapter improved agreement with a teacher by 7.55 percentage points under option scoring and 6.50 points under JSON decoding. Calibration improved only under option scoring relative to the prompted baseline. For <a href="#glimmer">Glimmer</a>, the geometric mean training throughput ratio was 2.9869× over seven matched settings. Two longer sequences fit only with the optimized implementation. We separate changes in task accuracy, numerical error and elapsed time.</p>
-<nav aria-label="Report sections" class="print-index"><h3>In this report</h3><ol><li><a href="#inkling">Agreement and calibration by output format</a></li><li><a href="#fastjudge">Pairwise judging and order reversal</a></li><li><a href="#studio">Classification with a restricted vocabulary</a></li><li><a href="#sql">Bounded residuals for SQL repair</a></li><li><a href="#plans">Tool planning and transfer</a></li><li><a href="#closeby">Temporal aggregation for video alerts</a></li><li><a href="#glimmer">Mixed-precision LoRA training</a></li><li><a href="#cpu">CPU preparation and output parity</a></li><li><a href="#reproduce">Reproducibility and limitations</a></li></ol></nav>
+<p class="abstract"><b>Abstract.</b> We evaluate seven model adaptations and seven systems optimizations in Halo. On <a href="#inkling">2,000 decisions</a>, one adapter improved agreement with a teacher by 7.55 percentage points under option scoring and 6.50 points under JSON decoding. Calibration improved only under option scoring relative to the prompted baseline. For <a href="#glimmer">Glimmer</a>, the geometric mean training throughput ratio was 2.9869× over seven matched settings. Two longer sequences fit only with the optimized implementation. We separate changes in task accuracy, numerical error and elapsed time.</p>
+<nav aria-label="Report sections" class="print-index"><h3>In this report</h3><ol><li><a href="#inkling">Agreement and calibration by output format</a></li><li><a href="#fastjudge">Pairwise judging and order reversal</a></li><li><a href="#studio">Classification with a restricted vocabulary</a></li><li><a href="#sql">Bounded residuals for SQL repair</a></li><li><a href="#plans">Tool planning and transfer</a></li><li><a href="#closeby">Closeby v2 video alerts</a></li><li><a href="#ft-meta">Time-series forecasting and calibrated abstention</a></li><li><a href="#glimmer">Mixed-precision LoRA training</a></li><li><a href="#cpu">CPU preparation and output parity</a></li><li><a href="#reproduce">Reproducibility and limitations</a></li></ol></nav>
 </header>
 
 <section id="inkling">
@@ -238,23 +240,32 @@
 </section>
 
 <section id="closeby">
-<h2><span>6</span>Temporal aggregation for video alerts</h2>
-<p>Closeby uses Gemma 4 E2B to score four video frames and pose text from a two-second window. We fitted a rank-8 LoRA adapter to the language model’s down projections. For a window ending at <i>t</i> we compute the true-minus-false logit margin <i>m</i><sub>t</sub> in FP32. We selected the stride and threshold rule on development clips separately for each model. The 83 staged test clips were held out from training and rule selection.</p>
-<div class="equation"><span>m<sub>t</sub> = z<sub>true</sub>(t) − z<sub>false</sub>(t)</span><span>Vote if ∑<sub>j=0</sub><sup>n−1</sup> <b>1</b>[m<sub>t−jδ</sub> ≥ τ] ≥ k</span></div>
-<p>The indicator is one for a score above or at threshold. The vote requires <i>k</i> of the last <i>n</i> scores to reach threshold τ, with stride δ. Each look uses a two-second input window. Voting waits for <i>n</i> fresh looks at startup and after a reset. An alert clears after ten seconds without another high score.</p>
-<figure class="results "><table><caption>Clip-level results on 83 staged videos</caption><thead><tr><th scope="col">Measure</th><th scope="col"><a href="../ft-gemma/evidence/report_base.json">Base</a></th><th scope="col"><a href="../ft-gemma/evidence/report_adapter.json">Adapter</a></th></tr></thead><tbody><tr><th scope="row">Falls detected</th><td>24.5/38</td><td>29/38</td></tr>
-<tr><th scope="row">False alerts by clip</th><td>44/45</td><td>20/45</td></tr>
-<tr><th scope="row">Median delay</th><td>2.125 s</td><td>1.044 s</td></tr>
-<tr><th scope="row">Clip F1</th><td>0.460</td><td>0.667</td></tr>
-<tr><th scope="row">95% interval</th><td>[0.335, 0.575]</td><td>[0.541, 0.783]</td></tr>
-</tbody></table><figcaption><b>Table 5.</b> The base required three of five scores ≥ 0.875 at half-second intervals. The adapter needed one score ≥ −1.125 every quarter second. Delay measures video time among detected falls and excludes computation. The two F1 intervals overlap.</figcaption></figure>
-<p>We counted a fall if the alert arrived during the annotated span or within two seconds of its end. A negative clip counted once if it ever triggered. The base result averages two sampling offsets, which explains the fractional catch count. These estimates compare two model-and-rule systems: thresholds, strides and vote counts differ. None of the reported gains isolates the adapter weights. Delay also summarizes only the falls each system caught.</p>
-<p>For the adapter, clip F1 is 2 × 29 / (38 + 29 + 20) ≈ 0.667. An untimed always-alert calculation gives clip F1 = 2 × 38 / (38 + 38 + 45) ≈ 0.628, within the adapter’s interval; this arithmetic comparison ignores the timing rule. The adapter still raised false alerts on 20 of 45 non-fall clips in this staged dataset. We have no estimate of its false alarm rate in an occupied home.</p>
-<div class="sources"><a href="../ft-gemma/index.html">Study</a><a href="../ft-gemma/evidence/report_base.json">Base</a><a href="../ft-gemma/evidence/report_adapter.json">Adapter</a><a href="../ft-gemma/evidence/submission-metrics-audit.md">Audit</a><a href="../ft-gemma/evidence/model-card.md">Model card</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>220a884a</code>. Compare metrics, ci95.f1 and rule. The base and tuned system use different thresholds, strides and vote counts.</p><ul><li><code>scripts/fall_stream/lib/score_stream.py:168–180,282–287</code></li><li><code>scripts/fall_stream/lib/tune_rule.py:194–237,254–305</code></li></ul></details>
+<h2><span>6</span>Closeby v2 video alerts</h2>
+<p>Closeby v2 adapts Gemma 4 E2B with LoRA to score short windows of video and sparse pose text. The sealed UP-Fall evaluation used 262 camera clips from four unseen subjects (two paired views per trial). The bare model alerted on every clip, making it an always-alert baseline (look AUROC 0.27).</p>
+<figure class="results"><table><caption>Closeby v2 on sealed UP-Fall camera clips</caption><thead><tr><th scope="col">Measure</th><th scope="col">Bare Gemma (always alert)</th><th scope="col">LoRA</th></tr></thead><tbody>
+<tr><th scope="row">Clip F1</th><td>0.6064</td><td>0.95</td></tr>
+<tr><th scope="row">Fall clips caught</th><td>114/114</td><td>114/114</td></tr>
+<tr><th scope="row">False-alarm clips</th><td>148/148</td><td>12/148</td></tr>
+</tbody></table></figure>
+<p>All splits use the same two cameras in one staged lab. OmniFall labels are licensed CC BY-NC 4.0. UP-Fall research terms apply to the frames. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified.</p>
+<p>The earlier Closeby v1 result on a separate GMNCSA24-FO cohort was clip F1 0.4601 → 0.6666 on 83 staged clips. The <a href="ft-gemma.html#v1">v1 report</a> documents that evaluation.</p>
+<div class="sources"><a href="../ft-gemma-v2/index.html">Closeby v2 study</a><a href="../ft-gemma-v2/evidence/sealed_r3_aggregate.json">Sealed aggregate</a><a href="../ft-gemma-v2/evidence/submission.yaml">Submission</a></div>
+</section>
+
+<section id="ft-meta">
+<h2><span>7</span>Time-series forecasting and calibrated abstention</h2>
+<p>A Muse-Glimmer-30B LoRA learned to forecast time series or abstain on synthetic unforecastable traps. The sealed calibrated pass rate rose from 0.4689 to 0.70 (+23.11 percentage points). Calibrated abstention drove the advantage over the classical ensemble, which led with 194/300 passes against 166/300 for the adapter on forecastable rows.</p>
+<figure class="results"><table><caption>Forecasting, abstention and the checkpoint selection gate</caption><thead><tr><th scope="col">Measure</th><th scope="col">Bare</th><th scope="col">LoRA</th></tr></thead><tbody>
+<tr><th scope="row">Sealed calibrated passes</th><td>211/450</td><td>315/450</td></tr>
+<tr><th scope="row">Trap forecasts</th><td>15/150</td><td>1/150</td></tr>
+<tr><th scope="row">Hard-negative false abstentions</th><td>27/48</td><td>4/48</td></tr>
+<tr><th scope="row">General-500 gate</th><td>449/500</td><td>446/500</td></tr>
+</tbody></table><figcaption>The General-500 checkpoint selection gate dropped 0.60 percentage points. Confidence intervals were not reported for the sealed results.</figcaption></figure>
+<div class="sources"><a href="../ft-meta/index.html">Forecasting study</a><a href="ft-meta.html">Technical report</a><a href="../ft-meta/evidence/sealed_r3_summary.json">Sealed summary</a><a href="../ft-meta/evidence/g1_locked_500_summary.json">General-500 gate</a><a href="../ft-meta/evidence/submission.yaml">Submission</a></div>
 </section>
 
 <section id="glimmer">
-<h2><span>7</span>Mixed-precision LoRA training</h2>
+<h2><span>8</span>Mixed-precision LoRA training</h2>
 <p>We compared stock and optimized LoRA training for Muse Glimmer 30B on UltraChat using one RTX PRO 6000 Blackwell. The memory planner trades activation storage against recomputation and host transfers.</p>
 <figure class="schema" id="packed-mlp">
 <div class="drawings">
@@ -331,7 +342,7 @@
 
 
 <section id="cpu">
-<h2><span>8</span>CPU preparation and output parity</h2>
+<h2><span>9</span>CPU preparation and output parity</h2>
 <p>We prepared the first 100,000 rows of the FineWeb-Edu sample on 16 pinned AMD EPYC 7B13 logical CPUs. A native pipeline reads Parquet, tokenizes text, appends end-of-sequence tokens and packs sequences longest first into 4,096-token rows. It writes the packed data to Arrow. We kept each model’s tokenizer and compared against stock Halo on the same input.</p>
 <figure class="results cpu-table"><table><caption>Six tokenizers on the same CPU workload</caption><thead><tr><th scope="col">Tokenizer</th><th scope="col">Input rows/s</th><th scope="col">Rate ratio</th><th scope="col">Launch (s)</th></tr></thead><tbody><tr><th scope="row"><a href="../opt-gemma/index.html">Gemma 4 26B</a><span class="sub"><a href="../opt-gemma/evidence/result.json">c0bc3baa</a></span></th><td><span class="pair">2,473 → 77,310</span></td><td>31.26×</td><td><span class="pair">50.90 → 11.70</span></td></tr>
 <tr><th scope="row"><a href="../opt-gpt-oss/index.html">gpt-oss 20B</a><span class="sub"><a href="../opt-gpt-oss/evidence/result.json">bbac7971</a></span></th><td><span class="pair">2,458 → 115,947</span></td><td>47.17×</td><td><span class="pair">50.30 → 10.10</span></td></tr>
@@ -349,9 +360,9 @@
 <div class="sources"><a href="../cpu/index.html">CPU study</a><a href="evidence.json">Code and measurements</a></div>
 </section>
 <section id="reproduce">
-<h2><span>9</span>Reproducibility and limitations</h2>
+<h2><span>10</span>Reproducibility and limitations</h2>
 <p>Each comparison uses its own baseline, sample and scoring rule. Repeated passes measure variation on the same questions. Development scores reflect choices made during model selection. Combining the studies into one aggregate score would obscure both distinctions.</p>
-<p>The <a href="evidence.json">evidence index</a> records file hashes, fields and code locations for all thirteen entries. Each study links to the results used in its table. To check a number, open the measurement file and use the calculation below. The source revisions identify the implementations we inspected. A later code change does not inherit a benchmark result.</p>
+<p>The <a href="evidence.json">evidence index</a> covers all fourteen entries and records receipt hashes, fields and available code references. Each study links to the results used in its table. To check a number, open the measurement file and use the calculation below. The source revisions identify the implementations we inspected. A later code change does not inherit a benchmark result.</p>
 <dl class="audit">
 <dt>Model quality</dt><dd>Compare counts on the same split. For a change in percentage points, subtract the baseline proportion from the adapted proportion and multiply by 100. For confidence intervals, use the reported resampling unit.</dd>
 <dt>GPU training</dt><dd>Recompute the median throughputs for each setting, divide within a setting, then take the geometric mean over the seven pairs. A failed allocation supplies no rate.</dd>

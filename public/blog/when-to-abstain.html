@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a forecast should be an abstention · HaloCompetition Blog</title>
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="../assets/halo-collection-mast.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="index.html" aria-current="true" class="here">Blog</a><a href="../techreport/ft-meta.html">Tech report</a></nav></div></header>
+<main id="main">
+  <article class="post">
+    <header class="article-header measure">
+      <h1>When a forecast should be an abstention</h1>
+      <p class="dek">Can fine-tuning teach Muse Glimmer when a time series gives it too little to work with?</p>
+    </header>
+    <div class="body measure">
+      <p>Some benchmark series are built to defeat a forecast, with pure noise, corrupted observations or too little history. Bare Muse Glimmer still issued a forecast on 15 of these 150 traps. The fine-tuned model issued one.</p>
+      <p>Always abstaining would fail a different part of the test. Among the 48 forecastable hard negatives, bare Muse Glimmer abstained on 27, prompted bare on six, and the fine-tuned model on four.</p>
+      <p>Together, calibrated abstention and improved forecasting against bare Muse Glimmer raised passes from 211 to 315 out of 450. On forecastable items alone, the classical ensemble still led, passing 194 of 300 against the fine-tuned model’s 166.</p>
+      <p><a href="../ft-meta/index.html#results">See the benchmark results</a> or <a href="../techreport/ft-meta.html">read the technical report</a>.</p>
+    </div>
+  </article>
+</main>
+</body>
+</html>

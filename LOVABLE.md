@@ -1,6 +1,9 @@
 # Deploying & Enhancing This Showcase in Lovable
 
-This folder (`lovable-app/`) is a standard **Vite + React + TypeScript** project packaged cleanly from reviewed commit `a171662` of `halo-showcase`. `/` serves the full showcase home (`track_writeups/index.html`) unchanged, and all 13 track studies, the CPU atlas, the blog, the technical reports, and the `bounded-reft/` evidence pack are served under their exact relative paths.
+This folder (`lovable-app/`) is a standard **Vite + React + TypeScript** project for `halo-showcase`. `/` serves the showcase home, and all 14 track studies, the CPU atlas, the blog, the technical reports, and the `bounded-reft/` evidence pack are served under their exact relative paths.
+
+- [Closeby v2](public/ft-gemma-v2/index.html) (`ft-gemma`) reached clip F1 0.95 with LoRA, up from 0.6064 for always-alert bare Gemma (look AUROC 0.27), on 262 camera clips from four unseen subjects (two paired views per trial) in the sealed UP-Fall evaluation. The earlier GMNCSA24-FO study remains available.
+- [Forecasting and abstention](public/ft-meta/index.html) (`ft-meta`) raised calibrated passes from 211/450 to 315/450. The classical ensemble leads on forecastable rows.
 
 ## 1. How to Bring the Project into Lovable
 
@@ -26,9 +29,9 @@ The official **Best use of Lovable** track criteria are:
 
 Simply importing static HTML unchanged is not strong enough by itself for the partner prize. Keep the reviewed copy, numbers, and receipts untouched, and use **Lovable's prompt/editor** to add focused, genuinely useful interactive tools in `src/App.tsx` (mounted cleanly on `#lovable-root` or as a non-intrusive bar/drawer):
 
-- **Halo Recipe Finder & Reproducibility Bar (useful tool for Halo users):** a compact, keyboard-accessible React widget in `src/App.tsx` reading `/techreport/evidence.json` that lets a Halo user filter the 13 entries by goal (`Fine-tuning` vs `Optimization`), hardware (`1x RTX PRO 6000` vs `16 CPUs`), and model family, inspect verified gains + one-line limits, and one-click copy the exact `reproduce.sh` or `compare.py` command.
+- **Halo Recipe Finder & Reproducibility Bar (useful tool for Halo users):** a compact, keyboard-accessible React widget in `src/App.tsx` reading `/techreport/evidence.json` that lets a Halo user filter the 14 entries by goal (`Fine-tuning` vs `Optimization`), hardware (`1x RTX PRO 6000`, `H200` or `16 CPUs`), and model family, inspect verified gains + one-line limits, and one-click copy the exact `reproduce.sh` or `compare.py` command.
 - **"Verify This Result" Interactive Evidence Drawer:** jump directly from any track card to its pinned commit SHA, receipt JSON path, and paired comparison numbers (e.g. Bare vs Full LoRA vs Bounded ReFT on Nemotron; Base vs 32K LoRA on Muse Glimmer; 6-tokenizer CPU16 comparison), with shareable URL hashes (`#compare=...`) that survive reload and back/forward navigation.
-- **Quick Track Switcher / Command Palette (`Cmd+K` / button):** instant keyboard search across all 13 tracks, the CPU atlas, all blog posts, and all technical reports without modifying any underlying static page.
+- **Quick Track Switcher / Command Palette (`Cmd+K` / button):** instant keyboard search across all 14 tracks, the CPU atlas, all blog posts, and all technical reports without modifying any underlying static page.
 - **Document what ran in Lovable:** in each track's `Platforms used` section and `submission.yaml` (`partner_tracks` + `partner.used` + `partner.url`), state honestly what was built inside Lovable, link the public `.lovable.app` URL, and list the Lovable credit/prompt work used. Do **not** add live API keys, logins, or unverified numbers.
 
 ## 3. How to Publish

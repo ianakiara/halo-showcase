@@ -11,27 +11,31 @@
 
 ## What changed and why
 
-This upgrade keeps Closeby's v1 streaming scorer, prompt format (`p0`, budget 70, fp32 logit margin), and zero `halo/` edits while fixing the v1 data bottleneck and prior collapse (`scripts/fall_stream_v2/`). It replaces the 57-fall-window training split with a strictly subject-disjoint UP-Fall benchmark (`hanhutdev/UP_fall_dataset` + `simplexsigil2/omnifall` `labels/up_fall.csv`: 1,084 clips across 17 subjects, 0/0/0 subject/clip/frame overlap, `48.1% / 51.9%` balanced 1,965 training windows) and trains LoRA (`r=16`, `alpha=32`, `lr=1.5e-4`, 2 epochs = 246 steps) across all language-model attention and MLP projections with stock Halo `scripts/training/sft.py`. See [DETAILS.md](DETAILS.md) for full provenance and receipts (`competition/receipts_v2/`).
+This upgrade keeps Closeby's v1 streaming scorer, prompt format (`p0`, budget 70, fp32 logit margin), and zero `halo/` edits while fixing the v1 data bottleneck and prior collapse (`scripts/fall_stream_v2/`). It replaces the 57-fall-window training split with a strictly subject-disjoint UP-Fall benchmark (`hanhutdev/UP_fall_dataset` + `simplexsigil2/omnifall` `labels/up_fall.csv`: 1,084 clips across 17 subjects, 0/0/0 subject/clip/frame overlap, `48.1% / 51.9%` balanced 1,965 training windows) and trains LoRA (`r=16`, `alpha=32`, `lr=1.5e-4`, 2 epochs = 246 steps) across all language-model attention and MLP projections with stock Halo `scripts/training/sft.py`. See `competition/DETAILS.md` and `competition/receipts_v2/` on branch `member/ani/ft-gemma-fall-v2`.
 
 ## Result
 
-SEALED UP-Fall evaluation across 4 unseen subjects (`Subjects 2, 4, 15, 16`: 262 clips, 114 fall-span clips and 148 zero-span clips, 9,590 dense 0.25 s looks), read 3 deterministic times per side on `1x NVIDIA H200` (seed 0 scoring/bootstrap). Alert rules frozen on unseen DEV (`Subjects 11, 17`: 132 clips, 4,836 looks): adapter `0.25 s, 1-of-1, thr >= +4.375`; bare `0.25 s, 1-of-1, thr >= +0.875`. Catch = alert inside `[fall_start, fall_end + 2.0s]`; numbers rounded conservatively to 4 decimals against our entry.
+Held-out UP-Fall evaluation of 262 camera clips from four unseen subjects performing staged activities (`Subjects 2, 4, 15, 16`, two paired views per trial, 114 fall-span clips and 148 zero-span clips, 9,590 dense 0.25 s looks), read 3 deterministic times per side on `1x NVIDIA H200` (seed 0 scoring/bootstrap). The alert rules are DEV-selected (reported), using separate DEV clips (`Subjects 11, 17`: 132 clips, 4,836 looks): adapter `0.25 s, 1-of-1, thr >= +4.375`; bare `0.25 s, 1-of-1, thr >= +0.875`. Catch = alert inside `[fall_start, fall_end + 2.0s]`; numbers rounded conservatively to 4 decimals against our entry.
 
-| SEALED metric (262 clips, 9,590 looks, 3x repeats) | Bare Gemma 4 E2B | Trained (`arm_g1_s42` ckpt-246) |
+| Held-out UP-Fall metric (262 camera clips, 9,590 looks, 3x repeats) | Bare Gemma 4 E2B (always alert) | Trained (`arm_g1_s42` ckpt-246) |
 | --- | ---: | ---: |
-| Clip F1 `[95% CI]` | 0.6064 `[0.5525, 0.6633]` | **0.95** `[0.9182, 0.9764]` |
-| Look AUROC `[95% CI]` | 0.2669 `[0.2381, 0.2979]` | **0.9661** `[0.9567, 0.9746]` |
+| Clip F1 `[clip-level 95% CI]` | 0.6064 `[0.5525, 0.6633]` | **0.95** `[0.9182, 0.9764]` |
+| Look AUROC `[clip-level 95% CI]` | 0.2669 `[0.2381, 0.2979]` | **0.9661** `[0.9567, 0.9746]` |
 | Fall clips caught, of 114 | 114.0 | **114.0** |
 | No-fall clips with false alarm, of 148 | 148.0 (`1.0` rate) | **12.0** (`0.0811` rate) |
-| False alarms per monitored hour `[95% CI]` | 187.3481 `[168.4278, 204.1721]` | **15.1904** `[7.5628, 24.1936]` |
+| False-alarm clips per monitored hour `[clip-level 95% CI]` | 187.3481 `[168.4278, 204.1721]` | **15.1904** `[7.5628, 24.1936]` |
 | Precision | 0.4352 | **0.9047** |
-| Median time to alert, s `[95% CI]` | **1.3432** `[1.186, 1.648]` | 1.4089 `[1.2824, 1.6631]` |
-| Native uncalibrated `thr=0.0` Clip F1 (`FA / 148`) | 0.6064 (`148.0`) | **0.8321** (`46.0`, `58.2299 FA/hr`) |
+| Median time to alert, s `[clip-level 95% CI]` | **1.3432** `[1.186, 1.648]` | 1.4089 `[1.2824, 1.6631]` |
+| Native uncalibrated `thr=0.0` Clip F1 (`FA / 148`) | 0.6064 (`148.0`) | **0.8321** (`46.0`, `58.2299` false-alarm clips per monitored hour) |
 | Retrain seeds 43 / 44 Clip F1 (AUROC) | 0.6064 (0.2669) | **0.95** / **0.95** (0.9671 / 0.9609) |
 | Activities 01-04 caught of 24 / Act 05 labeled of 18 (zero-span FA of 6) | 24 / 18 (6 FA) | **24 / 18** (6 FA) |
 | ADL FAs: Act 06Walk (`/22`), 07-10 (`/24` ea), 11Lay (`/24`) | 22.0 / 24.0 / 24.0 | **1.0 / 0.0 / 5.0** |
 
-Always-alerting on every clip achieves F1 `0.6064` (matched by bare's `148/148` false alarms). Trained catches `114/114` annotated falls while cutting false alarms by `91.9%` (`148 -> 12` clips; `0` FAs across standing, sitting, picking up an object, and jumping) at a `+0.0657 s` median TTA cost vs always-alert bare.
+The clip-level 95% intervals are narrower than trial-level intervals because the camera views are paired.
+
+Bare Gemma alerts on every camera clip (always-alert F1 `0.6064`, look AUROC 0.27, `148/148` false alarms). Trained catches `114/114` annotated falls while producing **91.9% fewer no-fall clips with alerts** (`148 -> 12` clips; `0` FAs across standing, sitting, picking up an object, and jumping) at a `+0.0657 s` median TTA cost vs always-alert bare.
+
+The rule and checkpoint selection chronology remains independently unverified, as do the contents and publication timing of the public evaluation export. See the local [split manifest](manifest.json) and [evaluation aggregate](sealed_r3_aggregate.json) for the held-out result.
 
 ## How to reproduce
 
@@ -39,7 +43,7 @@ Always-alerting on every clip achieves F1 `0.6064` (matched by bare's `148/148` 
 # Train from pinned UP-Fall sources with stock Halo SFT (run.command)
 bash scripts/fall_stream_v2/train_v2.sh
 
-# Cold SEALED evaluation (default picks frozen dev rule per arm)
+# Held-out evaluation (uses DEV-selected (reported) rules per arm)
 EVAL_DATA=/data/upfall_eval ADAPTER=/ckpt/checkpoint-246 SEED=42 bash scripts/fall_stream_v2/eval_v2.sh
 EVAL_DATA=/data/upfall_eval ADAPTER="" SEED=42 bash scripts/fall_stream_v2/eval_v2.sh
 ```

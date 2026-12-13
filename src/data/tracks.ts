@@ -1,13 +1,13 @@
-// Generated verbatim from gated final_overlays_2026-12-13 manifests and e9fbb549 judge summaries.
-// Zero manual transcription; live receipt provenance is loaded at runtime from /techreport/evidence.json.
+// Track metadata comes from submission manifests and review summaries.
+// Receipt provenance is loaded at runtime from /techreport/evidence.json.
 
 export interface TrackRecord {
   id: string;
   lane: 'ft' | 'opt';
-  branch: string;
+  branch?: string;
   shortTitle: string;
   model: string;
-  hardware: '1x RTX PRO 6000' | '16 CPUs';
+  hardware: '1x RTX PRO 6000' | 'H200' | '16 CPUs';
   minutes: number;
   partnerTracks: string[];
   headline: string;
@@ -138,23 +138,42 @@ export const TRACKS: readonly TrackRecord[] = [
   {
     "id": "ft-gemma",
     "lane": "ft",
-    "branch": "ft/gemma-fall-stream",
     "shortTitle": "Closeby · Streaming fall detection",
     "model": "google/gemma-4-E2B",
-    "hardware": "1x RTX PRO 6000",
-    "minutes": 32,
+    "hardware": "H200",
+    "minutes": 25,
     "partnerTracks": [],
-    "headline": "Clip F1 0.4601 → 0.6666.",
-    "summary": "Fall detection with a rank-8 Gemma adapter. Clip F1 0.4601 → 0.6666. 83 staged clips; the base and adapter use separately tuned alert rules.",
-    "caveat": "83 staged clips; the base and adapter use separately tuned alert rules.",
-    "metric": "sealed clip-level F1 of fall alerts",
-    "baseline": 0.4601,
-    "value": 0.6666,
+    "headline": "UP-Fall clip F1 rose from 0.6064 with always-alert bare Gemma (look AUROC 0.27) to 0.95 with LoRA.",
+    "summary": "Both arms caught 114/114 fall clips across 262 camera clips from four unseen subjects (two paired views per trial). False-alarm camera clips fell from 148/148 to 12/148. Bare Gemma alerted on every clip.",
+    "caveat": "All splits use one staged lab and the same two cameras. OmniFall labels are CC BY-NC 4.0. UP-Fall research terms apply to frames. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified.",
+    "metric": "held-out UP-Fall clip-level F1 of fall alerts",
+    "baseline": 0.6064,
+    "value": 0.95,
     "unit": "F1 (0 to 1)",
-    "runCommand": "bash scripts/fall_stream/train.sh",
-    "evalCommand": "EVAL_DATA=\"${EVAL_DATA:?a dir with clips.jsonl and the videos}\" ADAPTER=\"${ADAPTER-}\" SEED=\"${SEED:-42}\" bash scripts/fall_stream/eval.sh",
-    "studyHref": "ft-gemma/index.html",
+    "runCommand": "bash scripts/fall_stream_v2/train_v2.sh",
+    "evalCommand": "EVAL_DATA=\"${EVAL_DATA:?Set EVAL_DATA to a verified local evaluation dataset}\" ADAPTER=\"${ADAPTER-}\" SEED=\"${SEED:-42}\" bash scripts/fall_stream_v2/eval_v2.sh",
+    "studyHref": "ft-gemma-v2/index.html",
     "reportHref": "techreport/ft-gemma.html"
+  },
+  {
+    "id": "ft-meta",
+    "lane": "ft",
+    "shortTitle": "Calibrated time-series forecasting and abstention",
+    "model": "meta-models/Muse-Glimmer-30B",
+    "hardware": "H200",
+    "minutes": 45,
+    "partnerTracks": [],
+    "headline": "Calibrated passes 211/450 → 315/450 (+23.11 pp).",
+    "summary": "Muse-Glimmer-30B LoRA cut trap forecasts from 15/150 to 1/150 and hard-negative false abstentions from 27/48 to 4/48. The General-500 selection gate went from 449/500 to 446/500 (−0.60 pp).",
+    "caveat": "Calibrated abstention drove the advantage over the classical ensemble, which led 194/300 to 166/300 on forecastable rows. Confidence intervals were not reported for the sealed results.",
+    "metric": "calibrated_forecast_pass_rate",
+    "baseline": 0.4689,
+    "value": 0.70,
+    "unit": "rate",
+    "runCommand": "if [ -f scripts/ft_meta_ts_forecast/reproduce.sh ]; then bash scripts/ft_meta_ts_forecast/reproduce.sh; else echo \"base_commit b9da225f has no ft-meta recipe; compare via finetune.eval_command\"; fi",
+    "evalCommand": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.judge_eval --submission competition/submission.yaml ${MODEL:+--model=\"$MODEL\"} --split sealed --seeds \"${SEEDS:-101,102,103}\" --out-dir \"${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_meta_ts_eval}\" ${ADAPTER_REVISION:+--adapter-revision=\"$ADAPTER_REVISION\"}",
+    "studyHref": "ft-meta/index.html",
+    "reportHref": "techreport/ft-meta.html"
   },
   {
     "id": "opt-meta",

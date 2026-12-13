@@ -121,6 +121,8 @@
     ]
   },
   "clips": 132,
+  "clip_unit": "UP-Fall camera clips with two paired views per trial.",
+  "ci95_note": "The clip-level 95% intervals are narrower than trial-level intervals because the camera views are paired.",
   "looks": 4836,
   "metrics": {
     "alert_episodes": 60.0,

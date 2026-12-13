@@ -42,7 +42,7 @@
     <a class="entry" href="#research">Research notes <svg class="icon"><use href="#arrow"/></svg></a>
     <button type="button" id="menu" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
-<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-always-alert-test.html">Blog post</a><a href="../techreport/ft-gemma.html">Tech report</a></nav>
+<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/the-always-alert-test.html">Blog (v1)</a><a href="../techreport/ft-gemma.html">Tech report (v1)</a></nav>
 </header>
 <main id="content">
 <div class="halo-judge" role="region" aria-label="Judges’ summary"><div class="halo-judge-inner"><div><p class="halo-judge-kicker">Judges’ summary</p><p class="halo-judge-copy">Fall detection with a rank-8 Gemma adapter. <strong>Clip F1 0.4601 → 0.6666.</strong> 83 staged clips; the base and adapter use separately tuned alert rules.</p></div><nav aria-label="Judging shortcuts"><a href="#results">Results</a><a href="#method">Method</a><a href="#research">Reproduce</a><a href="#release">Evidence</a></nav></div></div>
@@ -169,6 +169,7 @@
   <section id="results" class="wrap chapter">
     <div class="label"><span class="chapter-mark"></span>Test results</div>
     <h2>More falls caught. <em>Fewer false alarms.</em></h2>
+    <p class="lede">This is the earlier Closeby v1 result on GMNCSA24-FO. <a href="../ft-gemma-v2/index.html#results">See the current Closeby v2 result on UP-Fall</a>, based on 262 camera clips from four unseen subjects (two paired views per trial).</p>
     <p class="lede">On 83 staged test clips, fine-tuned Gemma caught <strong>29 of 38 falls</strong> versus 24.5 for base Gemma. Of the 45 clips without a fall, <strong>20 triggered a false alert</strong>, down from 44.</p>
     <div class="result-bars">
       <figure>
@@ -183,7 +184,7 @@
       </figure>
     </div>
     <p class="result-note">The base count averages two start times. We froze each model’s alert rule on 14 separate development clips before testing.</p>
-    <p class="result-note"><a href="#limitations">Study limits</a> <a href="../blog/the-always-alert-test.html#second-opinion">Why we left out a second model</a></p>
+    <p class="result-note"><a href="#limitations">Study limits</a> <a href="../blog/the-always-alert-test.html#second-opinion">Why we left out a second model (v1 blog)</a></p>
     <div id="comparison">
       <h3>The full comparison</h3>
       <p>Test set · 38 fall clips, 45 no-fall clips · LoRA training seed 42 · 3 scoring runs per model · 95% confidence intervals in brackets</p>

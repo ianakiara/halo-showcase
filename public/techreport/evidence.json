@@ -232,26 +232,36 @@
       "fields": "Compare aggregate.vs_bare with the distinct transfer test in arms.bare and arms.trained. For Guard, use development and domain_ci95_pp.p77_vs_p71."
     },
     "ft-gemma": {
-      "study": "ft-gemma/index.html",
+      "study": "ft-gemma-v2/index.html",
       "measurements": [
         {
+          "path": "ft-gemma-v2/evidence/sealed_r3_aggregate.json",
+          "label": "v2 sealed UP-Fall camera-clip aggregate",
+          "sha256": "d5d28efc964d973f63beb60083ba531d8958210d5fe7ef306dbef5d099f19221"
+        },
+        {
+          "path": "ft-gemma-v2/evidence/submission.yaml",
+          "label": "v2 submission",
+          "sha256": "54fb6e393a4909ce22990b171c079ab788b97f671d2f5e11e8dacd49321770ff"
+        },
+        {
           "path": "ft-gemma/evidence/report_base.json",
-          "label": "Base",
+          "label": "v1 base",
           "sha256": "f71b546e855cb9f260e6058b24b7938322b91b977cb3b93f8cbe00a8bd284da6"
         },
         {
           "path": "ft-gemma/evidence/report_adapter.json",
-          "label": "Adapter",
+          "label": "v1 adapter",
           "sha256": "7e89e453e9a47a0e04f974971a693a4137cdfb4a3276398a023e3447af1049c5"
         },
         {
           "path": "ft-gemma/evidence/submission-metrics-audit.md",
-          "label": "Audit",
+          "label": "v1 audit",
           "sha256": "9efcefb846b798b7133cf634db4b3b0b726f972bd7d2f5af53408cab85a3dd3b"
         },
         {
           "path": "ft-gemma/evidence/model-card.md",
-          "label": "Model card",
+          "label": "v1 model card",
           "sha256": "d1759f748e9b602a0f0ce4f6663ca4041b988656eb9791c646975e7930e71748"
         }
       ],
@@ -259,17 +269,39 @@
         {
           "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
           "path": "scripts/fall_stream/lib/score_stream.py",
-          "lines": "168–180,282–287",
+          "lines": "168\u2013180,282\u2013287",
           "sha256": "3b2d440a9efb642c2c409abd851ebd48e7d87ceba1076bb0d95ba294dc1d85f0"
         },
         {
           "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
           "path": "scripts/fall_stream/lib/tune_rule.py",
-          "lines": "194–237,254–305",
+          "lines": "194\u2013237,254\u2013305",
           "sha256": "759a2c4288014dafb34607d399095e0953a255954c1c849655470265c19dd52e"
         }
       ],
-      "fields": "Compare metrics, ci95.f1 and rule. The base and tuned system use different thresholds, strides and vote counts."
+      "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists the rounded values and evaluation command. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort."
+    },
+    "ft-meta": {
+      "study": "ft-meta/index.html",
+      "measurements": [
+        {
+          "path": "ft-meta/evidence/sealed_r3_summary.json",
+          "label": "Sealed forecasting summary",
+          "sha256": "2fb64b45b9c9c4fa7fe2938ff7c2e9de0efa4144fdf461711f9a1b04f73f52a6"
+        },
+        {
+          "path": "ft-meta/evidence/g1_locked_500_summary.json",
+          "label": "General-500 selection gate",
+          "sha256": "fa0bff13857b45c39d4b0b7afaf05e5a660105315c3f202ddc09f55a3c10c538"
+        },
+        {
+          "path": "ft-meta/evidence/submission.yaml",
+          "label": "Submission",
+          "sha256": "d4678fbc296fd480035739891999a8058f3933985f615201e6d9977a76724be5"
+        }
+      ],
+      "implementation": [],
+      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate × n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately."
     },
     "opt-meta": {
       "study": "opt-meta/index.html",
