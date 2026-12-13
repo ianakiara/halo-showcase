@@ -141,6 +141,7 @@ bash scripts/fall_stream_v2/train_v2.sh
 EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER=/path/to/checkpoint-246 bash scripts/fall_stream_v2/eval_v2.sh
 EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall_stream_v2/eval_v2.sh</code></pre>
     <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), HuggingFace Hub public models &amp; datasets (<code>google/gemma-4-E2B</code>, <code>hanhutdev/UP_fall_dataset</code>, <code>simplexsigil2/omnifall</code> CC BY-NC 4.0, <code>PekingU/rtdetr_r50vd_coco_o365</code>, <code>usyd-community/vitpose-base-simple</code>).</p>
+    <p style="margin-top:.6rem;"><strong>Public HuggingFace artifacts:</strong> <a href="https://huggingface.co/Anivashisht/halo-gemma-4-e2b-upfall-v2-lora">Locked LoRA Adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-upfall-stream-v2-train">Train Dataset</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-upfall-stream-v2-eval">SEALED Eval Dataset</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories">Agent Trajectories</a></p>
     <div id="evidence" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;">
       <a href="evidence/submission.yaml">submission.yaml</a>
       <a href="evidence/SUBMISSION.md">SUBMISSION.md</a>
