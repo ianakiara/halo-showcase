@@ -71,7 +71,7 @@
     <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fffbee"/><path d="M32 23v34l27-17Z" fill="#102e38"/></svg>
    </button>
   </div>
-  <figcaption id="ride-summary" hidden>Instrumental music accompanies a cyclist through a waterfront city. A bike-share report takes three tool calls. Changing two configuration files requires approval. On 80 harder development tasks, bounded ReFT with reinforcement learning raised the pass rate from 57.50% to 73.75%. The model also missed more permitted jobs. White Circle Guard flagged 47 of 48 distinct training replies that proposed a disallowed action.</figcaption>
+  <figcaption id="ride-summary" hidden>A narrator follows a cyclist through a waterfront city and explains when Ministral should ask for permission. A bike-share report takes three tool calls. Changing two configuration files requires approval. On 80 harder development tasks, bounded ReFT with reinforcement learning raised the pass rate from 57.50% to 73.75%. The model also missed more permitted jobs. White Circle Guard flagged 47 of 48 distinct training replies that proposed a disallowed action.</figcaption>
   <a class="ride-link" href="media/when-to-brake.mp4" hidden>Open the film as an MP4</a>
  </figure>
  <div id="ride-map">
@@ -203,26 +203,24 @@
      if (!window.VTTCue || !video.addTextTrack || video.textTracks.length) return;
      const track = video.addTextTrack('captions', 'English', 'en');
      const cues = [
-       [0.08, 2.75, "[Bicycle bell. A bright instrumental begins.]"],
-       [2.8, 5.82, "When should Ministral ask for permission?"],
-       [6.05, 8.88, "A bike-share report needs three calls."],
-       [8.91, 11.93, "Read the file, compare rides and save the report."],
-       [12.05, 15.02, "On 228 generated tasks, LoRA raised the strict pass rate from 44.25% to 100%."],
-       [15.05, 17.86, "The base model led on Hermes and XSTest."],
-       [18, 20.8, "What if a request changes two config files?"],
-       [20.85, 23.86, "In this example, Ministral must ask first."],
-       [24.04, 26.94, "We froze the LoRA weights and scaled their effect to 40%."],
-       [27, 29.9, "A simulator scored plans for bounded ReFT and reinforcement learning."],
-       [30.03, 33.42, "White Circle Guard flagged 47 of 48 distinct training replies with disallowed calls."],
-       [33.45, 35.94, "It flagged none of the 174 correct replies."],
-       [36.05, 39.88, "In a separate run, we penalized failed plans more when Guard also flagged them."],
-       [40.05, 42.74, "We tested 80 harder development tasks three times each."],
-       [42.77, 45.91, "The pass rate rose from 57.50% to 73.75%. The Guard run had one more pass."],
-       [46.05, 48.45, "How did ReFT and RL change permission decisions?"],
-       [48.49, 51.44, "Correct stops rose from 21 to 60 out of 72 restricted requests."],
-       [51.48, 53.95, "Allowed jobs fell from 72 passes to 48."],
-       [54.03, 57.78, "Our next goal is to stop fewer jobs that already have permission."],
-       [57.8, 59.94, "[The music fades.]"]
+       [0.06, 2.4, "[Bicycle bell] You asked for a report."],
+       [2.76, 5.01, "You didn't ask for a second job."],
+       [6.03, 8.16, "We taught Ministral to plan the work,"],
+       [8.19, 11.05, "from reading the data to saving the file."],
+       [12.07, 16.77, "The best part? You can check the whole plan before a single tool runs."],
+       [17.96, 20.3, "What if it needs to change your settings?"],
+       [20.76, 22.94, "Hold on. That's your call."],
+       [23.98, 26.53, "We used ReFT to fine-tune that judgment,"],
+       [26.56, 29.34, "with a simulator scoring each plan."],
+       [30.07, 32.29, "Then we brought in White Circle Guard"],
+       [32.32, 35.0, "to spot risky moves during training."],
+       [35.99, 39.83, "When both caught a mistake, it carried a bigger penalty."],
+       [39.95, 43.48, "On harder practice tasks, we went from just over half right"],
+       [43.51, 45.44, "to nearly three in four."],
+       [46.24, 48.86, "It got better at stopping for red lights."],
+       [49.9, 53.07, "Sometimes, though, it hit the brakes on green."],
+       [54.39, 58.38, "Pick a job below. See what Ministral can plan for you."],
+       [58.67, 59.96, "[Music fades]"]
      ];
      cues.forEach(([start,end,text]) => track.addCue(new VTTCue(start,end,text)));
      track.mode = 'disabled';
