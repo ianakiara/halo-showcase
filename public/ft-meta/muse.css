@@ -164,3 +164,23 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
 }
 
 #halo-foot-nav > a:only-child { grid-column:1 / -1; }
+
+/* Paired check. Each pair shares one denominator. */
+.muse-pair { margin-top: 2rem; padding: clamp(1rem, 3vw, 2.25rem); border-left: 3px solid var(--accent); background: var(--wash); }
+.muse-pair h3 { margin-bottom: .7rem; text-wrap: balance; }
+.muse-pair-rows { display: grid; gap: 1.5rem; margin: 1.6rem 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.muse-pair figcaption { font-size: 1rem; color: var(--ink); margin: 0 0 .55rem; }
+.muse-pair figure div { display: grid; grid-template-columns: 4em minmax(0, 1fr) 5em; gap: .6rem; align-items: center; font-size: .91rem; }
+.muse-pair figure div + div { margin-top: .4rem; color: var(--accent); }
+.muse-pair b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muse-pair i { height: .65rem; border-radius: 2px; background: #d9e4f7; overflow: hidden; }
+.muse-pair i::before { content: ""; display: block; height: 100%; width: calc(100% * var(--pass) / var(--total)); background: #5f7291; }
+.muse-pair figure div + div i::before { background: var(--accent); }
+.muse-pair details { margin: 1.1rem 0; border-block: 1px solid #c6d5ee; }
+.muse-pair summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: .85rem .55rem; }
+.muse-pair summary:focus-visible { outline-offset: -3px; }
+.muse-pair details p { margin: .2rem 0 1rem; }
+.muse-pair-note { font-size: .92rem; }
+@media (max-width: 980px) {
+  .muse-pair-rows { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}

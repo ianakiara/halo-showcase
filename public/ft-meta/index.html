@@ -70,8 +70,8 @@
     <h2>Benchmark results on 450 items</h2>
     <p class="lead">Anchored stock Halo LoRA (rank 64, step <code>110</code>) adapts Muse-Glimmer-30B to forecast or abstain across six domains held out from fine-tuning. It passed the General-500 gate at −0.60 pp.</p>
     <p class="lead">On the H200, three reads at batch size 64 gave the same counts. The trained pass rate is exactly <strong>315/450 = 0.7000</strong>. The <a href="evidence/sealed_r3_summary.json">aggregate receipt</a> reports <code>0.6999</code> in its conservative headline because it rounds down the floating-point mean just below 0.7.</p>
-    <p><strong>How stable are those scores?</strong> The base score varied across hardware and batch sizes. In a follow-up on an RTX PRO 6000 with seed 101, the base model passed 195/450 at batch size 64 and 186/450 at 16, compared with 211/450 on the H200. The adapter passed 316/450 at batch size 32, compared with 315/450 on the H200. The table shows the original H200 results.</p>
-    <div class="table-frame" role="region" tabindex="0" aria-label="Forecasting results"><table>
+    <p><strong>Original H200 study.</strong> The <a href="#matched">separate RTX check</a> below uses a smaller batch and one seed.</p>
+    <div class="table-frame" role="region" tabindex="0" aria-label="Original H200 forecasting results"><table>
       <thead><tr><th>Metric</th><th>Bare</th><th>Prompted Bare</th><th>Classical Ensemble</th><th>Trained (<code>arm_d_ckpt110</code>)</th></tr></thead>
       <tbody>
         <tr><th>Calibrated forecast passes (all 450 items)</th><td>211/450</td><td>188/450</td><td>194/450</td><td class="good">315/450</td></tr>
@@ -86,6 +86,31 @@
       </tbody>
     </table></div>
     <p class="lead">The gain over bare Muse-Glimmer comes from calibrated abstention plus better forecasting. The classical ensemble passes more of the forecastable items. Median MASE compares different executed subsets and cannot establish better point forecasts.</p>
+    <div class="muse-pair" id="matched">
+      <p class="study-id">Separate check · RTX PRO 6000 · Batch 32 · Seed 101</p>
+      <h3>Where did the 122 extra passes come from?</h3>
+      <p>We scored the same 450 cases again, counting only answers visible to the user. The adapter passed 136 cases the base missed. The base passed 14 the adapter missed.</p>
+      <div class="muse-pair-rows">
+        <figure><figcaption>All decisions</figcaption>
+          <div><span>Base</span><i aria-hidden="true" style="--pass:194;--total:450"></i><b>194 / 450</b></div>
+          <div><span>Adapter</span><i aria-hidden="true" style="--pass:316;--total:450"></i><b>316 / 450</b></div>
+        </figure>
+        <figure><figcaption>Forecasts</figcaption>
+          <div><span>Base</span><i aria-hidden="true" style="--pass:67;--total:300"></i><b>67 / 300</b></div>
+          <div><span>Adapter</span><i aria-hidden="true" style="--pass:167;--total:300"></i><b>167 / 300</b></div>
+        </figure>
+        <figure><figcaption>Correct abstentions</figcaption>
+          <div><span>Base</span><i aria-hidden="true" style="--pass:127;--total:150"></i><b>127 / 150</b></div>
+          <div><span>Adapter</span><i aria-hidden="true" style="--pass:149;--total:150"></i><b>149 / 150</b></div>
+        </figure>
+      </div>
+      <p><strong>100 more forecasts</strong> met the error and interval criteria. The other <strong>22 extra passes</strong> came from correctly declining to forecast.</p>
+      <details>
+        <summary>What changes if we exclude similar histories?</summary>
+        <p>We removed 23 cases from flagged source groups and withheld 72 exchange-rate cases pending attribution. On the remaining 355, the base passed 142 and the adapter passed 248. This retrospective check uses the same predictions. <a href="evidence/full_id_audit.json">See the screening record</a>.</p>
+      </details>
+      <p class="muse-pair-note">At batch sizes 16 and 64, the base passed 186 and 195 cases. We compared both models at 32 in separate runs. A clean three-seed run on the final public export is still pending. <a href="evidence/matched_s101_b32.json">Check the matched results</a>.</p>
+    </div>
   </section>
 
   <section class="chapter" id="domains">
@@ -137,6 +162,7 @@
         <h3>Study files</h3>
         <div class="hs-downloads">
 <a href="evidence/sealed_r3_summary.json">Results on 450 items <code>JSON</code></a>
+        <a href="evidence/matched_s101_b32.json">Matched RTX check <code>JSON</code></a>
         <a href="evidence/g1_locked_500_summary.json">General-500 selection gate <code>JSON</code></a>
         <a href="evidence/decontamination_report.json">Data overlap checks <code>JSON</code></a>
         <a href="evidence/train_receipt.json">Training receipt <code>JSON</code></a>
