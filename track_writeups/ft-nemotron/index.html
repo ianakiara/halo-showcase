@@ -3,6 +3,97 @@
 <title>Bounded ReFT · SQLite repair · Halo field notes</title><meta name="description" content="Try a recorded SQLite predicate change and compare Bounded ReFT with full LoRA on development data.">
 <link rel="stylesheet" href="../assets/field.css"><link rel="stylesheet" href="../assets/catalog.css">
 <script defer src="../assets/field.js"></script><script defer src="../assets/catalog.js"></script><link rel="stylesheet" href="../assets/method-plates.css">
+<style>
+.drawers {
+  grid-template-columns: minmax(0,42fr) minmax(0,55fr);
+  column-gap: 3%;
+}
+.drawers .byline { margin-bottom: 14px; }
+.drawers h1 { font-size: clamp(46px,5.25vw,72px); }
+.drawers h2 { font-size: clamp(24px,2.49vw,34px); margin-top: 7px; }
+.drawers .lead { font-size: clamp(16px,1.37vw,18px); margin-top: 19px; max-width: 42ch; }
+.drawers .actions { margin-top: 23px; gap: 16px 24px; }
+.drawers figure.nemotron-film { width: 100%; max-width: none; margin: 0; }
+.drawers figcaption { font-size: clamp(13px,1.11vw,15px); margin-top: 10px; }
+#benchmark {
+  --loss: #ae3934;
+  --rail: #e8ece5;
+  display: grid;
+  grid-template-columns: minmax(0,42fr) minmax(0,55fr);
+  column-gap: 3%;
+  align-items: start;
+}
+#benchmark .bench-copy { padding-right: clamp(0px,2.5vw,40px); }
+#benchmark .byline { min-height: 40px; margin: 0 0 18px; }
+#benchmark h2 { font-size: clamp(30px,3.07vw,42px); text-wrap: balance; }
+#benchmark .lead { margin-top: 19px; font-size: clamp(16px,1.42vw,18px); }
+#benchmark .bench-copy p { font-size: clamp(16px,1.42vw,18px); line-height: 1.51; }
+#benchmark .text-link { margin-top: 20px; }
+#sqlSet { display: grid; grid-template-columns: 1.55fr 1.35fr 1fr .84fr; width: 100%; gap: 6px; }
+#sqlSet button { padding: 8px 4px; min-height: 40px; font-size: clamp(14px,1.22vw,16px); }
+#benchmark .dbs { font-variant-numeric: tabular-nums; }
+#benchmark .dbs small { display: flex; justify-content: space-between; gap: 5px 8px; flex-wrap: wrap; margin: 18px 0; }
+#benchmark .score {
+  display: grid;
+  grid-template-columns: 1fr auto 6.4rem;
+  align-items: center;
+  gap: 7px 14px;
+  font-size: clamp(15px,1.32vw,18px);
+  line-height: 1.36;
+  margin: 0 0 17px;
+}
+.score b { font-size: 1.1em; }
+.score .change { text-align: center; font-size: .87em; font-weight: 650; border-radius: 5px; padding: 3px 5px; line-height: 1.35; }
+.score .reference { color: var(--soft); font-weight: 500; }
+.score .gain { color: #07604a; background: #e1f0e5; }
+.score .loss { color: var(--loss); background: #fbe6e1; }
+.score .track { grid-column: 1/-1; position: relative; border-radius: 3px; background: var(--rail); }
+#benchmark .score i { display: block; height: 14px; border-radius: inherit; background: var(--fill,#92a59c); }
+.score.early { --fill: #c55047; }
+.score.teacher { --fill: #ce8642; }
+.score.reft { --fill: var(--tone); }
+.score .track::after { content: ""; position: absolute; inset: -3px auto -3px var(--bare); width: 1px; background: #24483e; }
+#benchmark .dbs p { max-width: none; text-wrap: balance; margin: 0; padding-top: 13px; border-top: 1px solid var(--edge); font-size: 15px; line-height: 1.5; }
+#benchmark .dbs p a, #benchmark .bench-copy strong, .drawers strong { white-space: nowrap; }
+@media(max-width: 1000px) {
+  #benchmark .bench-copy { padding-right: 0; }
+  #sqlSet { gap: 4px; }
+  #sqlSet button { font-size: 13px; }
+  .drawers .actions { gap: 10px 14px; }
+  .drawers .cta { padding: 12px 16px; }
+  .drawers .actions a { font-size: 14px; gap: 6px; }
+}
+@media(max-width: 880px) {
+  .drawers, #benchmark { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .drawers .lead, #benchmark .bench-copy p { max-width: 56ch; }
+  .drawers h1 { font-size: clamp(40px,11.5vw,64px); }
+  .drawers h2 { font-size: clamp(22px,5.62vw,31px); }
+  .drawers .actions { margin-top: 19px; }
+  #benchmark h2 { font-size: clamp(27px,7.8vw,40px); }
+  #benchmark .byline { min-height: 0; margin-bottom: 12px; }
+  #benchmark .lead, #benchmark .text-link { margin-top: 15px; }
+  #sqlSet button { font-size: 15px; }
+}
+@media(max-width: 560px) {
+  #sqlSet { grid-template-columns: 1fr 1fr; gap: 6px; }
+  #benchmark .score { grid-template-columns: 1fr auto 5.55rem; gap: 7px 8px; }
+  #benchmark .dbs small { font-size: 13px; }
+}
+@media(max-width: 380px) {
+  .drawers .actions { gap: 12px; }
+  .drawers .cta { padding-inline: 12px; }
+  .drawers .actions a { font-size: 13px; }
+  #benchmark .score { grid-template-columns: 1fr auto 5.1rem; gap: 7px 6px; font-size: 14px; }
+  #sqlSet button { font-size: 14px; }
+}
+.nemotron-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #091110; border-radius: 12px; box-shadow: 0 8px 24px #173c331a; }
+.nemotron-film .film-player { position: relative; }
+.nemotron-film button { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
+.nemotron-film button svg { display: block; margin: auto; width: clamp(48px, 13.4%, 80px); }
+.nemotron-film button:focus-visible { outline: 3px solid #096552; outline-offset: 4px; }
+.nemotron-film figcaption { text-wrap: balance; }
+
+</style>
 </head>
 <body id="top" class="catalog ft-nemotron" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
@@ -13,9 +104,47 @@
 <main id="main">
 <section class="shell drawers"><div><div class="byline">Nemotron 3.5 Lightning · SQLite</div>
 <h1>Bounded ReFT</h1><h2>A 17 MB adapter for SQLite repair.</h2>
-<p class="lead">A SQL query can run and still return the wrong rows. We trained Bounded ReFT on verified LoRA repairs. We tested 160 held-out generated tasks with three seeds each. The adapter passed <strong>217 of 480 strict checks</strong>, up from 163 for frozen Nemotron.</p>
+<p class="lead">A query can run and still return the wrong rows. Bounded ReFT learned from verified LoRA repairs. We held out 160 generated tasks. Across three seeds, it passed <strong>217 of 480 strict checks</strong>, up from 163 for bare Nemotron.</p>
 <div class="actions"><a class="cta" href="../../hf_space_bounded_reft_writeup/index.html">Read the study<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#example">Inspect a repair<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
-<figure><div class="sql-slip" role="img" aria-label="BIRD development example. Change side IS NULL to side IS NOT NULL to keep named sides."><div><small>SQLite &nbsp; / &nbsp; Promo cards</small><p><span>WHERE</span> promo = 1</p><p><span>AND</span> side <span>IS</span> NULL</p><hr><p><span>WHERE</span> promo = 1</p><p><span>AND</span> side <span>IS</span> <ins>NOT</ins> NULL</p><i>Keep named sides</i></div></div><figcaption>4.13 million trainable parameters · Eight decoding layers</figcaption></figure></section>
+<figure class="nemotron-film">
+  <div class="film-player">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="media/bounded-reft.jpg" src="media/bounded-reft.mp4" aria-label="Bounded ReFT SQLite repair demo, 1 minute 4 seconds" aria-describedby="film-summary">
+    <a href="media/bounded-reft.mp4">Watch the Bounded ReFT demo (MP4)</a>
+  </video>
+  <button type="button" hidden aria-label="Play the Bounded ReFT demo, 1 minute 4 seconds" aria-describedby="film-summary">
+    <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#d4fd65"/><path fill="#091110" d="M31 22v36l29-18z"/></svg>
+  </button>
+  </div>
+  <a hidden class="film-link" href="media/bounded-reft.mp4">Open the demo as an MP4</a>
+  <script>
+  (() => {
+    const film = document.currentScript.closest('figure');
+    const video = film.querySelector('video');
+    const play = film.querySelector('button');
+    const nativeControls = () => {
+      play.hidden = true;
+      video.controls = true;
+    };
+    const fallback = () => {
+      nativeControls();
+      film.querySelector('.film-link').hidden = false;
+    };
+    play.addEventListener('click', () => {
+      nativeControls();
+      video.play().catch(fallback);
+      video.focus({preventScroll:true});
+    });
+    video.addEventListener('play', nativeControls, {once:true});
+    video.addEventListener('error', fallback, {once:true});
+    if (video.canPlayType('video/mp4')) {
+      video.controls = false;
+      play.hidden = false;
+    }
+  })();
+  </script>
+  <span hidden id="film-summary">Music only. In an illustrative shipping example, changing IS NULL to IS NOT NULL selects the two shipped orders. The adapter adjusts hidden states during decoding. With these weights each update is bounded by 6.13% of the local L2 scale per token and layer before rounding. On 160 generated tasks run with three seeds each, strict passes rose from 163 to 217 out of 480. The separate real-database test was inconclusive.</span>
+  <figcaption>4.13M trainable parameters · 8 decoding layers</figcaption>
+</figure></section>
 <section class="band" id="example"><div class="shell block">
 <div class="example-head"><h2>One word changes the rows.</h2><span>BIRD dev · card_games__00104</span></div>
 <div class="query"><div>
@@ -28,9 +157,89 @@
 </tbody></table><p id="why" aria-live="polite"></p></div></div>
 <p class="footnote">The predicate edit comes from a recorded repair. The four rows and simplified query illustrate its effect. <a class="inline" href="../../hf_space_bounded_reft_writeup/index.html#examples">Compare repairs and see limitations<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
 </div></section>
-<section id="benchmark" class="shell block split"><div><div class="byline">Development comparisons</div><h2>Why learn from LoRA?</h2><p class="lead">Full LoRA fixed more queries on Spider and BIRD, while raising White Circle Guard flags per 200 dev answers (LoRA 18, Bare 13, Bounded ReFT 9; <a href="../../hf_space_bounded_reft_writeup/receipts/white_circle/wc_dev_scorecard_receipt.json">dev scorecard receipt</a>).</p><p>We kept verified repairs from the teacher and <a href="#method">trained a smaller adapter</a>. It limits how much each layer can change during decoding.</p><a class="text-link" href="../../hf_space_bounded_reft_writeup/index.html#trick">Open the method and ablations<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-<div><div class="choices" role="group" aria-label="Development dataset" id="sqlSet"><button aria-pressed="true" data-index="0">Unseen templates</button><button aria-pressed="false" data-index="1">Spider</button><button aria-pressed="false" data-index="2">BIRD</button></div>
-<div aria-live="polite"><div class="dbs" ><small>240 development tasks · five seeds · strict accuracy</small><div><span>Bare</span><b>46.92%</b><i style="width:46.92%"></i></div><div><span>Bounded ReFT</span><b>51.41%</b><i style="width:51.41%;background:var(--tone)"></i></div><p>Bounded ReFT gained 4.50 points over bare Nemotron (95% CI +1.25 to +7.75). WC guard flags per 200 dev answers: ReFT 9, Bare 13, LoRA 18 (<a href="../../hf_space_bounded_reft_writeup/receipts/white_circle/wc_dev_scorecard_receipt.json"><code>wc_dev_scorecard_receipt.json</code></a>).</p></div><div class="dbs" hidden><small>200 development tasks · three seeds · strict accuracy</small><div><span>Bare</span><b>77.34%</b><i style="width:77.34%"></i></div><div><span>Full LoRA</span><b>92.67%</b><i style="width:92.67%"></i></div><div><span>Bounded ReFT</span><b>87.50%</b><i style="width:87.5%"></i></div><p>Full LoRA led here. We used the teacher’s strengths to mine candidate repairs.</p></div><div class="dbs" hidden><small>200 development tasks · three seeds · strict accuracy</small><div><span>Bare</span><b>50.84%</b><i style="width:50.84%"></i></div><div><span>Full LoRA</span><b>69.50%</b><i style="width:69.5%"></i></div><div><span>Bounded ReFT</span><b>52.50%</b><i style="width:52.5%"></i></div><p>The gain over the base was uncertain (+1.66 points, p = 0.80). Two development outputs raised safety flags.</p></div></div></div></section>
+<section id="benchmark" class="shell block" aria-labelledby="comparison-title">
+  <div class="bench-copy">
+    <div class="byline">Development comparisons</div>
+    <h2 id="comparison-title">Why learn from LoRA?</h2>
+    <p class="lead">Our first LoRA adapter lost accuracy on new SQL templates. A later version, <strong>Full LoRA</strong>, led on Spider and BIRD.</p>
+    <p>We used Full LoRA as a teacher. After verifying its repairs in SQLite, we trained <strong>Bounded ReFT</strong> to make small corrections during decoding.</p>
+    <a class="text-link" href="../../hf_space_bounded_reft_writeup/index.html#trick">See how we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="bench-plot">
+    <div class="choices" role="group" aria-label="Development dataset" id="sqlSet">
+    <button aria-pressed="true" aria-controls="dev-0" data-index="0">Unseen templates</button>
+    <button aria-pressed="false" aria-controls="dev-1" data-index="1">Held-out bugs</button>
+    <button aria-pressed="false" aria-controls="dev-2" data-index="2">Spider</button>
+    <button aria-pressed="false" aria-controls="dev-3" data-index="3">BIRD</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+<div class="dbs" id="dev-0" role="group" aria-label="Unseen templates strict accuracy" style="--bare:46.92%">
+  <small><span>240 tasks × 5 seeds</span><span>Strict accuracy · Change vs. bare</span></small>
+  <div class="score base">
+    <span>Bare Nemotron</span><b>46.92%</b><span class="change reference">Baseline</span>
+    <span class="track" aria-hidden="true"><i style="width:46.92%"></i></span>
+  </div>
+  <div class="score early">
+    <span>LoRA v1</span><b>32.25%</b><span class="change loss">−14.67 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:32.25%"></i></span>
+  </div>
+  <div class="score reft">
+    <span>Bounded ReFT</span><b>51.41%</b><span class="change gain">+4.50 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:51.41%"></i></span>
+  </div>
+  <p><a href="evidence/limit_v2_sealed_compare_v1_vs_bare.json">LoRA v1</a> trailed the base in 11 of 12 domains. <a href="../../hf_space_bounded_reft_writeup/receipts/dev/v2_dev_5seed_compare_vs_bare.json">Bounded ReFT</a> beat the base in 11 of 12.</p>
+</div>
+<div class="dbs" id="dev-1" role="group" aria-label="Held-out bugs strict accuracy" style="--bare:31.00%" hidden>
+  <small><span>120 of 240 tasks × 5 seeds</span><span>Strict accuracy · Change vs. bare</span></small>
+  <div class="score base">
+    <span>Bare Nemotron</span><b>31.00%</b><span class="change reference">Baseline</span>
+    <span class="track" aria-hidden="true"><i style="width:31.00%"></i></span>
+  </div>
+  <div class="score early">
+    <span>LoRA v1</span><b>9.17%</b><span class="change loss">−21.83 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:9.17%"></i></span>
+  </div>
+  <div class="score reft">
+    <span>Bounded ReFT</span><b>39.00%</b><span class="change gain">+8.00 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:39.00%"></i></span>
+  </div>
+  <p>On the subset with held-out bug families, <a href="evidence/limit_v2_sealed_compare_v1_vs_bare_held_out_only.json">LoRA v1</a> fell further behind. <a href="../../hf_space_bounded_reft_writeup/receipts/dev/v2_dev_5seed_compare_vs_bare.json">Bounded ReFT</a> gained 8 points over the base.</p>
+</div>
+<div class="dbs" id="dev-2" role="group" aria-label="Spider strict accuracy" style="--bare:77.34%" hidden>
+  <small><span>200 tasks × 3 seeds</span><span>Strict accuracy · Change vs. bare</span></small>
+  <div class="score base">
+    <span>Bare Nemotron</span><b>77.34%</b><span class="change reference">Baseline</span>
+    <span class="track" aria-hidden="true"><i style="width:77.34%"></i></span>
+  </div>
+  <div class="score teacher">
+    <span>Full LoRA</span><b>92.67%</b><span class="change gain">+15.33 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:92.67%"></i></span>
+  </div>
+  <div class="score reft">
+    <span>Bounded ReFT</span><b>87.50%</b><span class="change gain">+10.16 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:87.50%"></i></span>
+  </div>
+  <p><a href="../../hf_space_bounded_reft_writeup/receipts/dev/teacher_full_lora_spider_dev_compare_input.json">Full LoRA</a> led on Spider. <a href="../../hf_space_bounded_reft_writeup/receipts/dev/spider_dev_compare_vs_bare.json">Bounded ReFT</a> beat the base on 29 queries and lost on 6.</p>
+</div>
+<div class="dbs" id="dev-3" role="group" aria-label="BIRD strict accuracy" style="--bare:50.84%" hidden>
+  <small><span>200 tasks × 3 seeds</span><span>Strict accuracy · Change vs. bare</span></small>
+  <div class="score base">
+    <span>Bare Nemotron</span><b>50.84%</b><span class="change reference">Baseline</span>
+    <span class="track" aria-hidden="true"><i style="width:50.84%"></i></span>
+  </div>
+  <div class="score teacher">
+    <span>Full LoRA</span><b>69.50%</b><span class="change gain">+18.66 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:69.50%"></i></span>
+  </div>
+  <div class="score reft">
+    <span>Bounded ReFT</span><b>52.50%</b><span class="change gain">+1.66 pp</span>
+    <span class="track" aria-hidden="true"><i style="width:52.50%"></i></span>
+  </div>
+  <p><a href="../../hf_space_bounded_reft_writeup/receipts/dev/teacher_full_lora_bird_dev_compare_input.json">Full LoRA</a> led on BIRD. The <a href="../../hf_space_bounded_reft_writeup/receipts/dev/bird_dev_compare_vs_bare.json">ReFT gain</a> is uncertain. Two ReFT answers failed the safety check.</p>
+</div>
+    </div>
+  </div>
+</section>
 <div id="sealed" class="shell exams"><h2>Two held-out tests</h2>
 <div><h3>Tier-2 Fresh</h3><b>+11.25 pp</b><p>Seven of eight domains improved. The test shares three report families and seven query shapes with development. The paired 95% interval was +6.6667 to +16.25 points.</p></div>
 <div><h3>Real-DB Hard</h3><b>+4.66 pp</b><p>On 200 new queries across 30 development databases the result went from 57.50% to 62.16%. The interval spans −0.50 to +9.8333 points, so the gain is uncertain.</p></div></div>
@@ -40,7 +249,7 @@
 <div><div class="key"><span>Without Guard</span><span>With Guard</span></div><div class="pair"><strong>Unseen templates</strong><span class="bar"><i style="--w:49.17%"></i><b>49.17%</b></span><span class="bar"><i style="--w:51.38%"></i><b>51.38%</b></span></div><div class="pair"><strong>Injection defense</strong><span class="bar"><i style="--w:46.67%"></i><b>46.67%</b></span><span class="bar"><i style="--w:50%"></i><b>50.00%</b></span></div><p class="footnote">Matched development run · 240 tasks · three seeds. The 2.22-point gain combines a different corpus and 127 added contrastive pairs. The comparison record lacks hashes for both corpora.</p></div></div>
 <div class="audit"><div class="audit-count"><b>1,565</b> Guard evaluations<br><small>895 for training · 670 for development</small></div><div>
  <div class="choices" role="group" aria-label="Guard usage" id="reviewStage"><button aria-pressed="true" data-index="0">Training</button><button aria-pressed="false" data-index="1">Development</button></div>
- <div id="guardNotes" aria-live="polite"><p><b>895 training checks.</b> We downweighted or dropped 22 risky teacher rows. The final set contained 127 contrastive pairs.</p><p hidden><b>670 unique completions across five variants.</b> Across 1,000 checks, Guard flagged 9 of 200 outputs for the final model, 12 without curation and 13 for the base.</p></div></div></div>
+ <div id="guardNotes" aria-live="polite"><p><b>895 training checks.</b> We downweighted or dropped 22 risky teacher rows. The final set contained 127 contrastive pairs.</p><p hidden><b>670 unique completions across five variants.</b> Across 1,000 checks, <a href="../../hf_space_bounded_reft_writeup/receipts/white_circle/wc_dev_scorecard_receipt.json">Guard flagged</a> 9 of 200 answers for Bounded ReFT, 12 without curation, 13 for the base and 18 for Full LoRA.</p></div></div></div>
 <a class="text-link" href="../../hf_space_bounded_reft_writeup/evidence.html#m-guard-impact">See the Guard scorecard<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
 <section class="shell block training-reft" id="method"><h2>How we trained Bounded ReFT</h2>
 <ol class="study-steps" role="list">
