@@ -1,0 +1,16 @@
+/* Collection-only reading links; leave section menus and standalone Spaces unchanged. */
+header > .halo-track-links { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:4px 16px; min-height:30px; margin:0 auto; padding:0 0 2px; width:min(89%, 1280px); box-sizing:border-box; font:600 13px/1.25 system-ui,sans-serif; }
+header > .halo-track-links > a { display:inline-flex !important; align-items:center; min-height:28px; border-radius:3px; color:inherit; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.halo-track-links > a:hover { opacity:.72; }
+.halo-track-links > a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+html:has(header > .halo-track-links) :is(main,article) [id] { scroll-margin-top:32px; }
+html[data-halo-closeby-links] thead { top:calc(var(--header) + 32px); }
+.index .top nav :is(.halo-showcase-menu,.halo-report-menu) { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; }
+@media (max-width:640px) {
+ .index .top:has(.halo-report-menu) { display:grid; grid-template-columns:minmax(0,1fr) auto; row-gap:0; }
+ .index .top:has(.halo-report-menu) > nav { display:flex; grid-row:2; grid-column:1/-1; justify-content:flex-end; margin:0; }
+ .index .top:has(.halo-report-menu) > nav > a { display:none; }
+ .index .top:has(.halo-report-menu) > nav > :is(.halo-showcase-menu,.blog-menu,.halo-report-menu) { display:inline-flex; min-height:34px; font-size:13px; align-items:center; }
+ .index .top:has(.halo-report-menu) > .browse { grid-column:2; grid-row:1; }
+ html:has(.index .halo-report-menu) { scroll-padding-top:100px; }
+}
