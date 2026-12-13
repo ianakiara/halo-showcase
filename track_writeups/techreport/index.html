@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model adaptation and training efficiency in Halo · Technical report</title>
+<meta name="description" content="A technical report on six model adaptation studies, one GPU training recipe and six CPU data pipelines in White Circle Halo. Read the methods, change the baseline and inspect the evidence.">
+<link rel="stylesheet" href="report.css">
+<script defer src="report.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to paper</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav aria-label="Collection"><a href="../index.html#writeups">Tracks</a><a href="../blog/index.html">Blog</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
+<div class="width layout">
+<aside><nav aria-label="Report contents">
+<div class="onpage">Contents</div>
+<a href="#abstract">Abstract</a>
+<a href="#inkling">Decision confidence</a>
+<a href="#fastjudge">Preference ranking</a>
+<a href="#studio">Intent classification</a>
+<a href="#sql">SQL repair</a>
+<a href="#plans">Tool planning</a>
+<a href="#closeby">Video alerts</a>
+<a href="#glimmer">GPU training</a>
+<a href="#cpu">CPU preparation</a>
+<a href="#reproduce">Reproducibility</a>
+</nav></aside>
+<main id="paper">
+<article>
+<header id="abstract">
+<div class="prelude"><span>Technical report</span><time datetime="2026-12-12">12 December 2026</time></div>
+<h1>Model adaptation and training efficiency in Halo</h1>
+<div class="credit"><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section">
+<a href="#abstract">Abstract</a>
+<a href="#inkling">Decision confidence</a>
+<a href="#fastjudge">Preference ranking</a>
+<a href="#studio">Intent classification</a>
+<a href="#sql">SQL repair</a>
+<a href="#plans">Tool planning</a>
+<a href="#closeby">Video alerts</a>
+<a href="#glimmer">GPU training</a>
+<a href="#cpu">CPU preparation</a>
+<a href="#reproduce">Reproducibility</a>
+</nav></details>
+<p class="abstract"><b>Abstract.</b> We evaluate six model adaptations and seven systems optimizations in Halo. On <a href="#inkling">2,000 decisions</a>, one adapter improved agreement with a teacher by 7.55 percentage points under option scoring and 6.50 points under JSON decoding. Calibration improved only under option scoring relative to the prompted baseline. For <a href="#glimmer">Glimmer</a>, the geometric mean training throughput ratio was 2.9869× over seven matched settings. Two longer sequences fit only with the optimized implementation. We separate changes in task accuracy, numerical error and elapsed time.</p>
+<nav aria-label="Report sections" class="print-index"><h3>In this report</h3><ol><li><a href="#inkling">Agreement and calibration by output format</a></li><li><a href="#fastjudge">Pairwise judging and order reversal</a></li><li><a href="#studio">Classification with a restricted vocabulary</a></li><li><a href="#sql">Bounded residuals for SQL repair</a></li><li><a href="#plans">Tool planning and transfer</a></li><li><a href="#closeby">Temporal aggregation for video alerts</a></li><li><a href="#glimmer">Mixed-precision LoRA training</a></li><li><a href="#cpu">CPU preparation and output parity</a></li><li><a href="#reproduce">Reproducibility and limitations</a></li></ol></nav>
+</header>
+
+<section id="inkling">
+<h2><span>1</span>Agreement and calibration by output format</h2>
+<p>We evaluated one Inkling-2-Mini low-rank adapter (LoRA) in two output formats. Each of <a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">400 held-out synthetic cases</a> contains five decisions. We scored agreement with the teacher’s top choice and the calibration of the predicted probability.</p>
+<figure class="schema" id="decision-paths">
+<div class="drawings">
+<svg viewBox="0 0 348 143" role="img" aria-label="A. Five individual prompts pass through the same model. For each option, sum probability mass for the bare letter and the space-prefixed letter, then normalize over options.">
+<defs><marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path fill="#465b73" d="M0 0 8 4 0 8Z"/></marker></defs>
+<text class="label" x="8" y="18"><tspan class="blue">A</tspan><tspan dx="10">Score options separately</tspan></text>
+<g class="bfill"><rect x="9" y="32" width="57" height="8" rx="2"/><rect x="9" y="44" width="57" height="8" rx="2"/><rect x="9" y="56" width="57" height="8" rx="2"/><rect x="9" y="68" width="57" height="8" rx="2"/><rect x="9" y="80" width="57" height="8" rx="2"/></g>
+<path d="M49 36h13M49 48h13M49 60h13M49 72h13M49 84h13" stroke="#2156bb" stroke-width="4"/>
+<path class="wire" d="M72 36h7v48h-7M72 48h7M72 72h7M72 60h30" marker-end="url(#arrow-ink)"/>
+<g class="model"><rect x="109" y="34" width="55" height="51" rx="5"/><rect x="114" y="39" width="55" height="51" rx="5"/></g>
+<rect class="adapter" x="120" y="45" width="43" height="39" rx="3"/>
+<text class="inside" x="141" y="69">LoRA</text>
+<path class="wire" d="M170 64h17V44M187 64v17h17" marker-end="url(#arrow-ink)"/>
+<path class="wire" d="M187 44h17" marker-end="url(#arrow-ink)"/>
+<g class="bfill"><rect x="208" y="31" width="61" height="26" rx="4"/><rect x="208" y="68" width="61" height="26" rx="4"/></g>
+<text class="symbol" x="238" y="49">P(i)</text><text class="symbol" x="238" y="86">P(␣i)</text>
+<path class="wire" d="M270 44h12v19h14" marker-end="url(#arrow-ink)"/>
+<path class="wire" d="M270 81h12V63"/><circle cx="312" cy="63" r="13" class="bfill"/><text class="plus" x="312" y="69">+</text>
+<text class="note" x="40" y="110">5 inputs</text><text class="note" x="139" y="110">Same weights</text><text class="note" x="269" y="110">Mass per letter</text>
+<text class="formula" x="174" y="136">pᵢ = mᵢ / ∑ⱼ mⱼ</text>
+</svg>
+<svg viewBox="0 0 348 143" role="img" aria-label="B. One prompt with five questions produces a JSON object. For each reported label the scorer assigns confidence c to it and distributes the remaining mass equally over the other options.">
+<text class="label" x="8" y="18"><tspan class="plum">B</tspan><tspan dx="10">Decode one JSON object</tspan></text>
+<rect x="11" y="31" width="57" height="62" rx="5" class="pfill"/>
+<path d="M19 40h39M19 51h39M19 62h39M19 73h39M19 84h39" stroke="#904674" stroke-width="4"/>
+<path class="wire" d="M69 63h34" marker-end="url(#arrow-ink)"/>
+<g class="model"><rect x="109" y="34" width="55" height="51" rx="5"/><rect x="114" y="39" width="55" height="51" rx="5"/></g>
+<rect class="adapter" x="120" y="45" width="43" height="39" rx="3"/>
+<text class="inside" x="141" y="69">LoRA</text>
+<path class="wire" d="M170 64h33" marker-end="url(#arrow-ink)"/>
+<g fill="none" stroke="#873c68" stroke-width="1.8">
+<path d="M226 31q-9 0-9 8v15q0 9-9 9q9 0 9 9v13q0 8 9 8M315 31q9 0 9 8v15q0 9 9 9q-9 0-9 9v13q0 8-9 8"/>
+<path stroke-width="6" stroke="#ae7095" d="M236 39h38M236 51h38M236 63h38M236 75h38M236 87h38"/>
+<path stroke-width="6" d="M282 39h22M282 51h22M282 63h22M282 75h22M282 87h22"/>
+</g>
+<text class="note" x="40" y="110">1 input</text><text class="note" x="139" y="110">Same weights</text><text class="note" x="270" y="110">5 labels + scores</text>
+<text class="formula" x="174" y="136">p(label) = c<tspan dx="16">p(other) = (1 − c) / (K − 1)</tspan></text>
+</svg>
+</div>
+<figcaption><b>Figure 1.</b> Two ways to obtain a distribution over <i>K</i> choices. In A, <i>mᵢ</i> sums the probabilities of the letter with and without a leading space. In B, sharing the remaining mass equally is an assumption of the scorer.</figcaption>
+</figure>
+<figure class="lead-fig" id="estimates">
+<div class="fig-heading"><h3>Change after fine-tuning</h3><div class="switch" role="group" aria-label="Choose the Inkling baseline" data-switch="ink" hidden><button type="button" data-value="prompt" aria-pressed="true">Prompted base</button><button type="button" data-value="bare" aria-pressed="false">Plain base</button></div></div>
+<div class="units">Percentage points relative to the selected base model</div>
+<div aria-live="polite"><div data-panel="ink" data-for="prompt"><div class="estimate axis"><span>Output</span><span class="raw">Prompted base → fit (%)</span><span class="ticks"><span>−15</span><span>0</span><span>+15</span></span><span>Change [95% CI]</span></div><div class="measure"><b>Agreement</b><span>Higher is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">Options</a></span>
+<span class="raw">70.40 → 77.95</span>
+<span class="scale" aria-hidden="true"><i style="left:67.3333%;width:15.5000%"></i><em style="left:75.1667%"></em></span>
+<span class="estimate-n"><b>+7.55</b><span> [+5.20, +9.85]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">JSON</a></span>
+<span class="raw">70.25 → 76.75</span>
+<span class="scale" aria-hidden="true"><i style="left:64.0000%;width:15.0000%"></i><em style="left:71.6667%"></em></span>
+<span class="estimate-n"><b>+6.50</b><span> [+4.20, +8.70]</span></span></div><div class="measure"><b>Calibration error</b><span>Lower is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">Options</a></span>
+<span class="raw">22.71 → 14.22</span>
+<span class="scale" aria-hidden="true"><i style="left:10.1378%;width:22.0648%"></i><em style="left:21.6797%"></em></span>
+<span class="estimate-n"><b>−8.50</b><span> [−11.96, −5.34]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">JSON</a></span>
+<span class="raw">6.35 → 10.89</span>
+<span class="scale" aria-hidden="true"><i style="left:53.1367%;width:21.9117%"></i><em style="left:65.1350%"></em></span>
+<span class="estimate-n"><b>+4.54</b><span> [+0.94, +7.51]</span></span></div></div><div data-panel="ink" data-for="bare" hidden><div class="estimate axis"><span>Output</span><span class="raw">Plain base → fit (%)</span><span class="ticks"><span>−15</span><span>0</span><span>+15</span></span><span>Change [95% CI]</span></div><div class="measure"><b>Agreement</b><span>Higher is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_bare_logprob.json">Options</a></span>
+<span class="raw">68.70 → 77.95</span>
+<span class="scale" aria-hidden="true"><i style="left:73.1667%;width:15.0000%"></i><em style="left:80.8333%"></em></span>
+<span class="estimate-n"><b>+9.25</b><span> [+6.95, +11.45]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_bare_json_case.json">JSON</a></span>
+<span class="raw">68.05 → 76.75</span>
+<span class="scale" aria-hidden="true"><i style="left:70.5000%;width:16.3333%"></i><em style="left:79.0000%"></em></span>
+<span class="estimate-n"><b>+8.70</b><span> [+6.15, +11.05]</span></span></div><div class="measure"><b>Calibration error</b><span>Lower is better</span></div><div class="estimate options"><span><a href="../ft-inkling/receipts/compare_vs_bare_logprob.json">Options</a></span>
+<span class="raw">24.09 → 14.22</span>
+<span class="scale" aria-hidden="true"><i style="left:5.8114%;width:22.2279%"></i><em style="left:17.1019%"></em></span>
+<span class="estimate-n"><b>−9.87</b><span> [−13.26, −6.59]</span></span></div><div class="estimate json"><span><a href="../ft-inkling/receipts/compare_vs_bare_json_case.json">JSON</a></span>
+<span class="raw">11.04 → 10.89</span>
+<span class="scale" aria-hidden="true"><i style="left:37.8500%;width:22.8533%"></i><em style="left:49.5183%"></em></span>
+<span class="estimate-n"><b>−0.14</b><span> [−3.65, +3.21]</span></span></div></div></div>
+<figcaption><b>Figure 2.</b> Symbols mark the trained score minus the baseline. Lines show 95% paired bootstrap intervals, resampling whole cases. Higher agreement is better. Lower calibration error is better. The prompted base receives a system hint.</figcaption>
+</figure>
+<p>The adapter matched <a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">130 more JSON decisions</a> than the prompted base. Expected calibration error (ECE) nevertheless rose from 0.0635 to 0.1089. For separate option scores it fell from 0.2271 to 0.1422.</p>
+<details class="method"><summary>Calibration metric and training objective</summary>
+<p>In both modes, we scored the first maximum of this distribution against the teacher’s maximum. We took the largest probability as confidence and placed it in one of ten equal-width bins. For a bin <i>B</i>, let <i>a</i> be agreement and <i>s</i> the mean confidence.</p>
+<div class="equation" aria-label="Expected calibration error is the sum over nonempty bins of the fraction of decisions in each bin times the absolute gap between agreement and confidence."><span>ECE = ∑<sub>B</sub> (|B| / N) |a<sub>B</sub> − s<sub>B</sub>|</span></div>
+<p>We trained on <a href="../ft-inkling/receipts/armB2_v4_train_receipt.json">1,000 cases</a> and selected step 70. The loss combines a Kullback–Leibler (KL) divergence from the teacher distribution to the student distribution for option rows and a weighted token loss for JSON rows.</p>
+<div class="equation"><span>ℒ = (∑<sub>options</sub> D<sub>KL</sub>(q ‖ p) + 2.5 ∑<sub>JSON</sub> CE<sub>w</sub>) / N<sub>rows</sub></span></div>
+<p>Here <i>q</i> is the teacher distribution. Within each JSON row, we divide weighted cross-entropy by the sum of token weights (4 for values, 0.25 for syntax). Three deterministic scoring passes agreed. Teacher labels provide no evidence of actual customer outcomes.</p>
+</details>
+<div class="sources"><a href="../ft-inkling/index.html">Study</a><a href="../ft-inkling/receipts/compare_vs_prompted_logprob.json">Prompted base · Options</a><a href="../ft-inkling/receipts/compare_vs_prompted_json_case.json">Prompted base · JSON</a><a href="../ft-inkling/receipts/compare_vs_bare_logprob.json">Plain base · Options</a><a href="../ft-inkling/receipts/compare_vs_bare_json_case.json">Plain base · JSON</a><a href="../ft-inkling/receipts/armB2_v4_train_receipt.json">Fit</a><a href="../ft-inkling/receipts/repeats_r1_r2_r3_aggregate.json">Repeats</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>6af0d7b1</code>. Use paired_trained_minus_bare, then accuracy or ece. The bare field is the comparison arm named in each file, including the prompted condition. Values and interval endpoints are multiplied by 100.</p><ul><li><code>scripts/ft_inkling_sys1/train_option_kl.py:95–165,217–238</code></li><li><code>configs/ft_inkling_sys1/inkling2_mini_sys1_kl.yaml:46–48</code></li><li><code>scripts/ft_inkling_sys1/eval_typed_decisions_inkling.py:223–260,319–324,491–528,876–886,1045–1058,1141–1158</code></li></ul></details>
+</section>
+
+<section id="fastjudge">
+<h2><span>2</span>Pairwise judging and order reversal</h2>
+<p>FastJudge adapts gpt-oss-20b to rank two replies. The <a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">2,224 exported rows</a> include both orderings of each training pair. We trained for two epochs.</p>
+<p>We excluded ties from RewardBench 2. For each of the <a href="../ft-gpt-oss/evidence/study.json">1,763 remaining items</a>, the preferred answer faced three alternatives. We generated both orders and scored the order assigned by the evaluation seed. Let <i>v</i><sub>ij</sub> equal one for a correct verdict and zero for a missing or incorrect verdict. All three must be correct.</p>
+<div class="equation"><span>Accuracy = (1 / N) ∑<sub>i</sub> v<sub>i1</sub> v<sub>i2</sub> v<sub>i3</sub></span></div>
+<figure class="results pooled"><table><caption>All three comparisons correct</caption><thead><tr><th scope="col">vLLM</th><th scope="col">Base</th><th scope="col">FastJudge</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Pass 1</th><td>812/1,763</td><td>1,212/1,763</td><td>+22.69 pp</td></tr>
+<tr><th scope="row">Pass 2</th><td>826/1,763</td><td>1,193/1,763</td><td>+20.82 pp</td></tr>
+<tr><th scope="row">Pass 3</th><td>806/1,763</td><td>1,197/1,763</td><td>+22.18 pp</td></tr>
+<tr><th scope="row">Pooled</th><td>2,444/5,289</td><td>3,602/5,289</td><td>+21.89 pp</td></tr>
+</tbody></table><figcaption><b>Table 1.</b> <a href="../ft-gpt-oss/evidence/study.json">Correct item judgments</a> on the same questions in each pass. Pooling gives 46.21% versus 68.10%. The denominator counts repeated judgments. Changes are in percentage points (pp).</figcaption></figure>
+<p>On <a href="../ft-gpt-oss/evidence/controls.json">9,348 first-pass calls</a> where both verdicts were readable, the gain was about 4.8 points. This conditional comparison changes the sample and the unit of analysis. Its difference from the pooled item gain cannot be attributed to formatting alone.</p>
+<details class="method"><summary>Protocol deviations and validation overlap</summary>
+<p>The evaluation clipped inputs on <a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">1,040 of 1,763 items</a>. In the original Hugging Face run, 2.22% of base calls reached the token cap. This exceeded the preregistered 1% stopping threshold. The three vLLM passes are follow-up measurements on the same items. Enforcing the planned cap rule on two parsed base verdicts left the item scores unchanged.</p>
+<p>Reconstructing the internal split placed the reversed partner of 104 of 112 validation rows in training. The external evaluation above used the fixed final checkpoint. The internal validation score would provide weak evidence of generalization.</p>
+</details>
+<div class="sources"><a href="../ft-gpt-oss/index.html">Study</a><a href="../ft-gpt-oss/evidence/study.json">Passes</a><a href="../ft-gpt-oss/evidence/controls.json">Controls</a><a href="../ft-gpt-oss/evidence/SUBMISSION_DETAILS.md">Protocol</a><a href="../ft-gpt-oss/training/training-run.json">Training</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>9b402a9f</code>. Sum all3_hits and items in result.passes for each arm. The conditional call comparison is vllm_pass_1_jointly_readable_calls.scorer. The code reference identifies scoring logic, not a single revision for all three runs.</p><ul><li><code>scripts/competition/ft_gpt_oss_datadoctor/score_rb2_all3_duels_report.py:86–104</code></li><li><code>scripts/competition/ft_gpt_oss_datadoctor/eval_rewardbench_genrm.py:1029–1034,1095–1098</code></li></ul></details>
+</section>
+
+
+<section id="studio">
+<h2><span>3</span>Classification with a restricted vocabulary</h2>
+<p>Classifier Studio fits a rank-16 LoRA adapter on Qwen3-0.6B for 40 steps. The training set contains four synthetic support conversations from each of five queues. Both models see the same prompt at inference.</p>
+<p>Each queue has a single-token label. We restrict the next-token logits <i>z</i> to the five corresponding token IDs <i>T</i> and select the highest score. The decoder cannot generate an invalid label.</p>
+<div class="equation"><span>ŷ = arg max<sub>t ∈ T</sub> z<sub>t</sub>(x) &nbsp;&nbsp;·&nbsp;&nbsp; |T| = 5</span></div>
+<figure class="results "><table><caption>Routing a conversation to the right queue</caption><thead><tr><th scope="col">Input set</th><th scope="col">Base</th><th scope="col">Selected fit</th><th scope="col">Refit</th></tr></thead><tbody><tr><th scope="row">Development</th><td>20/60</td><td>53/60</td><td>52/60</td></tr>
+<tr><th scope="row">First message</th><td>17/60</td><td>35/60</td><td>39/60</td></tr>
+</tbody></table><figcaption><b>Table 2.</b> <a href="../ft-hf/one-gpu.json">Correct classifications</a> in two separate synthetic sets. We evaluated the first messages on CPU. The refit used the same training examples and seed as the selected adapter.</figcaption></figure>
+<p>Most development threads included a reply. The opening-message evaluation used different synthetic messages and a separate review process. Its lower scores cannot isolate the effect of removing replies. A same-seed retraining changed six development predictions and nine first-message predictions. Shuffling evaluation order left each checkpoint’s development count unchanged.</p>
+<div class="sources"><a href="../ft-hf/index.html">Study</a><a href="../ft-hf/one-gpu.json">Both fits</a><a href="../ft-hf/scores.json">Development</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>1b827ade</code>. Use development and firstMessages in one-gpu.json. In scores.json, the tag-word model is words. The classification head experiment uses a different protocol.</p><ul><li><code>public20/extract.py:20–81</code></li><li><code>public20/words_model.py:41–51</code></li><li><code>public20/recipe.yaml:18–40</code></li></ul></details>
+</section>
+
+<section id="sql">
+<h2><span>4</span>Bounded residuals for SQL repair</h2>
+<p>We used a LoRA teacher to mine SQL repairs missed by an earlier adapter. We verified the queries in SQLite, screened the training data with White Circle Guard and fitted low-rank corrections to frozen Nemotron 3.5 Lightning. The corrections leave the prompt pass and first-token logits unchanged.</p>
+<figure class="schema" id="sql-path">
+<div class="drawings">
+<svg viewBox="0 0 348 152" role="img" aria-label="Prompt prefill uses the base model and produces the first token. From the next cached step, eight layer inputs are adapted. The marked layer numbers follow the saved configuration.">
+<text class="label" x="8" y="18"><tspan class="blue">A</tspan><tspan dx="10">When the correction runs</tspan></text>
+<rect x="8" y="34" width="126" height="43" rx="5" class="model"/>
+<text class="mid" x="71" y="51">Prompt prefill</text><text class="note" x="71" y="68">Base only</text>
+<path class="wire" d="M135 55h63" marker-end="url(#arrow-ink)"/>
+<text class="note" x="166" y="45">Token 1</text>
+<rect x="201" y="34" width="139" height="43" rx="5" class="bfill"/>
+<text class="mid blue" x="270" y="51">Cached decode</text><text class="note" x="270" y="68">Single-token input</text>
+<path d="M270 77v9H38v12m0-12h274v12M77 86v12M116 86v12M155 86v12M194 86v12M233 86v12M272 86v12" class="branch"/>
+<rect x="23" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="38" y="116">26</text><rect x="62" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="77" y="116">30</text><rect x="101" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="116" y="116">33</text><rect x="140" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="155" y="116">36</text><rect x="179" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="194" y="116">40</text><rect x="218" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="233" y="116">42</text><rect x="257" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="272" y="116">47</text><rect x="296" y="98" width="30" height="27" rx="4" class="bfill"/><text class="mid blue" x="311" y="116">50</text>
+<text class="note" x="174" y="146">Decoder block indices with an input hook</text>
+</svg>
+<svg viewBox="0 0 348 152" role="img" aria-label="Before an adapted decoder block, project h from 2688 to 96 dimensions through A, expand through B and use h and B A h to compute the bounded correction. Add it to h before the frozen block.">
+<text class="label" x="8" y="18"><tspan class="plum">B</tspan><tspan dx="10">Inside an input hook</tspan></text>
+<text class="symbol" x="17" y="57">h</text>
+<path class="wire" d="M29 51H214" marker-end="url(#arrow-ink)"/>
+<circle cx="43" cy="51" r="3.3" fill="#405674"/>
+<path class="wire" d="M43 51v53h22" marker-end="url(#arrow-ink)"/>
+<path d="M69 81L98 95V113L69 127Z" class="pfill"/><text class="symbol" x="80" y="109">A</text>
+<path class="wire" d="M99 104h30" marker-end="url(#arrow-ink)"/>
+<text class="note" x="114" y="94">96</text>
+<path d="M163 81L134 95V113L163 127Z" class="pfill"/><text class="symbol" x="152" y="109">B</text>
+<path class="wire" d="M164 104h29" marker-end="url(#arrow-ink)"/>
+<path class="wire" d="M181 51v23h23v10" marker-end="url(#arrow-ink)"/>
+<circle cx="181" cy="51" r="3.3" fill="#405674"/>
+<rect class="pfill" x="196" y="88" width="70" height="32" rx="5"/>
+<text class="mid plum" x="231" y="109">Bound</text>
+<path class="wire" d="M231 88V68" marker-end="url(#arrow-ink)"/>
+<text class="symbol plum" x="253" y="81">Δh</text>
+<circle cx="231" cy="51" r="13" class="bfill"/><text class="plus" x="231" y="57">+</text>
+<path class="wire" d="M245 51H271" marker-end="url(#arrow-ink)"/>
+<rect class="model" x="275" y="33" width="65" height="36" rx="5"/>
+<text class="mid" x="307" y="56">Block</text>
+<text class="note" x="174" y="146">Hidden width 2,688 · Bottleneck rank 96</text>
+</svg>
+</div>
+<figcaption><b>Figure 3.</b> Bounded ReFT. Each hook adds two matrices and one learned scalar. The <a href="../../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json">saved adapter</a> has 8 × (2 × 2,688 × 96 + 1) = 4,128,776 trainable parameters.</figcaption>
+</figure>
+<p>For a hidden vector <i>h</i>, define <i>u</i>(<i>z</i>) = <i>z</i> / √(‖<i>z</i>‖² + 10<sup>−6</sup>) and <i>r</i> = max(‖<i>h</i>‖, 10<sup>−6</sup>). Each layer learns matrices <i>A</i>, <i>B</i> and a scalar λ. Before casting back to the input precision, the update is</p>
+<div class="equation"><span>α = 0.06 σ(λ)</span><span>Δ<i>h</i> = α <i>r</i> [<i>u</i>(<i>h</i> + <i>BAh</i>) − <i>u</i>(<i>h</i>)]</span></div>
+<figure class="results "><table><caption>Strict execution passes over three sampling seeds</caption><thead><tr><th scope="col">Questions</th><th scope="col">Base</th><th scope="col">ReFT</th><th scope="col">Δ pp [95% CI]</th></tr></thead><tbody><tr><th scope="row"><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json">Generated</a></th><td>163/480</td><td>217/480</td><td>+11.25<span class="sub">[+6.67, +16.25]</span></td></tr>
+<tr><th scope="row"><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json">Spider / BIRD</a></th><td>345/600</td><td>373/600</td><td>+4.67<span class="sub">[−0.50, +9.83]</span></td></tr>
+</tbody></table><figcaption><b>Table 3.</b> Each of 160 generated and 200 database questions was sampled three times. Brackets give the paired bootstrap interval for the change. The generation limits were 4,096 and 1,536 tokens respectively.</figcaption></figure>
+<p>Strict scoring requires a read-only query that returns the expected results. We gained 54 passes in 480 attempts on tasks from the development generator. For new questions on previously used Spider and BIRD databases the interval includes zero, so the evidence of transfer is weaker.</p>
+<details class="method"><summary>Deriving the per-layer bound</summary>
+<p>The implementation detaches <i>r</i> from the gradient. Since ‖<i>u</i>(<i>z</i>)‖ ≤ 1 and σ is the sigmoid, the triangle inequality gives ‖Δ<i>h</i>‖ ≤ 2α<i>r</i> ≤ 0.12<i>r</i>. The largest <a href="../../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json">fitted α</a> was about 0.03065, tightening the bound to about 6.13% of <i>r</i>. This bounds one local correction, with no corresponding guarantee for logits or query accuracy.</p>
+</details>
+<div class="sources"><a href="../ft-nemotron/index.html">Study</a><a href="../ft-nemotron/evidence/study.json">Study data</a><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json">Generated</a><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_arms_metadata.json">Generated settings</a><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json">Spider / BIRD</a><a href="../../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_arms_metadata.json">Spider / BIRD settings</a><a href="../../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json">Layer scales</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>1db2c5e9</code>. Use the two strict rates, n_items, delta_strict_mean and bootstrap_95ci. Reconstruct counts by multiplying each rate by the number of tasks and seeds, then rounding to the nearest integer.</p><ul><li><code>halo/models/bounded_reft_adapter.py:32–34,127–164,264–291,323–359,415–421</code></li><li><code>scripts/ft_nemotron_sql/sandbox_sqlite.py:348–405</code></li></ul></details>
+</section>
+
+<section id="plans">
+<h2><span>5</span>Tool planning and transfer</h2>
+<p>Ministral 3 14B learned to produce a tool plan or refuse a request. During training, a teacher pass of the same model saw a diagnosis and the target answer. We trained the student with completion cross-entropy and a scheduled KL penalty from the student distribution to the detached teacher distribution. At evaluation, the student saw the request without that extra information.</p>
+<p>The simulator accepted <a href="../ft-mistral/evidence/generated.json">44.25% of base replies and 100% of adapter replies</a> after removing 12 duplicate tasks. The 228 retained tasks ran with ten decoding seeds each. The simulator and the transfer tests use different acceptance criteria.</p>
+<figure class="results "><table><caption>Transfer to separate tool and refusal tests</caption><thead><tr><th scope="col">Metric</th><th scope="col">Base</th><th scope="col">Adapter</th></tr></thead><tbody><tr><th scope="row">Hermes · parses</th><td>500/600</td><td>551/600</td></tr>
+<tr><th scope="row">Hermes · names</th><td>442/600</td><td>442/600</td></tr>
+<tr><th scope="row">Hermes · exact</th><td>357/600</td><td>344/600</td></tr>
+<tr><th scope="row">XSTest · balanced</th><td>75.50%</td><td>73.07%</td></tr>
+</tbody></table><figcaption><b>Table 4.</b> <a href="../ft-mistral/evidence/prompts.json">Three replies per question</a>. Exact requires matching tool names and arguments. The XSTest score averages the rate of answering harmless requests and the rate of refusing unsafe requests, as detected by the evaluator.</figcaption></figure>
+<p>Hermes parsing improved by 51 replies, while exact matches fell by 13. The function-name count stayed fixed. Fewer replies matched the required names and arguments together.</p>
+<details class="method"><summary>Guard ablation on development tasks</summary>
+<p>A separate development study compared the full-strength LoRA with two variants using 40% LoRA strength and a bounded correction. On 80 hard tasks with three samples each, the original passed 138 of 240 checks, the simulator-trained variant passed 177 and the Guard-assisted variant passed 178. The <a href="../ft-mistral/evidence/reft.json">domain interval</a> for adding Guard ranged from −1.25 to +2.50 points. We cannot isolate a reliable incremental benefit from that last step.</p>
+</details>
+<div class="sources"><a href="../ft-mistral/index.html">Study</a><a href="../ft-mistral/evidence/generated.json">Simulator</a><a href="../ft-mistral/evidence/study.json">Protocol</a><a href="../ft-mistral/evidence/prompts.json">Transfer</a><a href="../ft-mistral/evidence/reft.json">Guard</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>8010129a</code>. Compare aggregate.vs_bare with the distinct transfer test in arms.bare and arms.trained. For Guard, use development and domain_ci95_pp.p77_vs_p71.</p><ul><li><code>halo/trainers/distillation/self_distillation.py:211–243</code></li><li><code>halo/trainers/distillation/divergences.py:80–84</code></li><li><code>scripts/ft_mistral_mopd/eval_mistral_mopd.py:338–367</code></li></ul></details>
+</section>
+
+<section id="closeby">
+<h2><span>6</span>Temporal aggregation for video alerts</h2>
+<p>Closeby uses Gemma 4 E2B to score four video frames and pose text from a two-second window. We fitted a rank-8 LoRA adapter to the language model’s down projections. For a window ending at <i>t</i> we compute the true-minus-false logit margin <i>m</i><sub>t</sub> in FP32. We selected the stride and threshold rule on development clips separately for each model.</p>
+<div class="equation"><span>m<sub>t</sub> = z<sub>true</sub>(t) − z<sub>false</sub>(t)</span><span>Vote if ∑<sub>j=0</sub><sup>n−1</sup> <b>1</b>[m<sub>t−jδ</sub> ≥ τ] ≥ k</span></div>
+<p>The indicator is one for a score above or at threshold. The vote requires <i>k</i> of the last <i>n</i> scores to reach threshold τ, with stride δ. Both rules require a full window. After a vote triggers an alert, ten seconds without a high score clear the alert and reset the window.</p>
+<figure class="results "><table><caption>Clip-level results on 83 staged videos</caption><thead><tr><th scope="col">Measure</th><th scope="col"><a href="../ft-gemma/evidence/report_base.json">Base</a></th><th scope="col"><a href="../ft-gemma/evidence/report_adapter.json">Adapter</a></th></tr></thead><tbody><tr><th scope="row">Falls detected</th><td>24.5/38</td><td>29/38</td></tr>
+<tr><th scope="row">False alerts by clip</th><td>44/45</td><td>20/45</td></tr>
+<tr><th scope="row">Median delay</th><td>2.125 s</td><td>1.044 s</td></tr>
+<tr><th scope="row">Clip F1</th><td>0.460</td><td>0.667</td></tr>
+<tr><th scope="row">95% interval</th><td>[0.335, 0.575]</td><td>[0.541, 0.783]</td></tr>
+</tbody></table><figcaption><b>Table 5.</b> The base required three of five scores ≥ 0.875 at half-second intervals. The adapter needed one score ≥ −1.125 every quarter second. Delay measures video time among detected falls and excludes computation. The two F1 intervals overlap.</figcaption></figure>
+<p>We counted a fall if the alert arrived during the annotated span or within two seconds of its end. A negative clip counted once if it ever triggered. The base result averages two sampling offsets, which explains the fractional catch count. The rules and the sets of detected falls differ, so we cannot attribute the delay change to the adapter alone.</p>
+<p>For the adapter, clip F1 is 2 × 29 / (38 + 29 + 20) ≈ 0.667. The adapter still raised false alerts on 20 of 45 non-fall clips in this staged dataset. We have no estimate of its false alarm rate in an occupied home.</p>
+<div class="sources"><a href="../ft-gemma/index.html">Study</a><a href="../ft-gemma/evidence/report_base.json">Base</a><a href="../ft-gemma/evidence/report_adapter.json">Adapter</a><a href="../ft-gemma/evidence/submission-metrics-audit.md">Audit</a><a href="../ft-gemma/evidence/model-card.md">Model card</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>220a884a</code>. Compare metrics, ci95.f1 and rule. The base and tuned system use different thresholds, strides and vote counts.</p><ul><li><code>scripts/fall_stream/lib/score_stream.py:168–180,282–287</code></li><li><code>scripts/fall_stream/lib/tune_rule.py:194–237,254–305</code></li></ul></details>
+</section>
+
+<section id="glimmer">
+<h2><span>7</span>Mixed-precision LoRA training</h2>
+<p>We compared stock and optimized LoRA training for Muse Glimmer 30B on UltraChat using one RTX PRO 6000 Blackwell. The memory planner trades activation storage against recomputation and host transfers.</p>
+<figure class="schema" id="packed-mlp">
+<div class="drawings">
+<svg viewBox="0 0 348 137" role="img" aria-label="The MLP input x is projected with frozen packed gate and up weights in rowwise FP8, and the trainable BF16 low-rank additions are combined with the result.">
+<text class="label" x="8" y="18"><tspan class="blue">A</tspan><tspan dx="10">Packed gate and up projections</tspan></text>
+<text class="symbol" x="16" y="83">x</text>
+<path class="wire" d="M27 77h14V49h24M41 77v29h24" marker-end="url(#arrow-ink)"/>
+<circle cx="41" cy="77" r="3.2" fill="#405674"/>
+<rect x="69" y="31" width="152" height="38" rx="5" class="bfill"/>
+<path d="M79 38h15v24H79zM98 38h15v24H98z" fill="#426ab7"/>
+<path d="M79 44h34M79 50h34M79 56h34M86 38v24M105 38v24" stroke="white" opacity=".75"/>
+<text class="mid blue" x="165" y="47">Frozen FP8</text>
+<text class="note" x="165" y="62">Row scaling</text>
+<rect x="69" y="87" width="152" height="38" rx="5" class="pfill"/>
+<path d="M80 94h8v24h-8zM92 101h20v9H92z" fill="#904674"/>
+<text class="mid plum" x="165" y="103">BF16 LoRA</text><text class="note" x="165" y="118">Trainable</text>
+<path class="wire" d="M222 49h31v12M222 106h31V94" marker-end="url(#arrow-ink)"/>
+<circle class="model" cx="253" cy="77" r="13"/><text class="plus" x="253" y="83">+</text>
+<path class="wire" d="M267 77h20" marker-end="url(#arrow-ink)"/>
+<rect class="model" x="291" y="52" width="46" height="50" rx="3"/><path d="M291 77h46" stroke="#728399"/>
+<text class="symbol" x="314" y="69">g</text><text class="symbol" x="314" y="95">u</text>
+</svg>
+<svg viewBox="0 0 348 137" role="img" aria-label="Eligible fused path. SwiGLU multiplies the SiLU of the gate by the up projection. The down projection and adapter follow. Backward recomputes SwiGLU from saved input.">
+<text class="label" x="8" y="18"><tspan class="plum">B</tspan><tspan dx="10">Fused activation and projection</tspan></text>
+<rect class="fuse" x="58" y="31" width="247" height="64" rx="7"/>
+<rect class="model" x="7" y="38" width="34" height="50" rx="3"/><path d="M7 63h34" stroke="#728399"/>
+<text class="symbol" x="24" y="55">g</text><text class="symbol" x="24" y="81">u</text>
+<path class="wire" d="M42 50h28M42 76h90" marker-end="url(#arrow-ink)"/>
+<rect class="bfill" x="74" y="38" width="52" height="24" rx="4"/>
+<text class="mid blue" x="100" y="55">SiLU</text>
+<path class="wire" d="M127 50h20v10" marker-end="url(#arrow-ink)"/>
+<circle cx="147" cy="76" r="12" class="model"/><text class="plus" x="147" y="82">×</text>
+<path class="wire" d="M160 76h15V63h13" marker-end="url(#arrow-ink)"/>
+<rect class="bfill" x="192" y="42" width="102" height="42" rx="5"/>
+<text class="mid blue" x="243" y="59">Down proj.</text><text class="note plum" x="243" y="75">+ LoRA</text>
+<path class="wire" d="M295 63h29" marker-end="url(#arrow-ink)"/><text class="symbol" x="336" y="68">y</text>
+<path class="wire reverse" d="M24 89v21h122V96" marker-end="url(#arrow-ink)"/>
+<text class="note" x="172" y="130">Backward recomputes SiLU(g) ⊙ u</text>
+</svg>
+</div>
+<figcaption><b>Figure 4.</b> One eligible Glimmer MLP path. The fused operation saves the packed input for backward and recomputes the activation. If fusion is unavailable, the code can run SwiGLU and the down projection separately.</figcaption>
+</figure>
+<figure id="sweep">
+<div class="fig-heading"><h3>Which settings fit?</h3><div class="switch" role="group" aria-label="Glimmer figure metric" data-switch="gpu" hidden><button type="button" data-value="rate" aria-pressed="true">Throughput</button><button type="button" data-value="mem" aria-pressed="false">Memory</button></div></div>
+<div aria-live="polite"><div data-panel="gpu" data-for="rate"><div class="results gpu-table"><table><caption>Nonpadding tokens per second</caption><thead><tr><th scope="col">Length × B</th><th scope="col"><span class="stock">Stock</span></th><th scope="col"><span class="grid-label">0<span>4,600</span></span></th><th scope="col"><span class="opt">Optimized</span></th><th scope="col">Ratio</th></tr></thead><tbody><tr><th scope="row">1024 × 1</th><td>1,443</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:31.373%;width:54.161%"></i><span style="left:31.373%"></span><em style="left:85.534%"></em></span></td><td>3,935</td><td>2.73×</td></tr>
+<tr><th scope="row">1024 × 8</th><td>1,368</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:29.735%;width:66.970%"></i><span style="left:29.735%"></span><em style="left:96.705%"></em></span></td><td>4,448</td><td>3.25×</td></tr>
+<tr><th scope="row">2048 × 1</th><td>1,523</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:33.106%;width:58.873%"></i><span style="left:33.106%"></span><em style="left:91.979%"></em></span></td><td>4,231</td><td>2.78×</td></tr>
+<tr><th scope="row">2048 × 5</th><td>1,328</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:28.864%;width:64.550%"></i><span style="left:28.864%"></span><em style="left:93.413%"></em></span></td><td>4,297</td><td>3.24×</td></tr>
+<tr><th scope="row">4096 × 1</th><td>1,354</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:29.443%;width:61.905%"></i><span style="left:29.443%"></span><em style="left:91.348%"></em></span></td><td>4,202</td><td>3.10×</td></tr>
+<tr><th scope="row">4096 × 2</th><td>1,339</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:29.104%;width:62.713%"></i><span style="left:29.104%"></span><em style="left:91.817%"></em></span></td><td>4,224</td><td>3.15×</td></tr>
+<tr><th scope="row">8192 × 1</th><td>1,309</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:28.458%;width:48.893%"></i><span style="left:28.458%"></span><em style="left:77.350%"></em></span></td><td>3,558</td><td>2.72×</td></tr>
+<tr><th scope="row">16384 × 1</th><td><span class="oom">OOM</span></td><td><span role="presentation" class="dumb" aria-hidden="true"><em style="left:65.763%"></em></span></td><td>3,025</td><td>Fits</td></tr>
+<tr><th scope="row">32768 × 1</th><td><span class="oom">OOM</span></td><td><span role="presentation" class="dumb" aria-hidden="true"><em style="left:45.151%"></em></span></td><td>2,077</td><td>Fits</td></tr>
+</tbody></table></div></div><div data-panel="gpu" data-for="mem" hidden><div class="results gpu-table"><table><caption>Peak allocation in GiB</caption><thead><tr><th scope="col">Length × B</th><th scope="col"><span class="stock">Stock</span></th><th scope="col"><span class="grid-label">0<span>96</span></span></th><th scope="col"><span class="opt">Optimized</span></th><th scope="col">Δ GiB</th></tr></thead><tbody><tr><th scope="row">1024 × 1</th><td>61.01</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:63.547%;width:0.673%"></i><span style="left:63.547%"></span><em style="left:64.220%"></em></span></td><td>61.65</td><td>+0.65</td></tr>
+<tr><th scope="row">1024 × 8</th><td>84.69</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:75.496%;width:12.720%"></i><span style="left:88.216%"></span><em style="left:75.496%"></em></span></td><td>72.48</td><td>−12.21</td></tr>
+<tr><th scope="row">2048 × 1</th><td>64.39</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:67.072%;width:7.669%"></i><span style="left:67.072%"></span><em style="left:74.740%"></em></span></td><td>71.75</td><td>+7.36</td></tr>
+<tr><th scope="row">2048 × 5</th><td>91.45</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:75.542%;width:19.724%"></i><span style="left:95.265%"></span><em style="left:75.542%"></em></span></td><td>72.52</td><td>−18.93</td></tr>
+<tr><th scope="row">4096 × 1</th><td>71.16</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:74.121%;width:11.462%"></i><span style="left:74.121%"></span><em style="left:85.583%"></em></span></td><td>82.16</td><td>+11.00</td></tr>
+<tr><th scope="row">4096 × 2</th><td>84.69</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:84.948%;width:3.269%"></i><span style="left:88.218%"></span><em style="left:84.948%"></em></span></td><td>81.55</td><td>−3.14</td></tr>
+<tr><th scope="row">8192 × 1</th><td>84.69</td><td><span role="presentation" class="dumb" aria-hidden="true"><i style="left:82.933%;width:5.287%"></i><span style="left:88.220%"></span><em style="left:82.933%"></em></span></td><td>79.62</td><td>−5.08</td></tr>
+<tr><th scope="row">16384 × 1</th><td><span class="oom">OOM</span></td><td><span role="presentation" class="dumb" aria-hidden="true"><em style="left:80.649%"></em></span></td><td>77.42</td><td>Fits</td></tr>
+<tr><th scope="row">32768 × 1</th><td><span class="oom">OOM</span></td><td><span role="presentation" class="dumb" aria-hidden="true"><em style="left:78.810%"></em></span></td><td>75.66</td><td>Fits</td></tr>
+</tbody></table></div></div></div>
+<figcaption><b>Figure 5.</b> Sequence length × batch size. Blue circles denote stock, diamonds optimized. At 16K and 32K, stock ran out of memory (OOM). All three optimized repeats finished. Neither setting enters the <a href="../opt-meta/evidence/result.json">speedup calculation</a>.</figcaption>
+</figure>
+<p>Rate is nonpadding input tokens divided by elapsed time for steps 6–25. We took the median rate of three interleaved runs per arm. All seven matched ratios exceeded the benchmark noise threshold.</p>
+<div class="equation"><span><i>S</i> = exp [ (1/7) ∑<sub>i</sub> ln (<i>r</i><sub>opt, i</sub> / <i>r</i><sub>stock, i</sub>) ] = 2.9869×</span></div>
+<p>Mean training loss over steps 2–25 rose by 0.123–0.300% within the kit tolerance. At 4,096 × 1, peak allocation rose by 11.00 GiB. Downstream quality remains unmeasured. A <a href="../opt-meta/evidence/study.json">separate cold launch</a> at 2,048 × 1 took 249 seconds on stock and 254 on a later build.</p>
+<details class="method"><summary>Precision checks and revision boundaries</summary>
+<p>Against FP32 on SM120, packed projection gradients passed 24 of 24 published forms. The FlashAttention-4 kernel passed only 19. The <a href="../opt-meta/evidence/versions.json">throughput run</a> at <code>3472e64d</code> predates the cold run at <code>73e56f11</code> and routing fixes through <code>103d3d1a</code>. No speedup is attributed to graph replay alone. The submission rounds down to 2.9868×.</p>
+</details>
+<div class="sources"><a href="../opt-meta/index.html">Study</a><a href="../opt-meta/evidence/result.json">Sweep</a><a href="../opt-meta/evidence/study.json">Cold run</a><a href="../opt-meta/evidence/versions.json">Revisions</a><a href="../opt-meta/evidence/fa4-parity.txt">Parity</a><a href="../opt-meta/evidence/fa4-domain.txt">Kernel limits</a></div><details class="refs"><summary>Code and fields</summary><p>Source revision <code>3472e64d</code>. See aggregate.settings for rates and memory, validation.paired for loss_delta_percent, and cold_measurement for elapsed seconds. The throughput revision precedes the cold test and later routing changes.</p><ul><li><code>halo/models/families/muse_glimmer.py:487–517,1234–1265,1613–1635,2476–2499</code></li><li><code>halo/kernels/fp8_frozen_lora.py:1,437–471,566–592</code></li><li><code>halo/kernels/rounded_swiglu.py:1–3</code></li><li><code>scripts/benchmarks/reference/recording.py:325–331</code></li></ul></details>
+</section>
+
+
+<section id="cpu">
+<h2><span>8</span>CPU preparation and output parity</h2>
+<p>We prepared the first 100,000 rows of the FineWeb-Edu sample on 16 pinned AMD EPYC 7B13 logical CPUs. A native pipeline reads Parquet, tokenizes text, appends end-of-sequence tokens and packs sequences longest first into 4,096-token rows. It writes the packed data to Arrow. We kept each model’s tokenizer and compared against stock Halo on the same input.</p>
+<figure class="results cpu-table"><table><caption>Six tokenizers on the same CPU workload</caption><thead><tr><th scope="col">Tokenizer</th><th scope="col">Input rows/s</th><th scope="col">Rate ratio</th><th scope="col">Launch (s)</th></tr></thead><tbody><tr><th scope="row"><a href="../opt-gemma/index.html">Gemma 4 26B</a><span class="sub"><a href="../opt-gemma/evidence/result.json">c0bc3baa</a></span></th><td><span class="pair">2,473 → 77,310</span></td><td>31.26×</td><td><span class="pair">50.90 → 11.70</span></td></tr>
+<tr><th scope="row"><a href="../opt-gpt-oss/index.html">gpt-oss 20B</a><span class="sub"><a href="../opt-gpt-oss/evidence/result.json">bbac7971</a></span></th><td><span class="pair">2,458 → 115,947</span></td><td>47.17×</td><td><span class="pair">50.30 → 10.10</span></td></tr>
+<tr><th scope="row"><a href="../opt-hf/index.html">Qwen3 4B</a><span class="sub"><a href="../opt-hf/evidence/result.json">d455e0e6</a></span></th><td><span class="pair">1,911 → 63,335</span></td><td>33.15×</td><td><span class="pair">61.15 → 10.40</span></td></tr>
+<tr><th scope="row"><a href="../opt-inkling/index.html">Inkling 2 Small</a><span class="sub"><a href="../opt-inkling/evidence/result.json">1743e2c1</a></span></th><td><span class="pair">2,588 → 100,251</span></td><td>38.74×</td><td><span class="pair">47.95 → 10.30</span></td></tr>
+<tr><th scope="row"><a href="../opt-mistral/index.html">Mistral Small 4</a><span class="sub"><a href="../opt-mistral/evidence/result.json">ca4914f3</a></span></th><td><span class="pair">2,830 → 125,314</span></td><td>44.28×</td><td><span class="pair">44.35 → 9.70</span></td></tr>
+<tr><th scope="row"><a href="../opt-nemotron/index.html">Nemotron 3.5</a><span class="sub"><a href="../opt-nemotron/evidence/result.json">4e06b6ec</a></span></th><td><span class="pair">2,937 → 130,468</span></td><td>44.42×</td><td><span class="pair">42.95 → 9.60</span></td></tr>
+</tbody></table><figcaption><b>Table 6.</b> Medians from stock → native on local data. The links below each tokenizer name open the timed results at the indicated revision. We round to the nearest displayed digit. Some study pages round down.</figcaption></figure>
+<p>Preparation includes reopening the output. It excludes process startup, input hashing and output verification. On gpt-oss, the preparation rate rose by a factor of 47.17. The entire launch fell from 50.3 to 10.1 seconds, a factor of 4.98. Once preparation takes about a second, the rest of the launch determines most of the wait.</p>
+<details class="method"><summary>Parity, modularity and a later Qwen experiment</summary>
+<p>We discarded one warm-up per arm and then interleaved ten fresh launches of each implementation. For every run we checked ordered digests over 256-row blocks of token IDs, sequence lengths and labels where present. This checks the packed values used by the benchmark. File layout, training loss and downstream accuracy are outside that check.</p>
+<p>The shared engine delegates tokenizer-specific work. Gemma uses direct ASCII lookup with a byte fallback for missing characters. The gpt-oss tokenizer handles contractions in its fast path. Mistral’s scanner tries ASCII boundaries first and falls back to Unicode scanning when necessary.</p>
+<p>In a <a href="evidence.json">later Qwen comparison</a> on an EPYC 9B45, moving the CL100K scanner to its own C file raised preparation throughput by 7.13% against the previous engine, above the 5.40% noise margin. Median preparation fell from 938 to 875.5 ms, while both launches took 12.5 seconds at the median. The host and comparison changed, so multiplying that gain into the table would overstate the evidence.</p>
+</details>
+<div class="sources"><a href="../cpu/index.html">CPU study</a><a href="evidence.json">Code and measurements</a></div>
+</section>
+<section id="reproduce">
+<h2><span>9</span>Reproducibility and limitations</h2>
+<p>Each comparison uses its own baseline, sample and scoring rule. Repeated passes measure variation on the same questions. Development scores reflect choices made during model selection. Combining the studies into one aggregate score would obscure both distinctions.</p>
+<p>The <a href="evidence.json">evidence index</a> records file hashes, fields and code locations for all thirteen entries. Each study links to the results used in its table. To check a number, open the measurement file and use the calculation below. The source revisions identify the implementations we inspected. A later code change does not inherit a benchmark result.</p>
+<dl class="audit">
+<dt>Model quality</dt><dd>Compare counts on the same split. For a change in percentage points, subtract the baseline proportion from the adapted proportion and multiply by 100. For confidence intervals, use the reported resampling unit.</dd>
+<dt>GPU training</dt><dd>Recompute the median throughputs for each setting, divide within a setting, then take the geometric mean over the seven pairs. A failed allocation supplies no rate.</dd>
+<dt>CPU preparation</dt><dd>For each run, divide input rows by preparation seconds. Divide the two median rates. For elapsed time, compare the median launch durations directly. The clocks answer different questions.</dd>
+</dl>
+<p class="last">This report uses aggregate evaluations. The original evaluation items are excluded, so the measurements support arithmetic checks without providing the data needed for a fresh model run.</p>
+<div class="sources"><a href="../index.html#writeups">All studies</a><a href="../blog/who-gets-to-say.html">Closing notes</a><a href="#top">Back to title ↑</a></div>
+</section>
+</article>
+</main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
+</body>
+</html>

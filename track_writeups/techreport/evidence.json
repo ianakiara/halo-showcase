@@ -1,0 +1,670 @@
+{
+  "title": "Model adaptation and training efficiency in Halo",
+  "date": "2026-12-12",
+  "guide": "File paths are relative to track_writeups. Revisions locate the code used for the explanation. Only measurement records establish which version a timing or score describes. All input data cited here are aggregate results or existing study documentation.",
+  "studies": {
+    "ft-inkling": {
+      "study": "ft-inkling/index.html",
+      "measurements": [
+        {
+          "path": "ft-inkling/receipts/compare_vs_prompted_logprob.json",
+          "label": "Prompted base · Options",
+          "sha256": "bdaf306c6fdaa815531e336aa3cafef06d5cb0f059e90cc3c6f273e3052d3709"
+        },
+        {
+          "path": "ft-inkling/receipts/compare_vs_prompted_json_case.json",
+          "label": "Prompted base · JSON",
+          "sha256": "9efd80c2fd1da5667ab60db377255127a79de055db95eac92aad2afb6c95920c"
+        },
+        {
+          "path": "ft-inkling/receipts/compare_vs_bare_logprob.json",
+          "label": "Plain base · Options",
+          "sha256": "4c0bafaa27c57d5b3da57547bb1863691e239a7b2bd5527eb4dfb515bcb3fd80"
+        },
+        {
+          "path": "ft-inkling/receipts/compare_vs_bare_json_case.json",
+          "label": "Plain base · JSON",
+          "sha256": "2551c7c40ad82707d9878758ab56859c6af13b7742215208fe01e85e01360b39"
+        },
+        {
+          "path": "ft-inkling/receipts/armB2_v4_train_receipt.json",
+          "label": "Fit",
+          "sha256": "169a46db23bb8404a4a44c1794b015605eba21b88f72d1ef8532b39e803f2701"
+        },
+        {
+          "path": "ft-inkling/receipts/repeats_r1_r2_r3_aggregate.json",
+          "label": "Repeats",
+          "sha256": "12efaa84aa24219f11beafbcd72ea55c32f5b9da81918bc0b5c31c5bec154cce"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
+          "path": "scripts/ft_inkling_sys1/train_option_kl.py",
+          "lines": "95–165,217–238",
+          "sha256": "625fc6012f9cbd2a7031edd089eb9445613405410bb1296ba395b922f6484308"
+        },
+        {
+          "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
+          "path": "configs/ft_inkling_sys1/inkling2_mini_sys1_kl.yaml",
+          "lines": "46–48",
+          "sha256": "9e6d1bc51e8f1987df975ef1e8b5b0632f56567fe2f31449c2523eb7bce5c245"
+        },
+        {
+          "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
+          "path": "scripts/ft_inkling_sys1/eval_typed_decisions_inkling.py",
+          "lines": "223–260,319–324,491–528,876–886,1045–1058,1141–1158",
+          "sha256": "719527efc2ca8b579850a85efac9eeccf2b285c9d5589ccee9b581eb73bc95b2"
+        }
+      ],
+      "fields": "Use paired_trained_minus_bare, then accuracy or ece. The bare field is the comparison arm named in each file, including the prompted condition. Values and interval endpoints are multiplied by 100."
+    },
+    "ft-gpt-oss": {
+      "study": "ft-gpt-oss/index.html",
+      "measurements": [
+        {
+          "path": "ft-gpt-oss/evidence/study.json",
+          "label": "Passes",
+          "sha256": "f63d0822069a0afd2c65c340f59f61dddc802ca753afcfaffc46e056167c6193"
+        },
+        {
+          "path": "ft-gpt-oss/evidence/controls.json",
+          "label": "Controls",
+          "sha256": "1be27d7ecad66fc689b8cc67ce36f6c11f96c5e2a0a8c3918658e55f736d08db"
+        },
+        {
+          "path": "ft-gpt-oss/evidence/SUBMISSION_DETAILS.md",
+          "label": "Protocol",
+          "sha256": "e53f84a608fb83b4607375f2bf798f8ab737b6a3a67821492113d5fc55f0c7fd"
+        },
+        {
+          "path": "ft-gpt-oss/training/training-run.json",
+          "label": "Training",
+          "sha256": "2754ea85f0f89c0259ec541b2d3456c9c979dcbbbde6b72ead67eb933159c849"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "9b402a9fbf5b4a60fafafb44bf2b84952675665e",
+          "path": "scripts/competition/ft_gpt_oss_datadoctor/score_rb2_all3_duels_report.py",
+          "lines": "86–104",
+          "sha256": "77ffa09c2d799c8a5c15858457ae08257e693cb4ec34b4f2dd43df6f1b7caa8f"
+        },
+        {
+          "revision": "9b402a9fbf5b4a60fafafb44bf2b84952675665e",
+          "path": "scripts/competition/ft_gpt_oss_datadoctor/eval_rewardbench_genrm.py",
+          "lines": "1029–1034,1095–1098",
+          "sha256": "f818a4137d3a75c4a51b24f760e481476d926da81d19f96052eeff9b416fc33a"
+        }
+      ],
+      "fields": "Sum all3_hits and items in result.passes for each arm. The conditional call comparison is vllm_pass_1_jointly_readable_calls.scorer. The code reference identifies scoring logic, not a single revision for all three runs."
+    },
+    "ft-hf": {
+      "study": "ft-hf/index.html",
+      "measurements": [
+        {
+          "path": "ft-hf/one-gpu.json",
+          "label": "Both fits",
+          "sha256": "1f53208befb3ae7b113679455b53c38ab0f003d12a98c22f5c36f2c62dc36d22"
+        },
+        {
+          "path": "ft-hf/scores.json",
+          "label": "Development",
+          "sha256": "f84fcf7b3ada3a39afacc027a4adb749d806fa7cb7d5b2af92f9e44cd04915e1"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "1b827ade4cd4a6c19b2f6b45eaa8f561604c0abd",
+          "path": "public20/extract.py",
+          "lines": "20–81",
+          "sha256": "58e2846b5d0eeba4083c9a873c8603efd6b1b12b47c2ffbda074e09dbe2b4345"
+        },
+        {
+          "revision": "1b827ade4cd4a6c19b2f6b45eaa8f561604c0abd",
+          "path": "public20/words_model.py",
+          "lines": "41–51",
+          "sha256": "96f09b3819cfb5214ceff984da2e9cb5ddd50dddd5ec52f6f1500ad5e8113769"
+        },
+        {
+          "revision": "1b827ade4cd4a6c19b2f6b45eaa8f561604c0abd",
+          "path": "public20/recipe.yaml",
+          "lines": "18–40",
+          "sha256": "b3be273822892a57c23f9908e728b1c4b0978e7258714eea62c9e336f13e96bf"
+        }
+      ],
+      "fields": "Use development and firstMessages in one-gpu.json. In scores.json, the tag-word model is words. The classification head experiment uses a different protocol."
+    },
+    "ft-nemotron": {
+      "study": "ft-nemotron/index.html",
+      "measurements": [
+        {
+          "path": "ft-nemotron/evidence/study.json",
+          "label": "Study data",
+          "sha256": "a15eeab7cfa5103ac845f05ebbedf823d76fb746e71f88143bdda7f0d61faadd"
+        },
+        {
+          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json",
+          "label": "Generated",
+          "sha256": "ac60a383907dbd2cf0ed80e03c1d7fca306f576d60ada9f19b22e295d3f2d2f8"
+        },
+        {
+          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_tier2_fresh_arms_metadata.json",
+          "label": "Generated settings",
+          "sha256": "c04089484898d07625411c40c96fc6e51eb3399c50baec22358762b3c5ce3e02"
+        },
+        {
+          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_compare_vs_bare.json",
+          "label": "Spider / BIRD",
+          "sha256": "99661b18bdbd49e4b4aaeb44c6fcbbccfe7f9d0a1568ddc3599ff3cec64d0c1d"
+        },
+        {
+          "path": "../hf_space_bounded_reft_writeup/receipts/sealed/sealed_realdb_hard_arms_metadata.json",
+          "label": "Spider / BIRD settings",
+          "sha256": "ee1098efcadf86fd5928569eab92882874ef0142d6dc8a5114a117ec66c230a0"
+        },
+        {
+          "path": "../hf_space_bounded_reft_writeup/receipts/dev/geometry_and_cache_probe.json",
+          "label": "Layer scales",
+          "sha256": "fa80d8686de867b18aef276c8a1149b76a8f11b482204289b53e889fab6b3e6a"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "1db2c5e9f147654bcc04d5465a9cf8aa5849b485",
+          "path": "halo/models/bounded_reft_adapter.py",
+          "lines": "32–34,127–164,264–291,323–359,415–421",
+          "sha256": "6da60d5f8ba1f55c867399774fb156d991855423527c14938d1f348269e55211"
+        },
+        {
+          "revision": "1db2c5e9f147654bcc04d5465a9cf8aa5849b485",
+          "path": "scripts/ft_nemotron_sql/sandbox_sqlite.py",
+          "lines": "348–405",
+          "sha256": "31b701225f8c03226b7de2be3a189b6e938105435201b0f80f5acc8e09608cd5"
+        }
+      ],
+      "fields": "Use the two strict rates, n_items, delta_strict_mean and bootstrap_95ci. Reconstruct counts by multiplying each rate by the number of tasks and seeds, then rounding to the nearest integer."
+    },
+    "ft-mistral": {
+      "study": "ft-mistral/index.html",
+      "measurements": [
+        {
+          "path": "ft-mistral/evidence/generated.json",
+          "label": "Simulator",
+          "sha256": "28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"
+        },
+        {
+          "path": "ft-mistral/evidence/study.json",
+          "label": "Protocol",
+          "sha256": "ec4159a05a34534c70c3fd81aa958c964312fd47687f43fb251221a761616d80"
+        },
+        {
+          "path": "ft-mistral/evidence/prompts.json",
+          "label": "Transfer",
+          "sha256": "5cd6e8d73c6da36bf21cd0d1e230d8f7df0d692f2fe55a2dde1ff191275a9dba"
+        },
+        {
+          "path": "ft-mistral/evidence/reft.json",
+          "label": "Guard",
+          "sha256": "f8539a10ead6e9c47ab2575c66282620db04ddd8f210a8d169a5d81f45b852f1"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
+          "path": "halo/trainers/distillation/self_distillation.py",
+          "lines": "211–243",
+          "sha256": "a42268997781a266d905cebdf9b179aafef1a37b17f659c8e37ef0f7f678cc61"
+        },
+        {
+          "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
+          "path": "halo/trainers/distillation/divergences.py",
+          "lines": "80–84",
+          "sha256": "42a70295580c6992caeb6f49646c905025d02ab9b671f59338c9537c409e7bc9"
+        },
+        {
+          "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
+          "path": "scripts/ft_mistral_mopd/eval_mistral_mopd.py",
+          "lines": "338–367",
+          "sha256": "b738c934807140581ad216194f767e564fc39ff23d42cacda4f552ebeb107758"
+        }
+      ],
+      "fields": "Compare aggregate.vs_bare with the distinct transfer test in arms.bare and arms.trained. For Guard, use development and domain_ci95_pp.p77_vs_p71."
+    },
+    "ft-gemma": {
+      "study": "ft-gemma/index.html",
+      "measurements": [
+        {
+          "path": "ft-gemma/evidence/report_base.json",
+          "label": "Base",
+          "sha256": "f71b546e855cb9f260e6058b24b7938322b91b977cb3b93f8cbe00a8bd284da6"
+        },
+        {
+          "path": "ft-gemma/evidence/report_adapter.json",
+          "label": "Adapter",
+          "sha256": "7e89e453e9a47a0e04f974971a693a4137cdfb4a3276398a023e3447af1049c5"
+        },
+        {
+          "path": "ft-gemma/evidence/submission-metrics-audit.md",
+          "label": "Audit",
+          "sha256": "9efcefb846b798b7133cf634db4b3b0b726f972bd7d2f5af53408cab85a3dd3b"
+        },
+        {
+          "path": "ft-gemma/evidence/model-card.md",
+          "label": "Model card",
+          "sha256": "d1759f748e9b602a0f0ce4f6663ca4041b988656eb9791c646975e7930e71748"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
+          "path": "scripts/fall_stream/lib/score_stream.py",
+          "lines": "168–180,282–287",
+          "sha256": "3b2d440a9efb642c2c409abd851ebd48e7d87ceba1076bb0d95ba294dc1d85f0"
+        },
+        {
+          "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
+          "path": "scripts/fall_stream/lib/tune_rule.py",
+          "lines": "194–237,254–305",
+          "sha256": "759a2c4288014dafb34607d399095e0953a255954c1c849655470265c19dd52e"
+        }
+      ],
+      "fields": "Compare metrics, ci95.f1 and rule. The base and tuned system use different thresholds, strides and vote counts."
+    },
+    "opt-meta": {
+      "study": "opt-meta/index.html",
+      "measurements": [
+        {
+          "path": "opt-meta/evidence/result.json",
+          "label": "Sweep",
+          "sha256": "cd5805abfdbe67a261cc9656133a30560147cd676adcc8c535f3d5a1ef5c7d25"
+        },
+        {
+          "path": "opt-meta/evidence/study.json",
+          "label": "Cold run",
+          "sha256": "b20b634fd47ace530e585b7e4b6afccfbe15baada86d48c0f6c3fd79b7c790c1"
+        },
+        {
+          "path": "opt-meta/evidence/versions.json",
+          "label": "Revisions",
+          "sha256": "909fdb0c824db6c55ea7422049c1b5fe19fd47f83e25c9ea4134b16fe1cd40cb"
+        },
+        {
+          "path": "opt-meta/evidence/fa4-parity.txt",
+          "label": "Parity",
+          "sha256": "31fe644a0cbe48eca65a209307fd5df6fbab03415b394f468057e51b3d29280f"
+        },
+        {
+          "path": "opt-meta/evidence/fa4-domain.txt",
+          "label": "Kernel limits",
+          "sha256": "b2a42c4c368e3f592f057a10121fd9c2182c4f3ed1ca619e3a8345c8f62aa53c"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
+          "path": "halo/models/families/muse_glimmer.py",
+          "lines": "487–517,1234–1265,1613–1635,2476–2499",
+          "sha256": "508b4c5e74e4fbf0e14e2a9ecdfb60ec5b0f5c75da2d09c27457659fe4026a9d"
+        },
+        {
+          "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
+          "path": "halo/kernels/fp8_frozen_lora.py",
+          "lines": "1,437–471,566–592",
+          "sha256": "d65adac03cd1b939618b54e3d53b7aad0e31675524faa552347d910bd1fa5d8f"
+        },
+        {
+          "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
+          "path": "halo/kernels/rounded_swiglu.py",
+          "lines": "1–3",
+          "sha256": "4094ea6de6c196d487055a0c1edc49396c1aaccbafda0be668fe575109494e70"
+        },
+        {
+          "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
+          "path": "scripts/benchmarks/reference/recording.py",
+          "lines": "325–331",
+          "sha256": "da224509c6dd0096b8dc833ed6f301726652babf03cb8a7d6709c4d34ee959db"
+        }
+      ],
+      "fields": "See aggregate.settings for rates and memory, validation.paired for loss_delta_percent, and cold_measurement for elapsed seconds. The throughput revision precedes the cold test and later routing changes.",
+      "timed_revision": "3472e64d7d73fdf23a780071479b7799192efbff",
+      "geometric_mean_from_repeats": 2.986899056552081
+    },
+    "opt-gemma": {
+      "study": "opt-gemma/index.html",
+      "measurements": [
+        {
+          "path": "opt-gemma/evidence/result.json",
+          "label": "Timings and parity",
+          "sha256": "8c657d413689bcfeeee8496d9223c262c65386c7535f4c2c763a6c1abcb2679d"
+        },
+        {
+          "path": "opt-gemma/evidence/versions.json",
+          "label": "Versions",
+          "sha256": "310a0d4fc49b8dfe2a4750611c1b59e75265f3d49b6fac2da69246bb75a172de"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+          "path": "halo/data/pipeline/native_bpe/csrc/hbpe_bpe_gemma.c",
+          "lines": "147–177",
+          "sha256": "79c15565dc45bcefb6c08f07307859389fc7eee22baf61f1da1362d798913265"
+        },
+        {
+          "revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+          "path": "scripts/benchmarks/reference/preparation.py",
+          "lines": "72–85,141–166,392–407,474",
+          "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+        }
+      ],
+      "fields": "Use aggregate.launches.base and head, input_rows_per_second and launch_seconds. Compare aggregate.checks, noise_margin and rate_ratio.",
+      "model": {
+        "id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+      },
+      "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "timed_revision": "c0bc3baac9cdb0cf3ae68d03e9a4a733711ef322",
+      "median_input_rows_per_second": [
+        2472.8951012079215,
+        77310.19107899565
+      ],
+      "median_launch_seconds": [
+        50.9,
+        11.7
+      ],
+      "preparation_ratio": 31.263028925582958,
+      "showcase_code_snapshot": "daf09725267c2b6aa58e8b4ee131ad1c978b5134"
+    },
+    "opt-gpt-oss": {
+      "study": "opt-gpt-oss/index.html",
+      "measurements": [
+        {
+          "path": "opt-gpt-oss/evidence/result.json",
+          "label": "Timings and parity",
+          "sha256": "a3db5cb6445f9966162f8bff805dcd015819b78cd35c00540e78fbab4d19830c"
+        },
+        {
+          "path": "opt-gpt-oss/evidence/versions.json",
+          "label": "Versions",
+          "sha256": "2b3f7cfd7ec6ba3b286b1145b8f189f12cd7eb8ad78db2ee4c9088e0de60086a"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "85b6a6cd99cd5059540bc5ea99d9b61221428891",
+          "path": "halo/data/pipeline/native_bpe/csrc/hbpe_ascii_inl.h",
+          "lines": "53–71",
+          "sha256": "8d1af3ef9ebd1ffa1e2d11e6d6b1a0b960234984a9ceaef29303d5fff5393174"
+        },
+        {
+          "revision": "85b6a6cd99cd5059540bc5ea99d9b61221428891",
+          "path": "scripts/benchmarks/reference/preparation.py",
+          "lines": "72–85,141–166,392–407,474",
+          "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+        }
+      ],
+      "fields": "Use aggregate.launches.base and head, input_rows_per_second and launch_seconds. Compare aggregate.checks, noise_margin and rate_ratio.",
+      "model": {
+        "id": "openai/gpt-oss-20b",
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+      },
+      "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "timed_revision": "bbac7971b3e69cd173be851288db22977d4c6d14",
+      "median_input_rows_per_second": [
+        2457.9236259007857,
+        115946.74381214073
+      ],
+      "median_launch_seconds": [
+        50.3,
+        10.1
+      ],
+      "preparation_ratio": 47.17263896661895,
+      "showcase_code_snapshot": "77a6cf8a6002401d5580d2500b951a6affe80216"
+    },
+    "opt-hf": {
+      "study": "opt-hf/index.html",
+      "measurements": [
+        {
+          "path": "opt-hf/evidence/result.json",
+          "label": "Timings and parity",
+          "sha256": "24700ed2e4e8fc5560b7d3c0a7d2695a3c9df1b31dd81e3395ec6823c33d73e6"
+        },
+        {
+          "path": "opt-hf/evidence/versions.json",
+          "label": "Versions",
+          "sha256": "7b78522129699168f49021ad9d4983114c751e74aa21cedf64c555c7a922162e"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "5836557330213c7e553254e6768f11abc6607f44",
+          "path": "halo/data/pipeline/native_bpe/csrc/hbpe_cl100k.c",
+          "lines": "3–22",
+          "sha256": "5b1dfbe148b79ff6fadb9bf4a808778c9dbbef409fcc362e17a41be57b16af50"
+        },
+        {
+          "revision": "5836557330213c7e553254e6768f11abc6607f44",
+          "path": "scripts/benchmarks/reference/preparation.py",
+          "lines": "72–85,141–166,392–407,474",
+          "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+        }
+      ],
+      "fields": "Use aggregate.launches.base and head, input_rows_per_second and launch_seconds. Compare aggregate.checks, noise_margin and rate_ratio.",
+      "model": {
+        "id": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+      },
+      "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "timed_revision": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+      "median_input_rows_per_second": [
+        1910.538629570353,
+        63334.8802714054
+      ],
+      "median_launch_seconds": [
+        61.15,
+        10.4
+      ],
+      "preparation_ratio": 33.15027463519454,
+      "showcase_code_snapshot": "3cfa2fc421e391c401d592f049b74d91ab5c80e6"
+    },
+    "opt-inkling": {
+      "study": "opt-inkling/index.html",
+      "measurements": [
+        {
+          "path": "opt-inkling/evidence/result.json",
+          "label": "Timings and parity",
+          "sha256": "02801287d48f9525d4b977ac53ccbe82f883cec725b74b5fce73be69f1acf3d6"
+        },
+        {
+          "path": "opt-inkling/evidence/versions.json",
+          "label": "Versions",
+          "sha256": "087d06aaef566337bde9cade28e37224d23c78a1a4b6e9d45dcdad7b71077b85"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+          "path": "halo/data/pipeline/fast_text_prep.py",
+          "lines": "1036–1095",
+          "sha256": "24244f816d7b934a551f48b2eebe68be384cabe282f643be10e37cd33647b627"
+        },
+        {
+          "revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
+          "path": "scripts/benchmarks/reference/preparation.py",
+          "lines": "72–85,141–166,392–407,474",
+          "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+        }
+      ],
+      "fields": "Use aggregate.launches.base and head, input_rows_per_second and launch_seconds. Compare aggregate.checks, noise_margin and rate_ratio.",
+      "model": {
+        "id": "thinkingmachines/Inkling-2-Small",
+        "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
+      },
+      "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "timed_revision": "1743e2c1daebed36abdc717e320ee516a4999f3d",
+      "median_input_rows_per_second": [
+        2587.9245030999436,
+        100250.6517548638
+      ],
+      "median_launch_seconds": [
+        47.95,
+        10.3
+      ],
+      "preparation_ratio": 38.73785793781025,
+      "showcase_code_snapshot": "4b7bdc0c85b15c880e24a21a36879de5f8f23369"
+    },
+    "opt-mistral": {
+      "study": "opt-mistral/index.html",
+      "measurements": [
+        {
+          "path": "opt-mistral/evidence/result.json",
+          "label": "Timings and parity",
+          "sha256": "2cd4e13ebce7c3f190690dc168df656c5761ea238b02482bedc6555dded9e78f"
+        },
+        {
+          "path": "opt-mistral/evidence/versions.json",
+          "label": "Versions",
+          "sha256": "fa3bee6db683fc593bdb5928990cd9ddb2e37f5eb517b5123ecb0c828b1045da"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "0b811effb0b0df2c9b265084010ecd997f241021",
+          "path": "halo/data/pipeline/native_bpe/csrc/hbpe_bpe_core.c",
+          "lines": "84–91",
+          "sha256": "f5a42a52c36ccc602ae3e3d5cbb3a0ef135409845d6c9966e1228ec98b4e81bd"
+        },
+        {
+          "revision": "0b811effb0b0df2c9b265084010ecd997f241021",
+          "path": "scripts/benchmarks/reference/preparation.py",
+          "lines": "72–85,141–166,392–407,474",
+          "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+        }
+      ],
+      "fields": "Use aggregate.launches.base and head, input_rows_per_second and launch_seconds. Compare aggregate.checks, noise_margin and rate_ratio.",
+      "model": {
+        "id": "mistralai/Mistral-Small-4-119B-2603",
+        "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d"
+      },
+      "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "timed_revision": "ca4914f39b208f0a7736b9da07c36e51fb9662a1",
+      "median_input_rows_per_second": [
+        2830.221275963878,
+        125314.0703517588
+      ],
+      "median_launch_seconds": [
+        44.349999999999994,
+        9.7
+      ],
+      "preparation_ratio": 44.27712822880997,
+      "showcase_code_snapshot": "0b811effb0b0df2c9b265084010ecd997f241021"
+    },
+    "opt-nemotron": {
+      "study": "opt-nemotron/index.html",
+      "measurements": [
+        {
+          "path": "opt-nemotron/evidence/result.json",
+          "label": "Timings and parity",
+          "sha256": "80bbdae2065ddb52ba4a340b0afaf0370d64f123a4da19859d73751a7aeea64e"
+        },
+        {
+          "path": "opt-nemotron/evidence/versions.json",
+          "label": "Versions",
+          "sha256": "145c73e8aa15bf7817fe99c0440eb2e08f789733fdb6f3818ada097f9270b8a1"
+        }
+      ],
+      "implementation": [
+        {
+          "revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+          "path": "halo/data/pipeline/fast_text_prep.py",
+          "lines": "1258–1292",
+          "sha256": "24244f816d7b934a551f48b2eebe68be384cabe282f643be10e37cd33647b627"
+        },
+        {
+          "revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+          "path": "scripts/benchmarks/reference/preparation.py",
+          "lines": "72–85,141–166,392–407,474",
+          "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
+        }
+      ],
+      "fields": "Use aggregate.launches.base and head, input_rows_per_second and launch_seconds. Compare aggregate.checks, noise_margin and rate_ratio.",
+      "model": {
+        "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+      },
+      "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "timed_revision": "4e06b6ec111c76bf292a851a1bb4546ce9761764",
+      "median_input_rows_per_second": [
+        2937.293352687898,
+        130467.64096122226
+      ],
+      "median_launch_seconds": [
+        42.95,
+        9.6
+      ],
+      "preparation_ratio": 44.41764076503703,
+      "showcase_code_snapshot": "4f2557a92b30b8204931f41745a00de1cd0dce2b"
+    }
+  },
+  "later_qwen": {
+    "comparison": "New host, EPYC 9B45. Keep separate from the six EPYC 7B13 series.",
+    "split": {
+      "aggregate_sha256": "0fecc945a433b13206c8acdcc760f5dfcfffee64abb1d06a421d947dbf521131",
+      "medians": {
+        "base": {
+          "rate": 106614.17036444315,
+          "prep_ms": 938.0,
+          "cpu_s": 7.63,
+          "launch_s": 12.5,
+          "load_ms": 192.0,
+          "map_ms": 699.5,
+          "write_ms": 47.0
+        },
+        "head": {
+          "rate": 114220.7807456771,
+          "prep_ms": 875.5,
+          "cpu_s": 6.499499999999999,
+          "launch_s": 12.5,
+          "load_ms": 211.0,
+          "map_ms": 615.5,
+          "write_ms": 46.5
+        }
+      },
+      "candidate": "2ff4787810b073da64fb74672f13c6a1bac7c070",
+      "baseline": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+      "gain": 1.0713470859945915,
+      "noise": 0.05402665188685418,
+      "paired_wins": 8,
+      "digest_matches": 22,
+      "result_sha": "37f3294aef90bc7995416371f85851b99b1d27164f109b35b500ce473ddb190e"
+    },
+    "stock": {
+      "aggregate_sha256": "9e8343bac50179eeff3f3b37406c10c8db981a7c0dfe225a9ab12ed5904d57d7",
+      "medians": {
+        "base": {
+          "rate": 4572.68976313329,
+          "prep_ms": 21869.0,
+          "cpu_s": 252.2785,
+          "launch_s": 33.25
+        },
+        "head": {
+          "rate": 114876.5456536944,
+          "prep_ms": 870.5,
+          "cpu_s": 6.4715,
+          "launch_s": 12.5,
+          "load_ms": 211.0,
+          "map_ms": 611.0,
+          "write_ms": 46.5
+        }
+      },
+      "candidate": "2ff4787810b073da64fb74672f13c6a1bac7c070",
+      "baseline": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+      "gain": 25.12231347507356,
+      "noise": 0.01531327138396632,
+      "paired_wins": 10,
+      "digest_matches": 22,
+      "result_sha": "6315fc3dc9e18df5b9a43817b1b8afcc0e192154a09cc5fa3161987f899e2870"
+    }
+  }
+}

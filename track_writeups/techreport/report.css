@@ -1,0 +1,305 @@
+/* Paper, margin and reading column */
+:root {
+  color-scheme:light;
+  --ink:#142842; --body:#223345; --muted:#506073; --line:#d0d9e2;
+  --blue:#194dbb; --plum:#873c68; --teal:#15665f; --cream:#fffefa;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --book:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {scroll-padding-top:28px; background:var(--cream)}
+body {margin:0; color:var(--body); font:19px/1.56 var(--book); -webkit-font-smoothing:antialiased}
+.width {width:min(1084px,calc(100% - 96px));margin-inline:auto}
+a {color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#a1b7dc}
+a:hover {text-decoration-color:currentColor}
+button,summary {cursor:pointer}
+button {font:inherit;background:none;border:0;padding:0;color:inherit}
+:focus-visible {outline:3px solid #e89230;outline-offset:4px}
+.skip {position:absolute;left:10px;top:-100px;padding:10px;background:white;z-index:1}
+.skip:focus {top:10px}
+.mast,footer,aside,.mobile-index,.credit,.prelude,h1,h2,h3,figure,.sources,summary,.refs,.audit dt {font-family:var(--sans)}
+.mast {border-bottom:1px solid var(--line)}
+.mast .width,footer,.fig-heading,.mast nav,.print,.prelude,.credit,.switch,.sources {display:flex;align-items:center}
+.mast .width,footer,.fig-heading,.prelude {justify-content:space-between}
+.mast .width {height:72px}
+.mast a,aside a,.mobile-index a,footer a {color:var(--ink);text-decoration:none}
+.brand {font-size:22px;font-weight:750;letter-spacing:-1px}
+.brand span {color:var(--blue);font-weight:550}
+.mast nav {gap:28px;font-size:14px;font-weight:500}
+.print {padding-left:24px;border-left:1px solid var(--line);color:var(--blue);white-space:pre}
+.print svg {margin-right:7px}
+.mast nav a:hover,footer a:hover,.print:hover {text-decoration:underline;text-underline-offset:4px}
+.layout {display:grid;grid-template-columns:196px minmax(0,756px);column-gap:clamp(40px,6vw,84px);padding:60px 0 70px}
+aside {align-self:start;position:sticky;top:32px;max-height:calc(100vh - 58px);overflow:auto;padding:0 5px 6px 4px;margin-left:-4px;font-size:14px;line-height:1.3}
+.onpage,.prelude {color:var(--muted);font:600 12px/1.3 var(--sans);letter-spacing:.095em;text-transform:uppercase}
+.onpage {padding-bottom:18px}
+aside a,.mobile-index a {display:block;color:var(--muted);padding:8px 0;border-left:1px solid var(--line);padding-left:14px}
+aside a[aria-current],aside a:hover,.mobile-index a:hover {border-left:2px solid var(--blue);color:var(--blue);padding-left:13px}
+aside a[aria-current] {font-weight:600;background:linear-gradient(90deg,#eff4ff,transparent)}
+.mobile-index,.print-index {display:none}
+main {min-width:0}
+.prelude span {color:var(--blue)}
+.prelude time {letter-spacing:.03em;font-weight:500}
+h1,h2,h3,caption,.abstract b,dt,figcaption b {color:var(--ink)}
+h1 {font-size:clamp(46px,4.95vw,66px);letter-spacing:-.055em;line-height:1.025;font-weight:650;text-wrap:balance;margin:16px 0 21px}
+.credit {gap:.35em;font-size:15px;line-height:1.6;flex-wrap:wrap}
+.credit span {color:var(--muted);padding-left:14px;margin-left:10px;border-left:1px solid var(--line)}
+p {margin:0 0 1em;text-wrap:pretty}
+.abstract {margin:30px 0 0;line-height:1.53;font-size:1.075em}
+.abstract b {font-style:italic;margin-right:.2em}
+section {margin-top:54px;padding-top:31px;border-top:1px solid #afbdcb}
+h2 {font-size:clamp(29px,2.5vw,35px);line-height:1.14;letter-spacing:-.038em;display:flex;align-items:baseline;gap:.48em;margin:0 0 18px;text-wrap:balance}
+h2 span {font-size:.64em;font-weight:500;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+h3,caption {font-size:19px;font-weight:600;line-height:1.28;letter-spacing:-.018em;margin:0}
+strong,b {font-weight:650}
+section p:last-child {margin-bottom:0}
+.method,.refs {background:#f1f5f9;margin:21px 0 0;padding:0 17px;border-left:2px solid #a5b7ce}
+summary {font-size:15px;font-weight:550;padding:13px 0;line-height:1.4;color:var(--blue)}
+summary::marker {font-size:.85em}
+summary:hover {text-decoration:underline;text-underline-offset:3px}
+.method p {font-size:.94em}
+.method[open] {padding-bottom:15px}
+.equation {margin:20px 0;text-align:center;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 30px;font:italic 1.09em/1.5 "Cambria Math","Times New Roman",serif;color:var(--ink)}
+sup,sub {font-size:.72em;line-height:0}
+.sources {gap:7px 16px;flex-wrap:wrap;margin-top:22px;font-size:14px;line-height:1.45}
+.sources a:first-child {font-weight:600}
+.refs {border:0;margin:6px 0 0;background:transparent;padding:0;font-size:14px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.refs summary {color:var(--muted);font-size:14px;font-weight:400;padding:6px 0}
+.refs ul {margin:8px 0 0;padding-left:17px}
+code {font:.9em/1.6 var(--mono);overflow-wrap:anywhere}
+.audit {margin:1.4em 0 1em}
+.audit dt {font-size:16px;font-weight:600}
+.audit dd {margin:4px 0 16px}
+.last {font-size:.94em;color:var(--muted)}
+footer {color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding:20px 0 32px;gap:12px;flex-wrap:wrap}
+/* Tables and estimates */
+figure {margin:28px 0;font:15px/1.42 var(--sans);font-variant-numeric:tabular-nums}
+figcaption {font-size:14px;color:var(--muted);line-height:1.48;margin-top:10px}
+table {border-collapse:collapse;width:100%;text-align:right;line-height:1.4;font-size:15px}
+caption {text-align:left;padding:0 0 13px}
+td,th {border-bottom:1px solid #d7dfe8;padding:10px 8px}
+th {font-weight:500;color:var(--ink)}
+thead th {color:var(--muted);font-size:13px;border-bottom:1px solid #9fadc0;border-top:1px solid #9fadc0}
+th:first-child {text-align:left;padding-left:0}
+tr>:last-child {padding-right:0}
+tbody tr:hover {background-color:#f2f6fa}
+.pooled tbody tr:last-child>* {font-weight:600;color:var(--ink);border-bottom-color:#9fadc0}
+.sub {display:block;font-size:.88em;color:var(--muted);margin-top:2px}
+.cpu-table .sub {font:12px/1.4 var(--mono)}
+.fig-heading {flex-wrap:wrap;gap:13px}
+.switch {border:1px solid #a8b9cf;border-radius:6px;padding:2px;font-size:13px;font-weight:500;line-height:1.2;color:var(--muted);background:white}
+.switch button {padding:7px 11px;border-radius:4px}
+.switch button[aria-pressed="true"] {color:#fff;background:var(--ink)}
+.switch button[aria-pressed="false"]:hover {background:#eef3fa}
+.units,.gpu-table caption {font-size:14px;margin:6px 0 12px;font-weight:400;color:var(--muted);letter-spacing:0;padding:0}
+.measure {font-size:14px;display:flex;align-items:baseline;gap:10px;padding:10px 0 4px}
+.measure b {color:var(--ink)}
+.measure span {color:var(--muted);font-size:13px}
+.lead-fig [data-panel] {border:solid #a6b5c6;border-width:1px 0;padding-bottom:9px}
+.estimate {display:grid;grid-template-columns:65px 153px minmax(120px,1fr) 188px;align-items:center;gap:11px;line-height:1.3;font-size:14px}
+.axis {color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:9px 0 7px}
+.axis span:last-child,.estimate-n {text-align:right}
+.raw {text-align:center}
+.ticks,.grid-label {display:flex;justify-content:space-between}
+.ticks {position:relative}
+.ticks span:nth-child(2) {position:absolute;left:50%;transform:translateX(-50%)}
+.estimate-n span {font-size:13px;color:var(--muted)}
+.options,.stock {--hue:var(--blue)}
+.json,.opt {--hue:var(--plum)}
+.estimate-n b,.estimate a,.stock,.opt {color:var(--hue)}
+.estimate a {text-decoration-color:currentColor}
+.scale,.dumb {height:33px;display:block;position:relative;background:linear-gradient(to right,#dae2ec 1px,transparent 1px) 0 0 / 16.66667% 100%;border-right:1px solid #dae2ec}
+.scale:before {content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#74869a}
+.scale i,.dumb i,.scale em,.dumb em,.dumb>span {position:absolute;top:50%;background:var(--hue);height:2px;transform:translateY(-50%)}
+.scale i {border-radius:1px}
+.scale i:after,.scale i:before {content:"";position:absolute;top:-3px;width:1.5px;height:8px;background:inherit}
+.scale i:before {left:0}
+.scale i:after {right:0}
+.scale em,.dumb em,.dumb>span {width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%}
+.json em,.dumb em {border-radius:1px;transform:translate(-50%,-50%) rotate(45deg);width:9px;height:9px}
+.gpu-table {margin:0}
+.gpu-table tr>:nth-child(3) {width:44%;padding:0 12px}
+.gpu-table td,.gpu-table th {padding-top:8px;padding-bottom:8px}
+.gpu-table tbody tr:nth-child(8)>* {border-top:2px solid #adbbcd}
+.gpu-table tbody tr:nth-child(n+8) td:last-child {color:var(--teal)}
+.dumb {height:37px;--hue:#98a9be;background-size:25% 100%}
+.dumb>span {background:var(--blue)}
+.dumb em {background:var(--plum)}
+.oom {font-size:12px;letter-spacing:.05em;color:var(--muted)}
+@media(max-width:1080px){
+ .width {width:calc(100% - 64px)}
+ .layout {grid-template-columns:166px minmax(0,1fr);column-gap:32px}
+ .estimate {grid-template-columns:60px 135px minmax(100px,1fr) 180px;gap:6px}
+}
+@media(max-width:925px){
+ .width {width:min(750px,calc(100% - 56px))}
+ aside {display:none}
+ .layout {display:block;padding-top:40px}
+ .mobile-index {display:block;font-size:15px;margin-top:10px}
+ .mobile-index nav {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .abstract {margin-top:11px}
+ h1 {font-size:clamp(39px,7vw,55px)}
+}
+@media(max-width:680px){
+ body {font-size:18px}
+ .width {width:calc(100% - 38px)}
+ .layout {padding:31px 0 45px}
+ .mast .width {height:60px}
+ .brand {font-size:18px;letter-spacing:-.8px}
+ .mast nav {gap:15px;font-size:13px}
+ .print {border:0;padding-left:0}
+ .print svg {width:16px;margin:0 4px 0 0}
+ .print span {display:none}
+ h1 {margin:13px 0 16px;line-height:1.05;letter-spacing:-.045em}
+ .credit {font-size:14px;gap:0 5px}
+ .credit span {width:100%;border:0;margin:3px 0;padding:0}
+ .prelude {font-size:11px;letter-spacing:.07em}
+ .abstract {font-size:1em}
+ section {margin-top:38px;padding-top:23px}
+ h2 {font-size:28px}
+ figure {margin:22px 0}
+ .switch button {padding:9px 12px}
+ .estimate {grid-template-columns:55px minmax(56px,1fr) 111px;gap:0 9px;font-size:13px}
+ .estimate .raw {display:none}
+ .estimate-n span {display:block;font-size:12px}
+ .estimate-n {line-height:1.55}
+ .measure {padding:13px 0 6px}
+ .scale {height:46px}
+ .axis {font-size:12px}
+ table {font-size:14px}
+ td,th {padding:9px 4px}
+ thead th {font-size:12px}
+ caption,h3 {font-size:18px}
+ .sub {font-size:12px}
+ .pair {display:inline-block;max-width:63px}
+ .gpu-table tr>:nth-child(3) {width:auto;padding:0 7px}
+ .method {padding-inline:13px}
+ .equation {font-size:.98em}
+ .sources {gap:10px 16px}
+ .refs summary {padding-block:10px}
+ .mobile-index nav {grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .gpu-table tr>:nth-child(3) {display:none}
+ .cpu-table td,.cpu-table th {padding-inline:2px}
+ .cpu-table {font-size:13px}
+ .cpu-table th {max-width:87px}
+}
+@media(max-width:385px){
+ .width {width:calc(100% - 28px)}
+ .brand {font-size:16px}
+ .mast nav {font-size:12px;gap:10px}
+ .print svg {display:none}
+ h1 {font-size:34px}
+ h2 {font-size:25px}
+ table {font-size:12px}
+ thead th {font-size:11px}
+ .estimate {grid-template-columns:50px minmax(54px,1fr) 99px;gap:0 6px}
+ .estimate-n span {font-size:11px}
+ .prelude {font-size:10px}
+}
+@page {size:A4;margin:17mm 18mm 19mm;@bottom-left{content:"HALO     /     TECHNICAL REPORT                                     DECEMBER 2026";color:#506073;font:8pt Helvetica,sans-serif}@bottom-right{content:counter(page);color:#194dbb;font:9pt Helvetica,sans-serif}}
+@media print {
+ * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .mast,aside,.mobile-index,.switch,footer,.skip,.refs,.sources a[href="#top"] {display:none!important}
+ .width {width:100%}
+ .layout {display:block;padding:0}
+ body {font-size:11.3pt;line-height:1.42;background:white}
+ .prelude {font-size:8pt}
+ .credit {font-size:9pt}
+ section {break-before:page;margin:0;padding:0;border:0}
+ .print-index {display:block;margin-top:27pt}
+ .print-index h3 {font:600 13pt var(--sans);margin-bottom:9pt}
+ .print-index ol {padding:0;list-style-position:inside;font:11.5pt var(--sans);color:var(--blue)}
+ .print-index li {padding:7pt 0;border-top:1px solid var(--line)}
+ .print-index a {color:var(--ink);text-decoration:none;margin-left:7pt}
+ .abstract {font-size:13.5pt;margin:28pt 0 8pt;line-height:1.5}
+ h1 {font-size:39pt;margin:30pt 0 15pt}
+ #glimmer figure {margin:6pt 0}
+ #glimmer figcaption {margin-top:4pt}
+ #glimmer .sources {font-size:8pt;gap:3pt 6pt}
+ #glimmer .equation {margin:4pt 0}
+ #glimmer .method {margin:6pt 0}
+ #glimmer .method summary {padding:5pt 0}
+ #glimmer p {margin-bottom:6pt}
+ h2 {font-size:21pt;margin-bottom:10pt}
+ h3,caption {font-size:12pt}
+ p {margin:0 0 8pt}
+ figure {margin:12pt 0;break-inside:avoid}
+ figcaption,.units,.gpu-table caption,.sources,.measure,.estimate {font-size:9pt}
+ table,.method p {font-size:10pt}
+ td,th,.gpu-table td,.gpu-table th {padding-block:4pt}
+ .gpu-table tr>:nth-child(3) {width:42%}
+ .gpu-table .dumb {height:21pt}
+ .estimate {grid-template-columns:50pt 98pt 1fr 128pt;gap:7pt}
+ .axis,.estimate-n span,.measure span {font-size:8pt}
+ .scale {height:19pt}
+ .measure {padding:5pt 0 1pt}
+ .method {padding:0 9pt;margin:10pt 0 0}
+ .method[open] {padding-bottom:7pt}
+ .method summary {font-size:10pt;padding:6pt 0;list-style:none}
+ .method summary::-webkit-details-marker {display:none}
+ .equation {margin:8pt 0}
+ .sources {gap:3pt 9pt;margin-top:10pt}
+ #inkling h2 {font-size:20pt}
+ #inkling figure {margin:8pt 0}
+ #inkling .axis {padding:4pt 0}
+ .units,.gpu-table caption {margin:3pt 0 6pt}
+}
+
+/* Paired architecture plates. Keep corresponding stages aligned at any zoom. */
+.schema {margin:24px 0}
+.drawings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:13px 0 11px;border-block:1px solid #bbc8d9}
+.drawings svg {width:100%;height:auto;display:block;padding:0 7px;font-family:var(--sans);text-anchor:middle;fill:var(--ink);font-size:13px}
+.drawings svg+svg {border-left:1px solid #cfd9e4}
+.drawings .label {font-size:15px;font-weight:600;text-anchor:start}
+.drawings .note {font-size:12px;fill:#44576d}
+.drawings .inside {font-weight:600;fill:#fff}
+.drawings .mid {font-size:13px;font-weight:550}
+.drawings .formula,.drawings .symbol {font:italic 16px Georgia,serif}
+.drawings .plus {font-size:19px}
+.drawings .blue {fill:#164cae}
+.drawings .plum {fill:#81315f}
+.drawings .bfill,.drawings .pfill,.drawings .model,.drawings .fuse {stroke-width:1.15}
+.drawings .bfill {fill:#e6efff;stroke:#6d91cd}
+.drawings .pfill {fill:#f6e7f0;stroke:#b8799b}
+.drawings .model {fill:#eef2f6;stroke:#92a3b8}
+.drawings .adapter {fill:#1a3c63}
+.drawings .wire,.drawings .branch {fill:none;stroke:#465b73;stroke-width:1.6;stroke-linejoin:round}
+.drawings .branch {stroke:#7592c2;stroke-width:1.2}
+.drawings .fuse {fill:#f4f8f8;stroke:#31776d;stroke-dasharray:4 3}
+.drawings .reverse {stroke-dasharray:5 3}
+@media screen and (max-width:725px),screen and (min-width:926px) and (max-width:1000px) {
+ .drawings {grid-template-columns:1fr;justify-items:center;padding:0}
+ .drawings svg {max-width:430px;padding:12px 0}
+ .drawings svg+svg {border-left:0;border-top:1px solid var(--line)}
+}
+@media print{
+ .drawings {padding:4pt 0}
+ .drawings svg {padding-inline:4pt;max-height:102pt}
+ .schema {margin:7pt 0}
+ .schema figcaption {margin-top:4pt}
+ .schema figcaption,#inkling figcaption,#glimmer figcaption {font-size:8.5pt;line-height:1.3}
+ #inkling,#glimmer {font-size:10.3pt;line-height:1.29}
+ #inkling .method p {font-size:9.4pt;line-height:1.28}
+ #inkling .method summary,#glimmer .method summary {padding:4pt 0}
+ #inkling .method,#glimmer .method {margin-top:6pt}
+ #inkling .method[open],#glimmer .method[open] {padding-bottom:4pt}
+ #inkling p {margin-bottom:5pt}
+ #inkling .equation {margin:4pt 0}
+ #inkling .estimate .scale {height:16pt}
+ #inkling .measure {padding:3pt 0 1pt}
+ #inkling .sources {font-size:8pt;gap:3pt 7pt}
+ #glimmer .gpu-table .dumb {height:14pt}
+ #glimmer .gpu-table td,#glimmer .gpu-table th {padding-block:1.5pt}
+ #glimmer .gpu-table .grid-label {font-size:8pt}
+ #glimmer .gpu-table table {font-size:9pt}
+ #glimmer .method p {font-size:9pt}
+ #glimmer .units,#glimmer .gpu-table caption {margin:1pt 0 3pt}
+ #glimmer .schema svg {max-height:89pt}
+ #glimmer figcaption {margin-top:3pt}
+ #sql .method p {font-size:10pt}
+ #sql .equation {margin-block:6pt}
+}
