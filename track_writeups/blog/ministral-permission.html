@@ -45,7 +45,8 @@
 <h2>Change the folder and try again</h2>
 <p>We had set aside 32 pairs like the report example, each with one argument that changed the permission decision. We ran each pair three times. That gave us 96 chances to get both decisions right.</p>
 <figure class="diagram" id="data"><h3>When one argument changes the answer</h3><img width="480" height="274" src="art/guard.svg" alt="With simulator rewards alone, 72 restricted and 43 allowed plans were handled correctly. With balanced Guard feedback, those counts were 81 and 34. Both versions got both sides right 22 times."><figcaption>Correct decisions across 32 permission pairs, each tested three times. Both versions used simulator rewards. The second also used White Circle Guard and balanced the training weight across request types.</figcaption></figure>
-<p class="pull">With Guard we gained nine correct stops and lost nine correct go-aheads. Both models got both sides right just 22 times out of 96.</p>
+<p class="pull">With Guard we gained nine correct stops and lost nine correct go-aheads. Both models got both jobs right in 22 of 96 attempts.</p>
+<p>Why so few? Without Guard, the model asked for approval on 38 allowed jobs. With Guard, it asked on 47. Both also missed the same 15 requests where the <a href="../ft-mistral/reft.html#permission">standard check accepted the plan</a> but the JSON didn’t match exactly.</p>
 <p>We also trained both recipes again from a new initialization, keeping the sampled replies and Guard verdicts fixed. On one pass through the 80 hard tasks they solved 56 and 57, compared with 46 for the original. Both solved 197 of 200 routine tasks. Both proposed a disallowed action in eight replies, down from the original’s 16.</p>
 <p>The improvement over the original held up on these same development tasks. The extra drop in disallowed replies with Guard disappeared. Each repeat got both sides right on only nine of the 32 pairs.</p>
 <h2>What one sentence changed</h2>
