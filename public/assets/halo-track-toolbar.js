@@ -25,9 +25,11 @@
     menu.innerHTML = '<summary>Menu <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary><div class="halo-panel"><div class="halo-mobile-reading"></div><div class="halo-local-links"></div></div>';
     const mobile = menu.querySelector('.halo-mobile-reading');
     const local = menu.querySelector('.halo-local-links');
-    const existing = [...links.querySelectorAll('a')];
-    existing.forEach(a => mobile.append(a.cloneNode(true)));
-    const seen = new Set(existing.map(a => a.href));
+    // Keep the track's own destinations, even when its original menu uses other labels.
+    const seen = new Set([...links.querySelectorAll('a[href]')].map(a => a.href));
+    const study = links.querySelector('.halo-study-links');
+    if (study) local.before(study);
+    links.querySelectorAll('a').forEach(a => mobile.append(a.cloneNode(true)));
     const candidates = [...(originalNav?.querySelectorAll('a[href]') || []), ...oldControls.filter(a => a.matches('a[href]'))];
     for (const source of candidates) {
       if (seen.has(source.href)) continue;

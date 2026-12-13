@@ -12,6 +12,39 @@
     });
     group.hidden = false;
   }
+  // Closed disclosure panels need opening when another page links to a specific CPU row.
+  function revealRun() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.classList.contains('cpu-run')) return;
+    const group = target.closest('details.replay');
+    if (group) group.open = true;
+    target.open = true;
+    target.scrollIntoView();
+  }
+  revealRun();
+  window.addEventListener('hashchange', revealRun);
+  for (const button of all('[data-copy]')) {
+    const code = button.closest('.command').querySelector('code');
+    button.hidden = false;
+    button.setAttribute('aria-live', 'polite');
+    let reset;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        // Keep commands usable in file previews or if clipboard access is disabled.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = 'Selected';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    });
+  }
   const print = document.querySelector('.print');
   print.addEventListener('click', () => window.print());
   print.hidden = false;

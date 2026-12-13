@@ -1,40 +1,64 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forecasting and abstention with Muse Glimmer · Halo technical reports</title>
-  <link rel="stylesheet" href="report.css">
-  <link rel="stylesheet" href="../assets/halo-collection-mast.css">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting and abstention with Muse Glimmer · Halo technical reports</title>
+<meta name="description" content="A Muse Glimmer adapter passed 315 of 450 time-series decisions. Compare the gain in forecasts with the gain in valid abstentions.">
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="series.css">
+<script defer src="report.js"></script>
+<link rel="stylesheet" href="../assets/halo-collection-mast.css">
 </head>
-<body class="paper">
-<a class="skip" href="#paper">Skip to report</a>
-<header class="mast"><div class="width"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="index.html" aria-current="true" class="here">Tech report</a></nav></div></header>
+<body id="top" class="paper single-forecast">
+<a class="skip" href="#paper">Skip to article</a>
+<header class="mast"><div class="width">
+<a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog post</a><a href="../techreport/index.html" aria-current="true" class="here">Tech report</a>
+<button class="print" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Print<span> / PDF</span></button></nav>
+</div></header>
 <div class="width layout">
-  <aside><nav aria-label="Contents"><a href="#abstract">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#evidence">Evidence</a></nav></aside>
-  <main id="paper"><article>
-    <header id="abstract">
-      <div class="prelude"><span>Technical report</span></div>
-      <h1>Forecasting and abstention with Muse Glimmer</h1>
-      <p class="abstract">Anchored LoRA raised calibrated passes from 211/450 to 315/450 (+23.11 pp) versus bare Muse-Glimmer-30B. The classical ensemble retained the lead on forecastable items.</p>
-    </header>
-    <section id="method">
-      <h2>Method</h2>
-      <p>The adapter uses stock Halo LoRA at rank 64 with on-policy anchor replay. The evaluation includes 300 forecastable series and 150 synthetic unforecastable traps across six domains held out from fine-tuning. Forecast horizons vary by item. Conformal calibration claims apply to fitted horizons.</p>
-    </section>
-    <section id="results">
-      <h2>Results</h2>
-      <p>The classical ensemble passed 194/300 forecastable items versus 166/300 trained. The trained model issued forecasts on 1/150 traps, compared with 15/150 bare and 150/150 for the classical ensemble. On 48 forecastable hard negatives, the trained model abstained on four, bare on 27, and prompted bare on six.</p>
-      <p>Median MASE was calculated on each arm’s executed subset, including for the tourism domain. The selected checkpoint passed the General-500 gate at −0.60 pp (449/500 → 446/500).</p>
-    </section>
-    <section id="evidence">
-      <h2>Evidence and limits</h2>
-      <p>Three deterministic reads used the same 450 items. Pass-rate intervals that pooled the reads are omitted. The public evaluation export’s contents and release timing relative to checkpoint and rule lock remain unverified.</p>
-      <p><a href="../ft-meta/evidence/sealed_r3_summary.json">Aggregate receipt</a> · <a href="../ft-meta/evidence/g1_locked_500_summary.json">General-500 receipt</a> · <a href="../ft-meta/index.html#reproduce">Submitted reproduction commands</a></p>
-    </section>
-    <nav class="neighbors" aria-label="Study navigation"><a href="opt-meta.html"><small>← Previous</small>Muse Glimmer 30B</a><a href="cpu.html"><small>Next →</small>CPU preparation · Six tokenizers</a></nav>
-  </article></main>
-</div>
+<aside><nav aria-label="Contents"><div class="onpage">In this paper</div><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Evidence</a><a href="#run">Run with Halo</a></nav></aside>
+<main id="paper"><article>
+<header id="abstract">
+<div class="prelude"><span>Technical report <span class="series-id">· 07 / 09</span></span><time datetime="2026-12-13">13 December 2026</time></div>
+<h1>When should a model skip a forecast?</h1>
+<div class="credit">Team lead: <a href="https://github.com/ianakiara">@ianakiara</a> · Co-author <a href="https://github.com/anispiderman">@anispiderman</a><span>White Circle Halo Competition</span></div>
+<details class="mobile-index"><summary>Contents</summary><nav aria-label="Jump to a section"><a href="#abstract">Abstract</a><a href="#methods">Method</a><a href="#results">Results</a><a href="#evidence">Evidence</a><a href="#run">Run with Halo</a></nav></details>
+<p class="abstract"><b>Abstract.</b> A rank-64 LoRA adapter for Muse Glimmer 30B passed 315 of 450 decisions, up from 211 for the base model. Of the 104 additional passes, 85 came from better forecasts and 19 from correctly declining to forecast.</p></header>
+<section id="methods"><h2><span>1</span>Two decisions in one test</h2>
+<p>We used Halo supervised fine-tuning with examples of forecasts and abstentions. We mixed in responses from the model itself to help preserve other skills. The evaluation covered six domains held out from fine-tuning. It contained 300 forecastable series and 150 synthetic cases designed to have no reliable forecast.</p>
+<p>A forecast had to beat the seasonal error scale (MASE below 1), cover at least half the observations with its 80% intervals and keep mean interval width above zero and at most 12 times the error scale. On a synthetic trap the model had to abstain in the required format. Forecast horizons vary by item. Conformal calibration applies only to horizons for which it was fitted.</p></section>
+<section id="results"><h2><span>2</span>Which decisions improved?</h2><figure class="comparison compact"><table><caption>Where did the 104 extra passes come from?</caption><thead><tr><th scope="col">Decision</th><th scope="col">Bare</th><th scope="col">LoRA</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Forecast passed</th><td>81/300</td><td>166/300</td><td>+85</td></tr><tr><th scope="row">Correctly abstained</th><td>130/150</td><td>149/150</td><td>+19</td></tr><tr><th scope="row">All items</th><td>211/450</td><td>315/450</td><td>+104</td></tr></tbody></table><figcaption>A missing or malformed reply earns no credit. On the 150 traps, the base gave 130 valid abstentions and 15 forecasts. Five other replies failed to earn credit.</figcaption></figure>
+<p>On the 300 forecastable series, the classical ensemble led with 194 passes against the adapter’s 166. The ensemble made a forecast on every trap. The adapter did so once. For teams that must forecast every series, the 300-item comparison is the more useful result.</p>
+<p>We also checked the risk of staying silent when a forecast was possible. On 48 difficult forecastable cases, bare Glimmer abstained 27 times, a prompted baseline six times and the adapter four times. Each model’s median scaled error describes the forecasts it made, so the sets behind those medians can differ.</p>
+<p>General-500 moved from 449 to 446 matches. This was a checkpoint selection check. Three deterministic evaluations reused the same 450 items. We count each item once and omit intervals based on duplicate reads.</p></section>
+<section id="evidence"><h2><span>3</span>Evidence and reproduction</h2>
+<p>The evaluation uses the recorded test split. The public export and the timing of checkpoint selection relative to first scoring still need independent verification. A full paired rerun from a clean environment is pending. The results here use the study records.</p>
+<div class="sources"><a href="../ft-meta/index.html">Forecasting demo</a><a href="../ft-meta/evidence/sealed_r3_summary.json">Aggregate results</a><a href="../ft-meta/evidence/g1_locked_500_summary.json">General-500 check</a><a href="../ft-meta/evidence/train_receipt.json">Training record</a><a href="../ft-meta/evidence/decontamination_report.json">Overlap check</a></div>
+<div id="run"><h3>Run with Halo</h3><div class="entry-run"><p>Run Bash from the Halo source root. These are study commands. A clean rerun needs access to the source snapshot, model and data.</p><dl class="run-spec"><dt>Branch and source snapshot</dt><dd><code>Study revision</code> · <code>b283f5f0</code></dd><dt>Training setup</dt><dd>1 × NVIDIA H200 · rank 64 · step 110</dd><dt>Halo configuration</dt><dd><code>configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml</code></dd></dl><p>Use the recorded training files. Set <code>TRAIN_DIR</code> to a directory containing <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code>. The wrapper can rebuild missing data with a different number of anchor prompts. The example checks the saved training file before launching. Set <code>DATA_DIR</code> to a directory containing the verified <code>sealed_eval.jsonl</code> and <code>conformal_calibration.json</code>. The first evaluation names the base model. The second uses the adapter and revision in the study manifest. Batch size 64 matches the recorded evaluation. A fresh train produces a separate checkpoint.</p><div class="command"><div class="command-title"><strong>Train a new adapter</strong><button type="button" hidden data-copy aria-label="Copy train a new adapter command">Copy</button></div><pre tabindex="0"><code>(
+  set -e
+  export DATA_DIR="${TRAIN_DIR:?Set the verified training directory}"
+  test -f "$DATA_DIR/train_to_self.jsonl" || { echo "Missing train_to_self.jsonl" &gt;&amp;2; exit 1; }
+  (cd "$DATA_DIR" &amp;&amp; printf '%s  %s\n' '66523feb93e152d4544d1f0f7cc9b828a6ef9b90fa377125d3723817f4549851' train_anchored.jsonl | sha256sum -c -)
+  unset CONFIG OUT_DIR
+  TRAIN_VARIANT=anchored bash scripts/ft_meta_ts_forecast/reproduce.sh
+)</code></pre></div><details class="method"><summary>Compare the base with the study adapter</summary><div class="command"><div class="command-title"><strong>Evaluate the two models</strong><button type="button" hidden data-copy aria-label="Copy evaluate the two models command">Copy</button></div><pre tabindex="0"><code>(
+  set -e
+  export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.
+  : "${DATA_DIR:?Set the verified evaluation directory}"
+  (cd "$DATA_DIR" &amp;&amp;
+    printf '%s  %s\n' '04b95cc6a179312d40c00ceb88f53cbbd81cc1cb06c9a8eb1930ee7025568b66' sealed_eval.jsonl \
+       '27fd01cf1672103a667e9bc60404e41bf4889eaef08d80195a6dfdd176a8b3a1' conformal_calibration.json | sha256sum -c -)
+  RUN="$(mktemp -d)"
+  compare=(python -B -m scripts.ft_meta_ts_forecast.judge_eval
+    --submission competition/submission.yaml --split sealed
+    --batch-size 64 --seeds 101,102,103 --data-dir "$DATA_DIR")
+  "${compare[@]}" --model meta-models/Muse-Glimmer-30B --out-dir "$RUN/base"
+  "${compare[@]}" --out-dir "$RUN/adapter"
+  printf '%s\n' "$RUN"
+)</code></pre></div><p>Check the counts against the <a href="../ft-meta/evidence/sealed_r3_summary.json">evaluation summary</a>. The results here come from the recorded runs.</p></details><details class="method"><summary>Checkpoint and dataset identifiers</summary><dl class="run-spec"><dt>Checkpoint</dt><dd><code>Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora</code></dd><dt>Dataset</dt><dd><code>Anivashisht/halo-chronos-ts-forecast-abstain-train</code></dd></dl><p>See the <a href="../ft-meta/evidence/submission.yaml">study manifest</a> for the recorded configuration. Confirm the revisions and access terms before reuse.</p></details><div class="materials" id="platforms-ft-meta"><h3>Platforms used</h3><p>We used White Circle Halo for supervised fine-tuning, NVIDIA Brev for the H200 and Hugging Face for model and data access. The study used an H200 for Halo LoRA training. The archived run took 2,667 seconds for the full schedule. The General-500 check helped select step 110. It was run once.</p><h3>Third-party materials</h3><p><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B">meta-models/Muse-Glimmer-30B</a> · <a href="https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73">Halo b9da225f</a> · <a href="https://huggingface.co/datasets/autogluon/chronos_datasets">Chronos</a> · <a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat 200k</a> · <a href="../ft-meta/index.html#platforms">Data sources and credits</a></p></div></div></div></section>
+<nav class="neighbors" aria-label="Study navigation"><a href="ft-gemma.html"><small>← Previous</small>Closeby v2</a><a href="opt-meta.html"><small>Next →</small>Glimmer GPU training</a></nav>
+</article></main></div>
+<footer class="width"><a href="../index.html">HaloCompetition</a><span>Technical report · December 2026</span></footer>
 </body>
 </html>

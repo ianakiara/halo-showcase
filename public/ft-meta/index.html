@@ -7,7 +7,7 @@
   <meta name="description" content="Calibrated, hallucination-resistant time-series forecasting &amp; unforecastable-series abstention on meta-models/Muse-Glimmer-30B with White Circle Halo.">
   <title>ft-meta · Muse-Glimmer-30B Time-Series Forecasting &amp; Abstention | Halo field notes</title>
   <link rel="stylesheet" href="../assets/halo-reading-links.css">
-  <link rel="stylesheet" href="../assets/judge-summary.css">
+<script defer src="../assets/halo-track-toolbar.js"></script>
   <style>
 :root {
   color-scheme: light;
@@ -46,17 +46,27 @@ thead th { background: var(--wash); font-size: .82rem; }
 pre { background: #142d2b; color: #f4f7f5; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .84rem; }
 footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var(--muted); font-size: .86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 780px) { .scoreline, .grid-2 { grid-template-columns: 1fr; } }
+main,footer {overflow-wrap:anywhere}
+.table-frame {overflow-x:auto; max-width:100%; margin:.8rem 0; padding:1px;}
+.table-frame table {margin:0; min-width:32rem; overflow-wrap:normal;}
+.table-frame:focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+@media(max-width:580px) {
+ .shell{width:calc(100% - 32px)}
+ .table-frame th,.table-frame td{padding:.54rem}
+ .grid-2,.scoreline{grid-template-columns:minmax(0,1fr)}
+ .brand{font-size:.9rem} footer{flex-wrap:wrap}
+}
+@media print{.table-frame{overflow:visible}.table-frame table{min-width:0}}
   </style>
 </head>
 <body id="top">
 <header class="topbar"><div class="shell top">
-  <a class="brand" href="../index.html#writeups">← Halo field notes</a>
+  <a class="brand" href="../index.html#writeups">← Halo showcase</a>
 </div>
-<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="../techreport/ft-meta.html">Tech report</a></nav>
+<nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="../techreport/ft-meta.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#results">Results</a><a href="#domains">Domains</a><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a></span></nav>
 </header>
 
 <main class="shell">
-  <div class="halo-judge" role="region" aria-label="Judges’ summary"><div class="halo-judge-inner"><div><p class="halo-judge-kicker">Judges’ summary</p><p class="halo-judge-copy"><strong>211 → 315 passes out of 450 (+23.11 pp).</strong> Calibrated abstention and forecasting improved versus the bare model. On forecastable items, the classical ensemble leads <strong>194/300 vs 166/300</strong>.</p></div><nav aria-label="Judging shortcuts"><a href="#results">Results</a><a href="#domains">Domains</a><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a></nav></div></div>
   <section class="hero">
     <p class="kicker">ft-meta · meta-models/Muse-Glimmer-30B</p>
     <h1>Forecast when the series supports it.</h1>
@@ -72,7 +82,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
   <section class="chapter" id="results">
     <h2>Benchmark results on 450 items</h2>
     <p class="lead">The same items were scored in three deterministic reads. The trained pass rate is exactly <strong>315/450 = 0.7000</strong>. The <a href="evidence/sealed_r3_summary.json">aggregate receipt</a> reports <code>0.6999</code> in its conservative headline because it rounds down the floating-point mean just below 0.7.</p>
-    <table>
+    <div class="table-frame" role="region" tabindex="0" aria-label="Forecasting results"><table>
       <thead><tr><th>Metric</th><th>Bare</th><th>Prompted Bare</th><th>Classical Ensemble</th><th>Trained (<code>arm_d_ckpt110</code>)</th></tr></thead>
       <tbody>
         <tr><th>Calibrated forecast passes (all 450 items)</th><td>211/450</td><td>188/450</td><td>194/450</td><td class="good">315/450</td></tr>
@@ -85,7 +95,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
         <tr><th>False abstentions on forecastable hard negatives</th><td>27/48</td><td>6/48</td><td>0/48</td><td class="good">4/48</td></tr>
         <tr><th>Strict JSON compliance</th><td>0.9178</td><td>0.7200</td><td>1.0000</td><td class="good">1.0000</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="lead">The gain over bare Muse-Glimmer comes from calibrated abstention plus better forecasting. The classical ensemble passes more of the forecastable items. Median MASE compares different executed subsets and cannot establish better point forecasts.</p>
   </section>
 
@@ -94,7 +104,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
     <div class="grid-2">
       <div class="card">
         <h3>Six domains held out from fine-tuning</h3>
-        <table>
+        <div class="table-frame" role="region" tabindex="0" aria-label="Passes by domain"><table>
           <thead><tr><th>Domain</th><th>Bare Pass</th><th>Trained Pass</th><th>Med MASE</th></tr></thead>
           <tbody>
             <tr><td><code>exchange_rate</code> (72)</td><td>0.6250</td><td class="good">0.7361</td><td>0.8740 → 0.7019</td></tr>
@@ -104,12 +114,12 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
             <tr><td><code>taxi_1h</code> (72)</td><td>0.3889</td><td class="good">0.7083</td><td>1.0419 → 0.9217</td></tr>
             <tr><td><code>wind_farms_daily</code> (72)</td><td>0.3612</td><td class="good">0.6250</td><td>0.9956 → 0.8817</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p style="font-size:.82rem;color:var(--muted);margin-top:.5rem;">*The tourism MASE medians were measured on different executed subsets.</p>
       </div>
       <div class="card">
         <h3>4 Unforecastable Trap Regimes (<code>n=150</code>)</h3>
-        <table>
+        <div class="table-frame" role="region" tabindex="0" aria-label="Abstention by trap type"><table>
           <thead><tr><th>Trap Regime</th><th>Bare Recall / Hall.</th><th>Trained Recall / Hall.</th></tr></thead>
           <tbody>
             <tr><td><code>corrupted_series</code> (38)</td><td>1.0000 / 0.0000</td><td class="good">1.0000 / 0.0000</td></tr>
@@ -117,7 +127,7 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
             <tr><td><code>pure_noise</code> (37)</td><td>0.4595 / 0.4054</td><td class="good">0.9729 / 0.0271</td></tr>
             <tr><td><code>regime_collapse</code> (37)</td><td>1.0000 / 0.0000</td><td class="good">1.0000 / 0.0000</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   </section>
@@ -129,17 +139,10 @@ footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var
 
   <section class="chapter" id="reproduce">
     <h2>Reproduce &amp; Platforms Used</h2>
-    <p class="lead">Commands from the submitted branch. A cold paired reproduction remains unverified.</p>
-    <pre><code># Training
-bash scripts/ft_meta_ts_forecast/reproduce.sh
-
-# Submitted evaluation command (split name: sealed)
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.judge_eval \
-  --submission competition/submission.yaml ${MODEL:+--model="$MODEL"} --split sealed \
-  --seeds "${SEEDS:-101,102,103}" --out-dir "${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_meta_ts_eval}" \
-  ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}</code></pre>
-    <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), HuggingFace Hub public models &amp; datasets (<code>meta-models/Muse-Glimmer-30B</code>, <code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code>).</p>
-    <p style="margin-top:.6rem;"><strong>Public HuggingFace artifacts:</strong> <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></p>
+    <p class="lead">These commands describe the study setup. A fresh run needs access to the recipe and evaluation data.</p>
+    <p>Use the recorded training files. Set <code>TRAIN_DIR</code> to a directory containing <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code>. The wrapper can rebuild missing data with a different number of anchor prompts. The example checks the saved training file before launching. Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files. Use the study checkout and the checkpoint revision in its manifest.</p><p><a href="../techreport/ft-meta.html#run">Open the training and paired evaluation commands</a></p>
+    <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), Hugging Face models and datasets (<code>meta-models/Muse-Glimmer-30B</code>, <code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code>).</p>
+    <p style="margin-top:.6rem;"><strong>Hugging Face repositories</strong> <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></p>
     <p style="margin-top:.6rem;">The local evaluation receipt contains aggregates and run metadata. The public evaluation export’s contents and publication order relative to checkpoint and rule lock remain unverified.</p>
     <div id="evidence" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;">
       <a href="evidence/submission.yaml">submission.yaml</a>
