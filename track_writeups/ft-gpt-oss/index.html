@@ -89,7 +89,7 @@
    </div>
    <figcaption>How we trained FastJudge <span>1:08 &nbsp;·&nbsp; CC</span></figcaption>
    <a hidden class="film-link" href="media/fastjudge.mp4">Open the film as an MP4</a>
-   <span hidden id="film-summary">Music only. An illustration swaps two replies. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On precise instructions FastJudge made eight fewer correct choices among 783 comparisons where both verdicts were readable in pass one.</span>
+   <span hidden id="film-summary">English narration with music. Captions in English and Brazilian Portuguese. An illustration swaps two replies. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On precise instructions FastJudge made eight fewer correct choices among 783 comparisons where both verdicts were readable in pass one.</span>
    <script>
    (() => {
      const film = document.currentScript.closest('figure');
@@ -119,21 +119,27 @@
      // Inline cues also work when the page is opened from a local file.
      if (!window.VTTCue || !video.addTextTrack) return;
      const lines = [
-        [0.22, 3.85, "We asked an AI judge to pick A or B. It got stuck.", "Pedimos a um juiz de IA que escolhesse A ou B. Ele travou."],
-        [4.12, 7.92, "On the first pass, it looped a hundred and ninety-four times.", "Na primeira rodada, ele entrou em loop 194 vezes."],
-        [8.18, 11.83, "So we trained a small adapter. We called it FastJudge.", "Treinamos um pequeno adaptador e o chamamos de FastJudge."],
-        [12.18, 15.96, "In this illustration, 9.8 is larger than 9.11.", "Nesta ilustração, 9,8 é maior que 9,11."],
-        [16.13, 19.91, "Swap the replies. The right answer moves from A to B.", "Ao inverter a ordem das respostas, a correta passa de A para B."],
-        [20.17, 23.92, "We kept pairs where two teacher models agreed on the winner.", "Mantivemos os pares em que os dois modelos escolheram o mesmo vencedor."],
-        [24.12, 27.96, "We put each training pair in the file twice, once in each order.", "Cada par entrou duas vezes no arquivo de treino, uma em cada ordem."],
-        [28.15, 33.85, "With the data ready, training took just over thirteen minutes on one GPU.", "Com os dados prontos, o treino levou pouco mais de 13 minutos em uma GPU."],
-        [34.14, 37.86, "How many loops did we get with FastJudge? Just five.", "Quantos loops sobraram com o FastJudge? Apenas cinco."],
-        [38.22, 41.8, "It could finish. But could it pick the better reply?", "Ele conseguia terminar. Mas escolhia melhor?"],
-        [42.1, 47.83, "On RewardBench 2, the preferred reply must win three comparisons to earn a point.", "No RewardBench 2, a resposta preferida precisa vencer as três alternativas para ganhar um ponto."],
-        [48.13, 53.87, "Across three passes on the same items, our score rose from 46.21% to 68.10%.", "Em três rodadas com os mesmos itens, a pontuação subiu de 46,21% para 68,10%."],
-        [54.14, 59.87, "On 9,348 comparisons with two readable verdicts, accuracy rose from 81.18% to 86.01%.", "Nas 9.348 comparações com dois vereditos legíveis, o acerto subiu de 81,18% para 86,01%."],
-        [60.08, 63.87, "One exception? Following precise instructions got a little worse.", "Uma exceção foi seguir instruções precisas. O desempenho caiu um pouco."],
-        [64.15, 67.68, "Explore the FastJudge results below.", "Explore os resultados do FastJudge abaixo."]
+        [0.24, 3.87, "Say you update your chatbot. How do you know it's better?", "Você atualizou seu chatbot. Como saber se ele melhorou?"],
+        [4.14, 5.78, "We tried an AI judge.", "Testamos um juiz de IA."],
+        [5.82, 8.08, "Sometimes it just kept repeating itself.", "Às vezes, ele ficava se repetindo."],
+        [8.27, 11.97, "We built FastJudge to pick the more helpful of the two replies.", "Criamos o FastJudge para escolher a mais útil das duas respostas."],
+        [12.25, 15.67, "Imagine these are prices. Which one costs more?", "Imagine que esses números são preços. Qual é mais caro?"],
+        [15.99, 19.63, "Nine eighty, right? Even when it switches sides.", "É 9,80, certo? Mesmo quando a ordem muda."],
+        [19.99, 24.19, "For practice, we picked examples that two other AIs agreed on.", "Usamos exemplos em que duas outras IAs escolheram a mesma resposta."],
+        [24.27, 28.22, "Each reply got a turn going first, so position gave no clue.", "Cada resposta vinha primeiro uma vez. A ordem não dava pistas."],
+        [28.4, 30.4, "Think of that top piece as a plug-in.", "A peça de cima é como um complemento."],
+        [30.44, 33.8, "We trained just that part and left the rest alone.", "Só treinamos essa parte. O resto ficou igual."],
+        [34, 36.17, "Each dot is a time the judge got stuck.", "Cada ponto indica que o juiz travou."],
+        [36.21, 37.94, "Look how few are left.", "Olha quantos sobraram."],
+        [38.06, 41.8, "But you can give a perfectly clear answer and still be wrong.", "Só que dá para responder com toda a clareza e ainda assim errar."],
+        [41.98, 43.69, "We knew which reply should win.", "Sabíamos qual resposta deveria vencer."],
+        [43.73, 47.68, "We paired it with three others. One miss, no point.", "Comparamos com três outras. Um erro e o ponto se perde."],
+        [48.04, 50.52, "The original judge got fewer than half right.", "O juiz original acertou menos da metade."],
+        [50.56, 53.64, "FastJudge got about two out of three.", "O FastJudge acertou cerca de duas em cada três."],
+        [53.95, 57.18, "What if we only count cases where both made a clear choice?", "E se contarmos só os casos em que os dois escolheram claramente?"],
+        [57.22, 59.77, "FastJudge still got more right.", "O FastJudge ainda acertou mais."],
+        [59.99, 63.77, "It did slip a bit on very specific instructions.", "Ele piorou um pouco em tarefas com instruções bem específicas."],
+        [64.03, 67.65, "That's where we'd still want a person to double-check.", "Nesses casos, ainda vale pedir que uma pessoa confira."]
      ];
      for (const [language, name, column] of [['en','English',2],['pt-BR','Português (Brasil)',3]]) {
        const track = video.addTextTrack('captions', name, language);
