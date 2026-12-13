@@ -1,0 +1,147 @@
+{
+  "scope": "Development experiments only. The competition detector uses pose text. Neither the cancellation rules nor the second Gemma were used to produce the test results.",
+  "frame_experiment": {
+    "split": "Six falls and four ordinary clips. Adjusted and scored on the same clips. W is seconds, F is frames. Different training devices are recorded for context.",
+    "results": {
+      "W2_F4.pod": {
+        "caught": 4,
+        "false_alarm_clips": 2
+      },
+      "W2_F4.H100": {
+        "caught": 5,
+        "false_alarm_clips": 2
+      },
+      "W2_F4.A100": {
+        "caught": 4,
+        "false_alarm_clips": 2
+      },
+      "W2_F8.pod": {
+        "caught": 4,
+        "false_alarm_clips": 4
+      },
+      "W2_F16.H100": {
+        "caught": 4,
+        "false_alarm_clips": 3
+      },
+      "W3_F4.H100": {
+        "caught": 4,
+        "false_alarm_clips": 3
+      },
+      "W3_F8.A100": {
+        "caught": 5,
+        "false_alarm_clips": 3
+      },
+      "W3_F16.H100": {
+        "caught": 2,
+        "false_alarm_clips": 0
+      },
+      "W4_F4.H100": {
+        "caught": 4,
+        "false_alarm_clips": 3
+      },
+      "W4_F8.A100": {
+        "caught": 4,
+        "false_alarm_clips": 3
+      },
+      "W4_F16.H100": {
+        "caught": 4,
+        "false_alarm_clips": 4
+      }
+    }
+  },
+  "pose_experiment": {
+    "split": "Same five development clips without a fall. Thresholds tuned per run. AUROC measures ranking of individual windows.",
+    "training_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "images_only": {
+      "false_alarm_clips": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "window_AUROC": [
+        0.818,
+        0.786,
+        0.811,
+        0.755,
+        0.786
+      ]
+    },
+    "images_with_pose_text": {
+      "false_alarm_clips": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "window_AUROC": [
+        0.749,
+        0.649,
+        0.713,
+        0.632,
+        0.721
+      ]
+    }
+  },
+  "prompt_experiment": {
+    "model": "Separate instruction-tuned Gemma. Training pool only. This set was used for calibration.",
+    "examples": 13,
+    "fall_alerts": 6,
+    "false_alarms": 3,
+    "unresolved": 4,
+    "dspy_gepa": {
+      "revisions_proposed": 6,
+      "revision_policy": "Local deterministic feedback",
+      "selected": "Starting prompt",
+      "fall_alerts_preserved": 2,
+      "false_alarms_removed": 1,
+      "unresolved_alerts_cancelled": 2,
+      "fall_predictions_after_combined_remap": 13
+    },
+    "matched_comparisons": {
+      "pairs_per_factor": 52,
+      "pairs_per_example": 4,
+      "changed_verdicts": {
+        "json_prefix": 10,
+        "letter_assignment": 8,
+        "option_order": 15
+      },
+      "one_factor_at_a_time": true
+    },
+    "yes_no_unsure_plain_letter": {
+      "fall_alerts_preserved": 6,
+      "false_alarms_removed": 0
+    },
+    "separate_diagnostic": {
+      "frames": 4,
+      "option_order_1": [
+        "A",
+        "B",
+        "C",
+        "U"
+      ],
+      "reply_1": "C",
+      "option_order_2": [
+        "C",
+        "B",
+        "A",
+        "U"
+      ],
+      "reply_2": "A",
+      "key": {
+        "A": "fall",
+        "B": "reason to check in",
+        "C": "ordinary activity",
+        "U": "unclear"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 244" width="480" height="244" role="img" aria-labelledby="title desc">
+<title id="title">Same four frames, same third choice</title>
+<desc id="desc">On the left Gemma picked C, ordinary activity. After moving C to the top and A to the third row, it picked A, a fall. The meanings of the letters stayed fixed.</desc>
+<text x="122" y="30" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="670" fill="#162520" text-anchor="middle">First order</text>
+<rect x="12" y="47" width="220" height="40" rx="7" fill="#e7ece7"/>
+<rect x="19" y="52" width="30" height="30" rx="4" fill="#fffefa"/>
+<text x="34" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#465851" text-anchor="middle">A</text>
+<text x="60" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" fill="#162520" text-anchor="start">Fall</text>
+<rect x="12" y="93" width="220" height="40" rx="7" fill="#e7ece7"/>
+<rect x="19" y="98" width="30" height="30" rx="4" fill="#fffefa"/>
+<text x="34" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#465851" text-anchor="middle">B</text>
+<text x="60" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" fill="#162520" text-anchor="start">Check in</text>
+<rect x="12" y="139" width="220" height="40" rx="7" fill="#d6efe1"/>
+<rect x="19" y="144" width="30" height="30" rx="4" fill="#006851"/>
+<text x="34" y="166" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#fffefa" text-anchor="middle">C</text>
+<text x="60" y="166" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="700" fill="#006851" text-anchor="start">Ordinary</text>
+<path d="M198 159 l6 6 l12 -13" stroke="#006851" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="12" y="185" width="220" height="40" rx="7" fill="#e7ece7"/>
+<rect x="19" y="190" width="30" height="30" rx="4" fill="#fffefa"/>
+<text x="34" y="212" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#465851" text-anchor="middle">U</text>
+<text x="60" y="212" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" fill="#162520" text-anchor="start">Unclear</text>
+<text x="358" y="30" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="670" fill="#162520" text-anchor="middle">After the swap</text>
+<rect x="248" y="47" width="220" height="40" rx="7" fill="#e7ece7"/>
+<rect x="255" y="52" width="30" height="30" rx="4" fill="#fffefa"/>
+<text x="270" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#465851" text-anchor="middle">C</text>
+<text x="296" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" fill="#162520" text-anchor="start">Ordinary</text>
+<rect x="248" y="93" width="220" height="40" rx="7" fill="#e7ece7"/>
+<rect x="255" y="98" width="30" height="30" rx="4" fill="#fffefa"/>
+<text x="270" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#465851" text-anchor="middle">B</text>
+<text x="296" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" fill="#162520" text-anchor="start">Check in</text>
+<rect x="248" y="139" width="220" height="40" rx="7" fill="#ffdfcc"/>
+<rect x="255" y="144" width="30" height="30" rx="4" fill="#ab3719"/>
+<text x="270" y="166" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#fffefa" text-anchor="middle">A</text>
+<text x="296" y="166" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="700" fill="#ab3719" text-anchor="start">Fall</text>
+<path d="M434 159 l6 6 l12 -13" stroke="#ab3719" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="248" y="185" width="220" height="40" rx="7" fill="#e7ece7"/>
+<rect x="255" y="190" width="30" height="30" rx="4" fill="#fffefa"/>
+<text x="270" y="212" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#465851" text-anchor="middle">U</text>
+<text x="296" y="212" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" fill="#162520" text-anchor="start">Unclear</text>
+</svg>
