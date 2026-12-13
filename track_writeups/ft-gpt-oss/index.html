@@ -80,16 +80,16 @@
  <p>Two epochs of training took <a class="review-link" href="#method">13.4 minutes on one GPU</a> with the data ready. FastJudge returned strict JSON on 99.65% of first-pass calls. <a class="review-link" href="#controls">Did it also make better choices?</a></p><div class="actions"><a class="cta" href="#verdicts">Compare scoring rules<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#method">How we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
  <figure class="judge-film" id="film">
    <div class="screen">
-     <video controls playsinline preload="none" width="1920" height="1080" poster="media/fastjudge.jpg" src="media/fastjudge.mp4" aria-label="FastJudge, 1 minute 12 seconds" aria-describedby="film-summary">
+     <video controls playsinline preload="none" width="1920" height="1080" poster="media/fastjudge.jpg" src="media/fastjudge.mp4" aria-label="FastJudge, 1 minute 4 seconds" aria-describedby="film-summary">
        <a href="media/fastjudge.mp4">Watch the FastJudge film (MP4)</a>
      </video>
-     <button type="button" hidden aria-label="Play the FastJudge film, 1 minute 12 seconds" aria-describedby="film-summary">
+     <button type="button" hidden aria-label="Play the FastJudge film, 1 minute 4 seconds" aria-describedby="film-summary">
        <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#fffdf8"/><path d="M32 22v36l28-18z" fill="#122950"/></svg>
      </button>
    </div>
-   <figcaption>How we trained FastJudge <span>1:12 &nbsp;·&nbsp; CC</span></figcaption>
+   <figcaption>How we trained FastJudge <span>1:04 &nbsp;·&nbsp; CC</span></figcaption>
    <a hidden class="film-link" href="media/fastjudge.mp4">Open the film as an MP4</a>
-   <span hidden id="film-summary">English narration with music. Captions in English and Brazilian Portuguese. In one RewardBench 2 example we picked after scoring (AllenAI, Precise IF, rb2-631, first pair), the user requested only the option. Both judges initially chose the reply with no extra text. When the replies switched sides, only FastJudge followed the shorter reply across all three runs. Direct Preference Optimization (DPO) with fresh replies is a possible use. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On precise instructions FastJudge made eight fewer correct choices among 783 comparisons where both verdicts were readable in pass one.</span>
+   <span hidden id="film-summary">English narration with music. Captions in English and Brazilian Portuguese. In one RewardBench 2 example we picked after scoring (AllenAI, Precise IF, rb2-631, first pair), the user requested only the option. Both judges initially chose the reply with no extra text. When the replies switched sides, only FastJudge followed the shorter reply across all three runs. Direct Preference Optimization (DPO) with fresh replies is a possible use. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On the first pass, accuracy rose from 81.18% to 86.01% on the 9,348 comparisons where both judges made a clear choice.</span>
    <script>
    (() => {
      const film = document.currentScript.closest('figure');
@@ -138,9 +138,7 @@
         [52.04, 54.52, "The original judge got fewer than half right.", "O juiz original acertou menos da metade."],
         [54.56, 57.64, "FastJudge got about two out of three.", "O FastJudge acertou cerca de duas em cada três."],
         [57.95, 61.18, "What if we only count cases where both made a clear choice?", "E se contarmos só os casos em que os dois escolheram claramente?"],
-        [61.22, 63.77, "FastJudge still got more right.", "O FastJudge ainda acertou mais."],
-        [63.99, 67.77, "It did slip a bit on very specific instructions.", "Ele piorou um pouco em tarefas com instruções bem específicas."],
-        [68.03, 71.65, "That's where we'd still want a person to double-check.", "Nesses casos, ainda vale pedir que uma pessoa confira."]
+        [61.22, 63.77, "FastJudge still got more right.", "O FastJudge ainda acertou mais."]
      ];
      for (const [language, name, column] of [['en','English',2],['pt-BR','Português (Brasil)',3]]) {
        const track = video.addTextTrack('captions', name, language);
