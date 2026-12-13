@@ -3,61 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf0">
+  <meta name="theme-color" content="#fdfdff">
   <meta name="description" content="Calibrated, hallucination-resistant time-series forecasting &amp; unforecastable-series abstention on meta-models/Muse-Glimmer-30B with White Circle Halo.">
   <title>ft-meta · Muse-Glimmer-30B Time-Series Forecasting &amp; Abstention | Halo field notes</title>
   <link rel="stylesheet" href="../assets/halo-reading-links.css">
-<script defer src="../assets/halo-track-toolbar.js"></script>
-  <style>
-:root {
-  color-scheme: light;
-  --paper: #fffaf0; --panel: #fffffa; --ink: #172e29; --muted: #4b6059;
-  --border: #cdd8cf; --accent: #1d5fd7; --mint: #c9efd8; --night: #142d2b;
-  --base: #81948e; --prom: #617b94; --amber: #883d24; --wash: #edf1e9;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
-h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3 { line-height: 1.1; }
-a { color: var(--accent); text-underline-offset: .21em; }
-code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
-.shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-.topbar { border-bottom: 1px solid var(--border); }
-.top { display: flex; min-height: 64px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1.5rem; padding-block: .5rem; }
-.brand { display: inline-flex; gap: .5rem; align-items: center; font-weight: 800; color: var(--ink); text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
-nav a { font-size: .9rem; color: var(--ink); font-weight: 650; text-decoration: none; }
-.hero { padding: 3.2rem 0 2.4rem; }
-.kicker { color: var(--accent); text-transform: uppercase; font-size: .74rem; font-weight: 800; letter-spacing: .1em; }
-h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin: .6rem 0 .8rem; }
-.lead { max-width: 68ch; color: var(--muted); font-size: 1.1rem; }
-.scoreline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 1.6rem 0; }
-.card { background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 1rem 1.1rem; }
-.scoreline .card strong { display: block; font-size: 2rem; color: var(--accent); line-height: 1.15; margin: .25rem 0; }
-.scoreline .card span { font-size: .84rem; color: var(--muted); }
-.chapter { border-top: 1px solid var(--border); padding: 2.5rem 0; }
-h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: .9rem; }
-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); font-size: .92rem; font-variant-numeric: tabular-nums; margin-top: .8rem; }
-th, td { border-bottom: 1px solid var(--border); padding: .65rem .85rem; text-align: left; }
-thead th { background: var(--wash); font-size: .82rem; }
-.good { color: #0c6b4d; font-weight: 700; }
-.warn { color: var(--amber); font-weight: 700; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: .8rem; }
-pre { background: #142d2b; color: #f4f7f5; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .84rem; }
-footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; color: var(--muted); font-size: .86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-@media (max-width: 780px) { .scoreline, .grid-2 { grid-template-columns: 1fr; } }
-main,footer {overflow-wrap:anywhere}
-.table-frame {overflow-x:auto; max-width:100%; margin:.8rem 0; padding:1px;}
-.table-frame table {margin:0; min-width:32rem; overflow-wrap:normal;}
-.table-frame:focus-visible {outline:2px solid var(--accent); outline-offset:2px}
-@media(max-width:580px) {
- .shell{width:calc(100% - 32px)}
- .table-frame th,.table-frame td{padding:.54rem}
- .grid-2,.scoreline{grid-template-columns:minmax(0,1fr)}
- .brand{font-size:.9rem} footer{flex-wrap:wrap}
-}
-@media print{.table-frame{overflow:visible}.table-frame table{min-width:0}}
-  </style>
+  <script defer src="../assets/halo-track-toolbar.js"></script>
+  <link rel="stylesheet" href="muse.css">
+  <script defer src="../assets/video-config.js"></script>
 </head>
 <body id="top">
 <header class="topbar"><div class="shell top">
@@ -66,21 +18,56 @@ main,footer {overflow-wrap:anywhere}
 <nav class="halo-track-links" aria-label="Showcase and study reading"><a href="../index.html#writeups">Showcase</a><a href="../blog/when-to-abstain.html">Blog</a><a href="../techreport/ft-meta.html">Tech report</a><span class="halo-study-links" role="group" aria-label="Study sections"><a href="#results">Results</a><a href="#domains">Domains</a><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a></span></nav>
 </header>
 
-<main class="shell">
-  <section class="hero">
-    <p class="kicker">ft-meta · meta-models/Muse-Glimmer-30B</p>
-    <h1>Forecast when the series supports it.</h1>
-    <p class="lead">Anchored stock Halo LoRA (<code>r=64</code>, <code>alpha=128</code>, step <code>110</code>) adapts Muse-Glimmer-30B to forecast or abstain across six domains held out from fine-tuning. It passed the General-500 gate at −0.60 pp.</p>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="shell opening">
+      <div class="story">
+        <p class="byline">
+          <svg viewBox="0 0 44 30" width="34" height="25" fill="none" aria-hidden="true">
+            <defs><linearGradient id="loop"><stop stop-color="#074acf"/><stop offset=".5" stop-color="#078cff"/><stop offset="1" stop-color="#295eea"/></linearGradient></defs>
+            <path d="M22 14C18 7 15 4 11.6 4C6 4 2.5 15.8 2.5 21C2.5 27 8.3 28.2 12 24.4C16.7 19.7 25.5 4 32 4C37.4 4 41.5 15.2 41.5 21C41.5 26.5 36.8 28.4 32.3 25.2C29.7 23.3 25.8 19.3 22 14Z" stroke="url(#loop)" stroke-width="4.5"/>
+          </svg>
+          Meta Muse Glimmer 30B <span>/</span> LoRA
+        </p>
+        <h1 id="headline">Forecast or<br><em>abstain?</em></h1>
+        <p class="lead">Can a wind farm power tonight’s concert? Even a faulty sensor can send readings. We taught Muse Glimmer when to forecast a range and when to hold back.</p>
+        <div class="actions">
+          <a class="cta" href="#results">See results<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
+          <a href="../techreport/ft-meta.html#methods">How we trained it<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <figure id="film" aria-label="The Next Note">
+        <div class="player">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="media/the-next-note.jpg" src="media/the-next-note.mp4" aria-label="The Next Note, a short film about Muse Glimmer" aria-describedby="storyline">
+            <track kind="captions" srclang="en" label="English" src="media/the-next-note.en.vtt">
+            <a href="media/the-next-note.mp4">Watch The Next Note (MP4)</a>
+          </video>
+          <button type="button" class="play" hidden aria-label="Play The Next Note, 1 minute 15 seconds">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fff"/><path d="M32 23v34l27-17Z" fill="#0d214b"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span id="storyline" hidden>An illustrated concert story introduces forecasting and abstention. The studio equipment shows aggregate counts from the 450-case evaluation.</span>
+          <span>Short film &nbsp;·&nbsp; 1:15 &nbsp;·&nbsp; CC</span>
+          <button type="button" id="read" hidden aria-controls="transcript">Read transcript <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h11"/></svg></button>
+          <a class="direct" href="media/the-next-note.mp4">Open MP4</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="shell">
     <div class="scoreline">
       <div class="card"><span>Benchmark pass rate</span><strong>0.7000</strong><span>Exactly 315/450, up from 211/450 bare (+23.11 pp)</span></div>
       <div class="card"><span>Forecasts emitted on traps</span><strong>1 / 150</strong><span>15/150 bare · 150/150 classical ensemble</span></div>
       <div class="card"><span>Passes on forecastable items</span><strong>166 / 300</strong><span>Classical ensemble leads at 194/300</span></div>
       <div class="card"><span>General-500 selection gate</span><strong>−0.60 pp</strong><span>449/500 → 446/500 · gate passed</span></div>
     </div>
-  </section>
 
   <section class="chapter" id="results">
+    <p class="study-id">ft-meta · meta-models/Muse-Glimmer-30B</p>
     <h2>Benchmark results on 450 items</h2>
+    <p class="lead">Anchored stock Halo LoRA (<code>r=64</code>, <code>alpha=128</code>, step <code>110</code>) adapts Muse-Glimmer-30B to forecast or abstain across six domains held out from fine-tuning. It passed the General-500 gate at −0.60 pp.</p>
     <p class="lead">The same items were scored in three deterministic reads. The trained pass rate is exactly <strong>315/450 = 0.7000</strong>. The <a href="evidence/sealed_r3_summary.json">aggregate receipt</a> reports <code>0.6999</code> in its conservative headline because it rounds down the floating-point mean just below 0.7.</p>
     <div class="table-frame" role="region" tabindex="0" aria-label="Forecasting results"><table>
       <thead><tr><th>Metric</th><th>Bare</th><th>Prompted Bare</th><th>Classical Ensemble</th><th>Trained (<code>arm_d_ckpt110</code>)</th></tr></thead>
@@ -137,27 +124,123 @@ main,footer {overflow-wrap:anywhere}
     <p class="lead">The selected adapter passed the General-500 gate at −0.60 pp (449/500 → 446/500). General-500 informed checkpoint selection. The <a href="evidence/g1_locked_500_summary.json">paired gate receipt</a> records the overall and subgroup results.</p>
   </section>
 
-  <section class="chapter" id="reproduce">
-    <h2>Reproduce &amp; Platforms Used</h2>
-    <p class="lead">These commands describe the study setup. A fresh run needs access to the recipe and evaluation data.</p>
-    <p>Use the recorded training files. Set <code>TRAIN_DIR</code> to a directory containing <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code>. The wrapper can rebuild missing data with a different number of anchor prompts. The example checks the saved training file before launching. Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files. Use the study checkout and the checkpoint revision in its manifest.</p><p><a href="../techreport/ft-meta.html#run">Open the training and paired evaluation commands</a></p>
-    <p id="platforms" style="margin-top:1rem;"><strong>Platforms used:</strong> White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), Hugging Face models and datasets (<code>meta-models/Muse-Glimmer-30B</code>, <code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code>).</p>
-    <p style="margin-top:.6rem;"><strong>Hugging Face repositories</strong> <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a> · <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></p>
-    <p style="margin-top:.6rem;">The local evaluation receipt contains aggregates and run metadata. The public evaluation export’s contents and publication order relative to checkpoint and rule lock remain unverified.</p>
-    <div id="evidence" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;">
-      <a href="evidence/submission.yaml">submission.yaml</a>
-      <a href="evidence/SUBMISSION.md">SUBMISSION.md</a>
-      <a href="evidence/sealed_r3_summary.json">sealed_r3_summary.json</a>
-      <a href="evidence/g1_locked_500_summary.json">g1_locked_500_summary.json</a>
-      <a href="evidence/decontamination_report.json">decontamination_report.json</a>
-      <a href="evidence/train_receipt.json">train_receipt.json</a>
+  <section class="chapter study-resources" id="reproduce" aria-labelledby="reproduce-title">
+    <div>
+      <h2 id="reproduce-title">Reproduce the study</h2>
+      <p>Start with the study checkout and the checkpoint revision in its manifest. You’ll need access to the training recipe and evaluation data.</p>
+      <a class="run-commands" href="../techreport/ft-meta.html#run">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 6 6-6 6m9 1h7"/></svg>
+        Training and evaluation commands
+      </a>
+      <details class="setup">
+        <summary>Prepare the data folders</summary>
+        <p>Set <code>TRAIN_DIR</code> to the folder with the original <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code> files. Rebuilding a missing file can change the number of anchor prompts. The example checks the saved training file before launch.</p>
+        <p>Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files.</p>
+      </details>
+      <details class="setup" id="platforms">
+        <summary>Platforms and datasets<span>White Circle Halo 1.3.1 · 1× NVIDIA H200</span></summary>
+        <dl>
+          <dt>Training</dt><dd>Stock SFT LoRA with no changes to <code>halo/</code></dd>
+          <dt>NVIDIA Brev</dt><dd><code>gpu-h200-sxm.1gpu-16vcpu-200gb</code></dd>
+          <dt>Model</dt><dd><code>meta-models/Muse-Glimmer-30B</code></dd>
+          <dt>Datasets</dt><dd><code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code></dd>
+        </dl>
+      </details>
+      <div class="hub-links">
+        <strong>Hugging Face</strong>
+        <a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a>
+        <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a>
+      </div>
     </div>
+    <section id="evidence" aria-labelledby="evidence-title">
+      <h3 id="evidence-title">Evidence</h3>
+      <ul class="study-files">
+        <li><a href="evidence/sealed_r3_summary.json">Results on 450 items <span>JSON</span></a></li>
+        <li><a href="evidence/g1_locked_500_summary.json">General-500 selection gate <span>JSON</span></a></li>
+        <li><a href="evidence/decontamination_report.json">Data overlap checks <span>JSON</span></a></li>
+        <li><a href="evidence/train_receipt.json">Training receipt <span>JSON</span></a></li>
+        <li><a href="evidence/submission.yaml">Submission manifest <span>YAML</span></a></li>
+        <li><a href="evidence/SUBMISSION.md">Submission notes <span>MD</span></a></li>
+      </ul>
+      <p>The local receipt contains aggregate results and run metadata. We haven’t verified the contents of the public evaluation export or whether it was published before or after the checkpoint and scoring rules were locked.</p>
+    </section>
   </section>
+  </div>
 </main>
 
 <footer class="shell">
   <span>Team lead: @ianakiara · Contributors: @ianakiara, @anispiderman</span>
   <a href="#top">Back to top ↑</a>
 </footer>
+<dialog id="transcript" aria-labelledby="transcript-title">
+  <div class="dialog-head">
+    <h2 id="transcript-title">The Next Note</h2>
+    <form method="dialog"><button aria-label="Close transcript" autofocus><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+  </div>
+  <ol>
+    <li><button data-start="0" aria-label="Play from the start">0:00</button><p>Listen to this. <em>[Four piano notes. The phrase repeats without its last note.]</em> You heard the next note, didn't you?</p></li>
+    <li><button data-start="7.5" aria-label="Play from 7 seconds">0:07</button><p>Imagine you're running the lights for tonight's concert. How much power can you count on from those turbines?</p></li>
+    <li><button data-start="15">0:15</button><p>Most days, the readings have a rhythm. Today, the sensor's broken. It's still sending numbers. Would you trust them?</p></li>
+    <li><button data-start="25">0:25</button><p>We fine-tuned Meta’s Muse Glimmer with LoRA. We showed it examples of two good answers.</p></li>
+    <li><button data-start="32.5">0:32</button><p>When there's a pattern, make a forecast and give a range. And when it's just noise? Don't guess.</p></li>
+    <li><button data-start="40">0:40</button><p>We set 150 traps with no reliable answer. The original model made 15 forecasts. After training? One.</p></li>
+    <li><button data-start="50">0:50</button><p>But silence won't light the stage. When a forecast was possible, Muse passed more than twice as often.</p></li>
+    <li><button data-start="57.5">0:57</button><p>Across all 450 tests, Muse went from 211 passes to 315.</p></li>
+    <li><button data-start="65">1:05</button><p>So we keep the backup power on. And that missing note? <em>[Three piano notes. The missing note resolves the melody.]</em></p></li>
+  </ol>
+</dialog>
+<script>
+  (() => {
+    const film = document.querySelector('#film');
+    const video = film.querySelector('video');
+    const play = film.querySelector('.play');
+    const direct = film.querySelector('.direct');
+    const read = film.querySelector('#read');
+    const transcript = document.querySelector('#transcript');
+
+    function showControls() {
+      play.hidden = true;
+      video.controls = true;
+    }
+    function fallback() {
+      showControls();
+      direct.hidden = false;
+    }
+    function start() {
+      showControls();
+      video.play().catch(fallback);
+      video.focus({ preventScroll: true });
+    }
+
+    if (transcript.showModal) {
+      read.hidden = false;
+      read.addEventListener('click', () => {
+        video.pause();
+        transcript.showModal();
+      });
+      transcript.addEventListener('click', event => {
+        const cue = event.target.closest('[data-start]');
+        if (!cue) return;
+        transcript.close();
+        video.currentTime = Number(cue.dataset.start);
+        start();
+      });
+    }
+    if (!video.canPlayType('video/mp4') || video.error) return;
+    video.addEventListener('error', fallback);
+    // Some players also expose the English track embedded in the MP4.
+    video.addEventListener('loadedmetadata', () => {
+      const external = video.querySelector('track');
+      if (external && [...video.textTracks].some(t => t !== external.track && /^en/.test(t.language))) {
+        external.remove();
+      }
+    }, { once: true });
+    video.addEventListener('play', showControls);
+    play.addEventListener('click', start);
+    video.controls = false;
+    play.hidden = false;
+    direct.hidden = true;
+  })();
+</script>
 </body>
 </html>

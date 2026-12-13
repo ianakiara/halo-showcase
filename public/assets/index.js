@@ -1,5 +1,27 @@
 'use strict';
 
+// Some hosts serve this catalog for missing files, leaving its relative links
+// anchored to the missing file's directory. Recover known study URLs on reload.
+{
+  const home = new URL('../', document.currentScript.src);
+  const path = location.pathname;
+  if (home.origin === location.origin && location.protocol !== 'file:' &&
+      path !== home.pathname && path !== home.pathname + 'index.html') {
+    const study = many('#finder a[data-track]')
+      .map(link => link.getAttribute('href'))
+      .find(href => path.endsWith('/' + href));
+    const target = new URL(study || '', home);
+    target.search = location.search;
+    target.hash = location.hash;
+    if (study && target.pathname !== path) {
+      location.replace(target);
+    } else {
+      // Don't reload a missing study if it also falls back to the catalog.
+      history.replaceState(history.state, '', home.pathname + location.search + location.hash);
+    }
+  }
+}
+
 // Keep the collection (and the user's place in it) on a trip to a study and back.
 const filters = $('.index-nav .choices');
 const categories = many('button', filters);

@@ -60,12 +60,16 @@ h1 svg{position:absolute;bottom:-.04em;left:2%;width:100%;color:#ffba34;z-index:
 .study>p,.setup p,.gpu-story p{font-size:16px;line-height:1.46;margin:9px 0 15px}
 .study>p{align-self:start}
 .one-result{margin-top:auto;padding:12px 0 0;border-top:1px solid var(--edge);align-self:start}
-.outcome{line-height:1.35;gap:3px 8px;flex-wrap:wrap;font-size:14px;font-weight:600;letter-spacing:-.01em}
-.outcome b{font:600 clamp(19px,1.53vw,23px)/1.12 var(--head);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.outcome{flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;line-height:1.35;font-weight:550}
+.outcome b{display:inline-flex;align-items:baseline;gap:.36em;font:600 clamp(17px,1.3vw,19px)/1.25 var(--head);letter-spacing:-.022em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .outcome b>span{font-weight:500;color:var(--soft)}
-.outcome .to{font-size:.86em}
+.outcome .to{font:400 .92em var(--sans);color:#61748c}
 .outcome strong{color:var(--tone)}
 .one-result small{display:block;margin-top:7px;line-height:1.46;font-size:14px}
+.shelf .one-result small{margin-top:6px;font-size:13px;line-height:1.48;text-wrap:pretty}
+.shelf .study h3{font-size:clamp(21px,1.78vw,25px);letter-spacing:-.032em}
+.shelf .study>p{font-size:clamp(15px,1.15vw,16px);line-height:1.47;margin:7px 0 14px}
+.shelf .paths a{font-size:14px}
 .paths{gap:6px 22px;flex-wrap:wrap;margin-top:10px}
 .paths a{position:relative;z-index:2;min-height:36px;gap:6px;color:var(--tone);font-weight:650;font-size:15px}
 .paths a+a{color:var(--soft);font-weight:600}
@@ -272,8 +276,8 @@ h1 svg{position:absolute;bottom:-.04em;left:2%;width:100%;color:#ffba34;z-index:
  .shelf .study{display:flex;grid-row:auto}
  .study,.setup{margin-bottom:28px}
  .study .cover,.studies-label,.study>p,.one-result{align-self:stretch}
- .study h3{font-size:26px}
- .study>p{margin-bottom:12px}
+ .shelf .study h3{font-size:23px}
+ .shelf .study>p{margin-bottom:12px}
  .studies-label{margin:12px 0 7px}
  .paths{margin-top:6px;column-gap:24px}
  .paths a{min-height:42px}

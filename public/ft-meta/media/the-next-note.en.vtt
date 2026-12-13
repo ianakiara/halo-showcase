@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.065 --> 00:00:01.185
+Listen to this.
+
+00:00:01.230 --> 00:00:03.300
+[Four piano notes]
+
+00:00:03.380 --> 00:00:04.890
+[The phrase repeats
+without its last note]
+
+00:00:04.975 --> 00:00:07.080
+You heard the next note, didn't you?
+
+00:00:07.595 --> 00:00:10.532
+Imagine you're running the lights
+for tonight's concert.
+
+00:00:11.375 --> 00:00:14.477
+How much power
+can you count on from those turbines?
+
+00:00:15.175 --> 00:00:17.785
+Most days, the readings have a rhythm.
+
+00:00:18.155 --> 00:00:20.271
+Today, the sensor's broken.
+
+00:00:20.605 --> 00:00:22.445
+It's still sending numbers.
+
+00:00:23.015 --> 00:00:24.571
+Would you trust them?
+
+00:00:25.145 --> 00:00:28.062
+We fine-tuned
+Meta’s Muse Glimmer with LoRA.
+
+00:00:28.925 --> 00:00:31.524
+We showed it examples
+of two good answers.
+
+00:00:32.565 --> 00:00:36.042
+When there's a pattern,
+make a forecast and give a range.
+
+00:00:36.465 --> 00:00:39.042
+And when it's just noise? Don't guess.
+
+00:00:40.075 --> 00:00:43.918 line:0
+We set 150 traps with no reliable answer.
+
+00:00:43.975 --> 00:00:47.002 line:0
+The original model made 15 forecasts.
+
+00:00:47.055 --> 00:00:48.339 line:0
+After training?
+
+00:00:48.625 --> 00:00:49.700 line:0
+One.
+
+00:00:50.125 --> 00:00:52.289 line:0
+But silence won't light the stage.
+
+00:00:53.025 --> 00:00:54.802 line:0
+When a forecast was possible,
+
+00:00:54.820 --> 00:00:57.432 line:0
+Muse passed more than twice as often.
+
+00:00:57.585 --> 00:01:00.197 line:0
+Across all 450 tests,
+
+00:01:00.325 --> 00:01:04.898 line:0
+Muse went from 211 passes to 315.
+
+00:01:05.085 --> 00:01:07.184
+So we keep the backup power on.
+
+00:01:08.005 --> 00:01:09.685
+And that missing note?
+
+00:01:09.790 --> 00:01:11.770
+[Three piano notes]
+
+00:01:11.820 --> 00:01:14.940
+[The missing note resolves the melody]
