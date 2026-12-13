@@ -5,13 +5,12 @@
 <link rel="stylesheet" href="training/training.css">
 <script defer src="../assets/field.js"></script><script defer src="../assets/judge.js"></script><style>
 .judge .proof{grid-template-columns:minmax(0,42fr) minmax(0,55fr);column-gap:3%;padding-bottom:clamp(22px,3vw,50px)}
-.judge .proof h1{font-size:clamp(40px,4.7vw,66px);line-height:1.02;letter-spacing:-.057em;margin-top:22px;text-wrap:balance}
+.judge .proof h1{font-size:clamp(38px,4.45vw,62px);line-height:1.04;letter-spacing:-.057em;margin-top:16px;text-wrap:balance}
 .judge .proof h1 span{letter-spacing:-.05em}
 .judge .proof .byline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .judge .proof .byline b{font:700 23px/1 var(--sans,sans-serif);letter-spacing:-.05em}
 .judge .proof .byline i{font:italic 1.1em/1 var(--serif);color:var(--red)}
-.judge .proof .lead{font-size:clamp(16px,1.37vw,18px);max-width:56ch}
-.judge .proof p+p{font-size:16px}
+.judge .proof .lead{font-size:clamp(16px,1.25vw,18px);max-width:46ch;margin-top:14px}
 .judge .proof .actions{margin-top:22px;gap:14px 22px}
 .proof .lead b{color:var(--ink)}
 .changes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-bottom:clamp(36px,4vw,60px)}
@@ -32,7 +31,7 @@
 @media(max-width:1180px){
  .judge .proof .actions{gap:12px 14px}
  .judge .proof .actions a{font-size:14px;gap:6px}
- .judge .proof .cta{padding:12px 16px}
+ .judge .proof .cta{padding:12px min(3vw,16px)}
 }
 @media(max-width:880px){
  .judge .proof{grid-template-columns:minmax(0,1fr);gap:28px}
@@ -76,8 +75,8 @@
 <section class="shell proof">
  <div><div class="byline"><b>Fast<i>Judge</i></b> gpt-oss-20b &nbsp; / &nbsp; LoRA</div>
  <h1><span>13 minutes</span> to train a better AI judge.</h1>
- <p class="lead">FastJudge compares two replies. On RewardBench 2 it picked the preferred reply over all three alternatives <b>68.10%</b> of the time, up from <b>46.21%</b> for the base model. We scored the same 1,763 items three times. On 1,040 of them, we had shortened the input.</p>
- <p>Two epochs of training took <a class="review-link" href="#method">13.4 minutes on one GPU</a> with the data ready. FastJudge returned strict JSON on 99.65% of first-pass calls. <a class="review-link" href="#controls">Did it also make better choices?</a></p><div class="actions"><a class="cta" href="#verdicts">Compare scoring rules<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#method">How we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+ <p class="lead">FastJudge compares two replies. It scored <b>68.10%</b> on RewardBench 2, up from <b>46.21%</b> for the base model.</p>
+ <div class="actions"><a class="cta" href="#verdicts">View results<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#method">How we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
  <figure class="judge-film" id="film">
    <div class="screen">
      <video controls playsinline preload="none" width="1920" height="1080" poster="media/fastjudge.jpg" src="media/fastjudge.mp4" aria-label="FastJudge, 1 minute 4 seconds" aria-describedby="film-summary">
@@ -160,7 +159,7 @@
 <a href="#loops"><strong>97%</strong><b>fewer runaway loops</b><small>194 → 5 in 10,578 calls · first pass</small></a>
 </div>
 <section class="switches" id="verdicts"><div class="shell">
- <p class="how"><b>How we scored each item.</b> The judge had to pick the preferred reply over each of three alternatives in a preselected order. We excluded 102 ties and turned reasoning off for both models. On 9,348 first-pass comparisons with two readable verdicts, accuracy rose from <b>81.18% to 86.01%</b>.</p>
+ <p class="how"><b>How we scored each item.</b> The judge had to pick the preferred reply over each of three alternatives in a preselected order. We shortened the input for 1,040 of the 1,763 items. We excluded 102 ties and turned reasoning off for both models. On 9,348 first-pass comparisons with two readable verdicts, accuracy rose from <b>81.18% to 86.01%</b>.</p>
  <div class="passlist"><a href="evidence/pass-1.json"><span>Pass 1 ↗</span><strong>46.06% → 68.74%</strong><small>812 → 1,212 of 1,763 items</small></a><a href="evidence/pass-2.json"><span>Pass 2 ↗</span><strong>46.86% → 67.66%</strong><small>826 → 1,193 of 1,763 items</small></a><a href="evidence/pass-3.json"><span>Pass 3 ↗</span><strong>45.72% → 67.89%</strong><small>806 → 1,197 of 1,763 items</small></a></div><p class="footnote"><b>1,158 more correct decisions across three passes.</b> The same checkpoint scored 3,602 out of 5,289, up from 2,444. Both models ran with reasoning off and up to 128 requests in flight. <a class="review-link" href="evidence/pooled.json">View the totals</a></p><div class="flow-heading"><div><div class="byline">RewardBench-2 &nbsp; / &nbsp; Pass 1 · Paired results</div><h2>Who got it right?</h2></div>
 <details class="score-details audit"><summary>What changed after the original test?</summary>
 <p>The original Hugging Face test showed a gain of <b>21.10 points</b>. Our plan called for stopping if over 1% of base replies hit the 1,024-token limit. The base reached 2.22%. We went beyond that plan to measure three passes on vLLM with the same adapter. Those passes supply the headline result.</p>
@@ -280,7 +279,7 @@
   <li>
     <h3><span aria-hidden="true">3</span> Train the adapter</h3>
     <img src="training/adapter.svg" width="340" height="144" loading="lazy" alt="A rank-16 LoRA adapter adds a learned adjustment to the output of each frozen attention projection.">
-    <p>We froze gpt-oss-20b and trained a rank-16 LoRA adapter on its attention projections using 2,112 rows. Two epochs took 13.4 minutes on one RTX PRO 6000. We evaluated the final checkpoint at step 264.</p>
+    <p>We froze gpt-oss-20b and trained a rank-16 LoRA adapter on its attention projections using 2,112 rows. With the data ready, two epochs took 13.4 minutes on one RTX PRO 6000. We evaluated the final checkpoint at step 264.</p>
   </li>
 </ol>
 <p class="footnote"><strong>Overlap check.</strong> The prompt scan found no exact or 10-gram matches. Including replies flagged 36 items with a shared 8-gram. Removing them left a gain of 22.92 points on pass one. Including critiques flagged 37 items and left <a class="review-link" href="evidence/rb2_37item_critique_exclusion_sensitivity_vllm.json">22.88 points ↗</a>. RewardBench 1 informed earlier tuning. The 124 other validation pairs stayed out of training. <a class="review-link" href="training/training-run.json">Training record ↗</a></p></section>
