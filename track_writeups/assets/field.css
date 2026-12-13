@@ -165,7 +165,6 @@ details[open]>summary:after{content:'−'}
  .top{gap:7px}
  .top .wc{width:76px}
  .actions{flex-wrap:wrap}
- .foot .to-top{display:none}
 }
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
@@ -365,3 +364,72 @@ html:has(dialog[open]){overflow:hidden}
  @keyframes reveal-index{from{opacity:.45;transform:translateY(-6px)}}
 }
 
+/* Keep the revision, sources and next track aligned with the study above. */
+.files{padding-block:clamp(36px,4.1vw,60px)}
+.runintro,.evidence-split{column-gap:clamp(26px,4.5vw,66px)}
+.runintro h2{font-size:clamp(28px,3vw,42px);line-height:1.1}
+.evidence-split{margin-top:28px}
+.commands summary,.sources h3{line-height:1.35}
+.commands summary{font-size:16px}
+.sources h3{font-size:19px}
+.bench-download p a{display:inline;border:0;padding:0;font:inherit;font-weight:600;color:var(--tone);text-decoration:underline;text-underline-offset:3px}
+.runintro{align-items:center}
+.runintro .byline{font-size:14px;margin-bottom:8px}
+.runintro p{font-size:15px;line-height:1.5}
+.runintro .requirements{margin-top:4px}
+.requirements summary{font-size:15px;min-height:36px;gap:12px;color:var(--tone);justify-content:flex-start}
+.requirements summary::after{font-size:18px}
+.requirements p{margin-top:8px;color:var(--soft)}
+@media(max-width:850px){
+ .runintro{row-gap:14px}
+ .evidence-split{margin-top:20px}
+}
+.commands pre{max-width:100%;overflow-wrap:anywhere}
+.colophon{padding-block:clamp(30px,3.5vw,50px) 20px}
+.colophon .release-wrap{width:min(89%,var(--max))}
+.colophon .r-title{gap:8px 24px;padding-bottom:16px}
+.colophon .r-title h2{font-size:clamp(26px,2.35vw,34px)}
+.colophon .r-title span{font-size:14px;font-weight:500;line-height:1.55}
+.colophon .r-title a{white-space:nowrap}
+.colophon h3{font-size:19px;margin-bottom:10px}
+.colophon .r-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(26px,4.5vw,66px);padding-block:22px 26px}
+.colophon p,.colophon li{font-size:15px;line-height:1.55;max-width:64ch}
+.colophon .r-pair p:last-child{margin-bottom:0}
+.colophon .r-links{gap:6px 18px;font-size:15px}
+.colophon .r-links:has(a:nth-child(3)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.colophon .r-links:has(a:nth-child(3)) a{display:flex;align-items:center;min-height:36px;border-bottom:1px solid var(--edge);line-height:1.35;text-decoration:none;font-weight:600;padding-block:5px}
+.colophon .r-links:has(a:nth-child(3)) a:hover{text-decoration:underline}
+.colophon .r-links:has(a:nth-child(3)):not(:has(a:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+@media(max-width:1020px){
+ .colophon .r-links:has(a:nth-child(3)):not(:has(a:nth-child(4))){grid-template-columns:1fr}
+}
+.colophon .r-title a,.colophon .proof-ref a{font-weight:600}
+.colophon .proof-ref a{display:block;width:fit-content;margin-top:4px}
+.colophon .pending{font-size:14px;line-height:1.5;margin-top:12px}
+.colophon details{padding-top:0}
+.colophon details summary{max-width:none;width:100%;font-size:15px;min-height:50px;margin:0;line-height:1.45;padding-block:10px}
+.colophon details[open]{padding-bottom:12px}
+.colophon details p{max-width:76ch}
+.colophon details ul{margin-bottom:10px}
+.colophon details li a{font-weight:550}
+footer .foot{gap:16px 28px;align-items:center;padding-block:26px 30px}
+footer .foot small{margin-top:5px;line-height:1.48;text-wrap:pretty}
+footer .foot .text-link{font-size:15px;min-height:42px;line-height:1.35}
+footer .foot .to-top{width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+@media(min-width:731px) and (max-width:1020px){
+ .colophon .release-wrap{width:91%}
+}
+@media(max-width:730px){
+ .colophon .r-title{flex-direction:column;align-items:start}
+ .colophon .r-pair{grid-template-columns:1fr;gap:20px}
+ .colophon .r-pair>div+div{border-top:1px solid var(--edge);padding-top:19px}
+ .colophon .r-links:has(a:nth-child(3)) a{min-height:41px}
+ footer .foot{padding-block:22px;gap:14px 8px}
+ footer .foot .text-link{max-width:calc(100% - 54px);font-size:14px}
+ footer .foot .text-link .ic{flex-shrink:0}
+ footer .foot small{max-width:38ch}
+}
+@media(max-width:420px){
+ .colophon .r-title span{font-size:13px}
+ .colophon .r-links:has(a:nth-child(3)){column-gap:10px;font-size:14px}
+}

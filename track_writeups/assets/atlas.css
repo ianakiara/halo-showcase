@@ -115,3 +115,13 @@ select{appearance:auto;color:var(--ink);background:none;font:600 15px var(--sans
  .atlas .reuse table,.atlas .reuse table a,.atlas .reuse thead th{font-size:clamp(12px,3.5vw,15px)}
  .atlas .reuse thead th:nth-child(3){width:25%}
 }
+
+/* Keep the atlas notes and the return link on the content grid. */
+.atlas #method{padding-bottom:clamp(28px,3vw,46px)}
+.atlas #method p{max-width:70ch}
+.atlas .r-audit{margin-bottom:0;padding-block:10px;border-block:1px solid var(--edge)}
+.atlas .r-audit summary{font-size:16px;min-height:40px}
+.atlas .r-audit p{max-width:80ch;overflow-wrap:anywhere}
+.atlas main>.credits-line{padding:12px 0 14px!important;margin:0 auto;text-align:left!important;width:min(89%,var(--max));max-width:none;line-height:1.5}
+.atlas .credits-line a{display:inline-flex;align-items:center;min-height:40px}
+@media(min-width:731px) and (max-width:1020px){.atlas main>.credits-line{width:91%}}

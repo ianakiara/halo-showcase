@@ -242,3 +242,18 @@ nav{gap:16px}.cpu-table tr>:nth-child(2){width:27%}
  .farewell p{max-width:36ch}
 }
 @media print{.letter-strip,.log-lines,.farewell{break-inside:avoid}}
+
+/* Connect the sources, next article and journal footer at the same reading width. */
+.post .sources p{text-wrap:pretty}
+.next a{margin-top:clamp(28px,3.6vw,44px);padding-block:22px;border-bottom:0}
+body:not(.feed) footer.wrap{max-width:688px}
+footer.wrap{margin-top:clamp(20px,3vw,38px);padding-block:22px 32px}
+footer.wrap a{min-height:40px}
+.sources li a{line-height:1.45;min-height:46px}
+.sources li a svg{flex-shrink:0}
+@media(max-width:540px){
+ .next a{padding-block:20px;gap:14px}
+ .next h2{font-size:22px;text-wrap:pretty}
+ footer.wrap{padding-block:16px 23px;margin-top:16px}
+ .sources li a{padding-block:12px}
+}

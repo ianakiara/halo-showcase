@@ -89,3 +89,37 @@ h2{font-size:clamp(34px,4.1vw,54px);letter-spacing:-.055em}
  .scoreline span:first-child{font-weight:700;color:var(--ink);font-size:15px}
  .scoreline>div+div{border-top:1px solid var(--border)}
 }
+
+/* Give every evidence group the height of its own contents. */
+#evidence .downloads{display:block;border-block:1px solid var(--border)}
+#evidence .downloads details+details{border-top:1px solid var(--border)}
+#evidence .downloads summary{display:grid;grid-template-columns:1fr auto 18px;gap:12px;min-height:56px;font-size:16px;align-items:center;list-style:none;cursor:pointer;padding-block:12px;line-height:1.4;margin:0}
+#evidence .downloads summary::-webkit-details-marker{display:none}
+#evidence .downloads summary::after{content:"+";font:600 20px/1 var(--sans,system-ui);color:var(--accent);text-align:right}
+#evidence .downloads [open]>summary::after{content:"−"}
+#evidence .downloads small{font:500 14px/1.4 system-ui;color:var(--muted)}
+#evidence .downloads ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding-bottom:18px}
+#evidence .downloads li+li{border:0}
+#evidence .downloads a{font-size:15px;line-height:1.4;min-height:42px;text-underline-offset:3px}
+#evidence .downloads a .icon{flex-shrink:0}
+@media(max-width:670px){#evidence .downloads ul{grid-template-columns:1fr}}
+#reproduce,#evidence{padding-block:clamp(32px,4vw,52px)}
+#reproduce .heading h2,#evidence .heading h2{font-size:clamp(30px,3.2vw,40px);line-height:1.1}
+#reproduce .heading>p{font-size:14px}
+#reproduce .method-grid{gap:clamp(14px,2vw,26px)}
+#reproduce .method-grid p{font-size:15.5px;line-height:1.55}
+#reproduce details summary{min-height:44px;line-height:1.5}
+main .notice{padding:16px 20px;line-height:1.55}
+main .notice strong{display:block;margin-bottom:4px}
+#g1 .result-note{display:block;padding:16px 20px}
+#g1 .result-note p{font-size:15px;max-width:72ch;line-height:1.55}
+#g1 .result-note summary{font-size:14px;margin-top:10px;cursor:pointer;line-height:1.5}
+#g1 .result-note code{display:inline-block;margin:8px 18px 0 0}
+#g1 p,.chapter .caption{max-width:72ch}
+footer .foot{align-items:center;gap:10px 24px;line-height:1.55}
+footer .foot a{display:inline-flex;align-items:center;min-height:36px}
+@media(max-width:650px){
+ footer .foot{gap:6px 12px}
+ footer .foot span{width:100%}
+ footer .foot a{font-size:14px;min-height:40px}
+}

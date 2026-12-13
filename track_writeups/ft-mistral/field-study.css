@@ -194,3 +194,14 @@ footer span{font-weight:400}
   .cover,.pair{background:white}
   section,.opening,.graph-row,.paired-score,table,summary{break-inside:avoid}
 }
+
+/* Closing notes and sources */
+#evidence>p{max-width:66ch;line-height:1.55}
+#evidence .links{margin-top:21px;gap:8px 26px;align-items:center}
+#evidence .links a,footer.wide a{display:inline-flex;align-items:center;min-height:40px;line-height:1.4}
+footer.wide{padding-block:20px 26px;font-size:15px}
+@media(max-width:640px){
+ #evidence .links{display:grid;gap:0}
+ #evidence .links a{min-height:44px}
+ footer.wide{gap:8px 14px;font-size:14px}
+}

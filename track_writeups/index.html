@@ -21,12 +21,21 @@
  <a href="ft-hf/index.html" aria-label="Tag support chats (Classifier Studio)" class="pin left" style="left:75%;top:78%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Tag support chats</span><small aria-hidden="true">Inbox</small></a></div><figcaption>Select a marker to open a track.</figcaption></figure>
 </section>
 <section id="writeups" class="shell" aria-labelledby="browse-heading">
- <div class="index-nav"><h2 id="browse-heading">Browse by task</h2><div class="choices" role="group" aria-label="Filter tracks"><button type="button" data-index="0" data-value="all" aria-pressed="true">All 13</button><button type="button" data-index="1" data-value="ft" aria-pressed="false">Adapters</button><button type="button" data-index="2" data-value="opt" aria-pressed="false">Optimization</button><button type="button" data-index="3" data-value="vision" aria-pressed="false">Vision</button><button type="button" data-index="4" data-value="text" aria-pressed="false">Language</button><button type="button" data-index="5" data-value="gpu" aria-pressed="false">GPU</button><button type="button" data-index="6" data-value="cpu" aria-pressed="false">CPU</button></div></div>
+ <div class="index-nav">
+  <h2 id="browse-heading">Browse by task</h2>
+  <div class="choices" role="group" aria-label="Filter tracks" hidden>
+   <button type="button" data-value="ft" aria-controls="fine-tuning" aria-pressed="false">Fine-tuning</button>
+   <button type="button" data-value="opt" aria-controls="optimization" aria-pressed="false">Optimization</button>
+  </div>
+ </div>
  <section id="fine-tuning" class="track-group" aria-labelledby="ft-heading">
   <div class="group-head"><h2 id="ft-heading">Fine-tuning <small>6 tracks</small></h2><span>Base model <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> <strong>With adapter</strong></span></div>
   <div class="shelf">
 <article id="ft-gemma" class="study" data-type="vision" aria-labelledby="ft-gemma-title">
- <div class="cover" aria-hidden="true"><div class="strip-card"><span>Development clip 19-2</span><div><img loading="eager" width="640" height="360" alt="" src="ft-gemma/media/preview-fall-1.jpg"><img loading="eager" width="640" height="360" alt="" src="ft-gemma/media/preview-fall-2.jpg"><img loading="eager" width="640" height="360" alt="" src="ft-gemma/media/preview-fall-3.jpg"><img loading="eager" width="640" height="360" alt="" src="ft-gemma/media/preview-fall-4.jpg"></div><i></i><strong>Fall at 8.18 s <span>Alert at 9.75 s</span></strong></div></div>
+ <div class="cover closeby-cover" aria-hidden="true">
+  <img class="night-scene" src="ft-gemma/media/closeby.jpg" width="1920" height="1080" alt="">
+  <div class="closeby-name">Close<i>by</i></div>
+ </div>
  <div class="studies-label"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="gemma">Ge</span>Gemma 4 E2B</span><span>ft-gemma</span></div>
  <h3 id="ft-gemma-title"><a href="ft-gemma/index.html">Flag a possible fall</a></h3>
  <p>The Closeby prototype uses two seconds of video and pose data to suggest when to check in.</p>
@@ -208,14 +217,48 @@
  </section>
 </section>
 </section>
-<aside id="guide" class="band"><div class="shell block">
- <h2>How to check the results</h2>
- <div class="reading">
-  <section><h3>Start with a prediction</h3><p>In the <a href="ft-gemma/index.html#demo">Closeby replay</a>, the base model alerts before the fall. The adapter alerts during it. We used this clip during development and measured performance on <a href="ft-gemma/index.html#results">83 separate staged clips</a>.</p></section>
-  <section><h3>Check the baseline</h3><p>Does the gain hold up with a better prompt? Inkling got 1,374 of 2,000 decisions right. A stronger prompt raised the count to 1,408 and the adapter reached 1,559. <a href="ft-inkling/index.html#evidence">Check the paired results</a>.</p></section>
-  <section><h3>Time the whole job</h3><p>With the Qwen3 tokenizer, preparation throughput rose 33.15×. Including startup and shutdown, the job ran 5.87× faster. <a href="opt-hf/index.html#lens">Compare both timings</a>. These are reference runs. <a href="cpu/index.html#method">Check the versions tested</a> before reproducing them.</p></section>
+<aside id="guide" class="band" aria-labelledby="guide-heading">
+ <div class="shell block">
+  <h2 id="guide-heading">How to check the results</h2>
+  <div class="reading">
+   <section>
+    <h3>Watch the alert</h3>
+    <p>In this <a href="ft-gemma/index.html#demo">Closeby development clip</a>, Gemma alerts before the fall. The adapter alerts during it. We tested on 83 separate staged clips.</p>
+    <a class="guide-link" href="ft-gemma/index.html#results">See the test results<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   </section>
+   <section>
+    <h3>Compare baselines</h3>
+    <p>Inkling matched the teacher on 1,374 of 2,000 decisions. A better prompt raised that to 1,408. The adapter reached 1,559.</p>
+    <a class="guide-link" href="ft-inkling/index.html#evidence">Check the paired runs<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   </section>
+   <section>
+    <h3>Time the full job</h3>
+    <p>For Qwen3, data prep ran at 33.15× the stock rate. Including startup and shutdown, the full job ran 5.87× faster.</p>
+    <a class="guide-link" href="opt-hf/index.html#lens">Compare both timings<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   </section>
+  </div>
+  <details class="partner-note">
+   <summary>Training data and tools</summary>
+   <div class="reading">
+    <section>
+     <h3>OpenRouter</h3>
+     <p>Two models ranked reply pairs for <a href="ft-gpt-oss/index.html#release">FastJudge</a>, which trained in 13.4 minutes on one GPU.</p>
+     <p>In <a href="ft-hf/index.html#review">Classifier Studio</a>, models wrote and independently tagged practice chats. We tested Qwen with and without the two examples we kept.</p>
+    </section>
+    <section>
+     <h3>White Circle Guard</h3>
+     <p>We used Guard to <a href="ft-nemotron/index.html#guard">select SQL training examples</a> and check development replies.</p>
+     <p>In the <a href="ft-mistral/reft.html#guard">Ministral follow-up</a>, Guard flagged 47 of 48 distinct training replies with disallowed calls. Those flags helped shape the rewards.</p>
+    </section>
+    <section>
+     <h3>CPU benchmarks</h3>
+     <p>A research tool made 71 OpenRouter calls (about 1.87 million tokens) and 58 Firecrawl calls. We kept none of its proposed changes.</p>
+     <p>We measured the native engine on Colab for all six reference runs. <a href="cpu/index.html#method">Check the versions tested</a> before reproducing them.</p>
+    </section>
+   </div>
+  </details>
  </div>
-</div><div class="shell partner-note"><h3>Training data and tools</h3><p><a href="ft-gpt-oss/index.html#release">OpenRouter</a> connected us to two models that ranked reply pairs for FastJudge. FastJudge trained in 13.4 minutes on one GPU. In <a href="ft-hf/index.html#review">Classifier Studio</a>, OpenRouter models wrote and independently tagged practice chats. We compared Qwen with and without the two examples kept in review. <a href="ft-nemotron/index.html#guard">White Circle Guard</a> helped select SQL training examples and audit development responses. In the <a href="ft-mistral/reft.html#guard">Ministral follow-up</a>, Guard flagged 47 of 48 distinct training replies with disallowed calls. Those flags helped shape the training rewards.</p><details><summary>Which tools contributed to the CPU benchmarks?</summary><p>A separate research tool made 71 OpenRouter calls (about 1.87 million tokens) and 58 Firecrawl calls. None of its proposed changes shipped in these entries. The six CPU results come from the native engine measured on Colab.</p></details></div></aside></main>
+</aside></main>
 <footer><div class="shell foot"><div><a class="word" href="index.html"><img class="wc" src="assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>White Circle Halo Competition 2026</small><small>Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></small></div>
 <small>Illustrations created with OpenAI image generation.<br>Each study links to its supporting files.</small>
 <a href="#top" aria-label="Back to top" class="to-top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>

@@ -318,3 +318,20 @@ body:has(dialog[open]){overflow:hidden}
 .evidence-clock{color:#526362;font-size:.7rem;font-variant-numeric:tabular-nums;padding-left:10px}
 .gallery-note p{margin:0}
 @media(max-width:420px){.showcase-grid .tile-body{padding:9px}.tile-evidence{font-size:.71rem}.evidence-clock{font-size:.65rem}}
+
+/* Keep the gallery notes in a single sequence instead of three isolated islands. */
+.wall-notes{margin-block:18px 22px;gap:10px 24px;align-items:center}
+.gallery-wrap details.guide{margin-bottom:0;border-top:1px solid var(--rule)}
+.gallery-wrap details.guide summary{min-height:54px;padding-block:14px;font-size:16px;line-height:1.4}
+.gallery-wrap details.guide p{max-width:70ch;line-height:1.54}
+footer .gallery-wrap:first-child{padding-block:22px 12px;gap:12px}
+footer .gallery-wrap+.gallery-wrap{padding-bottom:24px!important}
+@media(max-width:640px){
+ footer .gallery-wrap:first-child{display:grid;grid-template-columns:1fr auto}
+ footer .gallery-wrap .brand{font-size:21px}
+ footer .gallery-wrap .brand img{width:29px;height:29px}
+ footer .gallery-wrap .track{grid-row:2;grid-column:1/-1}
+ footer .gallery-wrap .text-action{grid-column:2;grid-row:1;min-height:40px;font-size:14px}
+}
+.gallery-wrap>.credits-line{padding:12px 0 24px!important;text-align:left!important;margin:0}
+.gallery-wrap>.credits-line a{display:inline-flex;align-items:center;min-height:40px}
