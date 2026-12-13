@@ -351,13 +351,20 @@
     <div class="hs-grid">
       <div class="hs-commands" id="use">
         <h3>Run the study</h3>
-        <p>Use the stock Halo trainer, then apply the rules selected on development data for each model.</p>
+        <p>Use the stock Halo trainer. For evaluation, set <code>EVAL_DATA</code> to the local UP-Fall evaluation directory and <code>ADAPTER_DIR</code> to the trained <code>checkpoint-246</code> directory.</p>
 <details><summary>Training and evaluation commands</summary><pre><code># Training (stock Halo SFT, zero halo/ edits)
 bash scripts/fall_stream_v2/train_v2.sh
 
-# Held-out evaluation (uses rules selected on development data per arm)
-EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER=/path/to/checkpoint-246 bash scripts/fall_stream_v2/eval_v2.sh
-EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall_stream_v2/eval_v2.sh</code></pre></details>
+# Evaluate each model with its own rule selected on development data.
+(
+  set -e
+  : "${ADAPTER_DIR:?Set the checkpoint-246 directory}"
+  export EVAL_DATA="${EVAL_DATA:?Set the UP-Fall evaluation directory}"
+  export SPLIT=sealed SEED=42
+  unset RULE_JSON ADAPTER_REVISION EVAL_DATA_REVISION EVAL_OUT
+  ADAPTER="" bash scripts/fall_stream_v2/eval_v2.sh
+  ADAPTER="$ADAPTER_DIR" bash scripts/fall_stream_v2/eval_v2.sh
+)</code></pre></details>
       </div>
       <div id="platforms">
         <h3>Platforms used</h3>

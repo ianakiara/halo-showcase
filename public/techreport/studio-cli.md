@@ -1,13 +1,13 @@
 # Reproduce the support topic adapter
 
-Work from the root of the Halo submission branch with these files under `public20/`. A separate copy of the scripts also works with `--stock /path/to/halo` on the training command. The stock [Halo commit](https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32) uses the 1.3.0 image. A clean archive works. The trainer checks the contents of the 608 Python files in `halo/` and `scripts/training/` without needing Git history.
+Work from the root of the Halo submission branch with these files under `public20/`. If the scripts are in a separate directory, set `HALO_ROOT` to the stock Halo checkout and add `--stock "${HALO_ROOT:?Set the stock Halo directory}"` to the training command. The stock [Halo commit](https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32) uses the 1.3.0 image. A clean archive works. The trainer checks the contents of the 608 Python files in `halo/` and `scripts/training/` without needing Git history.
 
-Use the image's Python and one visible CUDA GPU for a fit. The original job used an RTX 6000 PRO, Torch 2.11.0+cu130, Transformers 5.24.1 and PEFT 0.22.0. Choose a writable scratch directory outside the checkout for `RUNS`. Give each command that creates files a new output path.
+Use the image's Python and one visible CUDA GPU for a fit. The original job used an RTX 6000 PRO, Torch 2.11.0+cu130, Transformers 5.24.1 and PEFT 0.22.0. Set `RUNS` to a writable scratch directory outside the checkout. Give each command that creates files a new output path.
 
 ## Rebuild and fit
 
 ```sh
-export RUNS=/absolute/path/to/fresh/run
+export RUNS="${RUNS:?Set a fresh output directory outside the checkout}"
 python -B public20/train.py --online --out "$RUNS/public20"
 ```
 

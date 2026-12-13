@@ -578,7 +578,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <p class="rung-verdict">Passes cap guard</p>
     </article>
     </div>
-    <div class="result-note"><p>The mixed-limit comparison scored 447/500 for the base and 449/500 for LoRA. Keeping two earlier correct base answers that changed on rerun would tie the scores. The reported gap is +0.40 percentage points (95% CI -0.80 to +1.80 points). On the 495 items uncapped in both arms, accuracy moves from 89.70% to 90.71%.</p><details><summary>Evaluation flags</summary><code>NON_REGRESSION_PASS</code> <code>LADDER_PASS</code></details></div>
+    <div class="result-note"><p>The mixed-limit comparison scored 447/500 for the base and 449/500 for LoRA. Keeping two earlier correct base answers that changed on rerun would tie the scores. The reported gap is +0.40 percentage points (95% CI -0.80 to +1.80 points). On the 495 items where neither model reached the limit, the base answered 444 correctly and LoRA answered 449.</p><details><summary>Evaluation flags</summary><code>NON_REGRESSION_PASS</code> <code>LADDER_PASS</code></details></div>
   </section>
 
   <section class="chapter" id="method" aria-labelledby="method-title">
@@ -649,7 +649,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 <details><summary>Training and evaluation commands</summary>
       <p>From the submission checkout at <code>d2ecff36</code>, run the full schedule. Use the saved <code>checkpoint-70</code> for evaluation.</p>
       <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>bash scripts/ft_inkling_sys1/reproduce.sh</code></pre>
-      <p>Run the command below with <code>MODEL</code> set first to <code style="overflow-wrap:anywhere">thinkingmachines/Inkling-2-Mini</code>, then to the selected adapter directory. For the initial 1,024-token general check, unset <code>MODEL</code> and append <code style="overflow-wrap:anywhere">--adapter /path/to/checkpoint-70 --run-g1</code>.</p>
+      <p>Run the command below with <code>MODEL</code> set first to <code style="overflow-wrap:anywhere">thinkingmachines/Inkling-2-Mini</code>, then to the selected adapter directory. For the initial 1,024-token general check, unset <code>MODEL</code> and <code>ADAPTER_REVISION</code>. Set <code>ADAPTER_DIR</code> to the local <code>checkpoint-70</code> directory and append <code style="overflow-wrap:anywhere">--adapter "${ADAPTER_DIR:?Set the checkpoint-70 directory}" --run-g1</code>.</p>
       <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_inkling_sys1.judge_eval --submission competition/submission.yaml ${MODEL:+--model &quot;$MODEL&quot;} --seeds &quot;${SEEDS:-101,102,103}&quot; --json-case-seeds &quot;${JSON_SEEDS:-101}&quot; ${ADAPTER_REVISION:+--adapter-revision=&quot;$ADAPTER_REVISION&quot;}</code></pre>
       <p>To get the <a href="#g1">higher-cap results</a>, we reran only cases where either model hit the limit. We reran 36 cases at 4,096 tokens, then 10 at 8,192. The command above does not run these two follow-up checks.</p>
     </details>
