@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="294" viewBox="0 0 480 294">
+<title>Decisions on 37 pure-noise examples</title>
+<desc>Base Glimmer declined on 17, forecast on 15 and had 5 other failures. With LoRA, it declined on 36 and forecast on one.</desc>
+<rect width="480" height="294" fill="#fff0d8"/>
+<g fill="#172f4d" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="21" text-anchor="middle">
+<text x="127" y="49">Base Glimmer</text><text x="354" y="49">With LoRA</text>
+<path d="M240 32v196" fill="none" stroke="#cebb9d"/>
+<circle cx="53" cy="90" r="8.2" fill="#006652"/>
+<circle cx="74" cy="90" r="8.2" fill="#006652"/>
+<circle cx="95" cy="90" r="8.2" fill="#006652"/>
+<circle cx="116" cy="90" r="8.2" fill="#006652"/>
+<circle cx="137" cy="90" r="8.2" fill="#006652"/>
+<circle cx="158" cy="90" r="8.2" fill="#006652"/>
+<circle cx="179" cy="90" r="8.2" fill="#006652"/>
+<circle cx="200" cy="90" r="8.2" fill="#006652"/>
+<circle cx="53" cy="111" r="8.2" fill="#006652"/>
+<circle cx="74" cy="111" r="8.2" fill="#006652"/>
+<circle cx="95" cy="111" r="8.2" fill="#006652"/>
+<circle cx="116" cy="111" r="8.2" fill="#006652"/>
+<circle cx="137" cy="111" r="8.2" fill="#006652"/>
+<circle cx="158" cy="111" r="8.2" fill="#006652"/>
+<circle cx="179" cy="111" r="8.2" fill="#006652"/>
+<circle cx="200" cy="111" r="8.2" fill="#006652"/>
+<circle cx="53" cy="132" r="8.2" fill="#006652"/>
+<circle cx="74" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="95" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="116" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="137" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="158" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="179" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="200" cy="132" r="8.2" fill="#b02f18"/>
+<circle cx="53" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="74" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="95" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="116" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="137" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="158" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="179" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="200" cy="153" r="8.2" fill="#b02f18"/>
+<circle cx="53" cy="174" r="8.2" fill="#827869"/>
+<circle cx="74" cy="174" r="8.2" fill="#827869"/>
+<circle cx="95" cy="174" r="8.2" fill="#827869"/>
+<circle cx="116" cy="174" r="8.2" fill="#827869"/>
+<circle cx="137" cy="174" r="8.2" fill="#827869"/>
+<circle cx="280" cy="90" r="8.2" fill="#006652"/>
+<circle cx="301" cy="90" r="8.2" fill="#006652"/>
+<circle cx="322" cy="90" r="8.2" fill="#006652"/>
+<circle cx="343" cy="90" r="8.2" fill="#006652"/>
+<circle cx="364" cy="90" r="8.2" fill="#006652"/>
+<circle cx="385" cy="90" r="8.2" fill="#006652"/>
+<circle cx="406" cy="90" r="8.2" fill="#006652"/>
+<circle cx="427" cy="90" r="8.2" fill="#006652"/>
+<circle cx="280" cy="111" r="8.2" fill="#006652"/>
+<circle cx="301" cy="111" r="8.2" fill="#006652"/>
+<circle cx="322" cy="111" r="8.2" fill="#006652"/>
+<circle cx="343" cy="111" r="8.2" fill="#006652"/>
+<circle cx="364" cy="111" r="8.2" fill="#006652"/>
+<circle cx="385" cy="111" r="8.2" fill="#006652"/>
+<circle cx="406" cy="111" r="8.2" fill="#006652"/>
+<circle cx="427" cy="111" r="8.2" fill="#006652"/>
+<circle cx="280" cy="132" r="8.2" fill="#006652"/>
+<circle cx="301" cy="132" r="8.2" fill="#006652"/>
+<circle cx="322" cy="132" r="8.2" fill="#006652"/>
+<circle cx="343" cy="132" r="8.2" fill="#006652"/>
+<circle cx="364" cy="132" r="8.2" fill="#006652"/>
+<circle cx="385" cy="132" r="8.2" fill="#006652"/>
+<circle cx="406" cy="132" r="8.2" fill="#006652"/>
+<circle cx="427" cy="132" r="8.2" fill="#006652"/>
+<circle cx="280" cy="153" r="8.2" fill="#006652"/>
+<circle cx="301" cy="153" r="8.2" fill="#006652"/>
+<circle cx="322" cy="153" r="8.2" fill="#006652"/>
+<circle cx="343" cy="153" r="8.2" fill="#006652"/>
+<circle cx="364" cy="153" r="8.2" fill="#006652"/>
+<circle cx="385" cy="153" r="8.2" fill="#006652"/>
+<circle cx="406" cy="153" r="8.2" fill="#006652"/>
+<circle cx="427" cy="153" r="8.2" fill="#006652"/>
+<circle cx="280" cy="174" r="8.2" fill="#006652"/>
+<circle cx="301" cy="174" r="8.2" fill="#006652"/>
+<circle cx="322" cy="174" r="8.2" fill="#006652"/>
+<circle cx="343" cy="174" r="8.2" fill="#006652"/>
+<circle cx="364" cy="174" r="8.2" fill="#b02f18"/>
+<g fill="#006652" font-size="22"><text x="127" y="223">17 declined</text><text x="354" y="223">36 declined</text></g>
+<g font-size="17" font-weight="normal"><circle cx="60" cy="263" r="7" fill="#006652"/><text x="105" y="269">Declined</text><circle cx="196" cy="263" r="7" fill="#b02f18"/><text x="241" y="269">Forecast</text><circle cx="323" cy="263" r="7" fill="#827869"/><text x="390" y="269">Other failure</text></g>
+</g></svg>

@@ -3,29 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When a forecast should be an abstention · HaloCompetition Blog</title>
+  <meta name="description" content="Glimmer got better at saying when it couldn’t forecast. What happened when we gave it a series with a real pattern?">
+  <script src="read.js" defer></script>
+  <title>We asked Glimmer to forecast noise · HaloCompetition Blog</title>
   <link rel="stylesheet" href="journal.css">
   <link rel="stylesheet" href="../assets/halo-collection-mast.css">
 <link rel="stylesheet" href="../credits/credits.css">
 </head>
-<body>
+<body class="guard">
 <a href="#main" class="skip">Skip to content</a>
 <header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
 <nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="index.html" aria-current="true" class="here">Blog</a><a href="../techreport/ft-meta.html">Tech report</a></nav></div></header>
-<main id="main">
-  <article class="post">
-    <header class="article-header measure">
-      <h1>When a forecast should be an abstention</h1>
-      <p class="dek">Can fine-tuning teach Muse Glimmer when a time series gives it too little to work with?</p>
-    </header>
-    <div class="body measure">
-      <p>Some benchmark series are built to defeat a forecast, with pure noise, corrupted observations or too little history. Bare Muse Glimmer still issued a forecast on 15 of these 150 traps. The fine-tuned model issued one.</p>
-      <p>Always abstaining would fail a different part of the test. Among the 48 forecastable hard negatives, bare Muse Glimmer abstained on 27, prompted bare on six, and the fine-tuned model on four.</p>
-      <p>Together, calibrated abstention and improved forecasting against bare Muse Glimmer raised passes from 211 to 315 out of 450. On forecastable items alone, the classical ensemble still led, passing 194 of 300 against the fine-tuned model’s 166.</p>
-      <p><a href="../ft-meta/index.html#results">See the benchmark results</a> or <a href="../techreport/ft-meta.html">read the technical report</a>.</p>
-    </div>
-  </article>
-</main>
+<main id="main"><div class="progress" aria-hidden="true"></div>
+    <article class="post">
+    <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Forecasting</span>
+    <h1>We asked Glimmer to forecast noise</h1><p class="dek">A forecast can look convincing even when the next number is random. We gave Muse Glimmer 37 chances to tell us that.</p>
+    <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-13">Dec 13, 2026</time> · 2 min read</div></div>
+    <a href="#data">See the figure ↓</a></div></header>
+<div class="body measure">
+<p>Think of a page of coin flips with the last few results covered up. You can always fill in the blanks. Would you trust a model that did?</p>
+<p>We gave Muse Glimmer 30B sequences of pure noise and let it choose. It could send back a forecast or tell us there wasn’t enough to go on. Out of 37 examples, it made 15 forecasts. It declined 17 times. Five replies fit neither category and got no credit.</p>
+<figure class="diagram" id="data"><h3>When guessing earned nothing</h3><img src="art/forecast-noise.svg" alt="Of 37 noise examples, the base model declined 17, forecast 15 and had five other failures. After training, it declined 36 and forecast once." width="480" height="294"><figcaption>Each dot represents one example, grouped by outcome. Only the decision and required format counted toward a pass.</figcaption></figure>
+<p>After fine-tuning, Glimmer declined 36 times. It still made one forecast. Those 19 extra decisions account for the entire gain on the 150 cases designed to reward abstention. Both versions already declined on all 113 other cases.</p>
+<h2>What if there really was a pattern?</h2>
+<p>A model that always declined would get all 150 right. So we also asked it to forecast 300 windows of time-series data where a forecast was possible. In 48 of them we’d hidden some observations. The base model bowed out on 27 of those. A more explicit prompt cut that to six. The adapter declined on four.</p>
+<p>In our original H200 run, we checked the forecast error and the range the model gave us for future values. Plain Glimmer passed 81 times. The adapter passed 166 times. A classical forecasting ensemble still beat both, with 194 passes.</p>
+<p>Now give the ensemble all 450 cases. It makes a forecast every time, leaving it at 194 passes while the adapter reaches 315. Which model would you pick if your job required a forecast every week?</p>
+<p>The <a href="../ft-meta/index.html#results">original scores varied on different hardware</a>, especially for the base model. The noise examples were synthetic. We don’t know how often Glimmer would spot an unreliable forecast on a live series.</p>
+<div class="endmark" aria-hidden="true">✦</div></div></article>
+<section id="sources" class="sources measure"><h2>Check the work</h2><ul><li><a href="../ft-meta/evidence/sealed_r3_summary.json">Counts by domain and type of trap <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../techreport/ft-meta.html">Forecast scoring rules and study limitations <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul><p>We used AI to help draft and edit these notes. The figure uses the recorded counts for pure noise.</p></section>
+<aside class="next measure"><a href="before-the-first-reply.html"><div><span>Read next <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span>
+    <h2>What 20 chats taught Qwen about customer support</h2></div><img src="art/studio-small.webp" srcset="art/studio-small.webp 720w, art/studio.webp 1536w" sizes="(min-width: 1000px) 560px, (min-width: 740px) 48vw, 94vw" width="1536" height="1024" alt=""></a></aside></main>
 <div role="region" id="halo-credits" class="hc-blog" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>

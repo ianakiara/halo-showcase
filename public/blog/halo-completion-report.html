@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What we’ll take with us · Halo completion report</title><meta name="description" content="The Halo competition reminded us how much we love building things together and how much care it takes to finish one thing well.">
+<title>What we’ll take with us · Halo completion report</title><meta name="description" content="We could run several experiments at once. We learned how much harder it was to decide which one deserved another week.">
 <link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="closing.css"><script src="read.js" defer></script><link rel="stylesheet" href="../assets/halo-collection-mast.css">
 <link rel="stylesheet" href="../credits/credits.css">
 </head>
@@ -10,72 +10,46 @@
 <main id="main"><div class="progress" aria-hidden="true"></div>
     <article class="post">
     <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Completion report</span>
-    <h1>What we’ll take with us</h1><p class="dek">The Halo competition reminded us how much we love building things together and how much care it takes to finish one thing well.</p>
-    <div class="byline"><strong>HaloCompetition team</strong><time class="date" datetime="2026-12-12">Dec 12, 2026</time><span class="date">6 min read</span><a href="#sources">Sources ↓</a></div></header>
+    <h1>What we’ll take with us</h1><p class="dek">We could run several experiments at once. We learned how much harder it was to decide which one deserved another week.</p>
+    <div class="byline"><strong>HaloCompetition team</strong><time class="date" datetime="2026-12-12">Dec 12, 2026</time><span class="date">3 min read</span><a href="#sources">Sources ↓</a></div></header>
 <figure class="night-desk"><img src="art/closing.webp" srcset="art/closing-small.webp 820w, art/closing.webp 1774w" sizes="(max-width: 720px) 100vw, (max-width: 1070px) 89vw, 948px" width="1774" height="887" fetchpriority="high" alt="A tiny toy robot watches a cat asleep on a notebook under a white moon. The handwritten pages read “White Circle” and “Halo Competition”."></figure>
 <div class="body measure">
-<p>We’ll keep training with Halo. Before our next run, we want to be able to say whose day we’re trying to make a little easier.</p>
-<p>Another question has followed us home. <em>When we say yes to one more good idea, what gets less of our time?</em></p>
-
-<p>For the last page of these field notes, we brought back the cat and the red alarm clock from <a href="the-always-alert-test.html">our Closeby v1 story</a>. This time the clock is quiet.</p>
-<p>In one of the staged videos we used to develop Closeby, someone sits down to write. Our fall detector raises an alert. We wanted it to notice a fall quickly. We also wanted that person to be able to finish a sentence in peace.</p>
-<p>We went back to <a href="../ft-gemma/gallery.html#clip-19">that same clip</a> with Closeby v2. For eleven seconds, the alarm stayed quiet. Then we checked the rest of the old footage. In one clip, someone fell sideways off the edge of a bed. The alarm stayed quiet there, too. Our <a href="two-ways-to-miss-a-fall.html">second Closeby story</a> follows that missed fall back to a single score.</p>
-<p>In a separate <a href="../ft-gemma-v2/index.html#results">UP-Fall lab test</a>, plain Gemma and Closeby v2 both caught all 114 clips with a labeled fall. Plain Gemma also flagged all 148 other clips. Our adapter and its alert rule brought that down to 12. Two cameras filmed each trial, and just four people took part in the test. We still don’t know how often the phone would ring in someone’s home.</p>
-
-<h2>The jobs we took for granted</h2>
-<p>One of our wins was three letters long. A question about promotional cards asked for the ones with a named side. Both Nemotron and our larger LoRA teacher returned the ones with the name missing. Our 17 MB <a href="../ft-nemotron/index.html#example">Bounded ReFT adapter</a> put <a href="the-missing-letter.html">the missing <code>NOT</code></a> back into the SQL query.</p>
-<p>That gave us the confidence to try leaving the teacher behind again. Our new adapter for Ministral pulled ahead of a small LoRA on difficult tool requests. Then we checked the 200 routine jobs.</p>
+<p>The easiest decision we made during Halo was to enter one more track. We had the tools, the models and, with AI agents working alongside us, enough hands to try several ideas at once.</p>
+<p>The harder decision came when two experiments worked. Which one would we stay with long enough to make it useful?</p>
+<h2>What we’d keep working on</h2>
+<p>We’d pick <a href="../ft-gemma-v2/index.html">Closeby</a>. In <a href="the-always-alert-test.html">the first story</a>, our fall detector interrupted someone sitting down to write. We went back to <a href="../ft-gemma/gallery.html#clip-19">that clip</a> after training a new version. For eleven seconds the person wrote, and the alarm stayed quiet.</p>
+<p>But the new version also stayed quiet <a href="two-ways-to-miss-a-fall.html">when someone fell off a bed</a>. That miss came from the old development footage. Even in the <a href="../ft-gemma-v2/index.html#results">separate lab test</a> where we caught every labeled fall clip, we still raised alerts in 12 of the other 148 clips.</p>
+<p>We’d like to know what a whole afternoon looks like. How often would somebody have to dismiss an alert? Who would they want us to call? A month later, would they still want it switched on? We can’t answer those questions with short, staged recordings.</p>
+<h2>Where we’d stop the tape</h2>
+<p>In <a href="../ft-hf/index.html">Classifier Studio</a>, we got a surprise by looking at the second message in a conversation. A support agent had already replied in 51 of the 60 chats we used to check our model.</p>
 <figure class="night-quote" id="data">
-  <blockquote>“Our original LoRA had solved 198. The new ReFT adapter solved 98.”</blockquote>
-  <figcaption><a href="ministral-permission.html">Teaching Ministral when to say yes</a></figcaption>
-</figure>
-<p>This time we kept the original LoRA, turned its strength down to 40% and used Halo’s reinforcement learning trainer to teach ReFT to make small corrections. On the first pass, the combination handled <a href="../ft-mistral/reft.html#repeat">199 of the 200 routine jobs</a>. On the 80 hard ones, we went from 46 successes with the original LoRA to 58.</p>
-<p>We’d been so keen to see what the new adapter could learn that we’d nearly missed what the old one already knew.</p>
-
-<h2>Where do you stop the conversation?</h2>
-<p>We spent part of the competition making room for <a href="fitting-32k.html#data">32,768 tokens on one GPU</a> so Glimmer could train on longer conversations. The last reply can depend on a detail in the very first message.</p>
-<p><a href="../opt-meta/index.html#benchmark">All three 32K runs</a> finished. Stock Halo ran out of memory at that length. The <a href="the-seven-glimmer-runs.html">nearly threefold speedup</a> we reported came from the seven shorter settings both versions could run.</p>
-<p>Then we tried routing support tickets in <a href="../ft-hf/index.html">Classifier Studio</a>. Suddenly a second message could give the game away.</p>
-<figure class="night-quote">
   <blockquote>“We’d tested how well Qwen could sort the archive. Who should get the next ticket?”</blockquote>
   <figcaption><a href="before-the-first-reply.html">What 20 chats taught Qwen about customer support</a></figcaption>
 </figure>
-<p>We trained Qwen3-0.6B on just 20 synthetic chats, four per queue. In a separate synthetic inbox, it matched 53 of 60 tags, up from 20 before training. But someone from support had already replied in 51 of those chats.</p>
-<p>So we wrote <a href="../ft-hf/index.html#first-contact">60 new fictional opening messages</a>. Plain Qwen matched 17 tags. Our adapter matched 35. The messages changed too, so we couldn’t tell how much the replies had helped. We did know which test we’d want to show a support team.</p>
-
-<h2>The cost of one more track</h2>
-<p>With AI agents working alongside us, it was easy to say yes to another track. We could split up the experiments. When we brought the pieces back together, we often found they’d drifted in different directions.</p>
-<p>We had some rough days. Plenty of ideas we were excited about went nowhere. We revisited decisions we thought we’d settled and redid work we thought was finished. Before we divide up the next round of experiments, we’ll write down which decision each result could change.</p>
-<p>Next time, we’d enter fewer tracks and give ourselves the time to turn one of our prototypes into a complete product. We’d love to do that with <a href="../ft-gemma-v2/index.html">Closeby</a>.</p>
-<p>We’d want to sit beside someone as they set it up at home for the first time. Could they choose who gets an alert? Could they dismiss a false alarm? A month later, would they still want it switched on?</p>
-
-<h2>The answers we were glad we saved</h2>
-<p>On our first pass through RewardBench 2, we saw the base model get stuck repeating itself 194 times in 10,578 calls. With <a href="../ft-gpt-oss/index.html#loops">FastJudge</a>, it happened five times.</p>
-<p>Later we found two verdicts from the base model that our scoring code should have rejected. Because we’d saved every reply, we could <a href="what-the-judge-saw.html">rescore the original replies</a> without running the models again. One comparison changed. The overall score held.</p>
-<p>With <a href="../ft-inkling/index.html#case-0">Inkling</a>, the surprise was a number we couldn’t find anywhere in the reply. The model gave its chosen action 55% confidence. Our code divided the remaining 45% equally among four alternatives. That’s where <a href="one-ticket-two-answers.html">the very precise 11.25%</a> in our table came from.</p>
-<p>From now on, we want to be able to go from any score in our tables back to the words the model actually wrote.</p>
-
-<h2>The first page of our next notebook</h2>
-<p>We have a line for the margin already. When we asked the Antigravity agent that worked on <a href="what-autoresearch-found.html">AutoResearch</a> what it would take away, it told us “a microbenchmark win is only a hypothesis.” One edit won twenty short timing tests in a row. We couldn’t tell the difference when we timed all 100,000 rows.</p>
-<p>Here’s a win we could feel. For a <a href="../opt-hf/index.html#runs">Qwen3 data preparation job</a> on 16 CPUs, the median wait from launch to exit fell from 61.15 seconds with stock Halo to 10.4 with our engine. We kept <a href="the-fifteen-seconds.html">the slow runs</a> in the results, too. The <a href="../cpu/index.html#benchmarks">CPU atlas</a> lets you compare the whole job with the time spent preparing rows across six tokenizers.</p>
+<p>We wrote a <a href="../ft-hf/index.html#first-contact">fresh inbox of opening messages</a>. Our model matched 35 of 60 intended queues, up from 17 for plain Qwen. We changed the customers’ questions too, so we can’t put a number on how much those replies gave away. We do know which inbox we’d build first next time.</p>
+<p>We’d also write down what a mistake costs. In <a href="ministral-permission.html">Ministral’s permission test</a>, the version trained with Guard stopped nine more requests that needed approval and cost us nine correct go-aheads. In <a href="when-to-abstain.html">forecasting</a>, our model beat a classical ensemble only when we counted the cases where it was supposed to decline. Which mistakes would the people using the tool put up with?</p>
+<h2>What the extra time buys us</h2>
+<p>One of our <a href="what-autoresearch-found.html">tokenizer changes</a> won twenty short tests in a row. Over 100,000 rows we couldn’t separate it from ordinary timing variation. We’re keeping the short tests. We’ll make the decision on the whole job.</p>
+<p>For <a href="../opt-hf/index.html#runs">one Qwen3 benchmark</a> on 16 logical CPUs, the median wait from launch to exit fell from 61.15 seconds with stock Halo to 10.40 with our engine. We kept <a href="the-fifteen-seconds.html">the slow runs</a> in the results, too.</p>
 <p>Fifty seconds is enough time to read one answer together. We’d like to spend some of the time we’ve saved doing exactly that.</p>
-<p>For our next model, we’ll ask someone who does the job to walk us through a few ordinary cases. We’ll stop each one at the moment they had to decide and set it aside for testing.</p>
-<p>Then we’d like to sit down with that person, put the model’s answers from before and after training side by side, and ask, <strong>“Which answer would have helped you that day?”</strong></p>
+<p>Next time, we’d enter fewer tracks. Before training, we’d ask someone who does the job to walk us through a few ordinary cases. We’d stop each one at the moment they had to decide and save it for testing.</p>
+<p>Then we’d put the answers from before and after training side by side and ask, <strong>“Which answer would have helped you that day?”</strong></p>
 <section class="night-thanks" id="thanks" aria-labelledby="thanks-title">
 <h2 id="thanks-title">Before we turn out the light</h2>
 <p>Thank you to the White Circle team for building Halo and bringing us together for this competition. We used <a href="../ft-nemotron/index.html#guard">White Circle Guard</a> to help choose our SQL training examples.</p>
 <p>Thanks to the OpenRouter team. In Studio we used their service to have DeepSeek draft practice conversations and two other models check the labels independently.</p>
 <p>Thank you to everyone who shared a model, a dataset or a test we could run ourselves. And a special thank-you to the people in the staged videos. Someone had to act out the falls. Someone also had to sit down and do something completely ordinary. We needed both.</p>
-<p>This competition will always have a place in our hearts. If we could tuck one picture between the pages of this notebook, we’d choose the quiet moment when the writer settles down.</p>
+
 <p>Thank you for reading. If we get Closeby right, the next time that person sits down to write, the only thing you’ll hear is the pen.</p>
 <div class="night-sign"><span>Until next time,</span><strong>@ianakiara &amp; @anispiderman</strong></div>
 </section>
 </div></article>
 <section id="sources" class="sources measure" aria-label="Sources and credits">
 <details><summary>Sources and credits</summary>
-<p>The two excerpts come from our field notes on Ministral and Classifier Studio. The line about timing comes from a retrospective with the Antigravity agent that worked on AutoResearch.</p>
-<ul><li><a href="../opt-meta/evidence/result.json">Glimmer training results for each setting <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
-<li><a href="../ft-mistral/reft.html#repeat">Ministral and the 200 routine tasks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<p>The excerpt comes from our Classifier Studio story. The comparisons below use different tests. The <a href="../techreport/all.html">technical report</a> gives the methods for all fourteen studies.</p>
+<ul><li><a href="../ft-meta/evidence/sealed_r3_summary.json">Forecasting and abstention counts <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../opt-hf/evidence/result.json">Ten Qwen3 preparation and launch measurements <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../ft-mistral/reft.html#permission">Ministral’s paired permission decisions <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-hf/index.html#first-contact">Qwen’s first-message test <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-gemma/gallery.html#all">Closeby v2 on the 14 earlier development clips <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-gemma-v2/index.html#activities">Closeby v2’s 12 false alarms in the lab <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul>

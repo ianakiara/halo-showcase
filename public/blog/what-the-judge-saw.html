@@ -18,8 +18,8 @@
 <p>On our first pass through RewardBench 2 we found 194 such replies in 10,578 calls to the base model. With FastJudge we found five. We scored three passes in vLLM and went back through the saved replies to check the cases that hit the limit.</p>
 <h2>Two bad verdicts and no change in the score</h2>
 <p>The two verdicts came from the base model on the third pass. Both had hit the limit of 1,024 output tokens. We’d written the checks in the wrong order, looking for a winner before checking whether the judge had run out of room.</p>
-<p>We fixed the order and scored the saved replies again. One comparison went from a hit to a miss. The score didn’t move.</p>
-<p>To earn a point, the preferred answer has to beat three alternatives. We’d already lost another comparison on that item. There was no second point to lose.</p>
+<p>We rejected both capped replies and scored the saved answers again. One comparison went from a hit to a miss. The score didn’t move.</p>
+<p>We’d asked the judge to compare each pair in both orders. Only one order, chosen in advance, counted toward the score. The hit we lost came from the reverse order. The other capped answer was already wrong. The base model still passed 806 of 1,763 items on that pass.</p>
 <details class="method"><summary>How we counted loops</summary><p>We looked for repeated passages or a high share of repeated eight-word sequences at the end of a reply that hit the output limit. On the second pass the count went from 183 to six. On the third it went from 208 to seven. We tested the same 1,763 items each time, comparing against three alternatives in both orders.</p></details>
 <h2>The limit at the other end</h2>
 <p>Before the judge wrote a word, we’d already cut each prompt to at most 1,600 characters and each answer to 2,000. Of the 1,763 cases we sent through, only 723 fit in full.</p>

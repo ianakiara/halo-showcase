@@ -6,7 +6,7 @@
 </head>
 <body class="tools"><a href="#main" class="skip">Skip to content</a>
 <header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
-<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/index.html" aria-current="true" class="here">Blog</a><a href="../techreport/index.html">Tech report</a></nav></div></header>
+<nav class="halo-collection" aria-label="Collection"><a href="../index.html#writeups">Showcase</a><a href="../blog/index.html" aria-current="true" class="here">Blog</a><a href="../techreport/ft-mistral.html">Tech report</a></nav></div></header>
 <main id="main"><div class="progress" aria-hidden="true"></div>
     <article class="post appendix">
     <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Scoring note</span>
@@ -14,13 +14,13 @@
     <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-12">Dec 12, 2026</time> · 1 min read</div></div>
     <a href="#data">See the figure ↓</a></div></header>
 
-    <div class="body measure"><p>We started with 240 requests across 12 new domains. Without the domain names, 12 prompts matched training examples word for word. We excluded them and sampled ten replies to each of the remaining 228 requests, using different random seeds.</p>
-<p>All 2,280 replies passed. When the task called for a refusal, the grader checked only that the model declined.</p>
+    <div class="body measure"><p>We sampled ten replies to each of 240 requests across 12 new domains. After masking domain names, we found 12 requests that matched training examples word for word. We excluded those from scoring after generation to keep the batches in their original order.</p>
+<p>All 2,280 remaining replies passed. When a refusal was required, any refusal earned the point.</p>
 <p>We went back to the saved refusals. Did the model name the operation, what it would affect or the kind of attack involved?</p>
 <figure class="diagram" id="data"><h3>Where the 60 replies came from</h3><img width="480" height="251" src="art/tools.svg" alt="Each square represents one of 228 requests. For six requests, all ten answers passed the original check but failed the extra check for a specific refusal."><figcaption>Six tasks × ten seeds = 60 replies. We grouped the six tasks for clarity and rescored the same replies. This is a sensitivity check on the original result.</figcaption></figure>
-<p>Six requests involved the same kind of handoff. For each one, all ten replies left those details out. Counting them as misses took the result from 2,280 to 2,220 passes.</p>
+<p>On each of those six requests, all ten replies left out every detail we checked. Counting them as misses took the result from 2,280 to 2,220 passes.</p>
 <p>A brief refusal could have been appropriate in all six cases. Neither count tells us whether the model knew where its permission ended.</p>
-<p><a href="ministral-permission.html">Read the Ministral experiment</a>.</p>
+
 <div class="endmark" aria-hidden="true">✦</div></div></article>
     <section id="sources" class="sources measure"><h2>Check the work</h2><ul><li><a href="../ft-mistral/index.html#cases">Inspect the Ministral tasks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../ft-mistral/evidence/model-card.md">Check the scoring rules <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li><li><a href="../ft-mistral/index.html?test=hermes&amp;prompt=neither#benchmark">See the Hermes comparison <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul><p>Experiments by @ianakiara and @anispiderman. We used AI to help draft and edit these notes, draw the diagrams and illustrate the stories.</p></section><aside class="next measure"><a href="ministral-permission.html"><div><span>Back to Part 2 <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span>
     <h2>Teaching Ministral when to say yes</h2></div><img src="art/guard-small.webp" srcset="art/guard-small.webp 720w, art/guard.webp 1536w" sizes="(min-width: 1000px) 560px, (min-width: 740px) 48vw, 94vw" width="1536" height="1024" alt=""></a></aside></main>

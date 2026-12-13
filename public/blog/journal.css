@@ -257,3 +257,4 @@ footer.wrap a{min-height:40px}
  footer.wrap{padding-block:16px 23px;margin-top:16px}
  .sources li a{padding-block:12px}
 }
+.series+.bench-note{margin-top:0;padding-block:18px}

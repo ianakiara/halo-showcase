@@ -75,6 +75,12 @@
           "path": "scripts/ft_inkling_sys1/eval_typed_decisions_inkling.py",
           "lines": "223–260,319–324,491–528,876–886,1045–1058,1141–1158",
           "sha256": "719527efc2ca8b579850a85efac9eeccf2b285c9d5589ccee9b581eb73bc95b2"
+        },
+        {
+          "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
+          "path": "configs/ft_inkling_sys1/PREREGISTRATION.md",
+          "lines": "67,87–99",
+          "sha256": "cecf846a74d68ba743f775766395fb56270668eee07b942937cd8a177f63755f"
         }
       ],
       "fields": "Use paired_trained_minus_bare, then accuracy or ece. The bare field is the comparison arm named in each file, including the prompted condition. Values and interval endpoints are multiplied by 100.",
@@ -152,6 +158,12 @@
           "path": "scripts/competition/ft_gpt_oss_datadoctor/eval_rewardbench_genrm.py",
           "lines": "1029–1034,1095–1098",
           "sha256": "f818a4137d3a75c4a51b24f760e481476d926da81d19f96052eeff9b416fc33a"
+        },
+        {
+          "revision": "d6bfc4101cd77ecd731b575bd641752887fc06c8",
+          "path": "scripts/competition/ft_gpt_oss_datadoctor/receipts/audit_sensitivity.json",
+          "lines": "2–36,193–219,308–312",
+          "sha256": "49d804aedf56fa035cc766c4125fb89ad6520460d31663063931b6db6ea54eab"
         }
       ],
       "fields": "Sum all3_hits and items in result.passes for each arm. The conditional call comparison is vllm_pass_1_jointly_readable_calls.scorer. The code reference identifies scoring logic, not a single revision for all three runs.",
@@ -207,6 +219,12 @@
           "path": "public20/recipe.yaml",
           "lines": "18–40",
           "sha256": "b3be273822892a57c23f9908e728b1c4b0978e7258714eea62c9e336f13e96bf"
+        },
+        {
+          "revision": "2a1ad2a11173911775f830f62f7d3b47af446f2d",
+          "path": "evidence/first-contact-results.json",
+          "lines": "28–94,313–334,476–482",
+          "sha256": "ee05e718f478509cec8d460cd68426a8267853e0c409bc977cb8cdcbf37124bd"
         }
       ],
       "fields": "Use development and firstMessages in one-gpu.json. In scores.json, the tag-word model is words. The classification head experiment uses a different protocol.",
@@ -225,8 +243,8 @@
         "checkpoint_id": "ianakiaradavid/ft-hf-classifier-studio-qwen3-0.6b",
         "dataset_id": "ianakiaradavid/ft-hf-classifier-studio-data",
         "training_seed": 17,
-        "training_budget_min": 8.25,
-        "hardware": "1 × RTX PRO 6000"
+        "hardware": "1 × RTX PRO 6000",
+        "measured_command_minutes": 8.25
       },
       "first_message_breakdown": {
         "source": "evidence/first-contact-results.json",
@@ -388,6 +406,24 @@
           "path": "scripts/ft_nemotron_sql/sandbox_sqlite.py",
           "lines": "348–405",
           "sha256": "31b701225f8c03226b7de2be3a189b6e938105435201b0f80f5acc8e09608cd5"
+        },
+        {
+          "revision": "cf7be01ea42a3c1deeec9b124764e79d54e504e7",
+          "path": "scripts/ft_nemotron_sql/tier2_bugs.py",
+          "lines": "212–218,287–293,443–450",
+          "sha256": "9f3da75e2f8868a468e9ee384472a314d9525da98db350d366a335cb1c76a054"
+        },
+        {
+          "revision": "cf7be01ea42a3c1deeec9b124764e79d54e504e7",
+          "path": "scripts/ft_nemotron_sql_v3/prompt_formats.py",
+          "lines": "15–19",
+          "sha256": "a6ca7d8a8c18320babf59dfb2b8ed6f5593791204ca51660dcf22549fe9456b1"
+        },
+        {
+          "revision": "cf7be01ea42a3c1deeec9b124764e79d54e504e7",
+          "path": "scripts/ft_nemotron_sql_v3/build_v31_corpus_and_sealed.py",
+          "lines": "163–169",
+          "sha256": "6d2ac02830ae6ac8a77ad0b4eea76d839c48ce3940c2588b5408a4a690e85c91"
         }
       ],
       "fields": "Use the two strict rates, n_items, delta_strict_mean and bootstrap_95ci. Reconstruct counts by multiplying each rate by the number of tasks and seeds, then rounding to the nearest integer.",
@@ -448,6 +484,11 @@
           "path": "ft-mistral/evidence/transfer_compare_trained_vs_bare.json",
           "label": "transfer compare trained vs bare",
           "sha256": "8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"
+        },
+        {
+          "path": "ft-mistral/evidence/permissions.json",
+          "label": "Development pairs, exact scoring by training and decoding seed",
+          "sha256": "a8ded1da04e63ee65a11bffb9bbd0eff5eb285bfb0570024d65aba9543ff871b"
         }
       ],
       "implementation": [
@@ -474,6 +515,12 @@
           "path": "scripts/ft_mistral_mopd/compare_mopd_4way.py",
           "lines": "89–104,123–130",
           "sha256": "5b59a46f294278b49398c089790ee39f029d9888738e7fd40e967dfdc2ce98eb"
+        },
+        {
+          "revision": "051c21f4d9e01467d2c5b7e3edc42719c91cb796",
+          "path": "scripts/ft_mistral_mopd/judge_eval.py",
+          "lines": "6–10",
+          "sha256": "91aff3e17d7d6090b815ad7d68229add6feedfe6e10afbc15ccb7e279a85a7f6"
         }
       ],
       "fields": "Compare aggregate.vs_bare with the distinct transfer test in arms.bare and arms.trained. For Guard, use development and domain_ci95_pp.p77_vs_p71.",
@@ -507,12 +554,12 @@
         {
           "path": "ft-gemma-v2/evidence/submission.yaml",
           "label": "v2 submission",
-          "sha256": "9ab23f3d218e46a53858fc1ccd7638b8757b7c898f00c4cfc65d740c00142977"
+          "sha256": "d8fef3e2a493ed269761b6ed34f8f9bd597c5fa4a349c7b14197eeaa3282c2b2"
         },
         {
           "path": "ft-gemma-v2/evidence/SUBMISSION.md",
           "label": "v2 submission notes",
-          "sha256": "e06aa14b2e6995ec00862d3d08e36b613bab51325087026d1273ce69c57ec2f1"
+          "sha256": "54f1b14ee6d7d2fd5ab16700aed9fcecb8c9c1c2769fca891fbdd5e20b5347cc"
         },
         {
           "path": "ft-gemma-v2/evidence/manifest.json",
@@ -593,6 +640,11 @@
           "path": "ft-gemma/evidence/split-audit.json",
           "label": "split audit",
           "sha256": "feec47bca42a2b249550a0493598b08c143531c7429f6c6f58fb5da88cf09a45"
+        },
+        {
+          "path": "ft-gemma/evidence/submission.yaml",
+          "label": "Earlier evaluation datasets and protocol",
+          "sha256": "b173e861e1765e1b40431536f664bfccef22ef086c5e18e425a384afa535f18f"
         }
       ],
       "implementation": [
@@ -637,6 +689,12 @@
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "sha256": "6a69c99d43aac67435ed98dc74946c5a7280e27babdf9276cc2a96857648bf26",
           "lines": "1–10"
+        },
+        {
+          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "path": "scripts/fall_stream_v2/build_upfall_dataset.py",
+          "lines": "44,51,187–188",
+          "sha256": "47e3447802a3a2577a9d7d8712350da88442023224755c7d2c1817384fef0b7f"
         }
       ],
       "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists rounded values and the evaluation command. DEV reports record each arm’s scores and rule. The selection config records adapter hashes, and the three evaluation receipts record elapsed seconds per pass. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort. The current recipe applies to UP-Fall only. The two paths under scripts/fall_stream/lib/ are historical v1 references.",
@@ -710,7 +768,7 @@
           "sha256": "dd7a90913ea8cd6c550ea3c84b4d7ef3a4f6be95168a010fcd0a0bdf8f90392d"
         }
       ],
-      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate × n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately. The training receipt records the full schedule runtime.",
+      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate × n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately. The training receipt records the full schedule runtime. For each arm, correct abstentions are n_traps × abstention_recall. Divide that count by abstention_precision and subtract correct abstentions to obtain false abstentions. For noise alone use by_trap.pure_noise.",
       "recipe": {
         "branch": "Study revision only",
         "source_revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
@@ -724,6 +782,33 @@
         "review_note": "Technical snapshot for tracing the study. Final public branch and data access must be checked separately.",
         "checkpoint_id": "Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora",
         "dataset_id": "Anivashisht/halo-chronos-ts-forecast-abstain-train"
+      },
+      "selection_check": {
+        "scope": "Legacy DEV on candidates with a recorded passing 100-question probe. Count bounds, no re-scoring.",
+        "selection_sensitivity_sha256": "666c5c05eb558de49f5a797f74d3ae79e5d22c0aa0d7d6e8ccda2f962e779763",
+        "overlap_audit_sha256": "97b5ef667804bc1b9627529c4a902c4b367016c4e2233c12f52968726ada6969",
+        "development_scores": {
+          "c110": 150,
+          "c167": 151,
+          "c55": 116,
+          "d110": 158,
+          "d222": 156
+        },
+        "shifted_pearson_threshold": 0.99,
+        "minimum_overlap": 12,
+        "development_match": {
+          "domain": "monash_m1_monthly",
+          "train_domain": "monash_m3_monthly",
+          "kind": "shifted_pearson",
+          "shift": 3,
+          "overlap": 45,
+          "overlap_ratio": 0.9375,
+          "pearson": 1.0,
+          "nontrivial_dynamics": true
+        },
+        "sealed_shifted_matches": 0,
+        "linked_dev_rows_including_traps": 2,
+        "remaining_lead_lower_bound": 0
       }
     },
     "opt-meta": {
@@ -784,6 +869,12 @@
           "path": "scripts/benchmarks/reference/recording.py",
           "lines": "325–331",
           "sha256": "da224509c6dd0096b8dc833ed6f301726652babf03cb8a7d6709c4d34ee959db"
+        },
+        {
+          "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
+          "path": "scripts/benchmarks/reference/data.py",
+          "lines": "115–131,199–208",
+          "sha256": "6612ccef1a3e1f726aaf0b6d9534cae97c51023ac8757ce21a0f581508c74ef8"
         }
       ],
       "fields": "See aggregate.settings for rates and memory, validation.paired for loss_delta_percent, and cold_measurement for elapsed seconds. The throughput revision precedes the cold test and later routing changes.",

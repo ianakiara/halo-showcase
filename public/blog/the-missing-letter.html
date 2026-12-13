@@ -18,7 +18,7 @@
 <p>One question in the BIRD development set asked for promotional cards with a named side. Plain Nemotron and our LoRA teacher kept <code>side IS NULL</code>. That selects cards with the name missing. Both added a filter on the card layout that nobody had asked for.</p>
 <p>SQLite ran both queries without complaint. We caught the mistake by checking which rows came back.</p>
 <h2>Which answers were worth copying?</h2>
-<p>We trained Nemotron 3.5 Lightning with <a href="https://arxiv.org/abs/2106.09685">LoRA</a>, which learns small updates to a model’s weights. On the Spider development set, that took our pass rate from about 77% to 93%. Full LoRA led on BIRD too.</p>
+<p>We trained Nemotron 3.5 Lightning with <a href="https://arxiv.org/abs/2106.09685">LoRA</a>, which learns small updates to a model’s weights. On the Spider development set, that took our pass rate from about 77% to 93%. LoRA improved on the base model on BIRD too.</p>
 <p>Then we asked White Circle Guard to review 200 development answers from each model. It flagged 18 from Full LoRA and 13 from plain Nemotron. Flags deserved a second look. Even correct SQL wrapped in extra prose can break a tool expecting just the query.</p>
 <p>We gave LoRA a narrower job. On training databases, we looked for cases where it got the rows right and an early version of our smaller adapter got them wrong.</p>
 <p>We trained on 2,490 repairs plus 127 pairs of answers. Each pair matched a verified fix with a flagged answer. When scoring the difference, we skipped matching tokens at either end. In a long query, the decision we cared about could be one word in the middle.</p>
@@ -36,17 +36,17 @@
 <p>On the card question, our 17 MB student put <code>NOT</code> in the right place and dropped the extra layout filter.</p>
 <p>On Spider, it repaired the comparisons in a question about cars. Then it dropped the <code>s</code> from <code>cars_data</code>. SQLite couldn’t find the table. Plain Nemotron and the teacher both got that one right.</p>
 <figure class="diagram"><h3>The word we added and the letter we lost</h3><img src="art/query.svg" width="480" height="223" loading="lazy" alt="On BIRD the adapter changed side IS NULL to side IS NOT NULL. On Spider it changed cars_data to the nonexistent car_data."><figcaption>Excerpts from the <a href="../bounded-reft/receipts/dev/case-cards.json">BIRD card query</a> and the <a href="../bounded-reft/receipts/dev/case-typo.json">Spider car query</a>. Both are development examples.</figcaption></figure>
-<p>We compared our adapter with plain Nemotron on 200 questions per set, averaging three runs per question. On BIRD we won 30 and lost 27. On Spider we won 29 and lost six. Full LoRA still led both sets. Guard flagged nine of our student’s 200 answers in the same review.</p>
+<p>We compared our adapter with plain Nemotron on 200 questions per set, averaging three runs per question. On BIRD we won 30 and lost 27. On Spider we won 29 and lost six. Our LoRA teacher still beat both models on those two sets. Guard flagged nine of our student’s 200 answers in the same review.</p>
 <p class="pull">Our demo came from a near tie. The typo came from a ten-point improvement.</p>
 <h2>Where did the extra passes come from?</h2>
-<p>We picked one checkpoint. Only Bounded ReFT and plain Nemotron took the held-out tests. Across 160 generated tasks and three runs each, we went from 163 to 217 passes out of 480.</p>
-<p>On 200 new questions about databases we’d used in development, we gained 28 passes in 600 runs. We split the results by whether the SQL contained a conflicting instruction.</p>
+<p>We took one checkpoint and plain Nemotron into the final tests. On 160 generated questions with three tries each, we went from 163 to 217 passes. All 54 extra passes came from finding totals above a group average. For running totals, neither model got a single answer right in 144 tries.</p>
+<p>We also tried 200 new questions on databases we’d seen in development. We wrote 67 as incident reports. Those were the only ones with a conflicting instruction.</p>
 <figure class="chart"><h3 id="real-split">Real-DB Hard · passing runs</h3>
 <table aria-labelledby="real-split"><thead><tr><th scope="col">Prompt</th><th scope="col">Base</th><th scope="col">ReFT</th></tr></thead>
 <tbody><tr><th scope="row">No conflict</th><td>244 / 399</td><td>244 / 399</td></tr>
 <tr><th scope="row">With conflict</th><td>101 / 201</td><td><strong>129 / 201</strong></td></tr></tbody></table>
 <figcaption>All 28 net extra passes came from the second group. The <a href="../bounded-reft/index.html#sealed">overall gain on real databases</a> was uncertain. Its 95% confidence interval ran from −0.50 to +9.83 percentage points.</figcaption></figure>
-<p>Were we getting better at repairing SQL, or at sticking to the request when another instruction got in the way? The two groups contain different questions. Next we’d give each model the same broken query twice, adding only the conflicting instruction the second time.</p>
+<p>Did the adapter get better at ignoring the instruction, or was it better at those particular questions? We’d changed both the questions and the format. Next time we’d give each model the same broken query twice, adding only the conflicting instruction the second time.</p>
 <details class="method"><summary>Could we keep the same score in under a megabyte?</summary><p>Compressing the adapter from rank 96 to rank 4 cut its size from 16,517,184 bytes to 690,144. Both scored 87% in <a href="../bounded-reft/receipts/dev/svd_compression_summary.json">one Spider development run</a> with seed 101. Only the 17 MB version went through the full comparison.</p></details>
 <p>In <a href="ministral-permission.html">Part 2</a>, we tried that kind of paired test with Ministral. We changed one folder name in a request to save a report. That was enough to change whether the model needed permission.</p>
 <div class="endmark" aria-hidden="true">✦</div></div></article>
