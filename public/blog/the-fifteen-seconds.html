@@ -30,7 +30,7 @@
 <p>A worker waiting for data could look like that. So could a worker waiting for its turn to run. We hadn’t logged enough to tell them apart.</p>
 <h2>What the median left out</h2>
 <p>We’d pinned both versions to the same 16 virtual CPUs, warmed them up and alternated which went first across ten pairs of fresh launches. The packed data matched stock Halo in all ten. We kept both slow runs.</p>
-<p>By median rows per second on that Colab EPYC 7B13 run, preparation ran 33.15× as fast as stock Halo. The median for the whole command fell from 61.15 to 10.40 seconds, a 5.87× speedup. On a later re-timing of the submitted Qwen3 head (<code>99fbc2ec</code>) on 16 pinned AMD EPYC 9555 logical CPUs, all ten native launches ran cleanly without spikes (25.44× preparation throughput; median launch down from 30.95 to 9.70 seconds, 3.19× faster).</p>
+<p>By median rows per second on that Colab EPYC 7B13 run, preparation ran 33.15× as fast as stock Halo. The median for the whole command fell from 61.15 to 10.40 seconds, a 5.87× speedup. On a later re-timing of the submitted Qwen3 head (<code>99fbc2ec</code>) on 16 pinned AMD EPYC 9555 logical CPUs, native preparation ran in 0.851–0.950 seconds and full launches ranged from 9.6 to 11.6 seconds (25.44× preparation throughput; median launch down from 30.95 to 9.70 seconds, 3.19× faster).</p>
 
 <p>For run nine we could check every token in 100,000 rows. We couldn’t answer three much smaller questions. When did each worker finish reading? When did it finish tokenizing? Which was the last to come back?</p>
 <div class="endmark" aria-hidden="true">✦</div></div></article>
