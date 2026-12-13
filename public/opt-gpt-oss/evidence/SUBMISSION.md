@@ -7,12 +7,15 @@
 - Category (optimization tracks): `data-processing`
 - Reference row (optimization tracks): `gpt-oss-20b-data-processing-cpu16`
 - Best-use tracks: none (no partner API used; `partner_tracks: []`)
-- Team lead: <!-- @github-handle -->
+- Team lead: @ianakiara
+- Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-gpt-oss`
-- Shared-code disclosure: the engine code on this branch (its `halo/` git tree,
-  `results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json`) is identical to `submit/opt-nemotron`,
-  `submit/opt-gemma`, `submit/opt-hf`, `submit/opt-inkling` and `submit/opt-mistral`. This entry reports the
-  `gpt-oss-20b-data-processing-cpu16` reference row.
+- Shared-code disclosure: lock `77a6cf8a` (`halo/` `fca8e3a3`,
+  `results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json`) matches the `halo/` trees of
+  `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral` (`submit/opt-gemma` V3 and `submit/opt-hf`
+  differ); this candidate adds Python
+  `noexec` relocation (`native_bpe/engine.py`), so its `halo/` tree differs (`csrc/` unchanged). This entry reports
+  `gpt-oss-20b-data-processing-cpu16`.
 
 ## What changed and why
 
@@ -33,27 +36,33 @@ library tokenizes the text, and lazy local Parquet can go through native Parquet
 (`fast_text_prep.py:1258-1292`, `fast_text_prep.py:903-913`). If the combined gate fails, splits are dispatched one by
 one through Halo's standard path, which gates each text split again (`preparation.py:133-152`,
 `tokenization.py:230-245`). A multi-process launch is refused (`prepare_dataset_tool.py:319-325`). Without a C
-compiler, a gated run warns (`native_bpe/engine.py:415-422`), encodes with the Rust library
+compiler, a gated run warns (`native_bpe/engine.py:420-427`), encodes with the Rust library
 (`fast_text_prep.py:71-87`) and, when packing, uses TRL's packer (`fast_text_prep.py:930-953`,
-`native_bpe/engine.py:1298-1299`). Which declines warn and which are silent:
+`native_bpe/engine.py:1315-1316`). If `dlopen` fails on a `noexec` temporary mount, the loader relocates the built
+`.so` at most once to an exec-capable directory outside interpreter/checkout trees (`native_bpe/engine.py:433-444`,
+`1442-1479`) and warns and falls back only if relocation fails. Which declines warn and which are silent:
 [details](SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
 
 ## Result
 
-Headline: rows/s over the whole pinned text sample on 16 pinned CPUs: base **2458.0**, measured head **115946.7** =
-**47.1726x (+4617.26%)**, noise ±32.85%, 1 of 1 points outside noise, all four kit checks passed (batch digests on
+Headline, measured on this branch's head `b55ed6b6` in the kit's clock (the whole bake; imports and config parse run
+before it): rows/s over the whole pinned text sample on 16 pinned CPUs: base **4895.4**, head **204506.6** =
+**41.7754x (+4077.54%)**, noise ±4.50%, 1 of 1 points outside noise, all four kit checks passed (batch digests on
 every repeat). Conditions: row `gpt-oss-20b-data-processing-cpu16`, one discarded warm-up and 10 interleaved cold
-launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, Colab x86_64 host `33d4e98388da` (AMD EPYC 7B13,
-16 pinned vCPUs 0-15; `receipts/host_info.txt`). Median seconds from launch to exit: base 50.3, measured head 10.1.
+launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, x86_64 host (AMD EPYC 9555, 16 pinned CPUs 0-15;
+`receipts/epyc9555_host_info.txt`). Median seconds from launch to exit: base 29.4, head 9.6 (3.06x).
 
-- Headline and lock runs: Colab commit `bbac7971b3e69cd173be851288db22977d4c6d14`, outside this branch's history; this
-  branch has the same C source tree plus Python hardening (`receipts/source_trees.json`). Checkout `9c68658d8b01` with
-  this branch's `halo/` tree vs that commit, 3 repeats per side: median-rate ratio 0.9836x, within noise ±9.14%, kit
-  checks passed ([receipt](../results/gpt-oss-20b-data-processing-cpu16/receipts/final_tree_x3_result.json)).
-- Against the parent lock `4fb965b7d4454da623d8d7a732a922752732f2f4`, measured head, same host: 79778.8 -> 121882.3
-  rows/s = 1.5277x (+52.77%), noise ±4.63%, 10/10 batch digests matched.
-- `run.minutes` 2: one cold `run.command` launch on CPUs 0-15, including download and data build, took 93.94 s on this
-  branch's halo tree (head `9c68658d8b01`; `receipts/cold_pinned_summary.json`).
+- Superseded first measurement: Colab commit `bbac7971b3e69cd173be851288db22977d4c6d14` (`receipts/source_trees.json`)
+  on Colab x86_64 host `33d4e98388da` (AMD EPYC 7B13, 16 pinned vCPUs 0-15): 2458.0 -> 115946.7 rows/s = 47.1726x,
+  launch to exit 50.3 -> 10.1 s ([receipt](../results/gpt-oss-20b-data-processing-cpu16/receipts/superseded_colab_result.json)).
+- Colab lock runs: timed checkout `9c68658d8b01` (`halo/` `fca8e3a3`, matching lock `77a6cf8a`; timed `tests/` `54a71f51`, lock
+  `tests/` `05fd4338`) vs `bbac7971` (3 repeats/side): ratio 0.9836x, within noise ±9.14%, kit checks passed
+  ([receipt](../results/gpt-oss-20b-data-processing-cpu16/receipts/final_tree_x3_result.json)). Candidate keeps `csrc/`
+  unchanged and is timed in the headline above.
+- Against parent lock `4fb965b7d4454da623d8d7a732a922752732f2f4`, measured head `bbac7971`, same host: 79778.8 ->
+  121882.3 rows/s = 1.5277x (+52.77%), noise ±4.63%, 10/10 batch digests matched.
+- `run.minutes` 2: one cold `run.command` launch on CPUs 0-15, including download and data build, took 93.94 s on
+  timed checkout `9c68658d8b01` (`halo/` `fca8e3a3`; `receipts/cold_pinned_summary.json`).
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
   scoring follow fixed rules (`compare.py:103-113`, `judging.py:67-69`); random cache ids and temporary paths made
   during preparation vary but are outside the batch digests, which matched on every measured repeat
@@ -86,11 +95,20 @@ python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-c
 
 - CPU text data processing only.
 - The reported paired benchmarks used CPUs 0-15 on the host above.
-- The C99 path needs a host C compiler (`$CC`, else `gcc` or `clang`; `native_bpe/engine.py:163-173`); without one, it
+- The C99 path needs a host C compiler (`$CC`, else `gcc` or `clang`; `native_bpe/engine.py:164-174`); without one, it
   falls back as above.
 - One existing test helper also stubs both fast text entry points
   ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
+- Known issue, not fixed here: for tokenizers with the o200k pre-tokenizer pattern, the C pre-tokenizer does not
+  treat `'ſ` (U+017F) as a contraction, unlike Hugging Face `tokenizers` (`native_bpe/csrc/hbpe_ascii_inl.h:6-14`);
+  `opt-hf` carries the fix.
+- Known issue, not fixed here: the native tokenize path loads `tokenizer.json` without the added-token check that
+  `try_load_fast_text_tokenizer` runs (`fast_text_prep.py:740-760` against `fast_text_prep.py:284`), so rows with
+  tokens added only by the tokenizer config can get different IDs.
+- Known issue, not fixed here: for local Parquet, the column hint narrows the lazy schema to the text column
+  (`fast_text_prep.py:518-521`) before the image-column check runs (`preparation.py:100-110`, called at `:204`), so
+  an image column can go unreported and the bake keeps only the text.
 
 ## Acknowledgment
 
-Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by: @ianakiara, 2026-12-12; @anispiderman, 2026-12-12

@@ -2,12 +2,12 @@
   "track": "opt-hf",
   "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
   "code_branch": "submit/opt-hf",
-  "code_revision": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
-  "measured_commit": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
-  "evidence_revision": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+  "code_revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
+  "measured_commit": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
+  "evidence_revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0 + overlay f205ab6",
   "benchmark": "qwen3-4b-data-processing-cpu16",
   "sha256_before_submission_fields": {
-    "SUBMISSION.md": "8433d639685778480735cabdac0af02f9dc4388786325b5e08abcd832f0fe7ec",
-    "submission.yaml": "392622073810fbb400670cdfd2e4d42f210ab1ef4af4dbfd04fc4bde6153b2f2"
+    "SUBMISSION.md": "013f0c01f1fef55332a6c1cc3af036f96efb8a2553cfd8e6bc946befa28b3e1c",
+    "submission.yaml": "99206c87026ab81afb2c2df32dc3b4f2edbf9716b8ca0dcc6e1a9749c223bb05"
   }
 }

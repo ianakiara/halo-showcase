@@ -8,22 +8,22 @@
       "measurements": [
         {
           "path": "ft-inkling/receipts/compare_vs_prompted_logprob.json",
-          "label": "Prompted base · Options",
+          "label": "Prompted base \u00b7 Options",
           "sha256": "bdaf306c6fdaa815531e336aa3cafef06d5cb0f059e90cc3c6f273e3052d3709"
         },
         {
           "path": "ft-inkling/receipts/compare_vs_prompted_json_case.json",
-          "label": "Prompted base · JSON",
+          "label": "Prompted base \u00b7 JSON",
           "sha256": "9efd80c2fd1da5667ab60db377255127a79de055db95eac92aad2afb6c95920c"
         },
         {
           "path": "ft-inkling/receipts/compare_vs_bare_logprob.json",
-          "label": "Plain base · Options",
+          "label": "Plain base \u00b7 Options",
           "sha256": "4c0bafaa27c57d5b3da57547bb1863691e239a7b2bd5527eb4dfb515bcb3fd80"
         },
         {
           "path": "ft-inkling/receipts/compare_vs_bare_json_case.json",
-          "label": "Plain base · JSON",
+          "label": "Plain base \u00b7 JSON",
           "sha256": "2551c7c40ad82707d9878758ab56859c6af13b7742215208fe01e85e01360b39"
         },
         {
@@ -61,25 +61,25 @@
         {
           "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
           "path": "scripts/ft_inkling_sys1/train_option_kl.py",
-          "lines": "95–165,217–238",
+          "lines": "95\u2013165,217\u2013238",
           "sha256": "625fc6012f9cbd2a7031edd089eb9445613405410bb1296ba395b922f6484308"
         },
         {
           "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
           "path": "configs/ft_inkling_sys1/inkling2_mini_sys1_kl.yaml",
-          "lines": "46–48",
+          "lines": "46\u201348",
           "sha256": "9e6d1bc51e8f1987df975ef1e8b5b0632f56567fe2f31449c2523eb7bce5c245"
         },
         {
           "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
           "path": "scripts/ft_inkling_sys1/eval_typed_decisions_inkling.py",
-          "lines": "223–260,319–324,491–528,876–886,1045–1058,1141–1158",
+          "lines": "223\u2013260,319\u2013324,491\u2013528,876\u2013886,1045\u20131058,1141\u20131158",
           "sha256": "719527efc2ca8b579850a85efac9eeccf2b285c9d5589ccee9b581eb73bc95b2"
         },
         {
           "revision": "6af0d7b1888f322c52bda51d2612f82663d747d3",
           "path": "configs/ft_inkling_sys1/PREREGISTRATION.md",
-          "lines": "67,87–99",
+          "lines": "67,87\u201399",
           "sha256": "cecf846a74d68ba743f775766395fb56270668eee07b942937cd8a177f63755f"
         }
       ],
@@ -99,7 +99,7 @@
         "dataset_id": "ianakiaradavid/ft-inkling-sys1-data",
         "training_seed": 42,
         "training_budget_min": 47,
-        "hardware": "1 × RTX PRO 6000"
+        "hardware": "1 \u00d7 RTX PRO 6000"
       }
     },
     "ft-gpt-oss": {
@@ -150,19 +150,19 @@
         {
           "revision": "9b402a9fbf5b4a60fafafb44bf2b84952675665e",
           "path": "scripts/competition/ft_gpt_oss_datadoctor/score_rb2_all3_duels_report.py",
-          "lines": "86–104",
+          "lines": "86\u2013104",
           "sha256": "77ffa09c2d799c8a5c15858457ae08257e693cb4ec34b4f2dd43df6f1b7caa8f"
         },
         {
           "revision": "9b402a9fbf5b4a60fafafb44bf2b84952675665e",
           "path": "scripts/competition/ft_gpt_oss_datadoctor/eval_rewardbench_genrm.py",
-          "lines": "1029–1034,1095–1098",
+          "lines": "1029\u20131034,1095\u20131098",
           "sha256": "f818a4137d3a75c4a51b24f760e481476d926da81d19f96052eeff9b416fc33a"
         },
         {
           "revision": "d6bfc4101cd77ecd731b575bd641752887fc06c8",
           "path": "scripts/competition/ft_gpt_oss_datadoctor/receipts/audit_sensitivity.json",
-          "lines": "2–36,193–219,308–312",
+          "lines": "2\u201336,193\u2013219,308\u2013312",
           "sha256": "49d804aedf56fa035cc766c4125fb89ad6520460d31663063931b6db6ea54eab"
         }
       ],
@@ -184,7 +184,7 @@
         "dataset_id": "ianakiaradavid/ft-gpt-oss-fastjudge-data",
         "training_seed": 17,
         "training_budget_min": 17,
-        "hardware": "1 × RTX PRO 6000"
+        "hardware": "1 \u00d7 RTX PRO 6000"
       }
     },
     "ft-hf": {
@@ -205,25 +205,25 @@
         {
           "revision": "1b827ade4cd4a6c19b2f6b45eaa8f561604c0abd",
           "path": "public20/extract.py",
-          "lines": "20–81",
+          "lines": "20\u201381",
           "sha256": "58e2846b5d0eeba4083c9a873c8603efd6b1b12b47c2ffbda074e09dbe2b4345"
         },
         {
           "revision": "1b827ade4cd4a6c19b2f6b45eaa8f561604c0abd",
           "path": "public20/words_model.py",
-          "lines": "41–51",
+          "lines": "41\u201351",
           "sha256": "96f09b3819cfb5214ceff984da2e9cb5ddd50dddd5ec52f6f1500ad5e8113769"
         },
         {
           "revision": "1b827ade4cd4a6c19b2f6b45eaa8f561604c0abd",
           "path": "public20/recipe.yaml",
-          "lines": "18–40",
+          "lines": "18\u201340",
           "sha256": "b3be273822892a57c23f9908e728b1c4b0978e7258714eea62c9e336f13e96bf"
         },
         {
           "revision": "2a1ad2a11173911775f830f62f7d3b47af446f2d",
           "path": "evidence/first-contact-results.json",
-          "lines": "28–94,313–334,476–482",
+          "lines": "28\u201394,313\u2013334,476\u2013482",
           "sha256": "ee05e718f478509cec8d460cd68426a8267853e0c409bc977cb8cdcbf37124bd"
         }
       ],
@@ -243,7 +243,7 @@
         "checkpoint_id": "ianakiaradavid/ft-hf-classifier-studio-qwen3-0.6b",
         "dataset_id": "ianakiaradavid/ft-hf-classifier-studio-data",
         "training_seed": 17,
-        "hardware": "1 × RTX PRO 6000",
+        "hardware": "1 \u00d7 RTX PRO 6000",
         "measured_command_minutes": 8.25
       },
       "first_message_breakdown": {
@@ -398,31 +398,31 @@
         {
           "revision": "1db2c5e9f147654bcc04d5465a9cf8aa5849b485",
           "path": "halo/models/bounded_reft_adapter.py",
-          "lines": "32–34,127–164,264–291,323–359,415–421",
+          "lines": "32\u201334,127\u2013164,264\u2013291,323\u2013359,415\u2013421",
           "sha256": "6da60d5f8ba1f55c867399774fb156d991855423527c14938d1f348269e55211"
         },
         {
           "revision": "1db2c5e9f147654bcc04d5465a9cf8aa5849b485",
           "path": "scripts/ft_nemotron_sql/sandbox_sqlite.py",
-          "lines": "348–405",
+          "lines": "348\u2013405",
           "sha256": "31b701225f8c03226b7de2be3a189b6e938105435201b0f80f5acc8e09608cd5"
         },
         {
           "revision": "cf7be01ea42a3c1deeec9b124764e79d54e504e7",
           "path": "scripts/ft_nemotron_sql/tier2_bugs.py",
-          "lines": "212–218,287–293,443–450",
+          "lines": "212\u2013218,287\u2013293,443\u2013450",
           "sha256": "9f3da75e2f8868a468e9ee384472a314d9525da98db350d366a335cb1c76a054"
         },
         {
           "revision": "cf7be01ea42a3c1deeec9b124764e79d54e504e7",
           "path": "scripts/ft_nemotron_sql_v3/prompt_formats.py",
-          "lines": "15–19",
+          "lines": "15\u201319",
           "sha256": "a6ca7d8a8c18320babf59dfb2b8ed6f5593791204ca51660dcf22549fe9456b1"
         },
         {
           "revision": "cf7be01ea42a3c1deeec9b124764e79d54e504e7",
           "path": "scripts/ft_nemotron_sql_v3/build_v31_corpus_and_sealed.py",
-          "lines": "163–169",
+          "lines": "163\u2013169",
           "sha256": "6d2ac02830ae6ac8a77ad0b4eea76d839c48ce3940c2588b5408a4a690e85c91"
         }
       ],
@@ -444,7 +444,7 @@
         "dataset_id": "ianakiaradavid/ft-nemotron-bounded-reft-data",
         "training_seed": 29,
         "training_budget_min": 39,
-        "hardware": "1 × RTX PRO 6000"
+        "hardware": "1 \u00d7 RTX PRO 6000"
       }
     },
     "ft-mistral": {
@@ -495,31 +495,31 @@
         {
           "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
           "path": "halo/trainers/distillation/self_distillation.py",
-          "lines": "211–243",
+          "lines": "211\u2013243",
           "sha256": "a42268997781a266d905cebdf9b179aafef1a37b17f659c8e37ef0f7f678cc61"
         },
         {
           "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
           "path": "halo/trainers/distillation/divergences.py",
-          "lines": "80–84",
+          "lines": "80\u201384",
           "sha256": "42a70295580c6992caeb6f49646c905025d02ab9b671f59338c9537c409e7bc9"
         },
         {
           "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
           "path": "scripts/ft_mistral_mopd/eval_mistral_mopd.py",
-          "lines": "338–367,370–371,445–452",
+          "lines": "338\u2013367,370\u2013371,445\u2013452",
           "sha256": "b738c934807140581ad216194f767e564fc39ff23d42cacda4f552ebeb107758"
         },
         {
           "revision": "8010129a8434f39ac56eaacfd68cf6448d297662",
           "path": "scripts/ft_mistral_mopd/compare_mopd_4way.py",
-          "lines": "89–104,123–130",
+          "lines": "89\u2013104,123\u2013130",
           "sha256": "5b59a46f294278b49398c089790ee39f029d9888738e7fd40e967dfdc2ce98eb"
         },
         {
           "revision": "051c21f4d9e01467d2c5b7e3edc42719c91cb796",
           "path": "scripts/ft_mistral_mopd/judge_eval.py",
-          "lines": "6–10",
+          "lines": "6\u201310",
           "sha256": "91aff3e17d7d6090b815ad7d68229add6feedfe6e10afbc15ccb7e279a85a7f6"
         }
       ],
@@ -540,7 +540,7 @@
         "headline_evaluation": "PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval --model \"${MODEL:?set MODEL to the adapter directory}\" --seeds 101,102,103,104,105,106,107,108,109,110 --out-dir judge_eval_out",
         "training_seed": 42,
         "training_budget_min": 20,
-        "hardware": "1 × RTX PRO 6000"
+        "hardware": "1 \u00d7 RTX PRO 6000"
       }
     },
     "ft-gemma": {
@@ -651,60 +651,60 @@
         {
           "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
           "path": "scripts/fall_stream/lib/score_stream.py",
-          "lines": "168–180,282–287",
+          "lines": "168\u2013180,282\u2013287",
           "sha256": "3b2d440a9efb642c2c409abd851ebd48e7d87ceba1076bb0d95ba294dc1d85f0"
         },
         {
           "revision": "220a884a815f59b8e877ece16942b3f35d1b584f",
           "path": "scripts/fall_stream/lib/tune_rule.py",
-          "lines": "194–237,254–305",
+          "lines": "194\u2013237,254\u2013305",
           "sha256": "759a2c4288014dafb34607d399095e0953a255954c1c849655470265c19dd52e"
         },
         {
           "path": "scripts/fall_stream_v2/configs/e2b_sft_v2.yaml.tmpl",
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "sha256": "1b37776b8cde6d0f8ea1cfc52c8dd39c1940aef0dc85800619cbb359fe5cbac7",
-          "lines": "1–41"
+          "lines": "1\u201341"
         },
         {
           "path": "scripts/fall_stream_v2/train_v2.sh",
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "sha256": "19a79ed1c6782e308d7c4e9114302526a0d3e218ce4ac0c1620fd3589e77697a",
-          "lines": "1–104"
+          "lines": "1\u2013104"
         },
         {
           "path": "scripts/fall_stream_v2/eval_v2.sh",
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "sha256": "434f8dbbe9ef642e044cbd313b26467e7e1e7ae3b77e9a09cc4f660bcfca40d7",
-          "lines": "1–43"
+          "lines": "1\u201343"
         },
         {
           "path": "scripts/fall_stream_v2/configs/pick_v2_rule.json",
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "sha256": "13fefc20772953dee2dc565263c7af8423194982fe5fe1798c31121ffa7aba1b",
-          "lines": "1–10"
+          "lines": "1\u201310"
         },
         {
           "path": "scripts/fall_stream_v2/configs/pick_v2_rule_base.json",
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "sha256": "6a69c99d43aac67435ed98dc74946c5a7280e27babdf9276cc2a96857648bf26",
-          "lines": "1–10"
+          "lines": "1\u201310"
         },
         {
           "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
           "path": "scripts/fall_stream_v2/build_upfall_dataset.py",
-          "lines": "44,51,187–188",
+          "lines": "44,51,187\u2013188",
           "sha256": "47e3447802a3a2577a9d7d8712350da88442023224755c7d2c1817384fef0b7f"
         }
       ],
-      "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists rounded values and the evaluation command. DEV reports record each arm’s scores and rule. The selection config records adapter hashes, and the three evaluation receipts record elapsed seconds per pass. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort. The current recipe applies to UP-Fall only. The two paths under scripts/fall_stream/lib/ are historical v1 references.",
+      "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists rounded values and the evaluation command. DEV reports record each arm\u2019s scores and rule. The selection config records adapter hashes, and the three evaluation receipts record elapsed seconds per pass. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort. The current recipe applies to UP-Fall only. The two paths under scripts/fall_stream/lib/ are historical v1 references.",
       "recipe": {
         "branch": "ft/gemma-fall-stream",
         "source_revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
         "model": "google/gemma-4-E2B",
         "configuration": "scripts/fall_stream_v2/configs/e2b_sft_v2.yaml.tmpl",
         "base_commit": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
-        "hardware": "1 × NVIDIA H200",
+        "hardware": "1 \u00d7 NVIDIA H200",
         "train": "bash scripts/fall_stream_v2/train_v2.sh",
         "evaluation": "(\n  set -e\n  : \"${ADAPTER_DIR:?Set the checkpoint-246 directory}\"\n  export EVAL_DATA=\"${EVAL_DATA:?Set the UP-Fall evaluation directory}\"\n  export SPLIT=sealed SEED=42\n  unset RULE_JSON ADAPTER_REVISION EVAL_DATA_REVISION EVAL_OUT\n  ADAPTER=\"\" bash scripts/fall_stream_v2/eval_v2.sh\n  ADAPTER=\"$ADAPTER_DIR\" bash scripts/fall_stream_v2/eval_v2.sh\n)",
         "training_budget_min": null,
@@ -747,35 +747,35 @@
           "path": "configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml",
           "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
           "sha256": "485880707431eec0e14eb4f54cd798421b340d44e596bbaa48b28ac1f9a874b1",
-          "lines": "1–61"
+          "lines": "1\u201361"
         },
         {
           "path": "scripts/ft_meta_ts_forecast/reproduce.sh",
           "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
           "sha256": "6098fdbf309652683d4805ee1aae017d8d113b43bc740d8e0f8f351d86119731",
-          "lines": "1–81"
+          "lines": "1\u201381"
         },
         {
           "path": "scripts/ft_meta_ts_forecast/judge_eval.py",
           "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
           "sha256": "cf0c0ea2dfa2d42803b51807e25fbd37b762892d6a37ffd8029ef3685796a0ae",
-          "lines": "1–250"
+          "lines": "1\u2013250"
         },
         {
           "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
           "path": "scripts/ft_meta_ts_forecast/metrics.py",
-          "lines": "235–254,299–324,352–409",
+          "lines": "235\u2013254,299\u2013324,352\u2013409",
           "sha256": "dd7a90913ea8cd6c550ea3c84b4d7ef3a4f6be95168a010fcd0a0bdf8f90392d"
         }
       ],
-      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate × n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately. The training receipt records the full schedule runtime. For each arm, correct abstentions are n_traps × abstention_recall. Divide that count by abstention_precision and subtract correct abstentions to obtain false abstentions. For noise alone use by_trap.pure_noise.",
+      "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate \u00d7 n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately. The training receipt records the full schedule runtime. For each arm, correct abstentions are n_traps \u00d7 abstention_recall. Divide that count by abstention_precision and subtract correct abstentions to obtain false abstentions. For noise alone use by_trap.pure_noise.",
       "recipe": {
         "branch": "Study revision only",
         "source_revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
         "model": "meta-models/Muse-Glimmer-30B",
         "configuration": "configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml",
         "base_commit": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
-        "hardware": "1 × NVIDIA H200",
+        "hardware": "1 \u00d7 NVIDIA H200",
         "train": "(\n  set -e\n  export DATA_DIR=\"${TRAIN_DIR:?Set the verified training directory}\"\n  test -f \"$DATA_DIR/train_to_self.jsonl\" || { echo \"Missing train_to_self.jsonl\" >&2; exit 1; }\n  (cd \"$DATA_DIR\" && printf '%s  %s\\n' '66523feb93e152d4544d1f0f7cc9b828a6ef9b90fa377125d3723817f4549851' train_anchored.jsonl | sha256sum -c -)\n  unset CONFIG OUT_DIR\n  TRAIN_VARIANT=anchored bash scripts/ft_meta_ts_forecast/reproduce.sh\n)",
         "evaluation": "(\n  set -e\n  export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.\n  : \"${DATA_DIR:?Set the verified evaluation directory}\"\n  (cd \"$DATA_DIR\" &&\n    printf '%s  %s\\n' '04b95cc6a179312d40c00ceb88f53cbbd81cc1cb06c9a8eb1930ee7025568b66' sealed_eval.jsonl \\\n       '27fd01cf1672103a667e9bc60404e41bf4889eaef08d80195a6dfdd176a8b3a1' conformal_calibration.json | sha256sum -c -)\n  RUN=\"$(mktemp -d)\"\n  compare=(python -B -m scripts.ft_meta_ts_forecast.judge_eval\n    --submission competition/submission.yaml --split sealed\n    --batch-size 64 --seeds 101,102,103 --data-dir \"$DATA_DIR\")\n  \"${compare[@]}\" --model meta-models/Muse-Glimmer-30B --out-dir \"$RUN/base\"\n  \"${compare[@]}\" --out-dir \"$RUN/adapter\"\n  printf '%s\\n' \"$RUN\"\n)",
         "training_budget_min": 45,
@@ -849,31 +849,31 @@
         {
           "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
           "path": "halo/models/families/muse_glimmer.py",
-          "lines": "487–517,1234–1265,1613–1635,2476–2499",
+          "lines": "487\u2013517,1234\u20131265,1613\u20131635,2476\u20132499",
           "sha256": "508b4c5e74e4fbf0e14e2a9ecdfb60ec5b0f5c75da2d09c27457659fe4026a9d"
         },
         {
           "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
           "path": "halo/kernels/fp8_frozen_lora.py",
-          "lines": "1,437–471,566–592",
+          "lines": "1,437\u2013471,566\u2013592",
           "sha256": "d65adac03cd1b939618b54e3d53b7aad0e31675524faa552347d910bd1fa5d8f"
         },
         {
           "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
           "path": "halo/kernels/rounded_swiglu.py",
-          "lines": "1–3",
+          "lines": "1\u20133",
           "sha256": "4094ea6de6c196d487055a0c1edc49396c1aaccbafda0be668fe575109494e70"
         },
         {
           "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
           "path": "scripts/benchmarks/reference/recording.py",
-          "lines": "325–331",
+          "lines": "325\u2013331",
           "sha256": "da224509c6dd0096b8dc833ed6f301726652babf03cb8a7d6709c4d34ee959db"
         },
         {
           "revision": "3472e64d7d73fdf23a780071479b7799192efbff",
           "path": "scripts/benchmarks/reference/data.py",
-          "lines": "115–131,199–208",
+          "lines": "115\u2013131,199\u2013208",
           "sha256": "6612ccef1a3e1f726aaf0b6d9534cae97c51023ac8757ce21a0f581508c74ef8"
         }
       ],
@@ -888,7 +888,7 @@
         "configuration": "scripts/benchmarks/reference/configs/muse-glimmer-30b-sft-lora-1gpu.yaml",
         "manifest_command": "python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-sft-lora-1gpu --point 2048x1",
         "platforms": [],
-        "hardware": "1 × RTX PRO 6000",
+        "hardware": "1 \u00d7 RTX PRO 6000",
         "compare": "python scripts/benchmarks/reference/compare.py run muse-glimmer-30b-sft-lora-1gpu --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 3",
         "timed_revision": "3472e64d7d73fdf23a780071479b7799192efbff",
         "row": "muse-glimmer-30b-sft-lora-1gpu",
@@ -901,30 +901,30 @@
         {
           "path": "opt-gemma/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "8c657d413689bcfeeee8496d9223c262c65386c7535f4c2c763a6c1abcb2679d"
+          "sha256": "0c42bbb51089bf7ed9c5a3e27031de6904200350eaaee770279597d6f901bb6d"
         },
         {
           "path": "opt-gemma/evidence/versions.json",
           "label": "Versions",
-          "sha256": "310a0d4fc49b8dfe2a4750611c1b59e75265f3d49b6fac2da69246bb75a172de"
+          "sha256": "30974a5ac3a3ac9805d6f0a720eddea8e2a4d47cf93af5b636a8f4409984a57a"
         },
         {
           "path": "opt-gemma/evidence/earlier-engine.json",
           "label": "earlier engine",
-          "sha256": "a5d4267e675f8ac6c51776e1260403336a9c02519b453b4affcd955e8516447b"
+          "sha256": "db69d82fb5625e85fc99ef2ce2a3e55f3d138d7d3ec624963bc5c406721ad67d"
         }
       ],
       "implementation": [
         {
-          "revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+          "revision": "fc86a12682baf3a7774aa57f4c9813e65d3819fa",
           "path": "halo/data/pipeline/native_bpe/csrc/hbpe_bpe_gemma.c",
-          "lines": "147–177",
-          "sha256": "79c15565dc45bcefb6c08f07307859389fc7eee22baf61f1da1362d798913265"
+          "lines": "146\u2013171",
+          "sha256": "785d9a15b425f6605d663112531f6a8a5ded3ed8aba8a6f420f84d0fce1a711e"
         },
         {
-          "revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+          "revision": "fc86a12682baf3a7774aa57f4c9813e65d3819fa",
           "path": "scripts/benchmarks/reference/preparation.py",
-          "lines": "72–85,141–166,392–407,474",
+          "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
         }
       ],
@@ -934,28 +934,28 @@
         "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
       },
       "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
-      "timed_revision": "c0bc3baac9cdb0cf3ae68d03e9a4a733711ef322",
+      "timed_revision": "c177bbc139d1efc4f2ab900bfef51de1287045d1",
       "median_input_rows_per_second": [
-        2472.8951012079215,
-        77310.19107899565
+        4296.000425541658,
+        190845.95016881125
       ],
       "median_launch_seconds": [
-        50.9,
-        11.7
+        33.1,
+        10.4
       ],
-      "preparation_ratio": 31.263028925582958,
-      "showcase_code_snapshot": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+      "preparation_ratio": 44.42409945635622,
+      "showcase_code_snapshot": "fc86a12682baf3a7774aa57f4c9813e65d3819fa",
       "recipe": {
         "branch": "submit/opt-gemma",
-        "source_revision": "daf09725267c2b6aa58e8b4ee131ad1c978b5134",
+        "source_revision": "fc86a12682baf3a7774aa57f4c9813e65d3819fa",
         "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
         "model": "google/gemma-4-26B-A4B-it",
         "configuration": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
         "manifest_command": "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16",
         "platforms": [],
-        "hardware": "16 pinned AMD EPYC 7B13 logical CPUs",
+        "hardware": "16 pinned AMD EPYC 9555 logical CPUs",
         "compare": "taskset -c 0-15 python scripts/benchmarks/reference/compare.py run gemma4-26b-a4b-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10",
-        "timed_revision": "c0bc3baac9cdb0cf3ae68d03e9a4a733711ef322",
+        "timed_revision": "c177bbc139d1efc4f2ab900bfef51de1287045d1",
         "row": "gemma4-26b-a4b-data-processing-cpu16",
         "repeats_per_arm": 10
       }
@@ -966,12 +966,12 @@
         {
           "path": "opt-gpt-oss/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "a3db5cb6445f9966162f8bff805dcd015819b78cd35c00540e78fbab4d19830c"
+          "sha256": "cad2a0332600b4651ed530012e563be8d28f906922e54ffb400642c8101d184e"
         },
         {
           "path": "opt-gpt-oss/evidence/versions.json",
           "label": "Versions",
-          "sha256": "2b3f7cfd7ec6ba3b286b1145b8f189f12cd7eb8ad78db2ee4c9088e0de60086a"
+          "sha256": "999325c9a7f4218cf9aec6daee0ac7629ff8ea3fa905a64671dc58fadbc065f9"
         },
         {
           "path": "opt-gpt-oss/evidence/earlier-engine.json",
@@ -981,15 +981,15 @@
       ],
       "implementation": [
         {
-          "revision": "85b6a6cd99cd5059540bc5ea99d9b61221428891",
+          "revision": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
           "path": "halo/data/pipeline/native_bpe/csrc/hbpe_ascii_inl.h",
-          "lines": "53–71",
+          "lines": "53\u201371",
           "sha256": "8d1af3ef9ebd1ffa1e2d11e6d6b1a0b960234984a9ceaef29303d5fff5393174"
         },
         {
-          "revision": "85b6a6cd99cd5059540bc5ea99d9b61221428891",
+          "revision": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
           "path": "scripts/benchmarks/reference/preparation.py",
-          "lines": "72–85,141–166,392–407,474",
+          "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
         }
       ],
@@ -999,28 +999,28 @@
         "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
       },
       "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
-      "timed_revision": "bbac7971b3e69cd173be851288db22977d4c6d14",
+      "timed_revision": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
       "median_input_rows_per_second": [
-        2457.9236259007857,
-        115946.74381214073
+        4895.381849537882,
+        204506.6746963766
       ],
       "median_launch_seconds": [
-        50.3,
-        10.1
+        29.4,
+        9.6
       ],
-      "preparation_ratio": 47.17263896661895,
-      "showcase_code_snapshot": "85b6a6cd99cd5059540bc5ea99d9b61221428891",
+      "preparation_ratio": 41.775428553276555,
+      "showcase_code_snapshot": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
       "recipe": {
         "branch": "submit/opt-gpt-oss",
-        "source_revision": "85b6a6cd99cd5059540bc5ea99d9b61221428891",
+        "source_revision": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
         "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
         "model": "openai/gpt-oss-20b",
         "configuration": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
         "manifest_command": "python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-data-processing-cpu16",
         "platforms": [],
-        "hardware": "16 pinned AMD EPYC 7B13 logical CPUs",
+        "hardware": "16 pinned AMD EPYC 9555 logical CPUs",
         "compare": "taskset -c 0-15 python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10",
-        "timed_revision": "bbac7971b3e69cd173be851288db22977d4c6d14",
+        "timed_revision": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
         "row": "gpt-oss-20b-data-processing-cpu16",
         "repeats_per_arm": 10
       },
@@ -1043,12 +1043,12 @@
         {
           "path": "opt-hf/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "24700ed2e4e8fc5560b7d3c0a7d2695a3c9df1b31dd81e3395ec6823c33d73e6"
+          "sha256": "e2f754f8ec8f9fb95222825e2a67be88346b0d720ea41ebc36972cace43ffa13"
         },
         {
           "path": "opt-hf/evidence/versions.json",
           "label": "Versions",
-          "sha256": "7b78522129699168f49021ad9d4983114c751e74aa21cedf64c555c7a922162e"
+          "sha256": "5aa95c7a78d5173542052e40a96ca3722a039e0d48de98075769eef470bffce9"
         },
         {
           "path": "opt-hf/evidence/earlier-engine.json",
@@ -1058,15 +1058,15 @@
       ],
       "implementation": [
         {
-          "revision": "5836557330213c7e553254e6768f11abc6607f44",
+          "revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
           "path": "halo/data/pipeline/native_bpe/csrc/hbpe_cl100k.c",
-          "lines": "3–22",
+          "lines": "3\u201322",
           "sha256": "5b1dfbe148b79ff6fadb9bf4a808778c9dbbef409fcc362e17a41be57b16af50"
         },
         {
-          "revision": "5836557330213c7e553254e6768f11abc6607f44",
+          "revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
           "path": "scripts/benchmarks/reference/preparation.py",
-          "lines": "72–85,141–166,392–407,474",
+          "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
         }
       ],
@@ -1076,28 +1076,28 @@
         "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
       },
       "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
-      "timed_revision": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+      "timed_revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
       "median_input_rows_per_second": [
-        1910.538629570353,
-        63334.8802714054
+        4476.689470300498,
+        113895.36414734792
       ],
       "median_launch_seconds": [
-        61.15,
-        10.4
+        30.95,
+        9.7
       ],
-      "preparation_ratio": 33.15027463519454,
-      "showcase_code_snapshot": "5836557330213c7e553254e6768f11abc6607f44",
+      "preparation_ratio": 25.44187281761642,
+      "showcase_code_snapshot": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
       "recipe": {
         "branch": "submit/opt-hf",
-        "source_revision": "5836557330213c7e553254e6768f11abc6607f44",
+        "source_revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
         "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
         "model": "Qwen/Qwen3-4B-Instruct-2507",
         "configuration": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
         "manifest_command": "python scripts/benchmarks/reference/compare.py measure qwen3-4b-data-processing-cpu16",
         "platforms": [],
-        "hardware": "16 pinned AMD EPYC 7B13 logical CPUs",
+        "hardware": "16 pinned AMD EPYC 9555 logical CPUs",
         "compare": "taskset -c 0-15 python scripts/benchmarks/reference/compare.py run qwen3-4b-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10",
-        "timed_revision": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+        "timed_revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
         "row": "qwen3-4b-data-processing-cpu16",
         "repeats_per_arm": 10
       },
@@ -1126,13 +1126,13 @@
         {
           "revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
           "path": "halo/data/pipeline/fast_text_prep.py",
-          "lines": "1036–1095",
+          "lines": "1036\u20131095",
           "sha256": "24244f816d7b934a551f48b2eebe68be384cabe282f643be10e37cd33647b627"
         },
         {
           "revision": "4b7bdc0c85b15c880e24a21a36879de5f8f23369",
           "path": "scripts/benchmarks/reference/preparation.py",
-          "lines": "72–85,141–166,392–407,474",
+          "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
         }
       ],
@@ -1191,13 +1191,13 @@
         {
           "revision": "0b811effb0b0df2c9b265084010ecd997f241021",
           "path": "halo/data/pipeline/native_bpe/csrc/hbpe_bpe_core.c",
-          "lines": "84–91",
+          "lines": "84\u201391",
           "sha256": "f5a42a52c36ccc602ae3e3d5cbb3a0ef135409845d6c9966e1228ec98b4e81bd"
         },
         {
           "revision": "0b811effb0b0df2c9b265084010ecd997f241021",
           "path": "scripts/benchmarks/reference/preparation.py",
-          "lines": "72–85,141–166,392–407,474",
+          "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
         }
       ],
@@ -1239,12 +1239,12 @@
         {
           "path": "opt-nemotron/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "80bbdae2065ddb52ba4a340b0afaf0370d64f123a4da19859d73751a7aeea64e"
+          "sha256": "6d961e70011eb5cfa0f6b10d188d0f274012c85f2a8aaaafc451e947707eaa81"
         },
         {
           "path": "opt-nemotron/evidence/versions.json",
           "label": "Versions",
-          "sha256": "145c73e8aa15bf7817fe99c0440eb2e08f789733fdb6f3818ada097f9270b8a1"
+          "sha256": "bea406483138dbf05f3921006c9ff93acb9a65a134c2d09f2fb9cba4e6b322f8"
         },
         {
           "path": "opt-nemotron/evidence/earlier-engine.json",
@@ -1254,15 +1254,15 @@
       ],
       "implementation": [
         {
-          "revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+          "revision": "24b269df24d73d87a04b99f4783caa1634b68d44",
           "path": "halo/data/pipeline/fast_text_prep.py",
-          "lines": "1258–1292",
+          "lines": "1258\u20131292",
           "sha256": "24244f816d7b934a551f48b2eebe68be384cabe282f643be10e37cd33647b627"
         },
         {
-          "revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+          "revision": "24b269df24d73d87a04b99f4783caa1634b68d44",
           "path": "scripts/benchmarks/reference/preparation.py",
-          "lines": "72–85,141–166,392–407,474",
+          "lines": "72\u201385,141\u2013166,392\u2013407,474",
           "sha256": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d"
         }
       ],
@@ -1272,28 +1272,28 @@
         "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
       },
       "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
-      "timed_revision": "4e06b6ec111c76bf292a851a1bb4546ce9761764",
+      "timed_revision": "24b269df24d73d87a04b99f4783caa1634b68d44",
       "median_input_rows_per_second": [
-        2937.293352687898,
-        130467.64096122226
+        5181.081829857707,
+        223463.96612336207
       ],
       "median_launch_seconds": [
-        42.95,
-        9.6
+        28.0,
+        9.149999999999999
       ],
-      "preparation_ratio": 44.41764076503703,
-      "showcase_code_snapshot": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+      "preparation_ratio": 43.130754051321226,
+      "showcase_code_snapshot": "24b269df24d73d87a04b99f4783caa1634b68d44",
       "recipe": {
         "branch": "submit/opt-nemotron",
-        "source_revision": "4f2557a92b30b8204931f41745a00de1cd0dce2b",
+        "source_revision": "24b269df24d73d87a04b99f4783caa1634b68d44",
         "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
         "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
         "configuration": "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml",
         "manifest_command": "python scripts/benchmarks/reference/compare.py measure nemotron-3.5-lightning-data-processing-cpu16",
         "platforms": [],
-        "hardware": "16 pinned AMD EPYC 7B13 logical CPUs",
+        "hardware": "16 pinned AMD EPYC 9555 logical CPUs",
         "compare": "taskset -c 0-15 python scripts/benchmarks/reference/compare.py run nemotron-3.5-lightning-data-processing-cpu16 --base db5cca3f2f529557a50dc9c76d116469dfbbdb32 --repeats 10",
-        "timed_revision": "4e06b6ec111c76bf292a851a1bb4546ce9761764",
+        "timed_revision": "24b269df24d73d87a04b99f4783caa1634b68d44",
         "row": "nemotron-3.5-lightning-data-processing-cpu16",
         "repeats_per_arm": 10
       }

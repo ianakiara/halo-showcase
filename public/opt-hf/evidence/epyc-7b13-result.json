@@ -1,0 +1,180 @@
+{
+  "entry": "opt-hf",
+  "revision": "3cfa2fc421e391c401d592f049b74d91ab5c80e6",
+  "source_file": "results/qwen3-4b-data-processing-cpu16/result.json",
+  "source_sha256": "2ce576f67a0402defe3eb7d52785b5a9cc92ea5a56447e928862a9f0834b0773",
+  "aggregate": {
+    "model": {
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+    },
+    "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+    "measured": "d455e0e6fa3660bdd09ae3d15189869cccfb6191",
+    "versions": {
+      "datasets": "5.0.1",
+      "pyarrow": "24.0.0",
+      "python": "3.12.3",
+      "tokenizers": "0.23.1",
+      "transformers": "5.24.1"
+    },
+    "data": {
+      "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5",
+      "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf"
+    },
+    "cpu": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "warm_up": "run",
+    "repeats": 10,
+    "checks": {
+      "inputs": true,
+      "batch_digests": true,
+      "cold_launches": true,
+      "whole_launch": true
+    },
+    "noise_margin": 0.15423552180956773,
+    "rate_ratio": 33.15027463519454,
+    "launches": {
+      "base": [
+        {
+          "total_s": 54.192,
+          "launch_seconds": 62.9,
+          "input_rows_per_second": 1845.2908178328905,
+          "cpu_seconds": 471.109
+        },
+        {
+          "total_s": 70.256,
+          "launch_seconds": 78.9,
+          "input_rows_per_second": 1423.365975859713,
+          "cpu_seconds": 466.935
+        },
+        {
+          "total_s": 54.073,
+          "launch_seconds": 71.1,
+          "input_rows_per_second": 1849.3518021933312,
+          "cpu_seconds": 461.711
+        },
+        {
+          "total_s": 40.77,
+          "launch_seconds": 49.3,
+          "input_rows_per_second": 2452.7839097375518,
+          "cpu_seconds": 476.414
+        },
+        {
+          "total_s": 61.379,
+          "launch_seconds": 69.9,
+          "input_rows_per_second": 1629.2217207839815,
+          "cpu_seconds": 470.409
+        },
+        {
+          "total_s": 50.717,
+          "launch_seconds": 59.4,
+          "input_rows_per_second": 1971.7254569473746,
+          "cpu_seconds": 471.833
+        },
+        {
+          "total_s": 56.076,
+          "launch_seconds": 64.7,
+          "input_rows_per_second": 1783.2941008631144,
+          "cpu_seconds": 470.937
+        },
+        {
+          "total_s": 49.815,
+          "launch_seconds": 58.4,
+          "input_rows_per_second": 2007.4274816822244,
+          "cpu_seconds": 476.918
+        },
+        {
+          "total_s": 50.185,
+          "launch_seconds": 58.7,
+          "input_rows_per_second": 1992.6272790674504,
+          "cpu_seconds": 473.395
+        },
+        {
+          "total_s": 44.11,
+          "launch_seconds": 52.8,
+          "input_rows_per_second": 2267.0596236681026,
+          "cpu_seconds": 471.322
+        }
+      ],
+      "head": [
+        {
+          "total_s": 1.591,
+          "launch_seconds": 11.6,
+          "input_rows_per_second": 62853.55122564425,
+          "cpu_seconds": 13.054
+        },
+        {
+          "total_s": 1.549,
+          "launch_seconds": 10.3,
+          "input_rows_per_second": 64557.77921239509,
+          "cpu_seconds": 13.316
+        },
+        {
+          "total_s": 1.534,
+          "launch_seconds": 10.2,
+          "input_rows_per_second": 65189.048239895696,
+          "cpu_seconds": 13.299
+        },
+        {
+          "total_s": 1.777,
+          "launch_seconds": 10.6,
+          "input_rows_per_second": 56274.62014631402,
+          "cpu_seconds": 13.357
+        },
+        {
+          "total_s": 1.567,
+          "launch_seconds": 10.4,
+          "input_rows_per_second": 63816.20931716656,
+          "cpu_seconds": 12.895
+        },
+        {
+          "total_s": 1.547,
+          "launch_seconds": 10.3,
+          "input_rows_per_second": 64641.24111182935,
+          "cpu_seconds": 13.132
+        },
+        {
+          "total_s": 14.073,
+          "launch_seconds": 22.8,
+          "input_rows_per_second": 7105.805443046969,
+          "cpu_seconds": 13.764
+        },
+        {
+          "total_s": 1.625,
+          "launch_seconds": 10.4,
+          "input_rows_per_second": 61538.46153846154,
+          "cpu_seconds": 13.723
+        },
+        {
+          "total_s": 16.782,
+          "launch_seconds": 25.6,
+          "input_rows_per_second": 5958.76534382076,
+          "cpu_seconds": 13.385
+        },
+        {
+          "total_s": 1.554,
+          "launch_seconds": 10.3,
+          "input_rows_per_second": 64350.06435006435,
+          "cpu_seconds": 12.912
+        }
+      ]
+    },
+    "tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04"
+  }
+}

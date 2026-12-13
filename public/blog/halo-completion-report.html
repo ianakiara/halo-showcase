@@ -30,8 +30,8 @@
 <p>We’d also write down what a mistake costs. In <a href="ministral-permission.html">Ministral’s permission test</a>, the version trained with Guard stopped nine more requests that needed approval and cost us nine correct go-aheads. In <a href="when-to-abstain.html">forecasting</a>, our model led the classical ensemble only when we counted the cases where it was supposed to decline. Which mistakes would the people using the tool put up with?</p>
 <h2>What the extra time buys us</h2>
 <p>One of our <a href="what-autoresearch-found.html">tokenizer changes</a> was faster in twenty short tests in a row. Over 100,000 rows we couldn’t separate it from ordinary timing variation. We’re keeping the short tests. We’ll make the decision on the whole job.</p>
-<p>For <a href="../opt-hf/index.html#runs">one Qwen3 benchmark</a> on 16 logical CPUs, the median wait from launch to exit fell from 61.15 seconds with stock Halo to 10.40 with our engine. We kept <a href="the-fifteen-seconds.html">the slow runs</a> in the results, too.</p>
-<p>Fifty seconds is enough time to read one answer together. We’d like to spend some of the time we’ve saved doing exactly that.</p>
+<p>For <a href="../opt-hf/index.html#runs">one Qwen3 benchmark</a> on 16 pinned AMD EPYC 9555 logical CPUs, the median wait from launch to exit fell from 30.95 seconds with stock Halo to 9.70 with our engine (and on the earlier Colab EPYC 7B13 host, from 61.15 to 10.40 seconds, where we kept <a href="the-fifteen-seconds.html">the slow runs</a> in the results, too).</p>
+<p>Even twenty seconds is enough time to read one answer together. We’d like to spend some of the time we’ve saved doing exactly that.</p>
 <p>Next time, we’d enter fewer tracks. Before training, we’d ask someone who does the job to walk us through a few ordinary cases. We’d stop each one at the moment they had to decide and save it for testing.</p>
 <p>Then we’d put the answers from before and after training side by side and ask, <strong>“Which answer would have helped you that day?”</strong></p>
 <section class="night-thanks" id="thanks" aria-labelledby="thanks-title">
