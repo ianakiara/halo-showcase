@@ -1,0 +1,120 @@
+/* The shared Closeby stylesheet supplies the type, colors, diagrams and bar charts. */
+.hero {
+  width: min(89%, 1200px);
+  grid-template-columns: minmax(0,42fr) minmax(0,55fr);
+  column-gap: 3%;
+}
+.closeby-film {width:100%; min-width:0; margin:0}
+.film-player {position:relative}
+.closeby-film video {
+  height:auto; aspect-ratio:16/9; background:#f6f4ee;
+  border-radius:12px; box-shadow:0 10px 24px #1328471a;
+}
+.closeby-film button {position:absolute; inset:0; width:100%; height:100%; border-radius:12px}
+.closeby-film button svg {width:clamp(46px,13%,76px); transform:translateX(26%); filter:drop-shadow(0 3px 12px #06123670)}
+.closeby-film button:hover circle {fill:#ffe19a}
+.closeby-film :is(button,video):focus-visible {outline:3px solid var(--blue); outline-offset:4px}
+.sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.readout .metric {max-width:23%}
+.metric-link {white-space:nowrap}
+#replays h2 {text-wrap:balance}
+#replays .signal {padding:clamp(20px,2.25vw,34px)}
+#replays .plot-key {flex-wrap:wrap; gap:6px 18px}
+#replays .event {padding:10px}
+#replays .timings {margin:18px 0 12px}
+#replays .annotated, .sources {display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:18px; font-size:15px}
+#replays .footnote-row {padding-top:16px; border-top:1px solid var(--rule)}
+#replays .outcome p {min-height:5em}
+.method-end {text-align:center; font-size:16px}
+:is(.method-end,.annotated,.outcome,.study-scope,.research-notes,.note) a, a.film-link {
+  color:var(--blue); font-weight:600; text-decoration:underline;
+  text-decoration-thickness:1px; text-underline-offset:4px;
+}
+#results .lead {max-width:78ch; font-size:clamp(18px,1.55vw,22px); margin-top:20px}
+.study-scope,.research-notes p,.note p {font-size:16px; color:var(--muted); max-width:96ch}
+.limit {
+  margin-top:24px; display:flex; gap:16px; align-items:center; font-size:15px;
+  background:#fff2e7; border-radius:14px; padding:16px 22px;
+}
+.limit > .icon,.limit a {flex:none; color:#953707}
+.limit a,.sources a {display:inline-flex; align-items:center; gap:5px; font-weight:600}
+.limit a:hover {text-decoration:underline}
+#activities {margin-top:clamp(42px,4.4vw,66px)}
+:is(#activities,#evidence,#platforms) h3 {font:650 clamp(24px,2.3vw,34px)/1.2 var(--display); letter-spacing:-.035em}
+.breakdown {margin:22px 0 14px}
+.strip {display:grid; grid-template-columns:repeat(12,1fr); gap:5px}
+.strip i {height:18px; border-radius:4px; background:var(--blue)}
+.strip i:nth-child(n+7) {background:#7398d5}
+.strip i:last-child {background:var(--sun)}
+.breakdown ol {
+  list-style:none; display:grid; grid-template-columns:6fr 5fr 1fr; gap:0;
+  font-size:16px; margin:8px 0 0; padding:0;
+}
+.breakdown li {display:flex; gap:6px; align-items:baseline; white-space:nowrap}
+.breakdown strong {font:650 22px var(--display)}
+.activity-tables,.training {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4%}
+.activity-tables h4 {margin:0 0 6px}
+.table-frame {overflow:auto; margin:12px 0 22px}
+.table-frame table {font-size:15px}
+.table-frame :is(td,th) {padding:12px; white-space:normal}
+.table-frame th:first-child {padding-left:0; width:28%}
+.activity-tables th:first-child {width:55%}
+.activity-tables :is(td,th):not(:first-child) {white-space:nowrap}
+.table-frame table small {margin:0 .4em 0 0}
+.table-frame td.warn {color:#923c00}
+.note {border-bottom:0}
+.note[open] {padding-bottom:22px}
+#activities .note,#upgrade,#evidence,.research-notes {margin-top:28px}
+#reproduce {border-top:1px solid var(--rule); padding-top:clamp(46px,5vw,74px)}
+.training {grid-template-columns:repeat(3,minmax(0,1fr)); margin:34px 0 24px}
+.training h3 {font:650 clamp(20px,1.7vw,25px)/1.25 var(--display); letter-spacing:-.025em; margin:0 0 12px}
+.training p {font-size:17px}
+.research-notes {overflow-wrap:anywhere}
+.research-notes p {margin:12px 0 18px}
+.research-notes code {font-size:.88em}
+.research-notes pre {padding:20px; background:#f4f2ec; border-radius:14px; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink)}
+.sources {margin-bottom:25px}
+.sources .icon {width:15px; height:15px}
+@media(max-width:1020px) {
+  .hero {width:91%}
+  .activity-tables {grid-template-columns:minmax(0,1fr); gap:18px}
+}
+@media(max-width:880px) {
+  .hero {grid-template-columns:minmax(0,1fr); gap:28px}
+  .hero p {max-width:56ch; padding-right:0}
+  .metric-link {display:none}
+  .training {grid-template-columns:1fr; gap:20px}
+  .training h3 {margin-bottom:5px}
+}
+@media(max-width:780px) {
+  .hero {width:89%}
+  .readout .metric {max-width:none}
+  .limit {display:grid; grid-template-columns:auto 1fr; align-items:start; gap:10px}
+  .limit a {grid-column:2}
+  #replays .outcome p {min-height:0}
+  .table-frame table {font-size:14px}
+  .table-frame :is(td,th) {padding:10px 7px}
+}
+@media(max-width:540px) {
+  .breakdown ol {display:flex; flex-direction:column; font-size:15px}
+  .breakdown li::before {content:""; width:11px; height:11px; border-radius:3px; background:var(--blue)}
+  .breakdown li:nth-child(2)::before {background:#7398d5}
+  .breakdown li:last-child::before {background:var(--sun)}
+  .breakdown strong {font-size:18px}
+  .readout .metric div {font-size:15px}
+  .readout .metric strong {font-size:clamp(21px,6.2vw,34px)}
+  .hero .track {font-size:clamp(10px,3vw,14px)}
+}
+
+.cohort {margin-top:18px}
+.hero strong {white-space:nowrap}
+#platforms {border-top:1px solid var(--rule); padding-top:28px}
+.table-frame thead {position:static}
+header.halo-track-enhanced .halo-toolbar summary {border-radius:28px; border-color:currentColor}
+header.masthead:not(.halo-track-enhanced) {position:relative}
+@media(max-width:520px) {
+  .table-frame {overflow:visible}
+  .table-frame tr > th:first-child {width:100%}
+  .activity-tables tr {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .table-frame :is(td,th) {overflow-wrap:anywhere; padding:10px 3px}
+}
