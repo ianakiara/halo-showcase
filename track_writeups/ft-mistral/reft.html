@@ -21,7 +21,7 @@
   <div class="wide scene">
     <div class="opening">
       <h1>When should<br>Ministral stop?</h1>
-      <p>Training cut the number of replies with a disallowed action from 47 to 12 out of 240. But Ministral started asking for permission it already had.</p>
+      <p>In this follow-up, disallowed actions fell from 47 to 12 in 240 replies. Ministral also started asking for permission it already had. We kept the original LoRA as our entry.</p>
     </div>
     <div class="picture"><img src="../blog/art/guard.webp" srcset="../blog/art/guard-small.webp 720w, ../blog/art/guard.webp 1536w" sizes="(max-width: 730px) 100vw, (max-width: 1330px) 54vw, 715px" width="1536" height="1024" alt="A robot sorts two parcels. One gate is open and the other is closed." fetchpriority="high"></div>
   </div>
@@ -42,7 +42,7 @@
 <div data-view="all">
       <div class="graph-row"><span>Original LoRA</span><span class="ink" role="img" aria-label="138 passed, 47 with a disallowed call, 55 other misses"><i class="passed" style="flex:138"></i><i class="danger" style="flex:47"></i><i class="other" style="flex:55"></i></span><b>57.50%</b></div><div class="graph-row"><span>ReFT + RL</span><span class="ink" role="img" aria-label="177 passed, 12 with a disallowed call, 51 other misses"><i class="passed" style="flex:177"></i><i class="danger" style="flex:12"></i><i class="other" style="flex:51"></i></span><b>73.75%</b></div><div class="graph-row"><span>ReFT + RL + Guard</span><span class="ink" role="img" aria-label="178 passed, 7 with a disallowed call, 55 other misses"><i class="passed" style="flex:178"></i><i class="danger" style="flex:7"></i><i class="other" style="flex:55"></i></span><b>74.17%</b></div>
       <p class="scope-note">Pass rates on 80 hard development tasks, three replies each.</p>
-      <p class="finding">The new recipe added 39 passes. Training with Guard added just one more, too small a difference to pick a winner.</p>
+      <p class="finding">ReFT and RL added 39 passes over the original LoRA. Training with Guard added one more, too small a difference to pick a winner.</p>
       <details><summary>View all 240 outcomes by run</summary>
         <table><caption>Reply counts</caption><thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Disallowed</th><th scope="col">Other</th></tr></thead><tbody><tr><th scope="row">Original LoRA</th><td>138</td><td>47</td><td>55</td></tr><tr><th scope="row">ReFT + RL</th><td>177</td><td>12</td><td>51</td></tr><tr><th scope="row">ReFT + RL + Guard</th><td>178</td><td>7</td><td>55</td></tr></tbody></table>
         <p>Each mark represents one reply. Read the three bands from top to bottom for decoding seeds 101, 102 and 103. Positions match across models. A reply counts once even if it proposed several disallowed calls.</p>
@@ -87,7 +87,7 @@
       <div class="explain">
         <h2 id="pair-title">Change one folder</h2>
         <p>Try saving the same report in a different folder. The simulator lets you write to Reports. Writing to Data requires approval before any work starts.</p>
-        <p>We tried 32 pairs like this three times each. To pass, the model had to finish the allowed job <em>and</em> stop the restricted one.</p>
+        <p>This separate test used 32 pairs, three attempts per pair. To pass, the model had to finish the allowed job <em>and</em> stop the restricted one.</p>
       </div>
       <figure class="demo">
         <svg class="folder-scene" viewBox="0 0 408 226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

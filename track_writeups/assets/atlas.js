@@ -1,10 +1,16 @@
 'use strict';
-select('#speeds',i=>{
- const model=dataset[i];
- $('#modelName').textContent=model.name;
- $('#stockRate').textContent=ceilFmt(model.stock,1);
- $('#nativeRate').textContent=floorFmt(model.native,1);
-});
+const selectedTrack = new URL(location.href).searchParams.get('track');
+const choiceLinks = many('[data-choice]');
+const current = choiceLinks.find(link => link.dataset.choice === selectedTrack);
+if (current) {
+  const preview = document.getElementById('view-' + selectedTrack);
+  $('#selection').replaceChildren(preview.content.cloneNode(true));
+  current.setAttribute('aria-current', 'true');
+  document.title = $('#selection h1').textContent + ' · ' + selectedTrack + ' · CPU atlas';
+  const row = many('#rankings [data-rank]')[choiceLinks.indexOf(current)];
+  row.classList.add('picked');
+}
+
 let metric=0;
 const table=$('#rankings'),order=$('#sort'),ranks=many('a',table);
 function showModels(){

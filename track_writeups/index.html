@@ -18,6 +18,7 @@
  <figure class="workshop"><div class="scene">
  <img class="" src="assets/studio.webp" alt="A miniature workshop with a proofreader, machines and a home video study." width="1536" height="1024" loading="eager" decoding="async">
  <a href="ft-gpt-oss/index.html" aria-label="Rank two replies (FastJudge)" class="pin " style="left:32%;top:34%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Rank two replies</span><small aria-hidden="true">Judge</small></a><a href="opt-meta/index.html" aria-label="Train on one GPU (Muse Glimmer)" class="pin " style="left:54%;top:35%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Train on one GPU</span><small aria-hidden="true">GPU</small></a><a href="cpu/index.html" aria-label="Compare six tokenizers (CPU atlas)" class="pin left" style="left:86%;top:35%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Compare six tokenizers</span><small aria-hidden="true">6 tokenizers</small></a><a href="ft-mistral/index.html" aria-label="Plan a tool call (The next call)" class="pin " style="left:10%;top:52%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Plan a tool call</span><small aria-hidden="true">Tools</small></a><a href="ft-nemotron/index.html" aria-label="Repair a SQLite query (Bounded ReFT)" class="pin " style="left:20%;top:80%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Repair a SQLite query</span><small aria-hidden="true">SQL</small></a><a href="ft-gemma/index.html" aria-label="Flag a possible fall (Closeby)" class="pin " style="left:44%;top:78%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Flag a possible fall</span><small aria-hidden="true">Fall alerts</small></a>
+ <a href="ft-inkling/index.html" aria-label="Choose the next action (Inkling)" class="pin" style="left:40%;top:56%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Choose the next action</span><small aria-hidden="true">Decisions</small></a>
  <a href="ft-hf/index.html" aria-label="Tag support chats (Classifier Studio)" class="pin left" style="left:75%;top:78%"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg><span>Tag support chats</span><small aria-hidden="true">Inbox</small></a></div><figcaption>Select a marker to open a track.</figcaption></figure>
 </section>
 <section id="writeups" class="shell" aria-labelledby="browse-heading">
@@ -58,16 +59,16 @@
  <div class="cover" aria-hidden="true"><img width="620" height="340" loading="eager" alt="" src="ft-hf/inbox.svg"></div>
  <div class="studies-label"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="qwen">Qw</span>Qwen3-0.6B</span><span>ft-hf</span></div>
  <h3 id="ft-hf-title"><a href="ft-hf/index.html">Classifier Studio</a></h3>
- <p>Teach Qwen to tag support requests with 20 chats, or import decisions your team already makes.</p>
- <div class="one-result"><div class="outcome"><b><span>20</span> <span class="to">→</span> <strong>53 of 60</strong></b> <span>Matching tags</span></div><small>Synthetic support chats. In a separate import study, Qwen went from 8 to 14 matches on 15 fictional requests.</small></div>
- <div class="paths"><a href="ft-hf/index.html#examples" aria-label="Replay chats · Classifier Studio">Replay chats<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="ft-hf/index.html#import" aria-label="Import study · Classifier Studio">Import study</a></div>
+ <p>We trained Qwen on 20 support chats. Could it pick the right queue before anyone replied?</p>
+ <div class="one-result"><div class="outcome"><b><span>20</span> <span class="to">→</span> <strong>53 of 60</strong></b> <span>matching tags on full chats</span></div><small>On first messages alone, matches rose from 17 to 35 out of 60. The two tests used separate synthetic examples.</small></div>
+ <div class="paths"><a href="ft-hf/index.html#examples" aria-label="Replay chats · Classifier Studio">Replay chats<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="ft-hf/index.html#first-contact" aria-label="First messages · Classifier Studio">First messages</a></div>
 </article>
 <article id="ft-gpt-oss" class="study" data-type="text" aria-labelledby="ft-gpt-oss-title">
  <div class="cover" aria-hidden="true"><span class="partner-name">OpenRouter</span><img class="" src="assets/proof.webp" alt="" width="1536" height="1024" loading="eager" decoding="async"></div>
  <div class="studies-label"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="gpt-oss">GPT</span>gpt-oss-20b</span><span>ft-gpt-oss</span></div>
  <h3 id="ft-gpt-oss-title"><a href="ft-gpt-oss/index.html">Rank two replies</a></h3>
- <p>On the first pass, FastJudge returned strict JSON on 99.65% of calls and ran 1.90× faster with 97% fewer runaway loops.</p>
- <div class="one-result"><div class="outcome"><b><span>46.21%</span> <span class="to">→</span> <strong>68.10%</strong></b> <span>on RewardBench 2</span></div><small>A win required picking the preferred reply over all three alternatives. We ran the same 1,763 items three times.</small></div>
+ <p>FastJudge picked the preferred reply more often. On the first pass, runaway loops fell from 194 to 5 in 10,578 calls.</p>
+ <div class="one-result"><div class="outcome"><b><span>46.21%</span> <span class="to">→</span> <strong>68.10%</strong></b> <span>on RewardBench 2</span></div><small>Each win required beating three alternatives. We scored the same 1,763 items three times. Some inputs were shortened.</small></div>
  <div class="paths"><a href="ft-gpt-oss/index.html#verdicts" aria-label="Compare scoring rules · Rank two replies">Compare scoring rules<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="ft-gpt-oss/index.html#controls" aria-label="Check scores · Rank two replies">Check scores</a></div>
 </article>
 <article id="ft-mistral" class="study" data-type="text" aria-labelledby="ft-mistral-title">
@@ -141,8 +142,8 @@
   </svg></div>
  <div class="studies-label"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="mistral">Mi</span>Ministral 3 14B</span><span>ft-mistral</span></div>
  <h3 id="ft-mistral-title"><a href="ft-mistral/index.html">Plan a tool call</a></h3>
- <p>Ministral plans a tool call or asks for approval. See how it handled harder requests after a second round of training.</p>
- <div class="one-result"><div class="outcome"><b><span>44.25%</span> <span class="to">→</span> <strong>100%</strong></b> <span>on generated tasks</span></div><small>The original LoRA lost ground on public tests. In a follow-up, ReFT and reinforcement learning raised accuracy from 57.5% to 73.75% on 80 harder development tasks.</small></div>
+ <p>Ministral decides when to call a tool and when to ask for permission. The base model still led on two public tests.</p>
+ <div class="one-result"><div class="outcome"><b><span>44.25%</span> <span class="to">→</span> <strong>100%</strong></b> <span>on 228 generated tasks</span></div><small>In a follow-up on 80 harder development tasks, adding ReFT and reinforcement learning to a scaled LoRA raised the pass rate from 57.5% to 73.75%.</small></div>
  <div class="paths"><a href="ft-mistral/index.html#dispatch" aria-label="Inspect a plan · Plan a tool call">Inspect a plan<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="ft-mistral/reft.html" aria-label="Explore the Ministral ReFT study">Explore ReFT</a></div>
 </article>
 <article id="ft-inkling" class="study" data-type="text" aria-labelledby="ft-inkling-title">
@@ -150,15 +151,15 @@
  <div class="studies-label"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="inkling">In</span>Inkling-2-Mini</span><span>ft-inkling</span></div>
  <h3 id="ft-inkling-title"><a href="ft-inkling/index.html">Choose the next action</a></h3>
  <p>Should an agent reply, ask for details or escalate? See how fine-tuning changes the way Inkling ranks each action.</p>
- <div class="one-result"><div class="outcome"><b><span>68.70%</span> <span class="to">→</span> <strong>77.95%</strong></b> <span>Decision accuracy</span></div><small>Inkling made 29.6% fewer errors across 2,000 decisions in 400 synthetic cases.</small></div>
+ <div class="one-result"><div class="outcome"><b><span>68.70%</span> <span class="to">→</span> <strong>77.95%</strong></b> <span>Decision accuracy</span></div><small>With a stronger prompt, the base model matched the teacher 1,408 times. The adapter matched 1,559 of 2,000 decisions.</small></div>
  <div class="paths"><a href="ft-inkling/index.html#examples" aria-label="Explore cases · Choose the next action">Explore cases<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="ft-inkling/index.html#results" aria-label="Test results · Choose the next action">Test results</a></div>
 </article>
 <aside class="setup" id="setup" aria-labelledby="setup-heading">
- <h3 id="setup-heading">Run the adapters</h3>
- <p>Choose a base model to find its setup instructions and evaluation commands.</p>
+ <h3 id="setup-heading">Adapter setup and evaluation</h3>
+ <p>Choose a model for the training recipe and evaluation steps. The demos replay saved results.</p>
  <ul><li data-type="vision"><a href="ft-gemma/index.html#research"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="gemma">Ge</span>Gemma 4 E2B</span><span>LoRA rank 8</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
 <li data-type="text"><a href="ft-nemotron/index.html#use"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="nemotron">Ne</span>Nemotron 3.5 Lightning</span><span>17 MB ReFT</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
-<li data-type="text"><a href="ft-hf/index.html#setup"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="qwen">Qw</span>Qwen3-0.6B</span><span>LoRA rank 16</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+<li data-type="text"><a href="ft-hf/index.html#reproduce"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="qwen">Qw</span>Qwen3-0.6B</span><span>LoRA rank 16</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
 <li data-type="text"><a href="ft-gpt-oss/index.html#use"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="gpt-oss">GPT</span>gpt-oss-20b</span><span>LoRA rank 16</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
 <li data-type="text"><a href="ft-mistral/index.html#use"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="mistral">Mi</span>Ministral 3 14B</span><span>LoRA rank 64</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
 <li data-type="text"><a href="ft-inkling/index.html#reproduce"><span class="family-name"><span class="model-mark" aria-hidden="true" data-family="inkling">In</span>Inkling-2-Mini</span><span>LoRA, step 70</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li></ul>
@@ -176,37 +177,37 @@
    <div class="paths"><a href="opt-meta/index.html#benchmark" aria-label="Compare batches · Train with LoRA on one GPU">Compare batches<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="opt-meta/index.html#use" aria-label="Run the recipe · Train with LoRA on one GPU">Run the recipe</a></div>
   </div>
   <div class="one-result"><b>2.9869×</b><strong>Training throughput</strong>
-   <small>Geometric mean across seven settings. Peak GPU memory rose in three.</small>
+   <small>Geometric mean over seven matched settings. Peak memory rose in three. Neither 16K nor 32K counts toward the gain.</small>
   </div>
  </article>
  <section class="press" id="cpu" data-type="cpu" aria-labelledby="cpu-heading">
   <div class="list-head">
    <div><h3 id="cpu-heading">Prepare data on 16 CPUs</h3>
-    <p>100,000 FineWeb-Edu rows. Median of ten runs per engine and tokenizer.</p></div>
+    <p>100,000 FineWeb-Edu rows. Median of ten runs per engine. Choose a tokenizer to compare all six.</p></div>
    <div class="choices" role="group" aria-label="CPU speedup measure"><button type="button" data-index="0" data-value="full" aria-pressed="true">Full job</button><button type="button" data-index="1" data-value="prep" aria-pressed="false">Preparation</button></div>
   </div>
   <div class="column-titles" aria-hidden="true"><span>Tokenizer</span><span class="clock-pair"><span>Stock Halo</span><span>Native engine</span></span><span id="measure-name">Job speedup</span></div>
-  <a class="cpu-row" id="opt-nemotron" href="opt-nemotron/index.html"><span class="model-mark" aria-hidden="true" data-family="nemotron">Ne</span><span class="cpu-name"><strong>Nemotron 3.5 Lightning</strong><small>opt-nemotron</small></span>
+  <a class="cpu-row" id="opt-nemotron" href="cpu/index.html?track=opt-nemotron"><span class="model-mark" aria-hidden="true" data-family="nemotron">Ne</span><span class="cpu-name"><strong>Nemotron 3.5 Lightning</strong><small>opt-nemotron</small></span>
  <span class="clock-pair"><span><span class="visually-hidden">Stock Halo </span><span class="stock-time">42.95 s</span></span><span class="to" aria-hidden="true">→</span><span><span class="visually-hidden">Native engine </span><span class="native-time">9.60 s</span></span></span>
  <span class="plot" aria-hidden="true"><i style="--w:74.50%"></i></span>
  <span class="meter">4.47×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a class="cpu-row" id="opt-gpt-oss" href="opt-gpt-oss/index.html"><span class="model-mark" aria-hidden="true" data-family="gpt-oss">GPT</span><span class="cpu-name"><strong>gpt-oss-20b</strong><small>opt-gpt-oss</small></span>
+<a class="cpu-row" id="opt-gpt-oss" href="cpu/index.html?track=opt-gpt-oss"><span class="model-mark" aria-hidden="true" data-family="gpt-oss">GPT</span><span class="cpu-name"><strong>gpt-oss-20b</strong><small>opt-gpt-oss</small></span>
  <span class="clock-pair"><span><span class="visually-hidden">Stock Halo </span><span class="stock-time">50.30 s</span></span><span class="to" aria-hidden="true">→</span><span><span class="visually-hidden">Native engine </span><span class="native-time">10.10 s</span></span></span>
  <span class="plot" aria-hidden="true"><i style="--w:83.00%"></i></span>
  <span class="meter">4.98×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a class="cpu-row" id="opt-gemma" href="opt-gemma/index.html"><span class="model-mark" aria-hidden="true" data-family="gemma">Ge</span><span class="cpu-name"><strong>Gemma 4 26B-A4B</strong><small>opt-gemma</small></span>
+<a class="cpu-row" id="opt-gemma" href="cpu/index.html?track=opt-gemma"><span class="model-mark" aria-hidden="true" data-family="gemma">Ge</span><span class="cpu-name"><strong>Gemma 4 26B-A4B</strong><small>opt-gemma</small></span>
  <span class="clock-pair"><span><span class="visually-hidden">Stock Halo </span><span class="stock-time">50.90 s</span></span><span class="to" aria-hidden="true">→</span><span><span class="visually-hidden">Native engine </span><span class="native-time">11.70 s</span></span></span>
  <span class="plot" aria-hidden="true"><i style="--w:72.50%"></i></span>
  <span class="meter">4.35×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a class="cpu-row" id="opt-mistral" href="opt-mistral/index.html"><span class="model-mark" aria-hidden="true" data-family="mistral">Mi</span><span class="cpu-name"><strong>Mistral Small 4</strong><small>opt-mistral</small></span>
+<a class="cpu-row" id="opt-mistral" href="cpu/index.html?track=opt-mistral"><span class="model-mark" aria-hidden="true" data-family="mistral">Mi</span><span class="cpu-name"><strong>Mistral Small 4</strong><small>opt-mistral</small></span>
  <span class="clock-pair"><span><span class="visually-hidden">Stock Halo </span><span class="stock-time">44.34 s</span></span><span class="to" aria-hidden="true">→</span><span><span class="visually-hidden">Native engine </span><span class="native-time">9.70 s</span></span></span>
  <span class="plot" aria-hidden="true"><i style="--w:76.17%"></i></span>
  <span class="meter">4.57×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a class="cpu-row" id="opt-inkling" href="opt-inkling/index.html"><span class="model-mark" aria-hidden="true" data-family="inkling">In</span><span class="cpu-name"><strong>Inkling 2 Small</strong><small>opt-inkling</small></span>
+<a class="cpu-row" id="opt-inkling" href="cpu/index.html?track=opt-inkling"><span class="model-mark" aria-hidden="true" data-family="inkling">In</span><span class="cpu-name"><strong>Inkling 2 Small</strong><small>opt-inkling</small></span>
  <span class="clock-pair"><span><span class="visually-hidden">Stock Halo </span><span class="stock-time">47.95 s</span></span><span class="to" aria-hidden="true">→</span><span><span class="visually-hidden">Native engine </span><span class="native-time">10.30 s</span></span></span>
  <span class="plot" aria-hidden="true"><i style="--w:77.50%"></i></span>
  <span class="meter">4.65×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a class="cpu-row" id="opt-hf" href="opt-hf/index.html"><span class="model-mark" aria-hidden="true" data-family="qwen">Qw</span><span class="cpu-name"><strong id="featured-opt-hf">Qwen3 4B Instruct</strong><small>opt-hf</small></span>
+<a class="cpu-row" id="opt-hf" href="cpu/index.html?track=opt-hf"><span class="model-mark" aria-hidden="true" data-family="qwen">Qw</span><span class="cpu-name"><strong id="featured-opt-hf">Qwen3 4B Instruct</strong><small>opt-hf</small></span>
  <span class="clock-pair"><span><span class="visually-hidden">Stock Halo </span><span class="stock-time">61.15 s</span></span><span class="to" aria-hidden="true">→</span><span><span class="visually-hidden">Native engine </span><span class="native-time">10.40 s</span></span></span>
  <span class="plot" aria-hidden="true"><i style="--w:97.83%"></i></span>
  <span class="meter">5.87×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -234,7 +235,7 @@
    <section>
     <h3>Time the full job</h3>
     <p>For Qwen3, data prep ran at 33.15× the stock rate. Including startup and shutdown, the full job ran 5.87× faster.</p>
-    <a class="guide-link" href="opt-hf/index.html#lens">Compare both timings<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="guide-link" href="opt-hf/index.html#story">Compare both timings<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
    </section>
   </div>
   <details class="partner-note">

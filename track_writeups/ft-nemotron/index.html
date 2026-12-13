@@ -92,6 +92,8 @@
 .nemotron-film button svg { display: block; margin: auto; width: clamp(48px, 13.4%, 80px); }
 .nemotron-film button:focus-visible { outline: 3px solid #096552; outline-offset: 4px; }
 .nemotron-film figcaption { text-wrap: balance; }
+.nemotron-film .film-note { font-size:15px; line-height:1.5; margin-top:10px; color:var(--soft) }
+.nemotron-film .film-note summary { font-size:15px; color:var(--tone); padding-block:9px; min-height:40px }
 
 </style>
 </head>
@@ -104,7 +106,7 @@
 <main id="main">
 <section class="shell drawers"><div><div class="byline">Nemotron 3.5 Lightning · SQLite</div>
 <h1>Bounded ReFT</h1><h2>A 17 MB adapter for SQLite repair.</h2>
-<p class="lead">A query can run and still return the wrong rows. Bounded ReFT learned from verified LoRA repairs. We held out 160 generated tasks. Across three seeds, it passed <strong>217 of 480 strict checks</strong>, up from 163 for bare Nemotron.</p>
+<p class="lead">On 160 generated tasks with three seeds each, our adapter passed <strong>217 of 480 strict checks</strong>, up from 163 for bare Nemotron. <a href="#sealed"><u>The gain on real databases remains uncertain.</u></a></p>
 <div class="actions"><a class="cta" href="../../hf_space_bounded_reft_writeup/index.html">Read the study<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#example">Inspect a repair<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
 <figure class="nemotron-film">
   <div class="film-player">
@@ -142,7 +144,7 @@
     }
   })();
   </script>
-  <span hidden id="film-summary">Music only. In an illustrative shipping example, changing IS NULL to IS NOT NULL selects the two shipped orders. The adapter adjusts hidden states during decoding. With these weights each update is bounded by 6.13% of the local L2 scale per token and layer before rounding. On 160 generated tasks run with three seeds each, strict passes rose from 163 to 217 out of 480. The separate real-database test was inconclusive.</span>
+  <details class="film-note"><summary>What the video shows</summary><span id="film-summary">Music only. In an illustrative shipping example, changing IS NULL to IS NOT NULL selects the two shipped orders. The adapter adjusts hidden states during decoding. With these weights each update is bounded by 6.13% of the local L2 scale per token and layer before rounding. On 160 generated tasks run with three seeds each, strict passes rose from 163 to 217 out of 480. The separate real-database test was inconclusive.</span></details>
   <figcaption>4.13M trainable parameters · 8 decoding layers</figcaption>
 </figure></section>
 <section class="band" id="example"><div class="shell block">
@@ -162,7 +164,7 @@
     <div class="byline">Development comparisons</div>
     <h2 id="comparison-title">Why learn from LoRA?</h2>
     <p class="lead">Our first LoRA adapter lost accuracy on new SQL templates. A later version, <strong>Full LoRA</strong>, led on Spider and BIRD.</p>
-    <p>We used Full LoRA as a teacher. After verifying its repairs in SQLite, we trained <strong>Bounded ReFT</strong> to make small corrections during decoding.</p>
+    <p>We verified Full LoRA’s repairs in SQLite and used them to train a smaller adapter. <a href="../blog/the-missing-letter.html"><u>Why we tried Bounded ReFT</u></a>.</p>
     <a class="text-link" href="../../hf_space_bounded_reft_writeup/index.html#trick">See how we trained it<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
   <div class="bench-plot">

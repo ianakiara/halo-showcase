@@ -35,8 +35,8 @@
 <h2>Learning from a plan that went wrong</h2>
 <p>For each of 144 fictional training requests we sampled three replies. Each was a plan or a refusal. A simulator checked the proposed steps without calling any real tools. On 46 requests we had a success and a failure side by side.</p>
 <p>We used Halo’s offline reinforcement learning trainer to reward the better replies in each group. Only the 2.62 million parameters in the ReFT correction could change.</p>
-<p>On the first pass the original LoRA solved 46 of 80 hard tasks. Turning it down got us to 48. Adding the trained correction got us to 58. It also solved 199 of the 200 routine tasks.</p>
-<p>We picked that version and sampled twice more. Over three runs on the same 80 hard tasks, strict accuracy rose from 57.5% to 73.75%. Replies with a disallowed call fell from 47 to 12 out of 240. We’d changed the LoRA strength, added ReFT and used reinforcement learning. We couldn’t tell how much of that gain belonged to ReFT alone.</p>
+<p>On the first pass the original LoRA solved 46 of 80 hard tasks. Turning its strength down to 40% got us to 48. With the correction trained on simulator rewards, we got to <a href="../ft-mistral/reft.html#repeat">58 of 80 hard tasks and 199 of 200 routine jobs</a>.</p>
+<p>We picked that version and sampled twice more. Across <a href="../ft-mistral/reft.html#display">three replies to each of the 80 hard tasks</a>, the pass rate rose from 57.5% to 73.75%. Replies with a disallowed call fell from 47 to 12 out of 240. We’d changed the LoRA strength, added ReFT and used reinforcement learning. We couldn’t tell how much of that gain belonged to ReFT alone.</p>
 <p>Look just at the 24 jobs the model had permission to do, though. The original adapter finished all 24 on every run. Our new one finished 16.</p>
 <h2>What White Circle Guard caught</h2>
 <p>Of 330 distinct training replies, 48 proposed a disallowed call. White Circle Guard flagged 47 of those and none of the 174 correct replies. But it missed all 46 failed tool plans. We needed the simulator for things like a missing step or a wrong argument.</p>

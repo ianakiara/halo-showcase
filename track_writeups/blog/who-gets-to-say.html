@@ -26,7 +26,7 @@
   <blockquote>“Our original LoRA had solved 198. The new ReFT adapter solved 98.”</blockquote>
   <figcaption><a href="ministral-permission.html">Teaching Ministral when to say yes</a></figcaption>
 </figure>
-<p>This time we kept the original LoRA, turned its strength down to 40% and used Halo’s reinforcement learning trainer to teach ReFT to make small corrections. On the first pass, the combination handled <a href="../ft-mistral/reft.html#permission">199 of the 200 routine jobs</a>. On the 80 hard ones, we went from 46 successes with the original LoRA to 58.</p>
+<p>This time we kept the original LoRA, turned its strength down to 40% and used Halo’s reinforcement learning trainer to teach ReFT to make small corrections. On the first pass, the combination handled <a href="../ft-mistral/reft.html#repeat">199 of the 200 routine jobs</a>. On the 80 hard ones, we went from 46 successes with the original LoRA to 58.</p>
 <p>We’d been so keen to see what the new adapter could learn that we’d nearly missed what the old one already knew.</p>
 
 <h2>Where do you stop the conversation?</h2>
@@ -72,7 +72,7 @@
 <details><summary>Sources and credits</summary>
 <p>The two excerpts come from our field notes on Ministral and Classifier Studio. The line about timing comes from a retrospective with the Antigravity agent that worked on AutoResearch.</p>
 <ul><li><a href="../opt-meta/evidence/result.json">Glimmer training results for each setting <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
-<li><a href="../ft-mistral/reft.html#permission">Ministral and the 200 routine tasks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
+<li><a href="../ft-mistral/reft.html#repeat">Ministral and the 200 routine tasks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-hf/index.html#first-contact">Qwen’s first-message test <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-gemma/gallery.html">Closeby’s staged video clips <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul>
 <p>We used Claude, Codex and Antigravity to help run experiments and review results. We also used AI to help write and edit these notes, draw diagrams and illustrate the stories.</p>

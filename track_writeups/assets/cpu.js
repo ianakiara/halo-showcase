@@ -53,9 +53,10 @@ function renderChoice(index){
 }
 select('#view',renderChoice,0);
 if(numRun)numRun.oninput=()=>renderChoice(selected);
+const runInURL = new URL(location.href).searchParams.get('run');
+const initialRun = /^(?:[1-9]|10)$/.test(runInURL) ? Number(runInURL) : 0;
 select('#run',i=>{
  const v=i?launch.map(a=>a[i-1]):median;
  many('tr',$('#values')).forEach((r,k)=>many('td',r).forEach((td,j)=>td.textContent=((j?k===1:k===0)?ceilFmt:floorFmt)(v[k][j],[1,4,2,2][j])));
  $('#summary').textContent=(i?`Launch ${i}`:'Medians')+` · ${floorFmt(v[1][0]/v[0][0],2)}× the rows/s · ${nfmt(v[0][2]-v[1][2],2)} s saved from launch to exit`;
-},0);
-
+},initialRun);

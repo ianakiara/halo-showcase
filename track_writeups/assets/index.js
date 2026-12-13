@@ -1,14 +1,18 @@
 'use strict';
 
-// Press a category again to return to the complete collection.
+// Keep the collection (and the user's place in it) on a trip to a study and back.
 const filters = $('.index-nav .choices');
 const categories = many('button', filters);
+function remember(changes) {
+  history.replaceState({...history.state, ...changes}, '');
+}
 function showCategory(selected) {
   for (const button of categories) {
     button.setAttribute('aria-pressed', String(button === selected));
     document.getElementById(button.getAttribute('aria-controls')).hidden =
       Boolean(selected && button !== selected);
   }
+  remember({category: selected?.dataset.value || '', study: null});
 }
 for (const button of categories) {
   button.addEventListener('click', () => {
@@ -16,19 +20,37 @@ for (const button of categories) {
   });
 }
 filters.hidden = false;
-
-// Restore hidden sections before following a track or setup link.
-function revealStudy(hash) {
-  const target = document.getElementById(hash.slice(1));
-  if (hash === '#writeups' || target?.closest('.track-group[hidden]')) {
-    showCategory(null);
+function restoreCollection() {
+  const saved = history.state;
+  const selected = categories.find(button => button.dataset.value === saved?.category);
+  if (selected) showCategory(selected);
+  if (saved?.study) {
+    const item = document.getElementById(saved.study);
+    if (item && !item.closest('[hidden]')) item.querySelector('h3 a')?.focus({preventScroll:true});
+    if (item?.matches('.cpu-row')) item.focus({preventScroll:true});
+    remember({study: saved.study});
   }
 }
-window.addEventListener('hashchange', () => {
-  const hash = location.hash;
+restoreCollection();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) restoreCollection();
+});
+$('#writeups').addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || link.pathname === location.pathname || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const study = link.closest('.study, .cpu-row');
+  if (study?.id) remember({study:study.id});
+});
+
+// Resolve same-page navigation before the browser tries to scroll to a hidden section.
+function revealStudy(hash) {
   const target = document.getElementById(hash.slice(1));
+  if (hash === '#writeups' || target?.closest('.track-group[hidden]')) showCategory(null);
+}
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
   const needsScroll = target?.closest('.track-group[hidden]');
-  revealStudy(hash);
+  revealStudy(location.hash);
   if (needsScroll) target.scrollIntoView();
 });
 many('a[href^="#"]').forEach(link => link.addEventListener('click', () => revealStudy(link.hash)));

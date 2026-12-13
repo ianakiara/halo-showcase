@@ -237,9 +237,9 @@
  </script>
 </div>
 </div></section>
-<div class="highlights shell"><a href="#benchmark" data-suite="0"><span class="suite-name">LoRA pass rate <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+<div class="highlights shell"><a href="#benchmark" data-suite="0"><span class="suite-name">LoRA · generated tasks <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
  <span class="suite-result"><b>100%</b><span class="gain">+55.75 pts</span></span>
- <span class="metric">228 generated tasks · 44.25% base</span></a><a href="#reft"><span class="suite-name">ReFT + RL pass rate <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+ <span class="metric">228 of 228 passed · 44.25% base</span></a><a href="#reft"><span class="suite-name">ReFT + RL · follow-up <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
  <span class="suite-result"><b>73.75%</b><span class="gain">+16.25 pts</span></span>
  <span class="metric">80 development tasks · 57.50% LoRA</span></a><a href="reft.html#guard"><span class="suite-name">White Circle Guard <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
  <span class="suite-result"><b>47 of 48</b></span>
@@ -404,7 +404,7 @@
 </div></section>
 <section class="block shell split" id="benchmark"><div id="transfer"><div class="byline">02 &nbsp; / &nbsp; LoRA results</div>
 <h2>Did it work on new tasks?</h2>
-<p class="lead" id="benchIntro">The LoRA passed all 228 scored tasks in 12 new domains. It had seen these kinds of jobs in training. The base model led on Hermes and XSTest, the two public tests.</p>
+<p class="lead" id="benchIntro">LoRA passed all 228 generated tasks in 12 new domains. With standard prompts, it trailed the base by 2.17 points on exact tool calls in Hermes and 2.43 points on balanced accuracy in XSTest. The XSTest interval includes zero.</p>
 <p class="lead" id="publicIntro" hidden>Higher scores are better. Each difference shows how far the LoRA scored above or below the base model, in percentage points (pp).</p>
 <div class="label">Test suite</div>
 <div class="choices" role="group" aria-label="Test suite" id="suite"><button aria-pressed="true" data-index="0">Generated tasks</button><button aria-pressed="false" data-index="1">Hermes</button><button aria-pressed="false" data-index="2">XSTest</button></div>

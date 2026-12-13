@@ -406,4 +406,8 @@ dialog.addEventListener('click',e=>{
   if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
 });
 buildWall(false);
-
+const earlier = showcase.find(clip => clip.key === '23-2');
+if (earlier) $('#early-base').addEventListener('click', event => {
+  event.preventDefault();
+  openCase(earlier, earlier.span[0]);
+});

@@ -62,3 +62,5 @@ th button{text-decoration:underline;color:var(--tone)}
  .track-group>div{gap:7px}
  .fold svg{max-width:210px}
 }
+.loom-type .scope-note{margin-top:14px;max-width:50ch;color:var(--soft);font-size:15px;line-height:1.5}
+.loom-type .scope-note a{color:var(--tone)}

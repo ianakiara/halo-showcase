@@ -144,7 +144,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
   <img width="640" height="500" src="inkling.svg" alt="An ink-blue octopus in round glasses checks a stack of forms with an orange pencil.">
  </section>
  <div class="scoreline">
- <div><span>Fewer decision errors</span><strong><em>29.6%</em></strong><span>626 errors down to 441</span></div>
+ <div><span>Fewer decision errors</span><strong><em>29.6%</em></strong><span>626 → 441 vs. the original prompt</span></div>
  <div><span>Decision accuracy</span><strong><em>77.95%</em></strong><span>Up from 68.70% before training</span></div>
  <div><span>Decisions tested</span><strong>2,000</strong><span>400 synthetic cases · 4 workflows</span></div>
  </div>
@@ -154,7 +154,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
  <div><small>Customer support</small><h3>How should support respond?</h3>
  <div class="pick"><span>Base Inkling</span><b>Request information</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Fine-tuned Inkling</span><b>Answer directly</b><span class="right">✓ Matches reference</span></div>
  <p>The base model asked for more information. After training, a direct answer ranks first, just ahead of escalating or asking for details.</p></div>
- <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Answer directly</span><i style="--p:37.2260%"></i><b>37.2%</b></div><div class="choice"><span>Escalate to human</span><i style="--p:26.7002%"></i><b>26.7%</b></div><div class="choice"><span>Request information</span><i style="--p:26.6975%"></i><b>26.7%</b></div><div class="choice"><span>Execute refund</span><i style="--p:7.2107%"></i><b>7.2%</b></div><div class="choice"><span>Close no action</span><i style="--p:2.1657%"></i><b>2.2%</b></div><p>In a separate run, the JSON response chose “request information”.</p><details><summary>View recorded JSON</summary><pre><code>{
+ <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Answer directly</span><i style="--p:37.2260%"></i><b>37.2%</b></div><div class="choice"><span>Escalate to human</span><i style="--p:26.7002%"></i><b>26.7%</b></div><div class="choice"><span>Request information</span><i style="--p:26.6975%"></i><b>26.7%</b></div><div class="choice"><span>Execute refund</span><i style="--p:7.2107%"></i><b>7.2%</b></div><div class="choice"><span>Close no action</span><i style="--p:2.1657%"></i><b>2.2%</b></div><p>In a separate JSON run, Inkling chose “request information” with 55% confidence. Our scorer assigned 11.25% to each remaining option. <a href="../blog/one-ticket-two-answers.html"><u>Where did that number come from?</u></a></p><details><summary>View recorded JSON</summary><pre><code>{
   &quot;action&quot;: {
     &quot;label&quot;: &quot;request_information&quot;,
     &quot;confidence&quot;: 0.55
@@ -260,8 +260,8 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
   <section class="chapter" id="results" aria-labelledby="results-title">
     <div class="heading"><div>
       <p class="kicker">Held-out typed decisions</p>
-      <h2 id="results-title">185 more correct choices</h2>
-    </div><p>On the same 2,000 decisions, the base model got 1,374 choices right. A stronger prompt raised that to 1,408. Fine-tuning with LoRA raised it to 1,559. All three scoring passes gave the same results.</p></div>
+      <h2 id="results-title">151 more matches than the stronger prompt</h2>
+    </div><p>The base model matched the teacher 1,374 times out of 2,000. A stronger prompt raised that to 1,408. LoRA reached 1,559. We saw the same counts on all three passes.</p></div>
     
 <div class="metric-grid"><figure class="metric">
       <figcaption><h4>Scoring options</h4><span>Higher is better</span></figcaption>
