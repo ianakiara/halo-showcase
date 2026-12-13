@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What we’ll remember about Halo · HaloCompetition Blog</title><meta name="description" content="Of all the numbers we saved from the competition, one of our favorites is the 36 seconds between two messages.">
+<title>What we’ll take with us · HaloCompetition Blog</title><meta name="description" content="If we could start the Halo competition again, we’d spend the first morning asking people to show us an ordinary day.">
 <link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="closing.css"><script src="read.js" defer></script></head>
 <body class="last-letter"><a href="#main" class="skip">Skip to content</a>
 <header class="mast"><div class="wrap"><a class="brand" href="../index.html" aria-label="HaloCompetition home">Halo<span>Competition</span></a>
@@ -8,65 +8,57 @@
 <main id="main"><div class="progress" aria-hidden="true"></div>
     <article class="post">
     <header class="article-header measure"><a href="index.html" class="back"><svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg> Field notes</a><span class="section">Closing notes</span>
-    <h1>What we’ll remember about Halo</h1><p class="dek">Of all the numbers we saved from the competition, one of our favorites is the 36 seconds between two messages.</p>
+    <h1>What we’ll take with us</h1><p class="dek">If we could start the Halo competition again, we’d spend the first morning asking people to show us an ordinary day.</p>
     <div class="byline"><strong>HaloCompetition team</strong><time class="date" datetime="2026-12-12">Dec 12, 2026</time><span class="date">4 min read</span><a href="#sources">Sources ↓</a></div></header>
 <figure class="night-desk"><img src="art/closing.webp" srcset="art/closing-small.webp 820w, art/closing.webp 1774w" sizes="(max-width: 720px) 100vw, (max-width: 1070px) 89vw, 948px" width="1774" height="887" fetchpriority="high" alt="A tiny toy robot watches a cat asleep on a notebook under a white moon. The handwritten pages read “White Circle” and “Halo Competition”."></figure>
 <div class="body measure">
-<p>With one run left in the Glimmer experiment, we knew exactly how much it could add to our speedup score. Zero.</p>
-<p>We wanted to train Glimmer on a whole conversation, up to 32,768 tokens on one GPU. Cut off the beginning and you might lose the instruction the last reply depends on. Stock Halo had already run out of memory at that length, so we had no baseline for a speed comparison.</p>
-<p>Then we nearly ran out of time ourselves.</p>
-<figure class="night-log" id="data" aria-labelledby="log-label">
-  <figcaption id="log-label">That evening, from the logs <span>December 12 · Pacific time</span></figcaption>
-  <ol>
-    <li><time datetime="2026-12-12T17:10:39-08:00">17:10:39</time><span>An Antigravity agent spots a problem. At this pace the last run will miss its cutoff by a minute or two.</span></li>
-    <li><time datetime="2026-12-12T17:11:15-08:00">17:11:15</time><span>Claude confirms a backup job is in the queue. It will pick up any unfinished work.</span></li>
-    <li><time datetime="2026-12-12T17:28:40-08:00">17:28:40</time><span>The 40-minute slot ends. We still need that last run.</span></li>
-    <li><time datetime="2026-12-12T17:51:04-08:00">17:51:04</time><span>The backup has finished. All three 32K runs fit on one GPU. The final checks pass.</span></li>
-  </ol>
-</figure>
-<p>Codex checked the result against the individual runs. Glimmer trained at <a href="the-seven-glimmer-runs.html">2.9869× the stock rate</a>, the geometric mean across the seven settings both versions finished.</p>
-<p>We still keep coming back to <a href="fitting-32k.html#data">the 32K row</a>. That’s the one that lets us keep the whole conversation.</p>
-<p>It took three sets of logs to put that evening back together. The first message had an estimate of how far short we’d fall. Thirty-six seconds later, someone with access to the queue had acted on it. We’d like to keep that habit of passing on a rough estimate while there’s still time to use it.</p>
+<p>For the last page of these field notes, we brought back the cat and the red alarm clock from <a href="the-always-alert-test.html">our Closeby story</a>. This time the clock is quiet.</p>
+<p>In one of the staged videos we used to develop Closeby, someone sits down to write. Our fall detector raises an alert. We wanted it to notice a fall quickly. We also wanted that person to be able to finish a sentence in peace.</p>
+<p>Now that we’ve put all nine stories in one place, we can see how often the everyday cases changed our minds.</p>
 
-<p>When we asked the Antigravity agent working on <a href="what-autoresearch-found.html">AutoResearch</a> what it would remember, it said “a microbenchmark win is only a hypothesis.” One change saved nine milliseconds in a test it won twenty times in a row. We couldn’t detect a speedup when we timed all 100,000 rows. We’d put the stopwatch where the person waiting for the job would put it.</p>
-
-<h2>The hundred answers we got back</h2>
-<p>We nearly threw away the most useful part of our tool planner. A new adapter had pulled ahead on the hard requests. Then we opened the results for the 200 routine ones.</p>
-<figure class="night-quote">
+<h2>The jobs we took for granted</h2>
+<p>Our new adapter for Ministral could plan more of the difficult tool calls we’d asked it to make. Then we checked the 200 routine jobs.</p>
+<figure class="night-quote" id="data">
   <blockquote>“Our original LoRA had solved 198. The new ReFT adapter solved 98.”</blockquote>
   <figcaption><a href="ministral-permission.html">Teaching Ministral when to say yes</a></figcaption>
 </figure>
-<p>On <a href="the-missing-letter.html">SQL repairs</a>, our 17 MB adapter could fix a query without its larger teacher. We tried to leave the teacher behind again, this time with Ministral. We lost a hundred correct answers.</p>
-<p>So we kept the original LoRA, turned its strength down to 40% and used Halo’s reinforcement learning trainer to teach ReFT to make small corrections. On the first pass it handled 199 of those 200 routine tasks. We’d been so keen to see what the new adapter could learn that we’d almost missed what the old one already knew.</p>
+<p>With <a href="the-missing-letter.html">Nemotron</a>, we’d taught a small adapter to repair SQL queries and could leave the larger teacher behind. We thought we could do it again.</p>
+<p>Ministral gave us a reason to keep both. We turned the original LoRA down to 40% strength and used Halo’s reinforcement learning trainer to teach ReFT to make small corrections. On the first pass, the two together handled 199 of those 200 jobs.</p>
+<p>We’d been so keen to see what the new adapter could learn that we’d nearly missed what the old one already knew.</p>
 
-<h2>What we’d ask on day one</h2>
+<h2>Where do you stop the conversation?</h2>
+<p>We spent part of the competition making room for <a href="fitting-32k.html#data">32,768 tokens on a single GPU</a> so Glimmer could train on longer conversations. The last reply can depend on a detail in the very first message.</p>
+<p>Then we tried routing support tickets in Classifier Studio. Suddenly one message was enough. A second one could give the game away.</p>
 <figure class="night-quote">
   <blockquote>“We’d tested how well Qwen could sort the archive. Who should get the next ticket?”</blockquote>
   <figcaption><a href="before-the-first-reply.html">What 20 chats taught Qwen about customer support</a></figcaption>
 </figure>
-<p>In Classifier Studio, we trained Qwen3-0.6B on four chats per queue. On 60 other synthetic conversations, it matched 53 tags, up from 20 before training. Then we noticed that in 51 of those conversations, someone from support had already replied.</p>
-<p>We wrote 60 new fictional customer messages, each just the first message in a chat. The same adapter matched 35 tags, up from 17 for plain Qwen. We’d changed the messages too, so we couldn’t tell how much the replies had helped. Now we know where we’d start.</p>
-<p><strong>What can the person making this decision actually see at the time?</strong></p>
-<p>That question takes us back to the person who sat down to write in the video that opens this blog. Our <a href="the-always-alert-test.html">fall detector</a> sounded the alarm. In a different clip, someone fell and got up so quickly that a rule we tried called off the alert. Getting back up was useful news. The fall still happened.</p>
+<p>We trained Qwen3-0.6B on four chats per support queue. It matched 53 of 60 tags in a synthetic inbox, up from 20 before training. But someone from support had already replied in 51 of those chats.</p>
+<p>So we tried 60 new fictional opening messages. Plain Qwen matched 17 tags. Our adapter matched 35. The messages had changed too, so we couldn’t tell how much the replies had helped. We did know which test we’d want to show a support team.</p>
 
+<h2>The first page of our next notebook</h2>
+<p>We have a line for the margin already. When we asked the Antigravity agent that worked on <a href="what-autoresearch-found.html">AutoResearch</a> what it would take away, it told us “a microbenchmark win is only a hypothesis.” One edit won twenty short timing tests in a row. We couldn’t tell the difference when we timed all 100,000 rows.</p>
+<p>So we’ll time the job from the moment someone starts it to the moment they can use the result.</p>
+<p>We’ll keep training with Halo long after this competition. Before our next run, we’ll ask someone who does the job to walk us through a few ordinary cases. We’ll stop each one at the moment they had to decide and set it aside for testing.</p>
+<p>Then we’d like to sit down with that person, put the model’s answers from before and after training side by side, and ask, <strong>“Which answer would have helped you that day?”</strong></p>
 <section class="night-thanks" id="thanks" aria-labelledby="thanks-title">
 <h2 id="thanks-title">Before we turn out the light</h2>
-<p>Thank you to the White Circle team for building Halo and giving us a reason to take these ideas all the way from a notebook to a working model. We used <a href="../ft-nemotron/index.html#guard">White Circle Guard</a> to help choose our SQL training examples.</p>
+<p>Thank you to the White Circle team for building Halo and bringing us together for this competition. We used <a href="../ft-nemotron/index.html#guard">White Circle Guard</a> to help choose our SQL training examples.</p>
 <p>Thanks to the OpenRouter team. In Studio we used their service to have DeepSeek draft practice conversations and two other models check the labels independently.</p>
-<p>Thank you to everyone who shared a model, a dataset or a test we could run ourselves.</p>
-<p>A special thank-you to the people in the staged videos. Someone had to act out the falls. Someone also had to sit down and do something completely ordinary. We needed both.</p>
-<p>And thank you for reading. If we get Closeby right, the next time that person sits down to write, the only thing you’ll hear is the pen.</p>
+<p>Thank you to everyone who shared a model, a dataset or a test we could run ourselves. And a special thank-you to the people in the staged videos. Someone had to act out the falls. Someone also had to sit down and do something completely ordinary. We needed both.</p>
+<p>This competition will always have a place in our hearts. If we could tuck one picture between the pages of this notebook, we’d choose that quiet moment at the desk.</p>
+<p>Thank you for reading. If we get Closeby right, the next time that person sits down to write, the only thing you’ll hear is the pen.</p>
 <div class="night-sign"><span>Until next time,</span><strong>@ianakiara &amp; @anispiderman</strong></div>
 </section>
 </div></article>
 <section id="sources" class="sources measure" aria-label="Sources and credits">
 <details><summary>Sources and credits</summary>
-<p>We reconstructed the evening of December 12 from time-stamped messages and run records across Antigravity, Claude and Codex. The timeline summarizes those records. The two extracts come from our field notes.</p>
+<p>The two excerpts come from our field notes on Ministral and Classifier Studio. The line about timing comes from a retrospective with the Antigravity agent that worked on AutoResearch.</p>
 <ul><li><a href="../opt-meta/evidence/result.json">Glimmer training results for each setting <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-mistral/reft.html#permission">Ministral and the 200 routine tasks <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-hf/index.html#first-contact">Qwen’s first-message test <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li>
 <li><a href="../ft-gemma/gallery.html">Closeby’s staged video clips <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></li></ul>
-<p>We used AI to help run experiments, draft and edit these notes, draw diagrams and illustrate the stories.</p>
+<p>We used Claude, Codex and Antigravity to help run experiments and review results. We also used AI to help write and edit these notes, draw diagrams and illustrate the stories.</p>
 </details>
 </section>
 <aside class="next measure restart"><a href="the-missing-letter.html"><div><span>Back to the first story <svg class="arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></span><h2>The SQL fix our LoRA teacher missed</h2></div></a></aside>

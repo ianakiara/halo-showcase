@@ -12,15 +12,6 @@
 .last-letter .body h2{font:700 clamp(30px,3vw,41px)/1.08 var(--serif);letter-spacing:-.042em;color:var(--night);margin:1.35em 0 .59em}
 .last-letter .body p a{text-decoration-color:#869ab0}
 .last-letter .body strong{color:var(--night)}
-.night-log{margin:1.55em auto 1.6em;font:16px/1.48 var(--s)}
-.night-log figcaption{margin:0;border-block:1px solid var(--night);padding:10px 0;display:flex;justify-content:space-between;align-items:baseline;text-align:left;gap:6px 12px;flex-wrap:wrap;color:var(--night);font:650 17px/1.2 var(--s)}
-.night-log figcaption span{font:normal 14px/1.4 var(--s);color:var(--grey)}
-.night-log ol{padding:8px 0;margin:0;list-style:none;border-bottom:1px solid var(--rule)}
-.night-log li{display:grid;grid-template-columns:7.6em minmax(0,1fr);padding:11px 0;align-items:baseline;position:relative}
-.night-log li:not(:last-child)::before{content:"";position:absolute;left:6.17em;top:calc(11px + .75em);height:100%;border-left:1px solid #c9cdd0}
-.night-log time{font:600 15px/1.55 var(--s);font-variant-numeric:tabular-nums;color:var(--hot)}
-.night-log time::after{content:"";position:absolute;left:calc(6.17em - 4px);top:calc(11px + .75em - 4px);border-radius:50%;width:9px;height:9px;background:var(--hot);font-size:16px;box-shadow:0 0 0 4px var(--paper)}
-.night-log li:last-child time::after{background:var(--ember)}
 .night-quote{margin:1.4em 0 1.5em;padding-left:clamp(18px,3vw,32px);border-left:3px solid #df6841}
 .night-quote blockquote{font:italic clamp(25px,2.45vw,34px)/1.22 var(--serif);letter-spacing:-.024em;color:var(--night);text-wrap:pretty;margin:0}
 .night-quote figcaption{margin:12px 0 0;text-align:left;font:500 15px/1.4 var(--s)}
@@ -54,10 +45,5 @@
 }
 @media(max-width:465px){
  .last-letter .byline strong{flex-basis:100%}
- .night-log figcaption{display:block}
- .night-log figcaption span{display:block;margin-top:4px}
- .night-log li{grid-template-columns:5.3em auto}
- .night-log li::before,.night-log time::after{display:none}
- .night-log time{font-size:14px}
 }
-@media print{.night-desk{width:65%}.night-quote,.night-sign,.night-log{break-inside:avoid}.night-log time::after{display:none}}
+@media print{.night-desk{width:65%}.night-quote,.night-sign{break-inside:avoid}}
