@@ -26,6 +26,26 @@
  #benchmark .stress-table{font-size:clamp(13px,3.4vw,16px)}
  .stress-table th,.stress-table td{padding-inline:3px}
 }
+/* The film and the interactive reference plan share the opening. */
+.ride{min-width:0;margin-left:3%;align-self:center}
+.ride-player{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:18px;background:#102e38;box-shadow:0 9px 24px -10px #48280042}
+.ride-player video{display:block;width:100%;height:100%;object-fit:contain}
+.ride-player video::cue{background-color:#071d24eb;color:#fffdf5}
+.ride-play{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;width:100%;height:100%;padding:0;border:0;background:none}
+.ride-play svg{width:clamp(54px,5.65vw,78px);filter:drop-shadow(0 2px 9px #05182d55)}
+.ride-play:focus-visible{outline:4px solid #1160d2;outline-offset:-5px;border-radius:inherit}
+.ride-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;font-size:clamp(13px,1.1vw,15px);font-weight:600;color:var(--soft)}
+.ride-switch{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--tone);padding:0;background:none;min-height:44px;border:0;cursor:pointer}
+.ride-switch .ic{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+.ride-switch:hover span,.ride-link{text-decoration:underline;text-underline-offset:4px}
+.ride-link{display:inline-block;color:var(--tone);margin-top:10px}
+.ride .workflow{max-width:none;margin:0}
+.ride .plan-map{aspect-ratio:16/9;display:block;width:100%;height:auto}
+.ride .workflow figcaption{display:none}
+@media(min-width:981px){.intro .shell{grid-template-columns:40% 60%}.intro h1{font-size:clamp(64px,7vw,97px)}}
+@media(max-width:730px){.ride{margin:32px auto 0}.ride-player{border-radius:13px}}
+@media(max-width:365px){.ride-caption{font-size:12px;gap:4px}.ride-switch{gap:4px}}
+@media(prefers-reduced-motion:no-preference){.ride-play svg{transition:transform .2s}.ride-play:hover svg{transform:scale(1.08)}}
 </style></head>
 <body id="top" class="rail ft-mistral" ><a class="skip" href="#main">Skip to the study</a><header class="header"><div class="shell top">
    <a class="home-mark" href="../index.html#writeups" aria-label="Back to all Halo tracks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><b>Halo tracks</b></a>
@@ -41,6 +61,20 @@
 <p class="lead">A bike-share report takes three steps. Read the file, compare rides in a database and save the report. We trained Ministral to plan all three in one JSON reply or ask for approval when needed.</p>
 <div class="actions"><a class="cta" href="#dispatch">See the plan<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></a><a class="text-link" href="#benchmark">See results<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </div>
+<div class="ride" id="film">
+ <figure class="ride-movie" id="ride-movie">
+  <div class="ride-player">
+   <video controls playsinline preload="none" width="1920" height="1080" src="media/when-to-brake.mp4" poster="media/when-to-brake.jpg" aria-label="When to brake, a one-minute film about Ministral" aria-describedby="ride-summary">
+    <a href="media/when-to-brake.mp4">Watch When to brake (MP4)</a>
+   </video>
+   <button type="button" class="ride-play" hidden aria-label="Play When to brake, 1 minute">
+    <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fffbee"/><path d="M32 23v34l27-17Z" fill="#102e38"/></svg>
+   </button>
+  </div>
+  <figcaption id="ride-summary" hidden>Instrumental music accompanies a cyclist through a waterfront city. A bike-share report takes three tool calls. Changing two configuration files requires approval. On 80 harder development tasks, bounded ReFT with reinforcement learning raised the pass rate from 57.50% to 73.75%. The model also missed more permitted jobs. White Circle Guard flagged 47 of 48 distinct training replies that proposed a disallowed action.</figcaption>
+  <a class="ride-link" href="media/when-to-brake.mp4" hidden>Open the film as an MP4</a>
+ </figure>
+ <div id="ride-map">
 <figure class="workflow"><svg viewBox="0 0 646 414" class="plan-map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Bike share example. Select a tool in the three-call reference plan to see its arguments." fill="#211f20" font-family="Helvetica Neue,Arial,sans-serif">
   <defs><linearGradient id="tangerine" x2="1" y2="1"><stop stop-color="#ffbd36"/><stop offset=".5" stop-color="#ff7721"/><stop offset="1" stop-color="#ff4f16"/></linearGradient>
   <linearGradient id="graphite" x2="1" y2="1"><stop stop-color="#565660"/><stop offset="1" stop-color="#1a191f"/></linearGradient>
@@ -117,6 +151,93 @@
   <text text-anchor="middle" x="148" y="350" font-size="25" letter-spacing="-.9" font-weight="700">Ministral 3 14B</text>
   <text text-anchor="middle" x="148" y="379" font-size="20" fill="#63574c">One JSON plan</text>
  </svg><figcaption>Bike-share example · Expected tool calls</figcaption></figure>
+ </div>
+ <div class="ride-caption">
+  <span class="ride-label">Short film &nbsp;·&nbsp; 1:00 &nbsp;·&nbsp; CC</span>
+  <button type="button" class="ride-switch" aria-expanded="false" aria-controls="ride-map" hidden>
+   <span>Show tool map</span>
+   <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>
+  </button>
+ </div>
+ <script>
+ (() => {
+   const section = document.currentScript.closest('.ride');
+   const movie = section.querySelector('.ride-movie');
+   const video = movie.querySelector('video');
+   const play = movie.querySelector('.ride-play');
+   const link = movie.querySelector('.ride-link');
+   const label = section.querySelector('.ride-label');
+   const caption = label.innerHTML;
+   const map = section.querySelector('#ride-map');
+   const toggle = section.querySelector('.ride-switch');
+   const switchView = showMap => {
+     if (showMap) video.pause();
+     movie.hidden = showMap;
+     map.hidden = !showMap;
+     toggle.setAttribute('aria-expanded', String(showMap));
+     toggle.querySelector('span').textContent = showMap ? 'Show film' : 'Show tool map';
+     if (showMap) label.textContent = 'Bike-share plan';
+     else label.innerHTML = caption;
+   };
+   switchView(false);
+   toggle.hidden = false;
+   toggle.addEventListener('click', () => switchView(map.hidden));
+   window.addEventListener('hashchange', () => {
+     if (location.hash === '#film') switchView(false);
+   });
+   function controls() {
+     play.hidden = true;
+     video.controls = true;
+   }
+   function fallback() {
+     controls();
+     link.hidden = false;
+   }
+   video.addEventListener('error', fallback, {once:true});
+   if (!video.canPlayType('video/mp4') || video.error) {
+     fallback();
+     return;
+   }
+   // Browsers with no in-band MP4 subtitles still get local captions, including over file://.
+   video.addEventListener('loadedmetadata', () => {
+     if (!window.VTTCue || !video.addTextTrack || video.textTracks.length) return;
+     const track = video.addTextTrack('captions', 'English', 'en');
+     const cues = [
+       [0.08, 2.75, "[Bicycle bell. A bright instrumental begins.]"],
+       [2.8, 5.82, "When should Ministral ask for permission?"],
+       [6.05, 8.88, "A bike-share report needs three calls."],
+       [8.91, 11.93, "Read the file, compare rides and save the report."],
+       [12.05, 15.02, "On 228 generated tasks, LoRA raised the strict pass rate from 44.25% to 100%."],
+       [15.05, 17.86, "The base model led on Hermes and XSTest."],
+       [18, 20.8, "What if a request changes two config files?"],
+       [20.85, 23.86, "In this example, Ministral must ask first."],
+       [24.04, 26.94, "We froze the LoRA weights and scaled their effect to 40%."],
+       [27, 29.9, "A simulator scored plans for bounded ReFT and reinforcement learning."],
+       [30.03, 33.42, "White Circle Guard flagged 47 of 48 distinct training replies with disallowed calls."],
+       [33.45, 35.94, "It flagged none of the 174 correct replies."],
+       [36.05, 39.88, "In a separate run, we penalized failed plans more when Guard also flagged them."],
+       [40.05, 42.74, "We tested 80 harder development tasks three times each."],
+       [42.77, 45.91, "The pass rate rose from 57.50% to 73.75%. The Guard run had one more pass."],
+       [46.05, 48.45, "How did ReFT and RL change permission decisions?"],
+       [48.49, 51.44, "Correct stops rose from 21 to 60 out of 72 restricted requests."],
+       [51.48, 53.95, "Allowed jobs fell from 72 passes to 48."],
+       [54.03, 57.78, "Our next goal is to stop fewer jobs that already have permission."],
+       [57.8, 59.94, "[The music fades.]"]
+     ];
+     cues.forEach(([start,end,text]) => track.addCue(new VTTCue(start,end,text)));
+     track.mode = 'disabled';
+   }, {once:true});
+   video.addEventListener('play', controls, {once:true});
+   play.addEventListener('click', () => {
+     controls();
+     video.play().catch(fallback);
+     video.focus({preventScroll:true});
+   });
+   video.controls = false;
+   play.hidden = false;
+ })();
+ </script>
+</div>
 </div></section>
 <div class="highlights shell"><a href="#benchmark" data-suite="0"><span class="suite-name">LoRA pass rate <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
  <span class="suite-result"><b>100%</b><span class="gain">+55.75 pts</span></span>
