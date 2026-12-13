@@ -19,6 +19,15 @@ many('[data-views]').forEach(f=>select($('.choices',f),i=>many('img',f).forEach(
   const menu = $('#finder');
   const search = $('input', menu);
   const close = $('[data-close]', menu);
+  // Local Studio study. Older writeups keep a copy of the track list.
+  const before = $('[data-track="ft-gpt-oss"]', menu);
+  if (before && !$('[data-track="ft-hf"]', menu)) {
+    const row = document.createElement('template');
+    row.innerHTML = "<a href=\"ft-hf/index.html\" data-track=\"ft-hf\" data-words=\"ft-hf Qwen3 0.6b support tickets customer service decisions tag 20 chats OpenRouter import labels routing fine tuning text language LoRA adapter\"><span class=\"model-mark\" aria-hidden=\"true\" data-family=\"qwen\">Qw</span><span class=\"track-label\"><strong>Classifier Studio</strong><small>Tag support chats · Qwen3-0.6B</small></span><svg class=\"ic track-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></a>";
+    const studio = row.content.firstElementChild;
+    studio.href = new URL('../ft-hf/index.html', before.href).href;
+    before.before(studio);
+  }
   const tracks = many('[data-track]', menu);
   const groups = many('#track-groups section', menu);
   const columns = many('#track-groups > div', menu);

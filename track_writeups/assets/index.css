@@ -336,3 +336,23 @@ h1 svg{position:absolute;bottom:-.04em;left:2%;width:100%;color:#ffba34;z-index:
  .welcome .actions{gap:10px}
  .welcome .actions a{font-size:13px}
 }
+/* Classifier Studio and a shared setup list for six adapters. */
+#ft-hf .cover{background-color:#e9f4ed;background-image:radial-gradient(#55826433 .9px,transparent 1px);background-size:12px 12px}
+#ft-hf .cover>img{padding:0;mix-blend-mode:normal}
+#fine-tuning:not(.subset) .setup{grid-column:1/-1;grid-row:auto}
+#fine-tuning:not(.subset) .setup ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gutter)}
+@media(min-width:1220px){
+ #fine-tuning:not(.subset) .setup ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:996px){
+ #fine-tuning.subset:not(.single) .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #fine-tuning.subset:not(.single) .studies-label .model-mark{display:inline-grid}
+}
+@media(min-width:681px){
+ #fine-tuning.subset:not(.single) .setup{grid-column:auto;grid-row:span 6;align-self:stretch;margin-top:0}
+ #fine-tuning.subset:not(.single) .setup ul{display:block}
+}
+@media(max-width:730px){
+ #fine-tuning:not(.subset) .setup ul{display:block}
+}
+/* End Studio */
