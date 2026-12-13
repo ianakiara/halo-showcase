@@ -1,4 +1,20 @@
+node_modules/
+dist/
 .DS_Store
+.cleanup_log.json
+
+# Internal review, brief, audit notes, checksums, and local QA captures
+# (never shipped to the public Lovable/GitHub repository)
+BRIEF.md
+REVIEW.md
+REVIEW_*.md
+CLEANUP.md
+VIDEOS.md
+SHA256SUMS
+screenshots/
+_review/
+
+# Python and local files
 __pycache__/
 *.log
 *.tmp

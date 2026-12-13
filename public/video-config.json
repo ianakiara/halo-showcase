@@ -1,0 +1,138 @@
+{
+  "comment": "Single video hosting map. Leave baseUrl and url empty to serve local bundled MP4s from public/. To move videos to external hosting tomorrow (e.g. HF dataset LFS, R2, or S3), set baseUrl (e.g. 'https://cdn.example.com/halo') or override individual video url entries.",
+  "baseUrl": "",
+  "videos": {
+    "ft-gemma/media/clip-19-2.mp4": {
+      "url": "",
+      "bytes": 15542199,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/replay-19-2-alert-poster.jpg"
+    },
+    "ft-mistral/media/when-to-brake.mp4": {
+      "url": "",
+      "bytes": 9706580,
+      "track": "ft-mistral",
+      "poster": "ft-mistral/media/when-to-brake.jpg"
+    },
+    "ft-hf/media/classifier-studio.mp4": {
+      "url": "",
+      "bytes": 9470054,
+      "track": "ft-hf",
+      "poster": "ft-hf/media/studio.jpg"
+    },
+    "ft-nemotron/media/bounded-reft.mp4": {
+      "url": "",
+      "bytes": 9194652,
+      "track": "ft-nemotron",
+      "poster": "ft-nemotron/media/bounded-reft.jpg"
+    },
+    "ft-gemma/media/gallery/p7.mp4": {
+      "url": "",
+      "bytes": 7233092,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/p7.jpg"
+    },
+    "ft-gpt-oss/media/fastjudge.mp4": {
+      "url": "",
+      "bytes": 7127930,
+      "track": "ft-gpt-oss",
+      "poster": "ft-gpt-oss/media/fastjudge.jpg"
+    },
+    "ft-gemma/media/gallery/p6.mp4": {
+      "url": "",
+      "bytes": 6342203,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/p6.jpg"
+    },
+    "ft-gemma/media/clip-19.mp4": {
+      "url": "",
+      "bytes": 5812629,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/19.jpg"
+    },
+    "ft-gemma/media/gallery/22.mp4": {
+      "url": "",
+      "bytes": 1233516,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/22.jpg"
+    },
+    "ft-gemma/media/gallery/20.mp4": {
+      "url": "",
+      "bytes": 1177265,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/20.jpg"
+    },
+    "ft-gemma/media/gallery/19.mp4": {
+      "url": "",
+      "bytes": 1113371,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/19.jpg"
+    },
+    "ft-gemma/media/gallery/21.mp4": {
+      "url": "",
+      "bytes": 1077111,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/21.jpg"
+    },
+    "ft-gemma/media/gallery/19-2.mp4": {
+      "url": "",
+      "bytes": 945831,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/19-2.jpg"
+    },
+    "ft-gemma/media/gallery/23.mp4": {
+      "url": "",
+      "bytes": 851291,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/23.jpg"
+    },
+    "ft-gemma/media/gallery/20-2.mp4": {
+      "url": "",
+      "bytes": 688498,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/20-2.jpg"
+    },
+    "ft-gemma/media/gallery/21-2.mp4": {
+      "url": "",
+      "bytes": 575721,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/21-2.jpg"
+    },
+    "ft-gemma/media/demo_no_fall_19.mp4": {
+      "url": "",
+      "bytes": 541606,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/demo_no_fall_19_poster.png"
+    },
+    "ft-gemma/media/gallery/23-2.mp4": {
+      "url": "",
+      "bytes": 460083,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/23-2.jpg"
+    },
+    "ft-gemma/media/demo_fall_19-2.mp4": {
+      "url": "",
+      "bytes": 452954,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/demo_fall_19-2_poster.png"
+    },
+    "ft-gemma/media/gallery/24.mp4": {
+      "url": "",
+      "bytes": 448566,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/24.jpg"
+    },
+    "ft-gemma/media/gallery/25.mp4": {
+      "url": "",
+      "bytes": 433750,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/25.jpg"
+    },
+    "ft-gemma/media/gallery/22-2.mp4": {
+      "url": "",
+      "bytes": 315168,
+      "track": "ft-gemma",
+      "poster": "ft-gemma/media/gallery/22-2.jpg"
+    }
+  }
+}
