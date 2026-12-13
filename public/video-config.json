@@ -2,6 +2,12 @@
   "comment": "Single video hosting map. Leave baseUrl and url empty to serve local bundled MP4s from public/. To move videos to external hosting tomorrow (e.g. HF dataset LFS, R2, or S3), set baseUrl (e.g. 'https://cdn.example.com/halo') or override individual video url entries.",
   "baseUrl": "",
   "videos": {
+    "ft-gemma-v2/media/closeby.mp4": {
+      "url": "",
+      "bytes": 28480583,
+      "track": "ft-gemma",
+      "poster": "ft-gemma-v2/media/closeby.jpg"
+    },
     "ft-gemma/media/clip-19-2.mp4": {
       "url": "",
       "bytes": 15542199,

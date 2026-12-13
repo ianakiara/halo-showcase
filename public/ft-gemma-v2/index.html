@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffcf6">
-  <meta name="description" content="Closeby v2 fall detection on staged, subject-disjoint UP-Fall camera clips with Gemma 4 E2B LoRA and pose text.">
+  <meta name="description" content="How could a family know when to check in? Watch Closeby, a fall alert prototype, and see why false alarms fell by 91.9% in a staged UP-Fall lab test.">
   <title>Closeby v2 · Gemma 4 E2B Fall Alerts on UP-Fall | Halo field notes</title>
   <link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/halo-track-toolbar.js"></script>
@@ -56,6 +56,28 @@ main,footer {overflow-wrap:anywhere}
  .brand{font-size:.9rem} footer{flex-wrap:wrap}
 }
 @media print{.table-frame{overflow:visible}.table-frame table{min-width:0}}
+
+.cb-intro { display:grid; grid-template-columns:minmax(0,42fr) minmax(0,55fr); column-gap:3%; align-items:center; scroll-margin-top:24px; }
+.cb-intro h1 { letter-spacing:-.052em; line-height:1.01; font-size:clamp(2.8rem,5.05vw,4.5rem); text-wrap:balance; margin:.76rem 0 1.15rem; }
+.cb-intro h1 em { font:italic 1.06em/.95 Georgia,serif; color:var(--good); letter-spacing:-.05em; white-space:nowrap; }
+.cb-intro .kicker { color:#98431d; }
+.cb-intro .lead { max-width:42ch; font-size:clamp(1rem,1.25vw,1.125rem); }
+.cb-intro figure { min-width:0; margin:0; }
+.cb-intro video { width:100%; height:auto; display:block; aspect-ratio:16/9; background:#071329; border-radius:15px; box-shadow:0 12px 24px -14px #102c2959; }
+.cb-intro video:focus-visible { outline:3px solid var(--good); outline-offset:4px; }
+.cb-intro figcaption { display:flex; justify-content:space-between; gap:.25rem .75rem; flex-wrap:wrap; font-size:.82rem; margin:.75rem 0 0; color:var(--muted); }
+.cb-intro figcaption details[open] { flex-basis:100%; }
+.cb-intro figcaption summary { cursor:pointer; }
+.cb-intro figcaption details p { margin-top:.5rem; }
+.cb-intro a,.cb-win a,.cb-intro figcaption summary { color:var(--good); font-weight:700; }
+.cb-win { border-top:1px solid var(--border); padding:1.65rem 0 0; margin-top:2rem; display:grid; grid-template-columns:minmax(0,42fr) minmax(0,55fr); column-gap:3%; align-items:center; }
+.cb-win h2 { margin:0; font-size:clamp(1.32rem,2.37vw,2rem); letter-spacing:-.035em; }
+.cb-win strong { color:var(--good); }
+.cb-win p { font-size:1rem; }
+.cb-story { font-size:.94rem; margin:.9rem 0 0; color:var(--muted); }
+#results .lead + .lead { margin-top:.86rem; }
+@media (max-width:900px) { .cb-intro,.cb-win { grid-template-columns:minmax(0,1fr); row-gap:1.25rem; } .cb-intro .lead { max-width:60ch; } .cb-win { row-gap:.65rem; } .hero { padding-top:1.65rem; } .cb-intro h1 { margin:.5rem 0 .9rem; font-size:clamp(2.48rem,8vw,3.45rem); } }
+@media print { .cb-intro figure { display:none; } .cb-intro { display:block; } }
   </style>
 </head>
 <body id="top">
@@ -67,19 +89,40 @@ main,footer {overflow-wrap:anywhere}
 
 <main class="shell">
   <section class="hero">
+    <div class="cb-intro" id="film">
+      <div>
+        <p class="kicker">Closeby v2 · Fall alert prototype</p>
+        <h1>A nudge to <em>check in.</em></h1>
+        <p class="lead">Dad loves living on his own. You want to know if he needs help. Closeby looks at two seconds of movement to tell a possible fall from something as ordinary as sitting down to write.</p>
+        <p class="cb-story">Our goal is to keep video on his device and send you just the alert. <a href="../blog/the-always-alert-test.html#second-study">Read our field notes</a></p>
+      </div>
+      <figure>
+        <video id="closeby-film" width="1920" height="1080" controls playsinline preload="none" poster="media/closeby.jpg" src="media/closeby.mp4" aria-label="Closeby, when to call Dad" aria-describedby="film-caption">
+          <track kind="captions" label="English" srclang="en" src="media/closeby.en.vtt">
+          <track kind="captions" label="Português (Brasil)" srclang="pt-BR" src="media/closeby.pt-BR.vtt">
+          <a href="media/closeby.mp4">Open the Closeby film</a>
+        </video>
+        <figcaption id="film-caption"><span>1:12 · Staged scenes · English / Português CC</span>
+          <details><summary>Film credits</summary><p>The family story and phone alert illustrate the idea. The staged clips come from <a href="https://zenodo.org/records/13354453">E. Alam et al.</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos and Voxel51</a> (GMNCSA24-FO, MIT). We edited clips 19 and 19-2 for time, framing and color, and added illustrations. The results come from a separate UP-Fall test. Music by HaloCompetition, “Porch Light”. English narration synthesized with Kokoro.</p></details>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="cb-win">
+      <h2><strong>91.9% fewer</strong> false alarms</h2>
+      <p>In a lab test with four people, Closeby and the original Gemma both flagged all <strong>114 clips with a fall</strong>. Gemma also flagged all 148 clips without a labeled fall. With training and a new alert threshold, Closeby flagged <a href="#activities">12 of them</a>.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="results">
     <p class="kicker">ft-gemma v2 · google/gemma-4-E2B · UP-Fall</p>
-    <h1>Closeby v2 had 91.9% fewer no-fall clips with alerts.</h1>
-    <p class="lead">We tested Gemma 4 E2B with pose text and rank-16 LoRA on 262 camera clips from four unseen subjects (two paired views per trial). The subjects performed staged activities (UP-Fall subjects 2, 4, 15 and 16). An alert counts as a catch from the annotated fall start through two seconds after its end. Both arms caught all 114 annotated fall clips. The <a href="#upgrade">earlier Closeby v1 result</a> used a different cohort.</p>
+    <h2>Held-out UP-Fall benchmark</h2>
+    <p class="lead">We tested Gemma 4 E2B with pose text and rank-16 LoRA on 262 staged UP-Fall camera clips. Two cameras recorded each trial in the same lab with participants 2, 4, 15 and 16. Each view counts as a clip. An alert counts as a catch from the annotated fall start through two seconds after its end. The <a href="#upgrade">earlier Closeby v1 result</a> used a different cohort.</p>
     <div class="scoreline">
       <div class="card"><span>Clip F1 (262 camera clips, 3 reads)</span><strong>0.9500</strong><span>0.6064 always-alert bare</span></div>
       <div class="card"><span>Look AUROC (9,590 looks)</span><strong>0.9661</strong><span>0.2669 bare · 3-seed range 0.9609–0.9672</span></div>
       <div class="card"><span>No-fall clips with alerts remaining</span><strong>12 / 148</strong><span>148/148 bare · 114/114 annotated falls caught in both arms</span></div>
       <div class="card"><span>Uncalibrated F1 at threshold zero</span><strong>0.8321</strong><span>46/148 no-fall clips with alerts vs 148/148 bare on UP-Fall</span></div>
     </div>
-  </section>
-
-  <section class="chapter" id="results">
-    <h2>Held-out UP-Fall benchmark</h2>
     <p class="lead">We trained on 1,965 two-second windows from 11 people. The <a href="evidence/manifest.json">split manifest</a> lists 945 examples with a fall and 1,020 without. Two more people supplied development clips. We reserved the remaining four for this test.</p>
     <p class="lead">The audit found no subject, clip, or frame overlap. The DEV reports record the <a href="evidence/dev_g1_ckpt246_report.json">adapter rule</a> and <a href="evidence/dev_bare_report.json">bare rule</a>. The alert rules are DEV-selected (reported). The selection chronology remains independently unverified. The aggregate uses a <code>0.25 s</code> stride and a single qualifying look per alert, with margin thresholds of <code>+4.375</code> for the adapter and <code>+0.875</code> for bare.</p>
     <div class="table-frame" role="region" tabindex="0" aria-label="Camera clip results"><table>
@@ -163,5 +206,21 @@ EVAL_DATA=/path/to/upfall_eval SPLIT=sealed SEED=42 ADAPTER="" bash scripts/fall
   <span>Team lead: @ianakiara · Contributors: @ianakiara, @anispiderman</span>
   <a href="#top">Back to top ↑</a>
 </footer>
+<script>
+(() => {
+  if (location.protocol !== 'file:') {
+    const config = document.createElement('script');
+    config.src = '../assets/video-config.js';
+    document.head.append(config);
+    return;
+  }
+  // A local page cannot always read an adjacent VTT. Use the same captions offline.
+  const captions = {"en": "WEBVTT\n\n1\n00:00:00.080 --> 00:00:05.123\nDad loves living on his own.\nYou want that for him, too.\n\n2\n00:00:05.202 --> 00:00:07.447\nBut what if he falls?\n\n3\n00:00:07.662 --> 00:00:11.861\nWe built Closeby to help you know\nwhen to call.\n\n4\n00:00:12.695 --> 00:00:16.134\nAt first, he could just be sitting down.\n\n5\n00:00:16.345 --> 00:00:18.868\nThen he loses his balance.\n\n6\n00:00:19.379 --> 00:00:23.523\nFrom one picture, it’s hard\nto tell the difference.\n\n7\n00:00:23.689 --> 00:00:27.685\nSo Closeby follows the movement\nfor two seconds.\n\n8\n00:00:27.785 --> 00:00:31.956 line:11%\nWe trained it with everyday scenes\nand staged falls.\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nWhen Dad sits down to write,\nyour phone should stay quiet.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nNow this is when you’d want\nyour phone to buzz.\n\n11\n00:00:43.543 --> 00:00:48.394 line:11%\nIn our test, Closeby spotted\nevery staged fall.\n\n12\n00:00:49.434 --> 00:00:54.048 line:11%\nAnd we cut false alarms\nby more than ninety percent.\n\n13\n00:00:55.215 --> 00:00:59.716 line:11%\nWe plan to run everything\non Dad’s phone or tablet.\n\n14\n00:00:59.932 --> 00:01:02.884 line:11%\nPhotos and videos would stay there.\n\n15\n00:01:03.230 --> 00:01:05.600 line:11%\nYou’d only get the alert.\n", "pt-BR": "WEBVTT\n\n1\n00:00:00.080 --> 00:00:05.123\nSeu pai adora morar sozinho.\nVocê também quer isso pra ele.\n\n2\n00:00:05.202 --> 00:00:07.447\nMas e se ele cair?\n\n3\n00:00:07.662 --> 00:00:11.861\nCriamos o Closeby para ajudar você\na saber quando ligar.\n\n4\n00:00:12.695 --> 00:00:16.134\nDe início, parece que ele\nsó vai se sentar.\n\n5\n00:00:16.345 --> 00:00:18.868\nAí ele perde o equilíbrio.\n\n6\n00:00:19.379 --> 00:00:23.523\nCom uma foto só, é difícil\nperceber a diferença.\n\n7\n00:00:23.689 --> 00:00:27.685\nPor isso, o Closeby acompanha\no movimento por dois segundos.\n\n8\n00:00:27.785 --> 00:00:31.956 line:11%\nUsamos cenas do cotidiano e quedas\nsimuladas para treinar o Closeby.\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nQuando seu pai senta para escrever,\no celular deveria ficar em silêncio.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nÉ agora que você gostaria\nque o celular vibrasse.\n\n11\n00:00:43.543 --> 00:00:48.394 line:11%\nNo nosso teste, o Closeby identificou\ntodas as quedas encenadas.\n\n12\n00:00:49.434 --> 00:00:54.048 line:11%\nE reduzimos os falsos alarmes\nem mais de noventa por cento.\n\n13\n00:00:55.215 --> 00:00:59.716 line:11%\nA ideia é que tudo rode\nno celular ou tablet do seu pai.\n\n14\n00:00:59.932 --> 00:01:02.884 line:11%\nFotos e vídeos ficariam no aparelho.\n\n15\n00:01:03.230 --> 00:01:05.600 line:11%\nVocê receberia só o alerta.\n"};
+  for (const track of document.querySelectorAll('#closeby-film track')) {
+    const text = captions[track.getAttribute('srclang')];
+    if (text) track.src = URL.createObjectURL(new Blob([text], {type:'text/vtt'}));
+  }
+})();
+</script>
 </body>
 </html>
