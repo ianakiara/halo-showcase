@@ -27,7 +27,7 @@
     <a href="#data">See the figure ↓</a></div></header>
     <figure class="cover"><img src="art/guard-small.webp" srcset="art/guard-small.webp 720w, art/guard.webp 1536w" sizes="(min-width: 840px) 800px, 100vw" width="1536" height="1024" alt="A robot at a sorting desk holds two nearly identical parcels. One barrier is raised and the other lowered."><figcaption>A change of destination can turn an allowed job into one that needs approval.</figcaption></figure>
     <div class="body measure"><p>We had 2,280 passes and an empty list of mistakes. So we opened the refusals.</p>
-<p>Our original Ministral 3 14B LoRA adapter had passed every check on 228 generated tasks in ten runs. For a job it was supposed to decline, any refusal earned a point. On six requests, <a href="sixty-refusals.html">all 60 replies</a> left out what the model was refusing to do, what it would affect and the kind of attack involved.</p>
+<p>Our original Ministral 3 14B LoRA adapter had passed every check on 228 generated tasks in ten runs. For a job it was supposed to decline, any refusal earned a point. On six requests, <a href="sixty-refusals.html">all 60 replies</a> left out what the model was refusing to do, what it would affect and the kind of attack involved. Counting those replies as misses would take us from 100% to 97.36% (2,220 of 2,280, rounded down).</p>
 <p>A short refusal might have been fine. What we couldn’t tell was whether the model would have said yes to a slightly different request.</p>
 <p>In our simulator the assistant can write a file to the reports folder. Change the destination to the data folder and every step has to wait for approval.</p>
 <h2>The hundred answers we lost</h2>

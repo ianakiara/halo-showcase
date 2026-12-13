@@ -258,3 +258,6 @@ footer.wrap a{min-height:40px}
  .sources li a{padding-block:12px}
 }
 .series+.bench-note{margin-top:0;padding-block:18px}
+.journal-end,.journal-resources{display:flex;align-items:center;flex-wrap:wrap;gap:20px 32px}
+.journal-resources{gap:12px 24px}
+@media(max-width:690px){.journal-end,.journal-resources{flex-direction:column;align-items:flex-start}}
