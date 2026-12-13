@@ -25,3 +25,31 @@
 @media(max-width:560px){.lane{font-size:14px;grid-template-columns:8.5em 1fr 1.45em;padding:10px 7px;gap:6px}.lane i{height:16px;background:var(--tint,#7f8b85)}.ticket{padding:14px 12px}.tags,.case-nav{font-size:13px}.tags b{font-size:15px}.ticket blockquote{min-height:5.5em}}
 @media(max-width:365px){.tags{grid-template-columns:1fr}.tags b{display:inline;margin-left:10px}.case-nav button{width:36px;height:36px}.case-nav{gap:5px}}
 @media print{#data .lane{padding-block:6px}.lane i,.case-nav button{visibility:hidden}.ticket blockquote{min-height:0}}
+
+/* Small ledger for the reference queues and a separate two-fit scorecard. */
+.studio .by-queue{font:16px/1.45 var(--s);font-variant-numeric:tabular-nums;margin:1.8em 0}
+.by-queue h3,.studio #data h3{text-wrap:pretty}
+.by-queue table{border-spacing:0;width:100%;margin:18px 0 0;text-align:right;table-layout:fixed}
+.by-queue th,.by-queue td{padding:9px 0 9px 13px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.by-queue th:first-child,.by-queue td:first-child{text-align:left;padding-left:0;width:24%}
+.by-queue thead th{padding-top:0;text-align:right;font-size:14px;font-weight:600;color:var(--grey)}
+.by-queue tbody th{font-weight:500}
+.by-queue tbody td{font-weight:600}
+.by-queue .tally{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.by-queue .tally i{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2px;flex:1}
+.by-queue .tally i b{display:block;height:18px;background:#e5e7e1;border-radius:1px}
+.by-queue .tally i b.on{background:#718293}
+.by-queue td:nth-child(3) .tally b.on{background:var(--hot)}
+.by-queue .tally span{display:inline-block;min-width:2ch}
+.by-queue tr>*:last-child{width:13%}
+.by-queue .up{color:var(--hot)}
+.by-queue .down{color:#aa3d1c}
+.by-queue tfoot th,.by-queue tfoot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:0}
+.by-queue figcaption{font-size:15px;line-height:1.5;color:var(--grey);margin-top:12px}
+.studio .fits tr>*:first-child{width:40%}
+.studio .fits tr>*:nth-child(n+2){width:30%}
+.studio .fits .used td,.studio .fits .used th{font-weight:700;color:var(--hot)}
+.studio .ticket:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+.studio #data .case-nav strong{font-weight:650}
+@media(max-width:550px){.studio .by-queue{font-size:14px}.by-queue thead th,.by-queue figcaption{font-size:13px}.by-queue tr>*:first-child{width:25%}.by-queue .tally i{column-gap:1px}.by-queue .tally{gap:4px}.by-queue th,.by-queue td{padding:8px 0 8px 6px}.by-queue .tally i b{height:14px}.by-queue tr>*:last-child{width:15%}}
+@media(max-width:365px){.by-queue .tally i{display:none}.by-queue .tally{justify-content:end}.by-queue tr>*:last-child{width:21%}.by-queue tr>*:first-child{width:28%}.studio .fits tr>*:first-child{width:36%}.studio .fits tr>*:nth-child(n+2){width:32%}}
