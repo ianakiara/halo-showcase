@@ -60,10 +60,7 @@
 .judge-film button svg{display:block;width:clamp(46px,13%,76px);filter:drop-shadow(0 3px 12px #06123670)}
 .judge-film button:focus-visible,.judge-film video:focus-visible{outline:3px solid var(--royal);outline-offset:4px}
 .judge-film button:hover circle{fill:#c3f8ff}
-.judge-film figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px}
-.judge-film figcaption span{font:13px var(--mono);white-space:nowrap}
 .judge-film .film-link{color:var(--royal);text-decoration:underline}
-@media(max-width:390px){.judge-film figcaption{font-size:13px}.judge-film figcaption span{font-size:12px}}
 </style><link rel="stylesheet" href="../assets/halo-reading-links.css">
 <script defer src="../assets/halo-track-toolbar.js"></script>
 <script defer src="../assets/video-config.js"></script>
@@ -91,9 +88,8 @@
        <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#fffdf8"/><path d="M32 22v36l28-18z" fill="#122950"/></svg>
      </button>
    </div>
-   <figcaption>How we trained FastJudge <span>1:04 &nbsp;·&nbsp; CC</span></figcaption>
    <a hidden class="film-link" href="media/fastjudge.mp4">Open the film as an MP4</a>
-   <span hidden id="film-summary">English narration with music. Captions in English and Brazilian Portuguese. In one RewardBench 2 example we picked after scoring (AllenAI, Precise IF, rb2-631, first pair), the user requested only the option. Both judges initially chose the reply with no extra text. When the replies switched sides, only FastJudge followed the shorter reply across all three runs. Direct Preference Optimization (DPO) with fresh replies is a possible use. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On the first pass, accuracy rose from 81.18% to 86.01% on the 9,348 comparisons where both judges made a clear choice.</span>
+   <span hidden id="film-summary">English narration with music. In one RewardBench 2 example we picked after scoring (AllenAI, Precise IF, rb2-631, first pair), the user requested only the option. Both judges initially chose the reply with no extra text. When the replies switched sides, only FastJudge followed the shorter reply across all three runs. Direct Preference Optimization (DPO) with fresh replies is a possible use. We trained a rank-16 adapter using pairs in both orders. On the first RewardBench 2 pass, runaway loops fell from 194 to 5. Across three passes the all-three score rose from 46.21% to 68.10%. On the first pass, accuracy rose from 81.18% to 86.01% on the 9,348 comparisons where both judges made a clear choice.</span>
    <script>
    (() => {
      const film = document.currentScript.closest('figure');
@@ -123,37 +119,36 @@
      // Inline cues also work when the page is opened from a local file.
      if (!window.VTTCue || !video.addTextTrack) return;
      const lines = [
-        [0.24, 3.87, "Say you update your chatbot. How do you know it's better?", "Você atualizou seu chatbot. Como saber se ele melhorou?"],
-        [4.14, 5.78, "We tried an AI judge.", "Testamos um juiz de IA."],
-        [5.82, 8.08, "Sometimes it just kept repeating itself.", "Às vezes, ele ficava se repetindo."],
-        [8.27, 11.97, "We built FastJudge to pick the more helpful of the two replies.", "Criamos o FastJudge para escolher a mais útil das duas respostas."],
-        [12.14, 15.81, "Both say D. But the user asked for just the option.", "As duas dizem D. Mas o pedido era só a opção, sem mais nada."],
-        [16.01, 19.97, "We switched the order. Only FastJudge stuck with the shorter reply.", "Invertemos a ordem. Só o FastJudge manteve a resposta mais curta."],
-        [20.1, 23.9, "DPO could use fresh pairs like this to train a chatbot.", "Com novos pares assim, dá para treinar um chatbot com DPO."],
-        [24.09, 28.18, "To train the judge, we used examples two other AIs agreed on.", "Para treinar o juiz, usamos pares em que duas outras IAs concordaram."],
-        [28.27, 32.22, "Each reply got a turn going first, so position gave no clue.", "Cada resposta vinha primeiro uma vez. A ordem não dava pistas."],
-        [32.4, 34.4, "Think of that top piece as a plug-in.", "A peça de cima é como um complemento."],
-        [34.44, 37.8, "We trained just that part and left the rest alone.", "Só treinamos essa parte. O resto ficou igual."],
-        [38, 40.17, "Each dot is a time the judge got stuck.", "Cada ponto indica que o juiz travou."],
-        [40.21, 41.94, "Look how few are left.", "Olha quantos sobraram."],
-        [42.06, 45.8, "But you can give a perfectly clear answer and still be wrong.", "Só que dá para responder com toda a clareza e ainda assim errar."],
-        [45.98, 47.69, "We knew which reply should win.", "Sabíamos qual resposta deveria vencer."],
-        [47.73, 51.68, "We paired it with three others. One miss, no point.", "Comparamos com três outras. Um erro e o ponto se perde."],
-        [52.04, 54.52, "The original judge got fewer than half right.", "O juiz original acertou menos da metade."],
-        [54.56, 57.64, "FastJudge got about two out of three.", "O FastJudge acertou cerca de duas em cada três."],
-        [57.95, 61.18, "What if we only count cases where both made a clear choice?", "E se contarmos só os casos em que os dois escolheram claramente?"],
-        [61.22, 63.77, "FastJudge still got more right.", "O FastJudge ainda acertou mais."]
+        [0.24, 3.87, "Say you update your chatbot. How do you know it's better?"],
+        [4.14, 5.78, "We tried an AI judge."],
+        [5.82, 8.08, "Sometimes it just kept repeating itself."],
+        [8.27, 11.97, "We built FastJudge to pick the more helpful of the two replies."],
+        [12.14, 15.81, "Both say D. But the user asked for just the option."],
+        [16.01, 19.97, "We switched the order. Only FastJudge stuck with the shorter reply."],
+        [20.1, 23.9, "DPO could use fresh pairs like this to train a chatbot."],
+        [24.09, 28.18, "To train the judge, we used examples two other AIs agreed on."],
+        [28.27, 32.22, "Each reply got a turn going first, so position gave no clue."],
+        [32.4, 34.4, "Think of that top piece as a plug-in."],
+        [34.44, 37.8, "We trained just that part and left the rest alone."],
+        [38, 40.17, "Each dot is a time the judge got stuck."],
+        [40.21, 41.94, "Look how few are left."],
+        [42.06, 45.8, "But you can give a perfectly clear answer and still be wrong."],
+        [45.98, 47.69, "We knew which reply should win."],
+        [47.73, 51.68, "We paired it with three others. One miss, no point."],
+        [52.04, 54.52, "The original judge got fewer than half right."],
+        [54.56, 57.64, "FastJudge got about two out of three."],
+        [57.95, 61.18, "What if we only count cases where both made a clear choice?"],
+        [61.22, 63.77, "FastJudge still got more right."]
      ];
-     for (const [language, name, column] of [['en','English',2],['pt-BR','Português (Brasil)',3]]) {
-       const track = video.addTextTrack('captions', name, language);
-       track.mode = 'disabled';
-       for (const row of lines) {
-         const cue = new VTTCue(row[0], row[1], row[column]);
-         cue.line = 0;
-         cue.size = 96;
-         track.addCue(cue);
-       }
+     const track = video.addTextTrack('captions', 'English', 'en');
+     track.mode = 'hidden';
+     for (const [start, end, text] of lines) {
+       const cue = new VTTCue(start, end, text);
+       cue.line = 0;
+       cue.size = 96;
+       track.addCue(cue);
      }
+     track.mode = 'disabled';
    })();
    </script>
  </figure>
