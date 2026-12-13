@@ -1,31 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 218" width="480" height="218" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 212" width="480" height="212" role="img" aria-labelledby="title desc">
 <title id="title">Three ways to get a value back</title>
 <desc id="desc">To calculate gradients, the trainer can keep a value on the GPU, recompute it or retrieve a saved layer boundary from host RAM.</desc>
-<text x="5" y="24" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="start">Forward</text>
-<text x="475" y="24" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#465851" text-anchor="end">Backward</text>
-<path d="M98 17H365m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<text x="5" y="72" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#162520" text-anchor="start">Save</text>
-<circle cx="128" cy="65" r="6" fill="#006851"/>
-<path d="M136 65H160m-6 -5l6 5 -6 5" stroke="#006851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<rect x="168" y="42" width="160" height="46" rx="4" fill="#d6efe1"/>
-<text x="248" y="71" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#006851" text-anchor="middle">Keep on GPU</text>
-<path d="M336 65H360m-6 -5l6 5 -6 5" stroke="#006851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<rect x="368" y="42" width="108" height="46" rx="4" fill="#e7ece7"/>
-<text x="422" y="71" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#162520" text-anchor="middle">Use value</text>
-<text x="5" y="133" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#162520" text-anchor="start">Recompute</text>
-<circle cx="128" cy="126" r="6" fill="#1746bf"/>
-<path d="M136 126H160m-6 -5l6 5 -6 5" stroke="#1746bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<rect x="168" y="103" width="160" height="46" rx="4" fill="#dce8ff"/>
-<text x="248" y="132" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#1746bf" text-anchor="middle">Run layer again</text>
-<path d="M336 126H360m-6 -5l6 5 -6 5" stroke="#1746bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<rect x="368" y="103" width="108" height="46" rx="4" fill="#e7ece7"/>
-<text x="422" y="132" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#162520" text-anchor="middle">Use value</text>
-<text x="5" y="194" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="650" fill="#162520" text-anchor="start">Offload</text>
-<circle cx="128" cy="187" r="6" fill="#ab3719"/>
-<path d="M136 187H160m-6 -5l6 5 -6 5" stroke="#ab3719" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<rect x="168" y="164" width="160" height="46" rx="4" fill="#ffdfcc"/>
-<text x="248" y="193" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#ab3719" text-anchor="middle">Visit host RAM</text>
-<path d="M336 187H360m-6 -5l6 5 -6 5" stroke="#ab3719" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<rect x="368" y="164" width="108" height="46" rx="4" fill="#e7ece7"/>
-<text x="422" y="193" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#162520" text-anchor="middle">Use value</text>
+<text x="56" y="82" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#162520" text-anchor="middle">Forward</text>
+<text x="423" y="82" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" fill="#162520" text-anchor="middle">Backward</text>
+<path d="M54 104H86Q104 104 104 80.0V49Q104 32 122 32H145" stroke="#006851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M134 32H150m-6 -5l6 5 -6 5" stroke="#006851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="158" y="8" width="164" height="48" rx="4" fill="#d6efe1"/>
+<text x="240" y="39" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="650" fill="#006851" text-anchor="middle">Keep on GPU</text>
+<path d="M330 32H358Q376 32 376 49V82Q376 104 395 104H421" stroke="#006851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M54 104H145" stroke="#1746bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M134 104H150m-6 -5l6 5 -6 5" stroke="#1746bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="158" y="80" width="164" height="48" rx="4" fill="#dce8ff"/>
+<text x="240" y="111" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="650" fill="#1746bf" text-anchor="middle">Recompute</text>
+<path d="M330 104H421" stroke="#1746bf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M54 104H86Q104 104 104 128.0V159Q104 176 122 176H145" stroke="#ab3719" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M134 176H150m-6 -5l6 5 -6 5" stroke="#ab3719" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="158" y="152" width="164" height="48" rx="4" fill="#ffdfcc"/>
+<text x="240" y="183" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="650" fill="#ab3719" text-anchor="middle">Store in RAM</text>
+<path d="M330 176H358Q376 176 376 159V126Q376 104 395 104H421" stroke="#ab3719" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="54" cy="104" r="7" fill="#162520"/>
+<path d="M393 104H420m-6 -5l6 5 -6 5" stroke="#162520" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
 </svg>

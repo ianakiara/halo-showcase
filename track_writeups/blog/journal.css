@@ -180,3 +180,18 @@ nav{gap:16px}.cpu-table tr>:nth-child(2){width:27%}
 .more .teaser{display:flow-root}
 }
 @media(max-width:440px){.more .time{display:none}.more h2{font-size:25px}}
+
+/* Two lead essays share the opening spread. */
+.guard{--hot:#006853}
+.series{border-bottom:1px solid var(--rule);padding-bottom:clamp(28px,3.8vw,46px)}
+.series .teaser h2{text-wrap:balance}
+.series .illus img{object-fit:contain}
+.feature+.more{border-top:0;margin-top:0}
+.body p.pull{font:italic clamp(25px,2.4vw,32px)/1.33 var(--serif);color:var(--ink);border-left:3px solid var(--hot);margin:1.25em 0;padding:0 0 0 clamp(17px,2vw,28px);letter-spacing:-.022em;text-wrap:pretty;break-inside:avoid}
+.body p a{color:var(--hot);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.body code{font:.84em/1.4 Menlo,Consolas,monospace;color:var(--hot)}
+.body p a:hover{text-decoration-thickness:2px}
+@media(max-width:750px){.series .info{flex-wrap:wrap;row-gap:2px}.series .teaser a{gap:18px}}
+@media(max-width:490px){.series .time{display:none}.series .teaser h2{text-wrap:pretty}.series .info{font-size:12px}.series .illus{width:35%}.section{margin-left:7px}.section:before{margin-right:7px}}
+@media(max-width:360px){.series .illus{float:none;width:100%;margin:0 0 15px}.article-header .section,.back{font-size:13px}}
+@media print{.body p.pull{font-size:16pt}}

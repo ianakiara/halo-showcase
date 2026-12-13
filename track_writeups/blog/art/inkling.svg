@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 229" width="480" height="229" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 188" width="480" height="188" role="img" aria-labelledby="title desc">
 <title id="title">Who supplied the probabilities?</title>
 <desc id="desc">Inkling’s JSON says ask for details with 55% confidence. The evaluator gives each of four other actions 11.25%. The separate option scorer puts a direct answer first at 37.2%.</desc>
 <text x="4" y="26" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="650" fill="#006851" text-anchor="start">Model output</text>
@@ -16,5 +16,4 @@
 <text x="299" y="162" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="650" fill="#1746bf" text-anchor="middle">11.25%</text>
 <rect x="361" y="134" width="115" height="44" rx="4" fill="#dce8ff"/>
 <text x="418" y="162" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="650" fill="#1746bf" text-anchor="middle">11.25%</text>
-<text x="240" y="211" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="600" fill="#1746bf" text-anchor="middle">Evaluator splits 45% across four actions</text>
 </svg>

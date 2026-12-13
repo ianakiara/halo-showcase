@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 228" width="480" height="228" role="img" aria-labelledby="title desc">
+<title id="title">How far one layer could move</title>
+<desc id="desc">A layer starts with a hidden state. The adapter proposes a new direction. The corrected state moves only part of the way toward it. The largest measured angle was 1.78 degrees.</desc>
+<path d="M44 190H454" stroke="#b5c2ba" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M306 190A262 262 0 0 0 247 24" stroke="#b5c2ba" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<path d="M44 190L247 24L306 190" stroke="#465851" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<path d="M44 190H306" stroke="#162520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M44 190L291.25 148.5" stroke="#ab3719" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M161 190A117 117 0 0 0 159.4 170.6" stroke="#ab3719" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="44" cy="190" r="5" fill="#162520"/>
+<circle cx="306" cy="190" r="5.5" fill="#162520"/>
+<circle cx="247" cy="24" r="5" fill="#465851"/>
+<circle cx="291.25" cy="148.5" r="11" fill="#fffefa"/>
+<circle cx="291.25" cy="148.5" r="7.5" fill="#ab3719"/>
+<text x="261" y="31" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="550" fill="#465851" text-anchor="start">Proposed</text>
+<text x="322" y="198" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="600" fill="#162520" text-anchor="start">Before</text>
+<text x="308" y="153" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#ab3719" text-anchor="start">After ReFT</text>
+</svg>

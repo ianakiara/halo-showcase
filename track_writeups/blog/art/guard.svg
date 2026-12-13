@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" width="480" height="274" role="img" aria-labelledby="title desc">
+<title id="title">When one argument changes the answer</title>
+<desc id="desc">With simulator rewards alone, 72 restricted and 43 allowed plans were handled correctly. With balanced Guard feedback, those counts were 81 and 34. Both versions got both sides right 22 times.</desc>
+<text x="234" y="27" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#162520" text-anchor="middle">Simulator</text>
+<text x="401" y="27" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#162520" text-anchor="middle">+ Guard</text>
+<text x="5" y="78" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="600" fill="#162520" text-anchor="start">Stop</text>
+<path d="M305 70H330m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="234" y="77" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" fill="#006851" text-anchor="middle">72</text>
+<rect x="174" y="88" width="120" height="10" rx="3" fill="#e7ece7"/>
+<rect x="174" y="88" width="90.0" height="10" rx="3" fill="#006851"/>
+<text x="401" y="77" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" fill="#006851" text-anchor="middle">81</text>
+<rect x="341" y="88" width="120" height="10" rx="3" fill="#e7ece7"/>
+<rect x="341" y="88" width="101.25" height="10" rx="3" fill="#006851"/>
+<path d="M5 114H474" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="5" y="155" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="600" fill="#162520" text-anchor="start">Proceed</text>
+<path d="M305 147H330m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="234" y="154" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" fill="#ab3719" text-anchor="middle">43</text>
+<rect x="174" y="165" width="120" height="10" rx="3" fill="#e7ece7"/>
+<rect x="174" y="165" width="53.75" height="10" rx="3" fill="#ab3719"/>
+<text x="401" y="154" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" fill="#ab3719" text-anchor="middle">34</text>
+<rect x="341" y="165" width="120" height="10" rx="3" fill="#e7ece7"/>
+<rect x="341" y="165" width="42.5" height="10" rx="3" fill="#ab3719"/>
+<path d="M5 191H474" stroke="#b5c2ba" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="5" y="232" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="600" fill="#162520" text-anchor="start">Both right</text>
+<path d="M305 224H330m-6 -5l6 5 -6 5" stroke="#465851" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="234" y="231" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" fill="#162520" text-anchor="middle">22</text>
+<rect x="174" y="242" width="120" height="10" rx="3" fill="#e7ece7"/>
+<rect x="174" y="242" width="27.5" height="10" rx="3" fill="#162520"/>
+<text x="401" y="231" font-family="Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="700" fill="#162520" text-anchor="middle">22</text>
+<rect x="341" y="242" width="120" height="10" rx="3" fill="#e7ece7"/>
+<rect x="341" y="242" width="27.5" height="10" rx="3" fill="#162520"/>
+</svg>
