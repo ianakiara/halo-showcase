@@ -73,7 +73,6 @@ export const TRACKS: readonly TrackRecord[] = [
   {
     "id": "ft-hf",
     "lane": "ft",
-    "branch": "codex/ft-hf-studio-public20",
     "shortTitle": "Classifier Studio · Support routing",
     "model": "Qwen/Qwen3-0.6B",
     "hardware": "1x RTX PRO 6000",

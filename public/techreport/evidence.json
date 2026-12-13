@@ -211,7 +211,6 @@
       ],
       "fields": "Use development and firstMessages in one-gpu.json. In scores.json, the tag-word model is words. The classification head experiment uses a different protocol.",
       "recipe": {
-        "branch": "codex/ft-hf-studio-public20",
         "source_revision": "2a1ad2a11173911775f830f62f7d3b47af446f2d",
         "base_commit": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
         "model": "Qwen/Qwen3-0.6B",
