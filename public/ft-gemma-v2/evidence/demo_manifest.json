@@ -1,0 +1,33 @@
+{
+ "fall": {
+  "mp4": "demo_fall_19-2.mp4",
+  "mp4_sha256": "1360fea3132b921e280381390a5c7f2a329bae49ab7ec4e45078adb0e5696b74",
+  "poster": "demo_fall_19-2_poster.png",
+  "clip_id": "gmdcsa24-fo__data__19-2",
+  "alert_events": [
+   9.25
+  ],
+  "outcome": {
+   "is_fall": true,
+   "caught": 1.0,
+   "tta": 1.0700000000000003,
+   "fa_clip": 0.0
+  }
+ },
+ "no_fall": {
+  "mp4": "demo_no_fall_19.mp4",
+  "mp4_sha256": "32a99372f84afa8b2b3d41e8029d87e15b34e33226e074b9fcfcb713f6b2777e",
+  "poster": "demo_no_fall_19_poster.png",
+  "clip_id": "gmdcsa24-fo__data__19",
+  "alert_events": [],
+  "outcome": {
+   "is_fall": false,
+   "caught": 0.0,
+   "tta": null,
+   "fa_clip": 0.0
+  }
+ },
+ "from": {
+  "demo_pick.json": "2bcffd8c00004649694c7302e43ca0d8b0ca467de36a44ca4fe6d2c89f4eb527"
+ }
+}

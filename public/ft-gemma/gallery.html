@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffcf6">
-<title>Video gallery · Closeby | Gemma 4 E2B</title>
-<meta name="description" content="Eight selected Closeby replays with saved alerts, video scores, and pose tracks.">
+<title>Video library · Closeby v2 | Gemma 4 E2B</title>
+<meta name="description" content="Compare Closeby v2 with base Gemma on 14 earlier demo clips. Eight examples show how training and threshold selection changed the outcome.">
 <link rel="icon" href="./media/closeby.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./closeby.css">
-<link rel="stylesheet" href="./gallery.css?v=quiet-cards">
-<script src="./gallery-data.js" defer></script>
-<script src="./gallery.js?v=quiet-cards" defer></script>
+<link rel="stylesheet" href="./gallery.css?v=earlier-demos-v2">
+<script src="./gallery-v2-data.js" defer></script>
+<script src="./gallery.js?v=earlier-demos-v2" defer></script>
 <script defer src="../assets/video-config.js"></script>
 </head>
 <body id="top">
@@ -36,25 +36,34 @@
 </svg>
 <header class="masthead">
   <div class="wrap header-inner">
-    <a href="./index.html" class="brand" aria-label="Closeby home"><img width="41" height="41" src="media/closeby.svg" alt="">Closeby</a>
+    <a href="../ft-gemma-v2/index.html" class="brand" aria-label="Closeby home"><img width="41" height="41" src="media/closeby.svg" alt="">Closeby</a>
     <nav id="nav" aria-label="Main">
-      <a href="./index.html#demo">Demo</a><a href="gallery.html" aria-current="page" class="active">Video gallery</a><a href="./index.html#method">How it works</a><a href="./index.html#results">Results</a><a href="./index.html#roadmap">Roadmap</a>
-      <a class="menu-notes" href="./index.html#research">Research notes</a>
+      <a href="../ft-gemma-v2/index.html#film">Film</a><a href="gallery.html" aria-current="page" class="active">Video library</a><a href="../ft-gemma-v2/index.html#results">Lab results</a><a href="../blog/the-always-alert-test.html">Blog</a>
+      <a class="menu-notes" href="../techreport/ft-gemma.html#v2">Tech report</a>
     </nav>
-    <a href="index.html" class="mobile-view">Overview <svg class="icon"><use href="#arrow"/></svg></a>
-    <a class="entry" href="./index.html#research">Research notes <svg class="icon"><use href="#arrow"/></svg></a>
+    <a href="../ft-gemma-v2/index.html" class="mobile-view">Overview <svg class="icon"><use href="#arrow"/></svg></a>
+    <a class="entry" href="../techreport/ft-gemma.html#v2">Tech report <svg class="icon"><use href="#arrow"/></svg></a>
     <button type="button" id="menu" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 <main id="content" class="gallery-wrap">
   <div class="gallery-intro">
-    <div><div class="label"><svg class="icon"><use href="#filmstrip"/></svg>Gemma 4 E2B · Development set</div>
-    <h1>Eight replays, side by side.</h1></div>
+    <div><div class="label"><svg class="icon"><use href="#filmstrip"/></svg>Closeby v2 · Earlier demo clips</div>
+    <h1>When should the phone buzz?</h1></div>
     <div class="gallery-note">
-      <p>LoRA improved five alerts. In three clips the base model was faster. <a href="media/gallery/23-2.mp4" id="early-base">Compare both traces on clip 23-2</a>.</p>
-      <a href="./index.html#results">See the separate 83-clip test <svg class="icon"><use href="#arrow"/></svg></a>
+      <p>Base Gemma raised an alert two seconds into every clip. In these eight examples, Closeby stayed quiet three times and caught five falls that Gemma flagged too early.</p>
+      <a href="../ft-gemma-v2/index.html#results">See the separate UP-Fall lab test <svg class="icon"><use href="#arrow"/></svg></a>
     </div>
   </div>
+  <div id="all"></div>
+  <div class="view-tabs" id="views" role="group" aria-label="Choose replays">
+    <button type="button" data-set="wins" aria-pressed="true">Improvements <b>8</b></button>
+    <button type="button" data-set="quiet" aria-pressed="false">Avoided false alarms <b>3</b></button>
+    <button type="button" data-set="caught" aria-pressed="false">Falls caught in time <b>5</b></button>
+    <button type="button" data-set="all" aria-pressed="false">All clips <b>14</b></button>
+  </div>
+  <p class="view-help" id="selection" role="status">Eight selected improvements. Open any clip to compare both models.</p>
+  <span id="clip-19"></span><span id="clip-19-2"></span>
   <div class="wall">
     <div class="desk">
       <div class="deck">
@@ -67,7 +76,7 @@
       <section class="tiles showcase-grid" id="tiles" aria-label="Recorded E2B replays"></section>
     </div>
     <aside class="events">
-      <div class="events-label"><h2>Event feed</h2><span id="feedState">Paused</span></div>
+      <div class="events-label"><h2>Closeby events</h2><span id="feedState">Paused</span></div>
       <p>Select a moment. Times follow each clip’s clock.</p>
       <ol id="feed"></ol>
       <div class="trace-key">
@@ -76,21 +85,20 @@
       </div>
     </aside>
   </div>
-  <noscript><p>Watch the eight featured clips directly. Synchronized playback and side-by-side scores require JavaScript.</p>
-  <div class="quick-clips"><a href="media/gallery/19-2.mp4">Fall by the bed</a><a href="media/gallery/20-2.mp4">Fall after eating</a><a href="media/gallery/21-2.mp4">Sideways fall</a><a href="media/gallery/23.mp4">Sitting and eating</a><a href="media/gallery/22-2.mp4">Forward fall while walking</a><a href="media/gallery/23-2.mp4">Sideways fall from standing</a><a href="media/gallery/24.mp4">Sideways fall from sitting</a><a href="media/gallery/25.mp4">Backward fall</a></div></noscript>
-  <div class="wall-notes"><p>Selected development replays, not the held-out test.</p><a href="index.html#development-results">Full results and supporting data <svg class="icon"><use href="#arrow"/></svg></a></div>
-  <details class="guide">
-    <summary>How to read the gallery <svg class="icon"><use href="#chevron"/></svg></summary>
-    <div class="detail-content">
-      <p>These eight selected replays use the original fall spans, not the separate test set. See <a href="index.html#development-results">Results</a> for all 14 development clips, including misses and false alarms. This is a replay of saved scores, with no live camera, model inference or outgoing notifications.</p>
-      <p><strong>Caught</strong> means an alert started within the fall span or up to two seconds after it. <strong>Missed</strong> means no alert started inside that interval. An early alert can still be a miss. <strong>False alarm</strong> means an alert on a clip without a labeled fall. <strong>Quiet</strong> means a no-fall clip raised no alert.</p>
-      <p><strong>Shared replay.</strong> Each tile starts at zero or at the start of its excerpt. The feed lists original video times and includes the end of a missed detection window. Shorter clips hold on their last frame. Camera angles vary across recordings. These scenes happened separately.</p>
-      <p><strong>Pose.</strong> Video previews use the 8 fps development frame cache. The optional overlay uses cached ViTPose estimates. Low-confidence points and missing tracks stay blank. Turning the overlay off changes only the display. The Linux model run used frames and pose text.</p>
-      <p><strong>Scores.</strong> Card times are positions on the original video, not inference speed. The range for base Gemma covers its two start times. Open a clip to see each model’s score trace and alerts. The adapter threshold is −1.125. Its first complete two-second window can trigger the alert. Base Gemma needs three of its last five samples above or at +0.875. An active alert clears after ten seconds without a qualifying score.</p>
-      <p><strong>Research prototype.</strong> Closeby is not a medical or safety device. The held-out test produced false alerts on 20 of 45 no-fall clips. <a href="index.html#results">See the results</a></p><p><strong>Sources.</strong> Clips 19–25 come from GMDCSA24 as packaged by Voxel51. P6 and P7 come from the University of Essex posture dataset. <a href="index.html#research">Credits, licenses and evaluation details</a></p>
-    </div>
-  </details>
-<details class="guide"><summary>Video credits and source revisions</summary><div><p><b>19-2 · Forward fall by the bed</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>20-2 · Forward fall after eating</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>21-2 · Sideways fall while walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>22-2 · Forward fall while walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>23 · Sitting and eating</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>23-2 · Sideways fall from standing</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>24 · From sitting to a sideways fall</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>25 · Backward fall</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p></div></details><p class="credits-line" style="text-align:center;font-size:15px;padding:24px 12px"><a href="index.html#release">Release and platforms used</a></p></main>
+  <noscript><p>Watch the eight featured examples. Interactive comparisons need JavaScript.</p><div class="quick-clips"><a href="media/gallery/19.mp4">Sitting down to write</a><a href="media/gallery/19-2.mp4">Forward fall by the bed</a><a href="media/gallery/21.mp4">Standing and walking</a><a href="media/gallery/21-2.mp4">Sideways fall while walking</a><a href="media/gallery/23.mp4">Sitting and eating</a><a href="media/gallery/20-2.mp4">Forward fall after eating</a><a href="media/gallery/23-2.mp4">Sideways fall from standing</a><a href="media/gallery/25.mp4">Backward fall</a></div></noscript>
+  <div class="wall-notes"><p>These are selected examples from earlier development footage. Timings are from the recorded run.</p><a href="../ft-gemma-v2/evidence/gallery_v2.json">View all 14 score traces <svg class="icon"><use href="#arrow"/></svg></a></div>
+  <details class="guide"><summary>What happened in the other clips?</summary><div class="detail-content">
+    <p>We replayed 14 earlier development clips with the UP-Fall model. Both models caught one additional fall. Closeby missed three falls and raised two false alarms. The “All clips” view includes those six outcomes. The lab test used different footage.</p>
+    <p>On this small set, Closeby v2 caught six of nine falls and raised an alert in two of five clips without a fall. Base Gemma caught one of nine and flagged all five. The <a href="gallery-v1.html">earlier v1 study</a> used these clips during development. V1 caught seven of nine falls and flagged four of five clips without a fall.</p>
+    <p><strong>Timing.</strong> We count a fall as caught if a new alert begins during the labeled fall or within two seconds after it ends. An earlier alert by itself counts as a miss. Times refer to the recording. They can shift with inference batch size.</p>
+    <p>Both models checked a two-second window every quarter second. The alert threshold was +0.875 for base Gemma and +4.375 for Closeby v2. The comparison includes the adapter and its alert rule. <a href="../techreport/ft-gemma.html#v2">Read how we trained and tested Closeby</a>.</p>
+  </div></details>
+  <details class="guide"><summary>Video credits and source revisions</summary><div class="detail-content">
+  <p>Clips 19 to 25 use <a href="https://zenodo.org/records/13354453">GMDCSA24 by E. Alam et al.</a>, adapted by Paula Ramos and <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51 as GMNCSA24-FO</a>. Clips P6 and P7 are from <a href="https://huggingface.co/datasets/yhqs06/fall-detection-posture-classification/tree/c63c62ed0f11905e66cfe3fa44903f9195ce5930">Patrick O. Ogbuitepu, University of Essex, 2024</a>.</p>
+  <p>Both original collections are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We removed audio, reduced frame rate and resolution, and added pose overlays, scores and alert markers. The research prototype has only been evaluated on staged video.</p>
+  </div></details>
+</main>
+
 <dialog id="inspector" aria-labelledby="caseTitle">
   <div class="case-header">
     <div><div class="label" id="source"></div><h2 id="caseTitle"></h2></div>
@@ -105,11 +113,10 @@
     <section class="case-notes" aria-label="Model comparison">
       <div class="label">Full clip result</div>
       <div id="truth"></div><div id="caseResults"></div>
-      <label for="offset">Base sampling offset<select id="offset"><option value="base0">0.00 s</option><option value="base1">+0.25 s</option></select></label>
-      <p class="phase">Base Gemma checks every half second. The benchmark averages both offsets.</p>
+      <p class="phase">Base Gemma and Closeby check every 0.25 seconds. The first complete window ends at 2.00 seconds.</p>
     </section>
   </div>
 </dialog>
-<footer><div class="gallery-wrap"><a href="./index.html" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a><div class="track"><img src="../assets/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma · Project team · @ianakiara and @anispiderman</div><a class="text-action" href="index.html#results">Benchmark <svg class="icon"><use href="#arrow"/></svg></a></div></footer>
+<footer><div class="gallery-wrap"><a href="../ft-gemma-v2/index.html" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a><div class="track"><img src="../assets/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma · Project team · @ianakiara and @anispiderman</div><a class="text-action" href="index.html#results">Benchmark <svg class="icon"><use href="#arrow"/></svg></a></div></footer>
 </body>
 </html>

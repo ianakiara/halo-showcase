@@ -16,16 +16,18 @@ const icon = name => '<svg aria-hidden="true" class="icon"><use href="#'+name+'"
 const mark = (el, active) => el.setAttribute('aria-pressed', String(active));
 const pref = window.matchMedia('(prefers-reduced-motion: reduce)');
 const {clips, rules} = galleryData;
+const currentStudy=Boolean(document.querySelector('#views'));
+const baselines=c=>currentStudy?[c.base0]:[c.base0,c.base1];
 const types = {
   caught:{title:'Caught',icon:'check',feed:'Fall caught'},
   false:{title:'False alarm',icon:'bell',feed:'False alarm'},
   miss:{title:'Missed',icon:'miss',feed:'Fall missed'},
   quiet:{title:'Quiet',icon:'quiet',feed:'No alert'}
 };
-const showcaseKeys=["19-2", "20-2", "21-2", "23", "22-2", "23-2", "24", "25"];
+const showcaseKeys=currentStudy?["19", "19-2", "21", "21-2", "23", "20-2", "23-2", "25"]:["19-2", "20-2", "21-2", "23", "22-2", "23-2", "24", "25"];
 // Feature only gains that hold at both baseline sampling offsets.
 function comparison(c) {
-  const baseline=[c.base0,c.base1], t=c.adapter;
+  const baseline=baselines(c), t=c.adapter;
   if(t.status==='caught'&&baseline.every(b=>b.status==='miss'))
     return baseline.every(b=>b.events.length&&b.events.every(t=>t<c.span[0]))
       ? 'Base alerted too early · LoRA caught' : 'Base missed · LoRA caught';
@@ -37,7 +39,7 @@ function comparison(c) {
   }
   return '';
 }
-const showcase=showcaseKeys.map(key=>clips.find(c=>c.key===key));
+let showcase=showcaseKeys.map(key=>clips.find(c=>c.key===key));
 const statusBadge = status => '<span class="outcome '+status+'">'+icon(types[status].icon)+types[status].title+'</span>';
 const code = c => c.key.toUpperCase();
 const secs = (value,digits=2) => value.toFixed(digits)+' s';
@@ -119,7 +121,7 @@ function graph(holder,c,arm,from,to,showBaseAlerts=false) {
   const span=c.span.length?`<rect class="fall" x="${x(c.span[0])}" width="${x(c.span[1])-x(c.span[0])}" height="${height}"/>`:'';
   const dots=series.events.filter(t=>t>=from&&t<=to).map(t=>
     `<circle class="alert" cx="${100*x(t)/width}%" cy="${100*y(limit)/height}%" r="3.4"/>`).join('');
-  const baseMarks=(showBaseAlerts?[...new Set([...c.base0.events,...c.base1.events])]:[])
+  const baseMarks=(showBaseAlerts?[...new Set([...baselines(c).flatMap(b=>b.events)])]:[])
     .filter(t=>t>=from&&t<=to)
     .map(t=>`<line class="base-alert-mark" x1="${100*x(t)/width}%" x2="${100*x(t)/width}%" y1="0" y2="100%"/>`).join('');
   holder.innerHTML=`<svg class="graph" aria-hidden="true">
@@ -139,7 +141,7 @@ let tiles=[],events=[],elapsed=0,end=1,playing=false,poses=true,rate=1,epoch=0,a
 const scrub=$('#scrub');
 
 function cardEvidence(c) {
-  const base=[c.base0,c.base1], tuned=c.adapter;
+  const base=baselines(c), tuned=c.adapter;
   const times=values=>{
     const t=values.filter(Number.isFinite).map(v=>v.toFixed(2)).sort((a,b)=>Number(a)-Number(b));
     return !t.length?'':t[0]===t.at(-1)?t[0]+' s':t[0]+'–'+t.at(-1)+' s';
@@ -166,9 +168,9 @@ function card(c) {
   const alerts=c.adapter.events;
   const {base,tuned,note,adapterWins}=cardEvidence(c);
 
-  const summary=base.label==='Alerted too early'&&tuned.label==='Caught'?'LoRA caught · base too early'
+  const summary=currentStudy?(adapterWins?(tuned.label==='No alert'?'False alarm avoided':'Base too early · Closeby caught'):tuned.label==='False alarm'?'Both raised a false alarm':tuned.label==='Missed'?'Both missed the fall':'Both caught the fall'):base.label==='Alerted too early'&&tuned.label==='Caught'?'LoRA caught · base too early'
     :base.label==='False alarm'&&tuned.label==='No alert'?'LoRA avoided the false alarm':note;
-  const timing=base.clock+' base · '+(tuned.label==='No alert'?'no LoRA alert':tuned.clock+' LoRA');
+  const timing=currentStudy?('Base '+base.clock+' · Closeby '+(tuned.label==='No alert'||tuned.label==='Missed'?'no alert':tuned.clock)):base.clock+' base · '+(tuned.label==='No alert'?'no LoRA alert':tuned.clock+' LoRA');
   const tile=document.createElement('button');
   tile.className='tile';
   tile.setAttribute('aria-label','Inspect '+code(c)+', '+c.title+'. Base Gemma: '+base.label+', '+base.clock+'. Gemma + LoRA: '+tuned.label+', '+tuned.clock+'. '+note+'.');
@@ -337,19 +339,19 @@ function compareTracks() {
   }
   jumpButton('Start',0);
   if(c.span.length)jumpButton('Fall onset',c.span[0]);
-  compare=['adapter',$('#offset').value].map(arm=>{
+  compare=['adapter',currentStudy?'base0':$('#offset').value].map(arm=>{
     const stream=c[arm],base=arm!=='adapter';
     const section=document.createElement('div');
     section.className='model-line';
     const alerts=stream.events;
     let text='No alert in this recording.';
-    if(stream.status==='miss') text='No alert during the labeled fall or the following two seconds.';
+    if(stream.status==='miss') text=(currentStudy&&base?'Gemma alerted at 2.00 s, before the fall. ':'')+'No alert during the labeled fall or the following two seconds.';
     if(stream.status==='caught')text='Alert '+secs(stream.delay)+' after fall onset.';
     if(stream.status==='false')text='Alert on a clip with no labeled fall.';
-    section.innerHTML=`<div class="result-head"><strong>${base?'Base Gemma':'With LoRA'}</strong>${statusBadge(stream.status)}</div>
+    section.innerHTML=`<div class="result-head"><strong>${base?'Base Gemma':currentStudy?'Closeby v2':'With LoRA'}</strong>${statusBadge(stream.status)}</div>
       <span class="trace"></span><p>${text}</p><output aria-live="off"></output>`;
     $('#caseResults').append(section);
-    alerts.forEach(t=>jumpButton(base?'Base alert':'LoRA alert',t));
+    alerts.forEach(t=>jumpButton(base?'Base alert':currentStudy?'Closeby alert':'LoRA alert',t));
     return {stream,thr:base?rules.rule_base.thr:rules.rule.thr,update:graph($('.trace',section),c,arm,0,lengthOf(c)),display:$('output',section)};
   });
 }
@@ -398,7 +400,7 @@ $('#singlePlay').onclick=film.onclick=()=>{
 $('#inspectPose').onclick=()=>{inspectingPose=!inspectingPose;if(inspectingPose)requestPose(selected);mark($('#inspectPose'),inspectingPose);renderCase()};
 $('#casePrev').onclick=()=>cycle(-1);
 $('#caseNext').onclick=()=>cycle(1);
-$('#offset').onchange=()=>{compareTracks();renderCase()};
+if(!currentStudy)$('#offset').onchange=()=>{compareTracks();renderCase()};
 $('#dismiss').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{film.pause();cancelAnimationFrame(loopId);film.removeAttribute('src');film.load()});
 dialog.addEventListener('click',e=>{
@@ -407,7 +409,31 @@ dialog.addEventListener('click',e=>{
 });
 buildWall(false);
 const earlier = showcase.find(clip => clip.key === '23-2');
-if (earlier) $('#early-base').addEventListener('click', event => {
+if (earlier&&!currentStudy) $('#early-base').addEventListener('click', event => {
   event.preventDefault();
   openCase(earlier, earlier.span[0]);
 });
+
+if (currentStudy) {
+  const wins=showcase.slice();
+  const viewButtons=all('#views button');
+  function view(key){
+    showcase=key==='all'?clips:key==='wins'?wins:wins.filter(c=>c.adapter.status===key);
+    viewButtons.forEach(button=>mark(button,button.dataset.set===key));
+    $('#selection').textContent={
+      wins:'Eight selected improvements. Open any clip to compare both models.',
+      quiet:'Three everyday activities. Only base Gemma raised an alert.',
+      caught:'Five falls. Closeby caught each one after base Gemma alerted too early.',
+      all:'All 14 earlier demo clips. Closeby caught six of nine falls and raised two false alarms.'
+    }[key];
+    buildWall(false)
+  }
+  for(const btn of viewButtons)btn.onclick=()=>view(btn.dataset.set);
+  if(location.hash==='#all')view('all');
+  const linked=location.hash.match(/^#clip-(19(?:-2)?|2[0-3](?:-2)?|24|25|p[67])$/);
+  if(linked){
+    const c=clips.find(c=>c.key===linked[1]);
+    if(!showcase.includes(c))view('all');
+    openCase(c,c.duration>20?c.span[0]-3:0)
+  }
+}

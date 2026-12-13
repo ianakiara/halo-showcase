@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffcf6">
+<title>V1 replay archive · Closeby | Gemma 4 E2B</title>
+<meta name="description" content="Eight selected Closeby replays with saved alerts, video scores, and pose tracks.">
+<link rel="icon" href="./media/closeby.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./closeby.css">
+<link rel="stylesheet" href="./gallery.css?v=quiet-cards">
+<script src="./gallery-data.js" defer></script>
+<script src="./gallery.js?v=quiet-cards" defer></script>
+<script defer src="../assets/video-config.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to the gallery</a>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.45c0-1.16 1.27-1.9 2.31-1.28l12.22 7.44a1.6 1.6 0 0 1 0 2.78L7.81 20.83c-1.04.62-2.31-.12-2.31-1.28Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.6" d="M7.8 5v14M16.2 5v14"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M4 10a8.1 8.1 0 1 1 .3 5m-.6-11v6.3H10"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.4 2"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 14 0c0 4.3 2 5 2 5.8 0 .9-.8 1.2-1.5 1.2h-15C3.7 18 3 17.7 3 16.8 3 16 5 15.3 5 11Zm5 10a3 3 0 0 0 4 0M12 2v2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M9 12h6m-6 4h5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5V15a2 2 0 0 0 2 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="pose" viewBox="0 0 24 24"><circle cx="12" cy="4.1" r="2.2"/><path d="m4 7 8 2 8-2m-8 2v5m-5 7 5-7 5 7"/></symbol>
+<symbol id="miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6-6 6"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="filmstrip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5M7 12h10"/></symbol>
+</svg>
+<header class="masthead">
+  <div class="wrap header-inner">
+    <a href="./index.html" class="brand" aria-label="Closeby home"><img width="41" height="41" src="media/closeby.svg" alt="">Closeby</a>
+    <nav id="nav" aria-label="Main">
+      <a href="./index.html#demo">Demo</a><a href="gallery-v1.html" aria-current="page" class="active">Video gallery</a><a href="./index.html#method">How it works</a><a href="./index.html#results">Results</a><a href="./index.html#roadmap">Roadmap</a>
+      <a class="menu-notes" href="./index.html#research">Research notes</a>
+    </nav>
+    <a href="index.html" class="mobile-view">Overview <svg class="icon"><use href="#arrow"/></svg></a>
+    <a class="entry" href="./index.html#research">Research notes <svg class="icon"><use href="#arrow"/></svg></a>
+    <button type="button" id="menu" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main id="content" class="gallery-wrap">
+  <div class="gallery-intro">
+    <div><div class="label"><svg class="icon"><use href="#filmstrip"/></svg>Closeby v1 archive · Development set</div>
+    <h1>Eight replays, side by side.</h1></div>
+    <div class="gallery-note"><a href="gallery.html">Open the Closeby v2 video library →</a>
+      <p>LoRA improved five alerts. In three clips the base model was faster. <a href="media/gallery/23-2.mp4" id="early-base">Compare both traces on clip 23-2</a>.</p>
+      <a href="./index.html#results">See the separate 83-clip test <svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="wall">
+    <div class="desk">
+      <div class="deck">
+        <button id="playAll"><svg class="icon"><use href="#play"/></svg><span>Play all</span></button>
+        <button class="restart" id="again" aria-label="Restart visible clips" title="Restart"><svg class="icon"><use href="#redo"/></svg></button>
+        <div class="scrub"><output id="wallTime" aria-live="off" for="scrub">0.0 s</output><input id="scrub" type="range" aria-label="Shared replay time" min="0" step="0.01" max="16" value="0"><span id="maxTime"></span></div>
+        <button id="speed" title="Playback speed" aria-label="Change playback speed">1×</button>
+        <button id="showPose" aria-pressed="true"><svg class="icon"><use href="#pose"/></svg>Pose <i></i></button>
+      </div>
+      <section class="tiles showcase-grid" id="tiles" aria-label="Recorded E2B replays"></section>
+    </div>
+    <aside class="events">
+      <div class="events-label"><h2>Event feed</h2><span id="feedState">Paused</span></div>
+      <p>Select a moment. Times follow each clip’s clock.</p>
+      <ol id="feed"></ol>
+      <div class="trace-key">
+        <span class="score">Model score</span><span class="level">Alert level</span>
+        <span class="fall">Labeled fall</span><span class="alert">Alert</span>
+      </div>
+    </aside>
+  </div>
+  <noscript><p>Watch the eight featured clips directly. Synchronized playback and side-by-side scores require JavaScript.</p>
+  <div class="quick-clips"><a href="media/gallery/19-2.mp4">Fall by the bed</a><a href="media/gallery/20-2.mp4">Fall after eating</a><a href="media/gallery/21-2.mp4">Sideways fall</a><a href="media/gallery/23.mp4">Sitting and eating</a><a href="media/gallery/22-2.mp4">Forward fall while walking</a><a href="media/gallery/23-2.mp4">Sideways fall from standing</a><a href="media/gallery/24.mp4">Sideways fall from sitting</a><a href="media/gallery/25.mp4">Backward fall</a></div></noscript>
+  <div class="wall-notes"><p>Selected development replays, not the held-out test.</p><a href="index.html#development-results">Full results and supporting data <svg class="icon"><use href="#arrow"/></svg></a></div>
+  <details class="guide">
+    <summary>How to read the gallery <svg class="icon"><use href="#chevron"/></svg></summary>
+    <div class="detail-content">
+      <p>These eight selected replays use the original fall spans, not the separate test set. See <a href="index.html#development-results">Results</a> for all 14 development clips, including misses and false alarms. This is a replay of saved scores, with no live camera, model inference or outgoing notifications.</p>
+      <p><strong>Caught</strong> means an alert started within the fall span or up to two seconds after it. <strong>Missed</strong> means no alert started inside that interval. An early alert can still be a miss. <strong>False alarm</strong> means an alert on a clip without a labeled fall. <strong>Quiet</strong> means a no-fall clip raised no alert.</p>
+      <p><strong>Shared replay.</strong> Each tile starts at zero or at the start of its excerpt. The feed lists original video times and includes the end of a missed detection window. Shorter clips hold on their last frame. Camera angles vary across recordings. These scenes happened separately.</p>
+      <p><strong>Pose.</strong> Video previews use the 8 fps development frame cache. The optional overlay uses cached ViTPose estimates. Low-confidence points and missing tracks stay blank. Turning the overlay off changes only the display. The Linux model run used frames and pose text.</p>
+      <p><strong>Scores.</strong> Card times are positions on the original video, not inference speed. The range for base Gemma covers its two start times. Open a clip to see each model’s score trace and alerts. The adapter threshold is −1.125. Its first complete two-second window can trigger the alert. Base Gemma needs three of its last five samples above or at +0.875. An active alert clears after ten seconds without a qualifying score.</p>
+      <p><strong>Research prototype.</strong> Closeby is not a medical or safety device. The held-out test produced false alerts on 20 of 45 no-fall clips. <a href="index.html#results">See the results</a></p><p><strong>Sources.</strong> Clips 19–25 come from GMDCSA24 as packaged by Voxel51. P6 and P7 come from the University of Essex posture dataset. <a href="index.html#research">Credits, licenses and evaluation details</a></p>
+    </div>
+  </details>
+<details class="guide"><summary>Video credits and source revisions</summary><div><p><b>19-2 · Forward fall by the bed</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>20-2 · Forward fall after eating</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>21-2 · Sideways fall while walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>22-2 · Forward fall while walking</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>23 · Sitting and eating</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>23-2 · Sideways fall from standing</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>24 · From sitting to a sideways fall</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p><p><b>25 · Backward fall</b> — <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">Voxel51/GMNCSA24-FO</a> · GMNCSA24-FO (Hub card: MIT; upstream video deposit: CC BY 4.0)</p></div></details><p class="credits-line" style="text-align:center;font-size:15px;padding:24px 12px"><a href="index.html#release">Release and platforms used</a></p></main>
+<dialog id="inspector" aria-labelledby="caseTitle">
+  <div class="case-header">
+    <div><div class="label" id="source"></div><h2 id="caseTitle"></h2></div>
+    <div class="case-nav"><button id="casePrev" class="square" aria-label="Previous clip"><svg class="icon"><use href="#arrow"/></svg></button><button id="caseNext" class="square" aria-label="Next clip"><svg class="icon"><use href="#arrow"/></svg></button><button class="square" id="dismiss" aria-label="Close inspector" autofocus><svg class="icon"><use href="#cross"/></svg></button></div>
+  </div>
+  <div class="case-body">
+    <div class="case-player">
+      <div class="case-film"><video id="mainFilm" playsinline muted preload="metadata" aria-label="Complete development clip"></video><canvas id="mainSkeleton" width="704" height="396" aria-hidden="true"></canvas><button id="inspectPose" aria-pressed="true"><svg class="icon"><use href="#pose"/></svg>Pose</button></div>
+      <div class="case-transport"><button id="singlePlay" aria-label="Play full clip"><svg class="icon"><use href="#play"/></svg></button><output id="singleNow" aria-live="off" for="caseTime"></output><input id="caseTime" type="range" min="0" step=".001" aria-label="Full clip time"><span id="singleMax"></span></div>
+      <div class="markers" id="markers"></div>
+    </div>
+    <section class="case-notes" aria-label="Model comparison">
+      <div class="label">Full clip result</div>
+      <div id="truth"></div><div id="caseResults"></div>
+      <label for="offset">Base sampling offset<select id="offset"><option value="base0">0.00 s</option><option value="base1">+0.25 s</option></select></label>
+      <p class="phase">Base Gemma checks every half second. The benchmark averages both offsets.</p>
+    </section>
+  </div>
+</dialog>
+<footer><div class="gallery-wrap"><a href="./index.html" class="brand"><img width="34" height="34" src="media/closeby.svg" alt="">Closeby</a><div class="track"><img src="../assets/white-circle.svg" width="94" height="21" alt="White Circle"><i></i> Halo <b>·</b> ft-gemma · Project team · @ianakiara and @anispiderman</div><a class="text-action" href="index.html#results">Benchmark <svg class="icon"><use href="#arrow"/></svg></a></div></footer>
+</body>
+</html>

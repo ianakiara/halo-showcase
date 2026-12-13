@@ -4,7 +4,7 @@
   "videos": {
     "ft-gemma-v2/media/closeby.mp4": {
       "url": "",
-      "bytes": 28480583,
+      "bytes": 28389817,
       "track": "ft-gemma",
       "poster": "ft-gemma-v2/media/closeby.jpg"
     },
@@ -139,6 +139,18 @@
       "bytes": 315168,
       "track": "ft-gemma",
       "poster": "ft-gemma/media/gallery/22-2.jpg"
+    },
+    "ft-gemma-v2/media/demo_fall_19-2.mp4": {
+      "url": "",
+      "bytes": 453827,
+      "track": "ft-gemma",
+      "poster": "ft-gemma-v2/media/demo_fall_19-2_poster.png"
+    },
+    "ft-gemma-v2/media/demo_no_fall_19.mp4": {
+      "url": "",
+      "bytes": 542178,
+      "track": "ft-gemma",
+      "poster": "ft-gemma-v2/media/demo_no_fall_19_poster.png"
     }
   }
 }
