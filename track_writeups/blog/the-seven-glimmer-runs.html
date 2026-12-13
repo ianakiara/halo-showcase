@@ -11,7 +11,7 @@
     <h1>Which runs count toward 2.9869×?</h1><p class="dek">Every setting we could compare got faster. Three used more GPU memory. One of them cost us an extra 11 GiB.</p>
     <div class="byline"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M16 0v32" transform="rotate(0 16 16)"/><path d="M16 0v32" transform="rotate(30 16 16)"/><path d="M16 0v32" transform="rotate(60 16 16)"/><path d="M16 0v32" transform="rotate(90 16 16)"/><path d="M16 0v32" transform="rotate(120 16 16)"/><path d="M16 0v32" transform="rotate(150 16 16)"/></svg><div><strong>HaloCompetition team</strong><div class="date"><time datetime="2026-12-12">Dec 12, 2026</time> · 2 min read</div></div>
     <a href="#data">See the numbers ↓</a></div></header>
-    
+
     <div class="body measure"><p>At 4K tokens, would the faster version of Glimmer save you any GPU memory?</p>
 <p>With one example per batch, it used about 11 GiB more. With two examples, it used about 3 GiB less. We were looking at the same model, the same sequence length and the same RTX PRO 6000.</p>
 <figure class="diagram" id="data"><h3>Faster at all seven settings</h3><img width="480" height="348" src="art/seven-settings.svg" alt="Change in peak GPU allocation compared with stock Halo. At 1K with batches one and eight, +0.6 and −12.2 GiB. At 2K with batches one and five, +7.4 and −18.9. At 4K with batches one and two, +11.0 and −3.1. At 8K with batch one, −5.1."><figcaption>Each row compares one sequence length and batch size. Bars extend left for memory saved and right for memory added. We calculated changes from unrounded values.</figcaption></figure>
