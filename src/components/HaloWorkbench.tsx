@@ -95,10 +95,12 @@ export function HaloWorkbench() {
   const launcherRef = useRef<HTMLButtonElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
   // What to give back on close: the page hash (e.g. #writeups), scroll position and the element that opened us.
-  const returnRef = useRef<{ hash: string; scrollY: number; focus: HTMLElement | null }>({
+  // `captured` stays false for a dialog opened by a deep link on page load: then there is no position to go back to.
+  const returnRef = useRef<{ hash: string; scrollY: number; focus: HTMLElement | null; captured: boolean }>({
     hash: "",
     scrollY: 0,
     focus: null,
+    captured: false,
   });
   const openRef = useRef<boolean>(initial.open);
   openRef.current = open;
@@ -110,7 +112,15 @@ export function HaloWorkbench() {
       hash: hashBefore.startsWith("#workbench") ? "" : hashBefore,
       scrollY: window.scrollY,
       focus: active instanceof HTMLElement && active !== document.body ? active : null,
+      captured: true,
     };
+  }, []);
+
+  // Give focus back to whatever opened the dialog (or the launcher), without scrolling.
+  const restoreFocus = useCallback(() => {
+    const back = returnRef.current;
+    const target = back.focus && back.focus.isConnected ? back.focus : launcherRef.current;
+    target?.focus({ preventScroll: true });
   }, []);
 
   const syncHash = useCallback((nextOpen: boolean, nextTab: TabMode, nextId: string) => {
@@ -141,11 +151,11 @@ export function HaloWorkbench() {
     syncHash(false, tab, selectedId);
     const back = returnRef.current;
     window.requestAnimationFrame(() => {
-      const target = back.focus && back.focus.isConnected ? back.focus : launcherRef.current;
-      target?.focus({ preventScroll: true });
-      if (Math.abs(window.scrollY - back.scrollY) > 1) window.scrollTo(0, back.scrollY);
+      restoreFocus();
+      if (back.captured && Math.abs(window.scrollY - back.scrollY) > 1) window.scrollTo(0, back.scrollY);
+      returnRef.current = { hash: "", scrollY: 0, focus: null, captured: false };
     });
-  }, [selectedId, syncHash, tab]);
+  }, [restoreFocus, selectedId, syncHash, tab]);
 
   // Listen to Cmd+K / Ctrl+K and Escape
   useEffect(() => {
@@ -168,6 +178,13 @@ export function HaloWorkbench() {
     const onHash = (ev: HashChangeEvent) => {
       const parsed = parseWorkbenchHash();
       if (parsed.open && !openRef.current) rememberReturn(new URL(ev.oldURL).hash);
+      // Closed by navigation (e.g. Back): keep the destination hash and scroll, only give focus back.
+      if (!parsed.open && openRef.current) {
+        window.requestAnimationFrame(() => {
+          restoreFocus();
+          returnRef.current = { hash: "", scrollY: 0, focus: null, captured: false };
+        });
+      }
       setOpen(parsed.open);
       if (parsed.open) {
         setTab(parsed.tab);
@@ -176,7 +193,7 @@ export function HaloWorkbench() {
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [rememberReturn]);
+  }, [rememberReturn, restoreFocus]);
 
   // Load live /techreport/evidence.json once opened
   useEffect(() => {
