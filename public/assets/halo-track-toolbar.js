@@ -89,7 +89,10 @@
     const setOffset = () => document.documentElement.style.setProperty('--halo-sticky-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);
     setOffset();
     if ('ResizeObserver' in window) new ResizeObserver(setOffset).observe(header);
-    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const raw = location.hash.slice(1);
+    let id = raw;
+    try { id = decodeURIComponent(raw); } catch { /* malformed escape: use the raw fragment */ }
+    const target = raw && document.getElementById(id);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
     return true;
   }
