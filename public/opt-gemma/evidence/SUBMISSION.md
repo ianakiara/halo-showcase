@@ -10,7 +10,7 @@
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-gemma`
-- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](https://github.com/ianakiara/halo/blob/submit/opt-gemma/results/gemma4-26b-a4b-data-processing-cpu16/receipts/source_trees.json)). This branch's V3.1 tree adds `opt-hf`'s direct-verify path, a Gemma-specific 2 KB merge-adjacency lookup with injective vocab-ID verification and GCC `-O1` JSON/BFD tuning. It ships exactly the `halo/` (`00a55c8c`) and `tests/` (`8fac7aab`) trees that [`result.json`](https://github.com/ianakiara/halo/blob/submit/opt-gemma/results/gemma4-26b-a4b-data-processing-cpu16/result.json) timed at `c177bbc1`. This entry reports the `gemma4-26b-a4b-data-processing-cpu16` reference row.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/gemma4-26b-a4b-data-processing-cpu16/receipts/source_trees.json)). This branch's V3.1 tree adds `opt-hf`'s direct-verify path, a Gemma-specific 2 KB merge-adjacency lookup with injective vocab-ID verification and GCC `-O1` JSON/BFD tuning. It ships exactly the `halo/` (`00a55c8c`) and `tests/` (`8fac7aab`) trees that [`result.json`](../results/gemma4-26b-a4b-data-processing-cpu16/result.json) timed at `c177bbc1`. This entry reports the `gemma4-26b-a4b-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -21,14 +21,14 @@ direct-verify (`hbpe_direct_verify.c`, `hbpe_piece_inl.h`), an exact 2 KB Gemma 
 load-time aliased-ID guard and ASCII fast path (`hbpe_json_build.c`, `hbpe_bpe_gemma.c`), SWAR/ASCII pre-tokenization,
 fused Snappy + Parquet V1 Thrift decoding, exact TRL-parity BFD packing, streaming Arrow IPC writes, and GCC `-O1` on
 cold JSON/BFD TUs + single-copy BPE core (`engine.py`, `hbpe_bpe_core.c`). `50/50` CPU tests pass on Linux GCC 13 and
-macOS strict `-Werror` with bit-exact `input_ids` and `seq_lengths` ([detail](https://github.com/ianakiara/halo/blob/submit/opt-gemma/competition/SUBMISSION_DETAILS.md#what-changed-and-why)).
+macOS strict `-Werror` with bit-exact `input_ids` and `seq_lengths` ([detail](SUBMISSION_DETAILS.md#what-changed-and-why)).
 
 ## General-workload guarantee
 
 Only single-rank `mode="text"` runs passing the fast-path gate (`fast_text_prep.py:528-560`) use the in-process path;
 all other splits fall back transparently to Halo's standard path (`preparation.py:133-152`, `tokenization.py:230-245`).
 Multi-process launches are refused (`prepare_dataset_tool.py:319-325`). Without a host C compiler, gated runs warn
-once and use HF Rust `tokenizers` + TRL `_pack_bfd` ([details](https://github.com/ianakiara/halo/blob/submit/opt-gemma/competition/SUBMISSION_DETAILS.md#general-workload-guarantee)).
+once and use HF Rust `tokenizers` + TRL `_pack_bfd` ([details](SUBMISSION_DETAILS.md#general-workload-guarantee)).
 
 ## Result
 
@@ -52,8 +52,8 @@ measurement; `kit_modified: false`):
   **2.16x** faster, bit-exact digests; final `c177bbc1` adds the aliased-ID guard + isolated-byte fix (+1 test) and was
   re-measured directly on EPYC 9555.
 - **`run.minutes` 2:** conservative (`10.4 s` once cached; `2 min` covers uncached download). Randomness: `seed: null`,
-  fixed launch order and noise formula ([sources](https://github.com/ianakiara/halo/blob/submit/opt-gemma/competition/SUBMISSION_DETAILS.md#randomness-sources),
-  [rounding](https://github.com/ianakiara/halo/blob/submit/opt-gemma/competition/SUBMISSION_DETAILS.md#rounding)). Receipts: `results/gemma4-26b-a4b-data-processing-cpu16/`.
+  fixed launch order and noise formula ([sources](SUBMISSION_DETAILS.md#randomness-sources),
+  [rounding](SUBMISSION_DETAILS.md#rounding)). Receipts: `results/gemma4-26b-a4b-data-processing-cpu16/`.
 
 ## How to reproduce
 
@@ -75,7 +75,7 @@ python scripts/benchmarks/reference/compare.py run gemma4-26b-a4b-data-processin
   host C99 compiler (`$CC`, `gcc`, `clang`), else falls back to HF Rust + TRL `_pack_bfd`.
 - Known issues disclosed for post-flip cleanup: `native_bpe` skips non-special `added_tokens` checks; lazy Parquet
   text projection hides non-text/image columns if mixed into a text-mode Parquet file (`o200k` U+017F and Gemma aliased
-  vocab IDs are handled in this tree). One test helper stubs fast entry points ([`SUBMISSION_DETAILS.md`](https://github.com/ianakiara/halo/blob/submit/opt-gemma/competition/SUBMISSION_DETAILS.md#limits)).
+  vocab IDs are handled in this tree). One test helper stubs fast entry points ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
 
 ## Platforms used
 

@@ -559,7 +559,7 @@
         {
           "path": "ft-gemma-v2/evidence/SUBMISSION.md",
           "label": "v2 submission notes",
-          "sha256": "636dbc4caf2f8861d64fda66392640a5d648da02dfa4e5d843ebdcf54c87782b"
+          "sha256": "3624d60f3ac79b5b24edaab10eed8be84f5831da928f6233231d3104ef792f59"
         },
         {
           "path": "ft-gemma-v2/evidence/manifest.json",
@@ -734,7 +734,7 @@
         {
           "path": "ft-meta/evidence/SUBMISSION.md",
           "label": "Submission notes",
-          "sha256": "f36c5c66e142c9ee5724e9f15c901e83995486f933b32445283729f0142dae4b"
+          "sha256": "5cb46fedb160f6fec025e3dd2bd1a5a8303321bbb71984d4852531093a817abd"
         },
         {
           "path": "ft-meta/evidence/train_receipt.json",

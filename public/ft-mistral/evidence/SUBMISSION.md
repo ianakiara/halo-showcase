@@ -54,7 +54,7 @@ Manifest result points (baseline -> value); other reads and intervals: `competit
   the held-out rows; eval seeds seed reply sampling (the general read is greedy); clean-room split seeds set each
   generated task's seed; the first hard test's salt orders its domains; the second hard test's per-split seed sets its
   case generation and row shuffle; bootstrap seeds seed interval resampling. Values, draws and records:
-  [Details](https://github.com/ianakiara/halo/blob/ft/mistral-mopd/competition/DETAILS.md). All results are measured outputs: each number is in `competition/submission.yaml` and traces
+  [Details](DETAILS.md). All results are measured outputs: each number is in `competition/submission.yaml` and traces
   to a receipt in `competition/receipts/ft_mistral_mopd/`; `derived/` scripts there compute 0.57193 and the G1 rows
   from receipts.
 

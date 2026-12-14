@@ -11,7 +11,7 @@
 
 ## What changed and why
 
-Closeby v2 keeps the v1 streaming scorer and prompt format (`p0`, vision budget 70, fp32 logit margin). It uses 1,965 UP-Fall training windows with 945 positive examples and runs stock Halo SFT with LoRA across the language model's attention and MLP projections. The split audit found zero shared subjects, clips, or frame paths. [Dataset and training details](https://github.com/ianakiara/halo/blob/ft/gemma-fall-stream/competition/DETAILS.md)
+Closeby v2 keeps the v1 streaming scorer and prompt format (`p0`, vision budget 70, fp32 logit margin). It uses 1,965 UP-Fall training windows with 945 positive examples and runs stock Halo SFT with LoRA across the language model's attention and MLP projections. The split audit found zero shared subjects, clips, or frame paths. [Dataset and training details](DETAILS.md)
 
 ## Result
 

@@ -60,7 +60,7 @@ Judges score the published adapter by running `finetune.eval_command` with `MODE
 - `https://huggingface.co/datasets/allenai/reward-bench` (ODC-BY, eval-only)
 - `https://huggingface.co/datasets/allenai/reward-bench-2` (ODC-BY, unseen eval, one HF read and three vLLM passes, same frozen adapter)
 - Platforms and agents used: OpenRouter (`deepseek/deepseek-v4.1-flash-1017`, `openai/gpt-6-luna`), Antigravity (Gemini), Claude Code (Claude), and Codex (GPT)
-- Model-generated data (kept and disclosed): `openai/gpt-6-luna` wrote the critique in every training row; `openai/gpt-6-luna` (556) and `deepseek/deepseek-v4.1-flash-1017` (228) generated 784 of the 1,236 pairs, and both models voted on every label. Every call went through OpenRouter. This release states no reuse terms for the generated text ([notices](https://github.com/ianakiara/halo/blob/ft/gpt-oss-datadoctor/configs/ft_gpt_oss_datadoctor/THIRD_PARTY_NOTICES.md)).
+- Model-generated data (kept and disclosed): `openai/gpt-6-luna` wrote the critique in every training row; `openai/gpt-6-luna` (556) and `deepseek/deepseek-v4.1-flash-1017` (228) generated 784 of the 1,236 pairs, and both models voted on every label. Every call went through OpenRouter. This release states no reuse terms for the generated text ([notices](../configs/ft_gpt_oss_datadoctor/THIRD_PARTY_NOTICES.md)).
 
 ## Limits
 
