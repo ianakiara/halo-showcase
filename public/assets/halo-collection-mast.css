@@ -7,3 +7,5 @@
  .mast .halo-collection { width:100%; justify-content:flex-end; gap:10px; font-size:12px; }
  .mast .halo-collection > a { padding:0; }
 }
+/* "Built for" above the HaloCompetition wordmark (site name only). */
+.brand small,.home-mark small{display:block;margin:0 0 1px;font:600 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.035em;color:#485a72;text-transform:none}
