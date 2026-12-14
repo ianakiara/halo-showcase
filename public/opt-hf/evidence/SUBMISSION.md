@@ -10,7 +10,7 @@
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-hf`
-- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/qwen3-4b-data-processing-cpu16/receipts/source_trees.json)). This branch adds verified direct-vocab C99 (`hbpe_direct_verify.c`) and Python `noexec` relocation. It ships exactly the `halo/` (`b14e20ec`) and `tests/` (`8cf37aab`) trees that [`result.json`](../results/qwen3-4b-data-processing-cpu16/result.json) timed at `99fbc2ec`. This entry reports the `qwen3-4b-data-processing-cpu16` reference row.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](https://github.com/ianakiara/halo/blob/submit/opt-hf/results/qwen3-4b-data-processing-cpu16/receipts/source_trees.json)). This branch adds verified direct-vocab C99 (`hbpe_direct_verify.c`) and Python `noexec` relocation. It ships exactly the `halo/` (`b14e20ec`) and `tests/` (`8cf37aab`) trees that [`result.json`](https://github.com/ianakiara/halo/blob/submit/opt-hf/results/qwen3-4b-data-processing-cpu16/result.json) timed at `99fbc2ec`. This entry reports the `qwen3-4b-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -26,7 +26,7 @@ runs it in process and streams the packed rows to Arrow shards;
 `halo/data/preprocessed/{preparation.py,prepare_dataset_tool.py,tokenization.py}` wire it into the tool's
 single-process `mode="text"` runs. Tests give the same packed `input_ids` and `seq_lengths` with and without the
 native module (`tests/cpu/data/test_native_bpe_and_fast_text_prep.py:337-363`;
-[detail](SUBMISSION_DETAILS.md#what-changed-and-why)).
+[detail](https://github.com/ianakiara/halo/blob/submit/opt-hf/competition/SUBMISSION_DETAILS.md#what-changed-and-why)).
 
 ## General-workload guarantee
 
@@ -41,7 +41,7 @@ compiler, a gated run warns (`native_bpe/engine.py:422-429`), encodes with the R
 `native_bpe/engine.py:1317-1318`). If `dlopen` fails on a `noexec` temporary mount, the loader relocates the built
 `.so` at most once to an exec-capable directory outside interpreter/checkout trees (`native_bpe/engine.py:435-446`,
 `1444-1481`) and warns and falls back only if relocation fails. Which declines warn and which are silent:
-[details](SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
+[details](https://github.com/ianakiara/halo/blob/submit/opt-hf/competition/SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
 
 ## Result
 
@@ -54,10 +54,10 @@ launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, x86_64 host 
 
 - Superseded first measurement: Colab commit `d455e0e6fa3660bdd09ae3d15189869cccfb6191` (`receipts/source_trees.json`)
   on Colab x86_64 host `33d4e98388da` (AMD EPYC 7B13, 16 pinned vCPUs 0-15): 1910.6 -> 63334.8 rows/s = 33.1502x,
-  launch to exit 61.15 -> 10.4 s ([receipt](../results/qwen3-4b-data-processing-cpu16/receipts/superseded_colab_result.json)).
+  launch to exit 61.15 -> 10.4 s ([receipt](https://github.com/ianakiara/halo/blob/submit/opt-hf/results/qwen3-4b-data-processing-cpu16/receipts/superseded_colab_result.json)).
 - Colab lock runs: lock `3cfa2fc4` (`halo/` `fca8e3a3`, `5ba61108e90b`) vs `d455e0e6` (3 repeats/side):
   ratio 1.0227x, within noise ±8.28%, kit checks passed
-  ([receipt](../results/qwen3-4b-data-processing-cpu16/receipts/final_tree_x3_result.json)). These figures describe the earlier
+  ([receipt](https://github.com/ianakiara/halo/blob/submit/opt-hf/results/qwen3-4b-data-processing-cpu16/receipts/final_tree_x3_result.json)). These figures describe the earlier
   measured builds. They give no estimate of the split scanner’s incremental gain.
 - Against parent lock `45adc052b0ca7a0f66f2f27971f8b2222e3990f5`, measured head `d455e0e6`, same host: 52659.9 ->
   63152.0 rows/s = 1.1992x (+19.92%), noise ±7.06%, 10/10 batch digests matched.
@@ -66,9 +66,9 @@ launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, x86_64 host 
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
   scoring follow fixed rules (`compare.py:103-113`, `judging.py:67-69`); random cache ids and temporary paths made
   during preparation vary but are outside the batch digests, which matched on every measured repeat
-  ([sources](SUBMISSION_DETAILS.md#randomness-sources)).
+  ([sources](https://github.com/ianakiara/halo/blob/submit/opt-hf/competition/SUBMISSION_DETAILS.md#randomness-sources)).
 - All results are measured outputs, receipts at `results/qwen3-4b-data-processing-cpu16/`; gains are arithmetic on the
-  measured rates, rounded against the entry ([rounding](SUBMISSION_DETAILS.md#rounding)).
+  measured rates, rounded against the entry ([rounding](https://github.com/ianakiara/halo/blob/submit/opt-hf/competition/SUBMISSION_DETAILS.md#rounding)).
 
 ## How to reproduce
 
@@ -99,7 +99,7 @@ python scripts/benchmarks/reference/compare.py run qwen3-4b-data-processing-cpu1
 - The C99 path needs a host C compiler (`$CC`, else `gcc` or `clang`; `native_bpe/engine.py:164-174`); without one, it
   falls back as above.
 - One existing test helper also stubs both fast text entry points
-  ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
+  ([`SUBMISSION_DETAILS.md`](https://github.com/ianakiara/halo/blob/submit/opt-hf/competition/SUBMISSION_DETAILS.md#limits)).
 - Known issue, not fixed here: the native tokenize path loads `tokenizer.json` without the added-token check that
   `try_load_fast_text_tokenizer` runs (`fast_text_prep.py:740-760` against `fast_text_prep.py:284`), so rows with
   tokens added only by the tokenizer config can get different IDs.

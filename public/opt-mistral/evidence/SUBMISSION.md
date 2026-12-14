@@ -10,7 +10,7 @@
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-mistral`
-- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/mistral-small-4-data-processing-cpu16/receipts/source_trees.json)). This branch ships that tree unchanged. Its `halo/` tree (`fca8e3a3`) is the one [`result.json`](../results/mistral-small-4-data-processing-cpu16/result.json) timed at `ca4914f3`; only `tests/` differs (`54a71f51` timed, `05fd4338` shipped). This entry reports the `mistral-small-4-data-processing-cpu16` reference row.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](https://github.com/ianakiara/halo/blob/submit/opt-mistral/results/mistral-small-4-data-processing-cpu16/receipts/source_trees.json)). This branch ships that tree unchanged. Its `halo/` tree (`fca8e3a3`) is the one [`result.json`](https://github.com/ianakiara/halo/blob/submit/opt-mistral/results/mistral-small-4-data-processing-cpu16/result.json) timed at `ca4914f3`; only `tests/` differs (`54a71f51` timed, `05fd4338` shipped). This entry reports the `mistral-small-4-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -21,7 +21,7 @@ runs it in process and streams the packed rows to Arrow shards;
 `halo/data/preprocessed/{preparation.py,prepare_dataset_tool.py,tokenization.py}` wire it into the tool's
 single-process `mode="text"` runs. Tests give the same packed `input_ids` and `seq_lengths` with and without the
 native module (`tests/cpu/data/test_native_bpe_and_fast_text_prep.py:337-363`;
-[detail](SUBMISSION_DETAILS.md#what-changed-and-why)).
+[detail](https://github.com/ianakiara/halo/blob/submit/opt-mistral/competition/SUBMISSION_DETAILS.md#what-changed-and-why)).
 
 ## General-workload guarantee
 
@@ -34,7 +34,7 @@ one through Halo's standard path, which gates each text split again (`preparatio
 compiler, a gated run warns (`native_bpe/engine.py:415-422`), encodes with the Rust library
 (`fast_text_prep.py:71-87`) and, when packing, uses TRL's packer (`fast_text_prep.py:930-953`,
 `native_bpe/engine.py:1298-1299`). Which declines warn and which are silent:
-[details](SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
+[details](https://github.com/ianakiara/halo/blob/submit/opt-mistral/competition/SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
 
 ## Result
 
@@ -51,15 +51,15 @@ launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, Colab x86_64
   Python hardening; `receipts/source_trees.json`), same host: 82203.2 -> 124069.6 rows/s = 1.5093x (+50.93%), noise
   ±4.70%, 10/10 batch digests matched.
 - 3 x10 runs passed the kit. The headline is the only one of this branch's code; the two earlier-revision runs on
-  `31368128` read 21.1562x ±100.66% and 44.9339x ±3.32% noise ([details](SUBMISSION_DETAILS.md#result)).
+  `31368128` read 21.1562x ±100.66% and 44.9339x ±3.32% noise ([details](https://github.com/ianakiara/halo/blob/submit/opt-mistral/competition/SUBMISSION_DETAILS.md#result)).
 - `run.minutes` 2: one cold `run.command` launch on CPUs 0-15, including download and data build, took 103.078 s on
   this branch's halo tree (head `0b4c4444fe1e`; `receipts/cold_pinned_summary.json`).
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
   scoring follow fixed rules (`compare.py:103-113`, `judging.py:67-69`); random cache ids and temporary paths made
   during preparation vary but are outside the batch digests, which matched on every measured repeat
-  ([sources](SUBMISSION_DETAILS.md#randomness-sources)).
+  ([sources](https://github.com/ianakiara/halo/blob/submit/opt-mistral/competition/SUBMISSION_DETAILS.md#randomness-sources)).
 - All results are measured outputs, receipts at `results/mistral-small-4-data-processing-cpu16/`; gains are arithmetic
-  on the measured rates, rounded against the entry ([rounding](SUBMISSION_DETAILS.md#rounding)).
+  on the measured rates, rounded against the entry ([rounding](https://github.com/ianakiara/halo/blob/submit/opt-mistral/competition/SUBMISSION_DETAILS.md#rounding)).
 
 ## How to reproduce
 
@@ -89,7 +89,7 @@ python scripts/benchmarks/reference/compare.py run mistral-small-4-data-processi
 - The C99 path needs a host C compiler (`$CC`, else `gcc` or `clang`; `native_bpe/engine.py:163-173`); without one, it
   falls back as above.
 - One existing test helper also stubs both fast text entry points
-  ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
+  ([`SUBMISSION_DETAILS.md`](https://github.com/ianakiara/halo/blob/submit/opt-mistral/competition/SUBMISSION_DETAILS.md#limits)).
 - Known issue, not fixed here: for tokenizers with the o200k pre-tokenizer pattern, the C pre-tokenizer does not
   treat `'ſ` (U+017F) as a contraction, unlike Hugging Face `tokenizers` (`native_bpe/csrc/hbpe_ascii_inl.h:6-14`);
   `opt-hf` carries the fix.

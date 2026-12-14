@@ -10,7 +10,7 @@
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-gpt-oss`
-- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json)). This branch adds Python `noexec` relocation in `native_bpe/engine.py` (`csrc/` unchanged). It ships exactly the `halo/` (`c4b5f12b`) and `tests/` (`a55b1ca1`) trees that [`result.json`](../results/gpt-oss-20b-data-processing-cpu16/result.json) timed at `b55ed6b6`. This entry reports the `gpt-oss-20b-data-processing-cpu16` reference row.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json)). This branch adds Python `noexec` relocation in `native_bpe/engine.py` (`csrc/` unchanged). It ships exactly the `halo/` (`c4b5f12b`) and `tests/` (`a55b1ca1`) trees that [`result.json`](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/results/gpt-oss-20b-data-processing-cpu16/result.json) timed at `b55ed6b6`. This entry reports the `gpt-oss-20b-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -21,7 +21,7 @@ runs it in process and streams the packed rows to Arrow shards;
 `halo/data/preprocessed/{preparation.py,prepare_dataset_tool.py,tokenization.py}` wire it into the tool's
 single-process `mode="text"` runs. Tests give the same packed `input_ids` and `seq_lengths` with and without the
 native module (`tests/cpu/data/test_native_bpe_and_fast_text_prep.py:337-363`;
-[detail](SUBMISSION_DETAILS.md#what-changed-and-why)).
+[detail](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/competition/SUBMISSION_DETAILS.md#what-changed-and-why)).
 
 ## General-workload guarantee
 
@@ -36,7 +36,7 @@ compiler, a gated run warns (`native_bpe/engine.py:420-427`), encodes with the R
 `native_bpe/engine.py:1315-1316`). If `dlopen` fails on a `noexec` temporary mount, the loader relocates the built
 `.so` at most once to an exec-capable directory outside interpreter/checkout trees (`native_bpe/engine.py:433-444`,
 `1442-1479`) and warns and falls back only if relocation fails. Which declines warn and which are silent:
-[details](SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
+[details](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/competition/SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
 
 ## Result
 
@@ -49,10 +49,10 @@ launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, x86_64 host 
 
 - Superseded first measurement: Colab commit `bbac7971b3e69cd173be851288db22977d4c6d14` (`receipts/source_trees.json`)
   on Colab x86_64 host `33d4e98388da` (AMD EPYC 7B13, 16 pinned vCPUs 0-15): 2458.0 -> 115946.7 rows/s = 47.1726x,
-  launch to exit 50.3 -> 10.1 s ([receipt](../results/gpt-oss-20b-data-processing-cpu16/receipts/superseded_colab_result.json)).
+  launch to exit 50.3 -> 10.1 s ([receipt](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/results/gpt-oss-20b-data-processing-cpu16/receipts/superseded_colab_result.json)).
 - Colab lock runs: timed checkout `9c68658d8b01` (`halo/` `fca8e3a3`, matching lock `77a6cf8a`; timed `tests/` `54a71f51`, lock
   `tests/` `05fd4338`) vs `bbac7971` (3 repeats/side): ratio 0.9836x, within noise ±9.14%, kit checks passed
-  ([receipt](../results/gpt-oss-20b-data-processing-cpu16/receipts/final_tree_x3_result.json)). Candidate keeps `csrc/`
+  ([receipt](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/results/gpt-oss-20b-data-processing-cpu16/receipts/final_tree_x3_result.json)). Candidate keeps `csrc/`
   unchanged and is timed in the headline above.
 - Against parent lock `4fb965b7d4454da623d8d7a732a922752732f2f4`, measured head `bbac7971`, same host: 79778.8 ->
   121882.3 rows/s = 1.5277x (+52.77%), noise ±4.63%, 10/10 batch digests matched.
@@ -61,9 +61,9 @@ launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, x86_64 host 
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
   scoring follow fixed rules (`compare.py:103-113`, `judging.py:67-69`); random cache ids and temporary paths made
   during preparation vary but are outside the batch digests, which matched on every measured repeat
-  ([sources](SUBMISSION_DETAILS.md#randomness-sources)).
+  ([sources](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/competition/SUBMISSION_DETAILS.md#randomness-sources)).
 - All results are measured outputs, receipts at `results/gpt-oss-20b-data-processing-cpu16/`; gains are arithmetic on
-  the measured rates, rounded against the entry ([rounding](SUBMISSION_DETAILS.md#rounding)).
+  the measured rates, rounded against the entry ([rounding](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/competition/SUBMISSION_DETAILS.md#rounding)).
 
 ## How to reproduce
 
@@ -94,7 +94,7 @@ python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-c
 - The C99 path needs a host C compiler (`$CC`, else `gcc` or `clang`; `native_bpe/engine.py:164-174`); without one, it
   falls back as above.
 - One existing test helper also stubs both fast text entry points
-  ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
+  ([`SUBMISSION_DETAILS.md`](https://github.com/ianakiara/halo/blob/submit/opt-gpt-oss/competition/SUBMISSION_DETAILS.md#limits)).
 - Known issue, not fixed here: for tokenizers with the o200k pre-tokenizer pattern, the C pre-tokenizer does not
   treat `'ſ` (U+017F) as a contraction, unlike Hugging Face `tokenizers` (`native_bpe/csrc/hbpe_ascii_inl.h:6-14`);
   `opt-hf` carries the fix.

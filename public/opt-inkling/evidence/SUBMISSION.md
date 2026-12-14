@@ -10,7 +10,7 @@
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-inkling`
-- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/inkling2-small-data-processing-cpu16/receipts/source_trees.json)). This branch ships that tree unchanged. Its `halo/` tree (`fca8e3a3`) is the one [`result.json`](../results/inkling2-small-data-processing-cpu16/result.json) timed at `62bd9837`; only `tests/` differs (`54a71f51` timed, `05fd4338` shipped). This entry reports the `inkling2-small-data-processing-cpu16` reference row.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](https://github.com/ianakiara/halo/blob/submit/opt-inkling/results/inkling2-small-data-processing-cpu16/receipts/source_trees.json)). This branch ships that tree unchanged. Its `halo/` tree (`fca8e3a3`) is the one [`result.json`](https://github.com/ianakiara/halo/blob/submit/opt-inkling/results/inkling2-small-data-processing-cpu16/result.json) timed at `62bd9837`; only `tests/` differs (`54a71f51` timed, `05fd4338` shipped). This entry reports the `inkling2-small-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -21,7 +21,7 @@ runs it in process and streams the packed rows to Arrow shards;
 `halo/data/preprocessed/{preparation.py,prepare_dataset_tool.py,tokenization.py}` wire it into the tool's
 single-process `mode="text"` runs. Tests give the same packed `input_ids` and `seq_lengths` with and without the
 native module (`tests/cpu/data/test_native_bpe_and_fast_text_prep.py:337-363`;
-[detail](SUBMISSION_DETAILS.md#what-changed-and-why)).
+[detail](https://github.com/ianakiara/halo/blob/submit/opt-inkling/competition/SUBMISSION_DETAILS.md#what-changed-and-why)).
 
 ## General-workload guarantee
 
@@ -34,7 +34,7 @@ one through Halo's standard path, which gates each text split again (`preparatio
 compiler, a gated run warns (`native_bpe/engine.py:415-422`), encodes with the Rust library
 (`fast_text_prep.py:71-87`) and, when packing, uses TRL's packer (`fast_text_prep.py:930-953`,
 `native_bpe/engine.py:1298-1299`). Which declines warn and which are silent:
-[details](SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
+[details](https://github.com/ianakiara/halo/blob/submit/opt-inkling/competition/SUBMISSION_DETAILS.md#general-workload-guarantee); CPU tests check parity, fork safety and these fallbacks.
 
 ## Result
 
@@ -45,24 +45,24 @@ imports and config parse run before it): rows/s over the whole pinned text sampl
 every repeat). Conditions: row `inkling2-small-data-processing-cpu16`, one discarded warm-up and 10 interleaved cold
 launches per side, base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`, Colab x86_64 host `33d4e98388da` (AMD EPYC 7B13,
 16 pinned vCPUs 0-15; `receipts/host_info.txt`). Median seconds from launch to exit: base 47.05, this branch 10.1 (4.65x)
-([receipt](../results/inkling2-small-data-processing-cpu16/receipts/landing_tree_c92e27e7_vs_db5cca3f_result.json)).
+([receipt](https://github.com/ianakiara/halo/blob/submit/opt-inkling/results/inkling2-small-data-processing-cpu16/receipts/landing_tree_c92e27e7_vs_db5cca3f_result.json)).
 
 - Earlier-revision and lock runs: Colab commit `1743e2c1daebed36abdc717e320ee516a4999f3d`, outside this branch's history; this
   branch has the same C source tree plus Python hardening (`receipts/source_trees.json`). Checkout `62bd9837faa1` with
   this branch's `halo/` tree vs that commit, 3 repeats per side: median-rate ratio 0.9630x, within noise ±11.70%, kit
-  checks passed ([receipt](../results/inkling2-small-data-processing-cpu16/receipts/final_tree_x3_result.json)).
+  checks passed ([receipt](https://github.com/ianakiara/halo/blob/submit/opt-inkling/results/inkling2-small-data-processing-cpu16/receipts/final_tree_x3_result.json)).
 - Against the parent lock `f4a681f4508f2c9706a60eec80d634bcecf521b0`, commit `1743e2c1`, same host: 73747.8 -> 101833.0
   rows/s = 1.3808x (+38.08%), noise ±6.52%, 10/10 batch digests matched.
 - 3 x10 runs passed the kit. The headline is the only one of this branch's code; the two earlier-revision runs on
-  `1743e2c1` read 38.7378x ±5.19% (`receipts/superseded_1743e2c1_result.json`) and 42.9083x ±71.11% noise ([details](SUBMISSION_DETAILS.md#result)).
+  `1743e2c1` read 38.7378x ±5.19% (`receipts/superseded_1743e2c1_result.json`) and 42.9083x ±71.11% noise ([details](https://github.com/ianakiara/halo/blob/submit/opt-inkling/competition/SUBMISSION_DETAILS.md#result)).
 - `run.minutes` 2: one cold `run.command` launch on CPUs 0-15, including download and data build, took 95.204 s on
   this branch's halo tree (head `5daf9d989eed`; `receipts/cold_pinned_summary.json`).
 - Randomness: no seed or shuffle in the row's config (`result.json` records `seed: null`); launch order and noise
   scoring follow fixed rules (`compare.py:103-113`, `judging.py:67-69`); random cache ids and temporary paths made
   during preparation vary but are outside the batch digests, which matched on every measured repeat
-  ([sources](SUBMISSION_DETAILS.md#randomness-sources)).
+  ([sources](https://github.com/ianakiara/halo/blob/submit/opt-inkling/competition/SUBMISSION_DETAILS.md#randomness-sources)).
 - All results are measured outputs, receipts at `results/inkling2-small-data-processing-cpu16/`; gains are arithmetic
-  on the measured rates, rounded against the entry ([rounding](SUBMISSION_DETAILS.md#rounding)).
+  on the measured rates, rounded against the entry ([rounding](https://github.com/ianakiara/halo/blob/submit/opt-inkling/competition/SUBMISSION_DETAILS.md#rounding)).
 
 ## How to reproduce
 
@@ -92,7 +92,7 @@ python scripts/benchmarks/reference/compare.py run inkling2-small-data-processin
 - The C99 path needs a host C compiler (`$CC`, else `gcc` or `clang`; `native_bpe/engine.py:163-173`); without one, it
   falls back as above.
 - One existing test helper also stubs both fast text entry points
-  ([`SUBMISSION_DETAILS.md`](SUBMISSION_DETAILS.md#limits)).
+  ([`SUBMISSION_DETAILS.md`](https://github.com/ianakiara/halo/blob/submit/opt-inkling/competition/SUBMISSION_DETAILS.md#limits)).
 - Known issue, not fixed here: for tokenizers with the o200k pre-tokenizer pattern, the C pre-tokenizer does not
   treat `'ſ` (U+017F) as a contraction, unlike Hugging Face `tokenizers` (`native_bpe/csrc/hbpe_ascii_inl.h:6-14`);
   `opt-hf` carries the fix.
