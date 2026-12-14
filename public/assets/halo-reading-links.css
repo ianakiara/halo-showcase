@@ -5,6 +5,9 @@ header > .halo-track-links a { display:inline-flex !important; align-items:cente
 .halo-track-links a:hover { opacity:.72; }
 .halo-track-links a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 html:has(header > .halo-track-links) :is(main,article) [id] { scroll-margin-top:32px; }
+/* Set by halo-track-toolbar.js from the sticky header's real height; this replaces page-level offsets. */
+html:has(header.halo-track-enhanced) { scroll-padding-top:0; }
+html:has(header.halo-track-enhanced) [id] { scroll-margin-top:calc(var(--halo-sticky-h, 92px) + 12px); }
 html[data-halo-closeby-links] thead { top:calc(var(--header) + 32px); }
 .index .top nav :is(.halo-showcase-menu,.halo-report-menu) { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; }
 @media (max-width:640px) {

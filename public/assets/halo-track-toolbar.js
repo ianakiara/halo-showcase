@@ -85,6 +85,12 @@
       if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
     });
     observer?.disconnect();
+    // Anchored headings land below the sticky header, whatever its height (one row on desktop, two on phones).
+    const setOffset = () => document.documentElement.style.setProperty('--halo-sticky-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    setOffset();
+    if ('ResizeObserver' in window) new ResizeObserver(setOffset).observe(header);
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
     return true;
   }
   if (!mount() && prelude) {
