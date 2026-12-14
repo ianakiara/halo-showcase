@@ -253,6 +253,20 @@ export function HaloWorkbench() {
 
   const selectedEvidence: StudyEvidence | undefined = evidence?.studies[selected.id];
 
+  // When the filter hides the chosen track, the first match is shown: keep the selection and URL on that one.
+  useEffect(() => {
+    if (!open || tab !== "recipes" || filtered.length === 0 || selected.id === selectedId) return;
+    setSelectedId(selected.id);
+    syncHash(true, "recipes", selected.id);
+  }, [filtered.length, open, selected.id, selectedId, syncHash, tab]);
+
+  const resetFilters = () => {
+    setQuery("");
+    setLane("all");
+    setHardware("all");
+    setPartner("all");
+  };
+
   const handleCopy = (key: string, text: string) => {
     copyText(text).then((ok) => {
       if (!ok) return;
@@ -383,12 +397,8 @@ export function HaloWorkbench() {
                       <button
                         type="button"
                         className="hwb-chip"
-                        aria-pressed={lane === "all" && hardware === "all" && partner === "all"}
-                        onClick={() => {
-                          setLane("all");
-                          setHardware("all");
-                          setPartner("all");
-                        }}
+                        aria-pressed={lane === "all" && hardware === "all" && partner === "all" && query === ""}
+                        onClick={resetFilters}
                       >
                         All ({TRACKS.length})
                       </button>
@@ -443,10 +453,28 @@ export function HaloWorkbench() {
                     </div>
                   </div>
 
+                  <select
+                    className="hwb-select"
+                    aria-label="Choose a Halo track"
+                    value={filtered.length ? selected.id : ""}
+                    disabled={filtered.length === 0}
+                    onChange={(e) => selectTrack(e.target.value)}
+                  >
+                    {filtered.length === 0 ? (
+                      <option value="">No matching tracks</option>
+                    ) : (
+                      filtered.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.id} · {item.shortTitle}
+                        </option>
+                      ))
+                    )}
+                  </select>
+
                   <div className="hwb-list" role="listbox" aria-label="Matching Halo tracks">
                     {filtered.length === 0 ? (
                       <p className="hwb-meta-line" style={{ padding: "12px" }}>
-                        No tracks match that filter. Clear the search or chips above.
+                        No tracks match that filter.
                       </p>
                     ) : (
                       filtered.map((item) => (
@@ -469,6 +497,17 @@ export function HaloWorkbench() {
                   </div>
                 </aside>
 
+                {filtered.length === 0 ? (
+                <div className="hwb-detail" aria-live="polite">
+                  <div className="hwb-card hwb-empty">
+                    <p className="hwb-headline">No tracks match these filters.</p>
+                    <p className="hwb-meta-line">Clear the search and chips to see all {TRACKS.length} entries.</p>
+                    <button type="button" className="hwb-btn-primary" onClick={resetFilters}>
+                      Reset filters
+                    </button>
+                  </div>
+                </div>
+                ) : (
                 <div className="hwb-detail" aria-live="polite">
                   <div className="hwb-detail-head">
                     <div className="hwb-tags">
@@ -593,6 +632,7 @@ export function HaloWorkbench() {
                     )}
                   </div>
                 </div>
+                )}
               </div>
             ) : (
               <div className="hwb-compare">
