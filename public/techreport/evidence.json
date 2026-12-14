@@ -662,36 +662,36 @@
         },
         {
           "path": "scripts/fall_stream_v2/configs/e2b_sft_v2.yaml.tmpl",
-          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
           "sha256": "1b37776b8cde6d0f8ea1cfc52c8dd39c1940aef0dc85800619cbb359fe5cbac7",
           "lines": "1\u201341"
         },
         {
           "path": "scripts/fall_stream_v2/train_v2.sh",
-          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
           "sha256": "19a79ed1c6782e308d7c4e9114302526a0d3e218ce4ac0c1620fd3589e77697a",
           "lines": "1\u2013104"
         },
         {
           "path": "scripts/fall_stream_v2/eval_v2.sh",
-          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
           "sha256": "434f8dbbe9ef642e044cbd313b26467e7e1e7ae3b77e9a09cc4f660bcfca40d7",
           "lines": "1\u201343"
         },
         {
           "path": "scripts/fall_stream_v2/configs/pick_v2_rule.json",
-          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
           "sha256": "13fefc20772953dee2dc565263c7af8423194982fe5fe1798c31121ffa7aba1b",
           "lines": "1\u201310"
         },
         {
           "path": "scripts/fall_stream_v2/configs/pick_v2_rule_base.json",
-          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
           "sha256": "6a69c99d43aac67435ed98dc74946c5a7280e27babdf9276cc2a96857648bf26",
           "lines": "1\u201310"
         },
         {
-          "revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+          "revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
           "path": "scripts/fall_stream_v2/build_upfall_dataset.py",
           "lines": "44,51,187\u2013188",
           "sha256": "47e3447802a3a2577a9d7d8712350da88442023224755c7d2c1817384fef0b7f"
@@ -700,7 +700,7 @@
       "fields": "The sealed v2 cohort contains 262 camera clips from four unseen subjects (two paired views per trial). For F1, caught and fa_clips, use base.metrics for always-alert bare Gemma and locked_adapter.metrics for the DEV-selected adapter (reported). The aggregate documents the clip-level intervals and paired views. The submission lists rounded values and the evaluation command. DEV reports record each arm\u2019s scores and rule. The selection config records adapter hashes, and the three evaluation receipts record elapsed seconds per pass. The v1 receipts and implementation references cover the earlier GMNCSA24-FO cohort. The current recipe applies to UP-Fall only. The two paths under scripts/fall_stream/lib/ are historical v1 references.",
       "recipe": {
         "branch": "ft/gemma-fall-stream",
-        "source_revision": "247e6ab83a54a4270c964a4efd9f2ea071e2382b",
+        "source_revision": "5d9f9d7c44e8c7612720d109903870f8e40f8b72",
         "model": "google/gemma-4-E2B",
         "configuration": "scripts/fall_stream_v2/configs/e2b_sft_v2.yaml.tmpl",
         "base_commit": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
@@ -745,24 +745,24 @@
       "implementation": [
         {
           "path": "configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml",
-          "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
+          "revision": "8d50407f7c1023e808b44697ea93d3e43dc5bd8d",
           "sha256": "485880707431eec0e14eb4f54cd798421b340d44e596bbaa48b28ac1f9a874b1",
           "lines": "1\u201361"
         },
         {
           "path": "scripts/ft_meta_ts_forecast/reproduce.sh",
-          "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
+          "revision": "8d50407f7c1023e808b44697ea93d3e43dc5bd8d",
           "sha256": "6098fdbf309652683d4805ee1aae017d8d113b43bc740d8e0f8f351d86119731",
           "lines": "1\u201381"
         },
         {
           "path": "scripts/ft_meta_ts_forecast/judge_eval.py",
-          "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
+          "revision": "8d50407f7c1023e808b44697ea93d3e43dc5bd8d",
           "sha256": "cf0c0ea2dfa2d42803b51807e25fbd37b762892d6a37ffd8029ef3685796a0ae",
           "lines": "1\u2013250"
         },
         {
-          "revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
+          "revision": "8d50407f7c1023e808b44697ea93d3e43dc5bd8d",
           "path": "scripts/ft_meta_ts_forecast/metrics.py",
           "lines": "235\u2013254,299\u2013324,352\u2013409",
           "sha256": "dd7a90913ea8cd6c550ea3c84b4d7ef3a4f6be95168a010fcd0a0bdf8f90392d"
@@ -771,7 +771,7 @@
       "fields": "Use arms.bare.per_seed and arms.trained.per_seed. Multiply calibrated_forecast_pass_rate by n_total, hallucination_rate by n_traps and hard_negative_false_abstain_rate by n_hard_negatives. For forecastable rows, compare forecast_pass_rate \u00d7 n_forecastable with classical_baselines.in_history_ensemble. General-500 is recorded separately. The training receipt records the full schedule runtime. For each arm, correct abstentions are n_traps \u00d7 abstention_recall. Divide that count by abstention_precision and subtract correct abstentions to obtain false abstentions. For noise alone use by_trap.pure_noise.",
       "recipe": {
         "branch": "Study revision only",
-        "source_revision": "b283f5f0e092b7a8f2433a50ea381886d2ba160c",
+        "source_revision": "8d50407f7c1023e808b44697ea93d3e43dc5bd8d",
         "model": "meta-models/Muse-Glimmer-30B",
         "configuration": "configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml",
         "base_commit": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
