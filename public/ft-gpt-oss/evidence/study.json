@@ -69,26 +69,29 @@
     "https://huggingface.co/datasets/allenai/reward-bench-2"
   ],
   "source_sha256": {
-    "submission.yaml": "5c6f314909caa67a203a2243c6a0c04dae44fffd745c66187454066243b0d3d7",
-    "SUBMISSION.md": "41ffab16b094e6be1dfd2774e1105b6761bac28b873b5858e24cd80edc301b72",
-    "SUBMISSION_DETAILS.md": "e53f84a608fb83b4607375f2bf798f8ab737b6a3a67821492113d5fc55f0c7fd"
+    "submission.yaml": "1acaf35bf8095b864430be8daa8d05ac8033b574e9e70bb8fdce9e2ff88f0df8",
+    "SUBMISSION.md": "9ee951db2bdca744fc1988520643c2c4a1f89d32706f52bf0e11cac133548f45",
+    "SUBMISSION_DETAILS.md": "b0ec968cfe5760570a49b3c490a111f1f2251df6e11d86c890c5e0dff8336b83"
   },
+  "source_revision": "ad62488f7391f0a9dbad16d194fb728394afeb78",
   "preregistration_copy": {
     "path": "scripts/competition/ft_gpt_oss_datadoctor/docs/PREREG_FT_GPT_OSS_DATADOCTOR.md",
-    "original_sha256": "ce5e46927925799d25bcb19fa188d487db3a88e0ba14f2807f8c1c92a4b8c6cf",
-    "public_sha256": "13e48de648e161e7f6b99ffc64f55d8fb16b99d23ff4ec39c421ef24ca098c2f",
-    "changes": "Reader note added. Markdown trailing whitespace removed."
+    "source_revision": "ad62488f7391f0a9dbad16d194fb728394afeb78",
+    "sha256": "ce5e46927925799d25bcb19fa188d487db3a88e0ba14f2807f8c1c92a4b8c6cf",
+    "changes": "None. Exact copy of the file on the entry branch."
   },
   "public_receipt_copies": {
     "evidence/rb2_1024_vllm_comparison_and_validity.json": {
-      "omitted": "generation_engine.served_root only",
-      "original_sha256": "9fff87aa93f4297bda0c598d4f52ace85543e42673275a3eab41ad993252b060",
-      "public_sha256": "5b008ce7203c7a35aa222350586f760211b46d4c95d58b06a1dac8f6734ad288"
+      "source_revision": "ad62488f7391f0a9dbad16d194fb728394afeb78",
+      "source_path": "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb2_1024_vllm_comparison_and_validity.json",
+      "sha256": "9fff87aa93f4297bda0c598d4f52ace85543e42673275a3eab41ad993252b060",
+      "changes": "None. Exact copy of the file on the entry branch."
     },
     "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb1_1024_vllm_comparison_and_validity.json": {
-      "omitted": "generation_engine.served_root only",
-      "original_sha256": "72e39692bac02d67b486187cc7aaefdf145c8c9a94bc9623d4d2ecdd6fc7db3a",
-      "public_sha256": "db0ab45d94e60ffaa7f0dd697515d688b3a3407e129e88453817523cbef83a87"
+      "source_revision": "ad62488f7391f0a9dbad16d194fb728394afeb78",
+      "source_path": "scripts/competition/ft_gpt_oss_datadoctor/receipts/rb1_1024_vllm_comparison_and_validity.json",
+      "sha256": "72e39692bac02d67b486187cc7aaefdf145c8c9a94bc9623d4d2ecdd6fc7db3a",
+      "changes": "None. Exact copy of the file on the entry branch."
     }
   },
   "original_study": {

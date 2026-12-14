@@ -210,7 +210,8 @@
     "https://huggingface.co/thinkingmachines/Inkling-2-Small"
   ],
   "source_sha256": {
-    "submission.yaml": "44ba72f31035b1bd783befeffca5df1369da4bcf36958fd835d0c64ee46c739d",
-    "SUBMISSION.md": "ccd14276c6798ec183d7145816c6ae1efdabacd16a303a31160f4f1f2421ed6f"
-  }
+    "submission.yaml": "0c5a25db32c86c482ada5ac7168db6eaf334f1eba6e404a4a248e2b642c36602",
+    "SUBMISSION.md": "e871ee274cc8a0b019c07a806c2be30fa05a905fcfab9455d86eee34d6ff47e4"
+  },
+  "source_revision": "0c06c7b35601721687a26ca0f2a75cee55ae0758"
 }

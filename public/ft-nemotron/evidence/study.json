@@ -65,7 +65,8 @@
     "https://huggingface.co/datasets/deepmind/aqua_rat"
   ],
   "source_sha256": {
-    "submission.yaml": "44a9209972e85fd927a7375a5bbb14cc6d7af3d471f73fd295de5d31cacefce6",
-    "SUBMISSION.md": "add345c04f1e635f69bcd452628575988acce391e4a7e55a6fcd52dc35549dda"
-  }
+    "submission.yaml": "d4ff2775c02b24089dfbce9378136dd7d790550b5062d670a5047f57ad3868fb",
+    "SUBMISSION.md": "43a11fd35af79c816d3abfb97af2d084bfa686b34aa7bcc6322fcc62bd99a9d7"
+  },
+  "source_revision": "bca2b3c56fc34e27204916bd6b9dbba99a1fd753"
 }

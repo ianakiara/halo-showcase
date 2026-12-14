@@ -1,6 +1,6 @@
 {
   "entry": "opt-gpt-oss",
-  "revision": "b55ed6b6788215144df0c89fdb03ef0720e23a16",
+  "revision": "2b453dcd525ec0fa5976013f4f10910721930032",
   "source_file": "results/gpt-oss-20b-data-processing-cpu16/result.json",
   "source_sha256": "200c6de12a323e99dd8d048911868082bcfbad257d7125397b0ad034a3d09811",
   "aggregate": {

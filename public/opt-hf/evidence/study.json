@@ -198,7 +198,8 @@
     "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
   ],
   "source_sha256": {
-    "submission.yaml": "99206c87026ab81afb2c2df32dc3b4f2edbf9716b8ca0dcc6e1a9749c223bb05",
-    "SUBMISSION.md": "013f0c01f1fef55332a6c1cc3af036f96efb8a2553cfd8e6bc946befa28b3e1c"
-  }
+    "submission.yaml": "91743ee12b2eac31ca66db5aadea2bec13d2868c94e46699472285e2684851ef",
+    "SUBMISSION.md": "b7fd314b06eac145161de38437b5c50d45934b964a59395b5039486c54ca8602"
+  },
+  "source_revision": "24da5541b3967510f9d86559cb31b976eb5d1956"
 }

@@ -210,7 +210,8 @@
     "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
   ],
   "source_sha256": {
-    "submission.yaml": "385d436dc50441959e81e0c9cc338aa8e536dfb22ecfd07905983dc1fb606e00",
-    "SUBMISSION.md": "a1efe71ece1e6272b5322796a68ea73a4d7bfeb6ff6ebfd2f5600381a3a112b7"
-  }
+    "submission.yaml": "020d2317d7fbd699024e6b7b11f4d55758dcf1104db9a0c4dbb3c5ca02414773",
+    "SUBMISSION.md": "d3e145bf29dc55cd782efdd0ebb9605b6fde37377b5255e58efd5e2048a9087b"
+  },
+  "source_revision": "a4130cf86de6e06f654f4a24e1aac1be232ec542"
 }

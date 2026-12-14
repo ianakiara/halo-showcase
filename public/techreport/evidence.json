@@ -108,7 +108,7 @@
         {
           "path": "ft-gpt-oss/evidence/study.json",
           "label": "Passes",
-          "sha256": "f63d0822069a0afd2c65c340f59f61dddc802ca753afcfaffc46e056167c6193"
+          "sha256": "da4497b776aac7b2b763ae43449dd7884ec3115a4b0535f0ebb397e499addacd"
         },
         {
           "path": "ft-gpt-oss/evidence/controls.json",
@@ -311,7 +311,7 @@
         {
           "path": "ft-nemotron/evidence/study.json",
           "label": "Study data",
-          "sha256": "a15eeab7cfa5103ac845f05ebbedf823d76fb746e71f88143bdda7f0d61faadd"
+          "sha256": "eded20ab224a30569dc6879b146e02f35dbb5c2769619b49452dce57b44bc999"
         },
         {
           "path": "bounded-reft/receipts/sealed/sealed_tier2_fresh_compare_vs_bare.json",
@@ -458,7 +458,7 @@
         {
           "path": "ft-mistral/evidence/study.json",
           "label": "Protocol",
-          "sha256": "ec4159a05a34534c70c3fd81aa958c964312fd47687f43fb251221a761616d80"
+          "sha256": "63fe306625dae957012ac0280b0e5cd6660348bf05be25f12d234aa5b9a7ea10"
         },
         {
           "path": "ft-mistral/evidence/prompts.json",
@@ -822,7 +822,7 @@
         {
           "path": "opt-meta/evidence/study.json",
           "label": "Cold run",
-          "sha256": "b20b634fd47ace530e585b7e4b6afccfbe15baada86d48c0f6c3fd79b7c790c1"
+          "sha256": "aacc878fdc48450e56ebcb35f9793e1f8969a4fd09f98ab001eccbcdebe11879"
         },
         {
           "path": "opt-meta/evidence/versions.json",
@@ -966,7 +966,7 @@
         {
           "path": "opt-gpt-oss/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "cad2a0332600b4651ed530012e563be8d28f906922e54ffb400642c8101d184e"
+          "sha256": "e20a253b9e051ea7fcf728f217fac31582f17e4e313519476fc8d317401ed1bc"
         },
         {
           "path": "opt-gpt-oss/evidence/versions.json",
@@ -1043,7 +1043,7 @@
         {
           "path": "opt-hf/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "e2f754f8ec8f9fb95222825e2a67be88346b0d720ea41ebc36972cace43ffa13"
+          "sha256": "9726afcc05e9dd4865911ae7d2d514b5efc4bde6ec61711f2d9af31ff4ee1435"
         },
         {
           "path": "opt-hf/evidence/versions.json",
@@ -1239,7 +1239,7 @@
         {
           "path": "opt-nemotron/evidence/result.json",
           "label": "Timings and parity",
-          "sha256": "6d961e70011eb5cfa0f6b10d188d0f274012c85f2a8aaaafc451e947707eaa81"
+          "sha256": "9502cf299c2b1a42e739bc0987dcd46fedb369fdc0561e0da61f38889334a55e"
         },
         {
           "path": "opt-nemotron/evidence/versions.json",

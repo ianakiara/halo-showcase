@@ -1,6 +1,6 @@
 {
   "entry": "opt-hf",
-  "revision": "99fbc2ec236d45e83765fd13380909ac4a4418c0",
+  "revision": "24da5541b3967510f9d86559cb31b976eb5d1956",
   "source_file": "results/qwen3-4b-data-processing-cpu16/receipts/derived_numbers.json",
   "source_sha256": "3bb96a8d201210720cdd383074270f5306a85c968af67c9e26fc4d57f0c1e676",
   "aggregate": {

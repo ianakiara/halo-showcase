@@ -198,7 +198,8 @@
     "https://huggingface.co/openai/gpt-oss-20b"
   ],
   "source_sha256": {
-    "submission.yaml": "00d651262efe9ce69ab8907783878f50df2c5b800fd39ec9d3ac40387566d289",
-    "SUBMISSION.md": "7a1489e6620146d9e6a33424183756889f46f555f9857461530613d791f0fd28"
-  }
+    "submission.yaml": "0c72f139db03dbbdac11f9668d40d2a76907a145aabda3a9f7e2978949a9eaff",
+    "SUBMISSION.md": "5c81d33f20a4fd4f53d1c339b392bdc2f05fac3c9f069027017a9b2a6e39fc37"
+  },
+  "source_revision": "2b453dcd525ec0fa5976013f4f10910721930032"
 }

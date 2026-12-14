@@ -1,6 +1,6 @@
 {
   "entry": "opt-nemotron",
-  "revision": "24b269df24d73d87a04b99f4783caa1634b68d44",
+  "revision": "2331091b889ff7a9658fa3ee677e4bf247e15431",
   "source_file": "results/nemotron-3.5-lightning-data-processing-cpu16/receipts/derived_numbers.json",
   "source_sha256": "8a4c03c767d62e8c2038d2d4e6ff5f9e5f5cbd023be0cf04bb3dd974897631ed",
   "aggregate": {

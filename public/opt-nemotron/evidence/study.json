@@ -198,7 +198,8 @@
     "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
   ],
   "source_sha256": {
-    "submission.yaml": "a772826b9b31bcf1cba1d5e4fc6fa8cf1fc1a859d0ae9a255a5c2fdab32d98cc",
-    "SUBMISSION.md": "71fa9eaa70886c660533380024e709df1df69f3c5ae34b0d3b6371699ba25c60"
-  }
+    "submission.yaml": "3322d6ce28dad170eec2c4bf25eeaf0a392397fa20e27e1e80ba317defd1a1b8",
+    "SUBMISSION.md": "9683af2d2791eb7f89007675485e380029927cd472cf607361dc730219699fb9"
+  },
+  "source_revision": "2331091b889ff7a9658fa3ee677e4bf247e15431"
 }

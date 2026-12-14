@@ -1,8 +1,8 @@
 {
   "entry": "opt-inkling",
-  "revision": "b9cddf05e6e867f22aab0b692691244c161b6833",
+  "revision": "0c06c7b35601721687a26ca0f2a75cee55ae0758",
   "source_file": "results/inkling2-small-data-processing-cpu16/receipts/derived_numbers.json",
-  "source_sha256": "c79e2d9704dd4ebf2a89b0da868d211775a9402378485dee33a061bf80acb709",
+  "source_sha256": "030c083e73e1cd81bc2c2766fce5cf0de01e2587c8c24711d8dec00cf89ac32a",
   "aggregate": {
     "B": "2642.2",
     "H": "101677.7",

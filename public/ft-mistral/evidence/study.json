@@ -35,7 +35,8 @@
     "https://huggingface.co/datasets/Paul/XSTest"
   ],
   "source_sha256": {
-    "submission.yaml": "270c4303b15361f67e7b57bb999053aa6d23428543c8bcecdb52ee542ef9a04c",
-    "SUBMISSION.md": "06acd8b8c92d396da050b42086f64ab5caf9e459e2545bcca5cc54014cc4f03b"
-  }
+    "submission.yaml": "1fa47c4f5b31b1f9cb9cc7025a747f14de5a5ea60ac7f00b74babf67e511077f",
+    "SUBMISSION.md": "25c6e659fbdbbab5a6beb759955086b43532e09f6b41842cb23980908698e4c8"
+  },
+  "source_revision": "8b949b52f0697eee753d3b4c457e8167398dacee"
 }

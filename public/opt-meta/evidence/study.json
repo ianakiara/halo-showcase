@@ -29,9 +29,10 @@
   "source_sha256": {
     "results/muse-glimmer-30b-sft-lora-1gpu/result.json": "2d3afa68275f67d3891f3fe6125873aabc9880f7753b45c95b27e0e7d5353b2f",
     "COLD_DONE.json": "de4398226d775d641d288e58ba8621aeaed3efd9b93fe9306db3be63f03d5001",
-    "SUBMISSION.md": "6b6316e4f614f2c9bbd70f2937620b964f9faf7730a6e6ddea7be6a4908c6090",
-    "submission.yaml": "8b5548d828f455bd5d80006fe82eed7274d70e8bb82f4aa02420d660e0595991"
+    "SUBMISSION.md": "901f4d9bf604ffcd408b2fff3990a38fa482811cd25e9ccbc7e51e78658c7294",
+    "submission.yaml": "207574c86fdfd557cf19c68fd308d591fd7bef0ae1208b925f21cccf357ab90b"
   },
+  "source_revision": "e0f456e122251d902937835ad8e51647933c81c8",
   "cold_measurement": {
     "revision": "73e56f116d73773ad95f40b5d0ab7c877c5f07da",
     "setting": "2048x1",

@@ -199,7 +199,8 @@
     "https://huggingface.co/google/gemma-4-26B-A4B-it"
   ],
   "source_sha256": {
-    "submission.yaml": "01726304eb3d75d173d163e05e0d864ec36df06093850e73bba032e07276cf13",
-    "SUBMISSION.md": "6bc30fa31e0eaa21c400975114e8e604f49b8d05b86d7ff789aaef2774cd7ecb"
-  }
+    "submission.yaml": "aa9bfc1d0324f3d49fd07dfa274259e324f0dfc57da89d75e7932ff6eafc1d4b",
+    "SUBMISSION.md": "b8436ebc3baafcf1fc9c2b921c3da9428dab9b6dc0c27aebb6a218b6fb0e7b66"
+  },
+  "source_revision": "6ae2cbf83a42cb25cf5ca87fe26467495494a39f"
 }
