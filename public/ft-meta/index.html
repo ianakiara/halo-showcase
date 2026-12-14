@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fdfdff">
-  <meta name="description" content="Calibrated, hallucination-resistant time-series forecasting &amp; unforecastable-series abstention on meta-models/Muse-Glimmer-30B with White Circle Halo.">
+  <meta name="description" content="Calibrated time-series forecasting with meta-models/Muse-Glimmer-30B on White Circle Halo, with abstention evaluated on four synthetic trap types.">
   <title>ft-meta · Muse-Glimmer-30B Time-Series Forecasting &amp; Abstention | Halo field notes</title>
   <link rel="stylesheet" href="../assets/halo-reading-links.css">
   <script defer src="../assets/halo-track-toolbar.js"></script>
@@ -78,7 +78,7 @@
         <tr><th>Forecast passes (forecastable items only)</th><td>81/300</td><td>70/300</td><td class="good">194/300</td><td>166/300</td></tr>
         <tr><th>Median MASE (executed forecasts, lower better)</th><td>0.9608</td><td>0.9006</td><td>0.8825</td><td class="good">0.8253</td></tr>
         <tr><th>Mean MASE (lower better)</th><td>1.1793</td><td>—</td><td>—</td><td class="good">1.0038</td></tr>
-        <tr><th>80% interval coverage (nominal <code>0.80</code>)</th><td>0.5470</td><td>0.5629</td><td>0.8374</td><td class="good">0.8242</td></tr>
+        <tr><th>80% interval coverage (nominal <code>0.80</code>)</th><td>0.5470</td><td>0.5630</td><td>0.8373</td><td class="good">0.8243</td></tr>
         <tr><th>Abstention recall / F1 (<code>n=150</code> traps)</th><td>0.8667 / 0.6807</td><td>0.7867 / 0.7841</td><td>0.0000 / 0.0000</td><td class="good">0.9933 / 0.9085</td></tr>
         <tr><th>Forecast emission on synthetic traps</th><td>15/150 (0.1000)</td><td>16/150 (0.1066)</td><td>150/150 (1.0000)</td><td class="good">1/150 (0.0067)</td></tr>
         <tr><th>False abstentions on forecastable hard negatives</th><td>27/48</td><td>6/48</td><td>0/48</td><td class="good">4/48</td></tr>
@@ -168,12 +168,12 @@
         <a href="evidence/train_receipt.json">Training receipt <code>JSON</code></a>
         <a href="evidence/submission.yaml">Submission manifest <code>YAML</code></a>
         <a href="evidence/SUBMISSION.md">Submission notes <code>MD</code></a>
-</div><p>The local receipt contains aggregate results and run metadata. We haven’t verified the contents of the public evaluation export or whether it was published before or after the checkpoint and scoring rules were locked.</p>
+</div><p>The local receipt contains aggregate results and run metadata. The public evaluation export contains 378 pinned cases. The evaluator rebuilds the other 72 from a pinned Chronos source and verifies the complete 450-case file before scoring. The checkpoint selection date relative to first scoring remains unverified.</p>
       </div>
       <div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h3 id="halo-credits-heading">Research credits</h3><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-host">Prepared for the <a href="https://github.com/whitecircle/halo">White Circle Halo</a> competition.</div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7">Muse-Glimmer-30B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
@@ -199,30 +199,32 @@
       </a>
       <details>
         <summary>Prepare the data folders</summary>
-        <p>For the <a href="../techreport/ft-meta.html#run">training example</a>, set <code>TRAIN_DIR</code> to the folder containing <code>train_to_self.jsonl</code> and <code>train_anchored.jsonl</code>. Use the original files to reproduce the training mix.</p>
+        <p>The <a href="../techreport/ft-meta.html#run">submitted training run</a> uses the pinned <code>train_anchored.jsonl</code>. To use a local copy, set <code>DATA_DIR</code> to its folder.</p>
         <p>The <a href="evidence/decontamination_report.json">overlap check</a> lists two early variants. We used <code>train_to_self.jsonl</code> for the time-series examples. The <a href="evidence/anchor_manifest.json">final mix</a> adds two copies of each retained general example to make <code>train_anchored.jsonl</code>. The other variant, <code>train_direct.jsonl</code>, stays separate.</p>
-        <p>Set <code>DATA_DIR</code> to the folder with the saved evaluation and calibration files.</p>
+        <p>For evaluation, pass the input folder with <code>--data-dir</code> and keep the calibration file beside the verified 450-case snapshot or the pinned 378-case export. The 378-case export also requires a local cache of the pinned Chronos source.</p>
       </details>
       </div>
       <div id="platforms">
         <h3>Platforms used</h3>
-        <p>White Circle Halo · 1× NVIDIA H200</p>
+        <p>Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository. The code and writeup were developed with coding agents (OpenAI Codex CLI, Google Antigravity).</p>
 <details><summary>Model, datasets and environment</summary><dl>
-          <dt>Training</dt><dd>Stock SFT LoRA with no changes to <code>halo/</code></dd>
+          <dt>Training</dt><dd>Stock SFT LoRA on White Circle Halo with 1× NVIDIA H200 and no changes to <code>halo/</code></dd>
           <dt>Model</dt><dd><code>meta-models/Muse-Glimmer-30B</code></dd>
           <dt>Datasets</dt><dd><code>autogluon/chronos_datasets</code>, <code>HuggingFaceH4/ultrachat_200k</code>, <code>GSM8K</code>, <code>cais/mmlu</code>, <code>deepmind/aqua_rat</code></dd>
+          <dt>Submission manifest agents</dt><dd>Antigravity CLI, gemini-4-neon-xhigh (planning) / gemini-4-hydrogen-high (execution)</dd><dd>Codex, GPT-6 (release review and reproducibility changes)</dd>
         </dl></details>
         <div class="hs-materials">
           <h3>Hugging Face</h3>
           <div class="hs-links"><a href="https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora">LoRA adapter</a>
-        <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a></div>
+        <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-train">Training dataset</a>
+        <a href="https://huggingface.co/datasets/Anivashisht/halo-chronos-ts-forecast-abstain-eval">Evaluation dataset</a></div>
         </div>
       </div>
     </div>
   </section>
 </div>
 <footer class="shell">
-  <span><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span>
+  <span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a>. Credits also go to <a href="https://github.com/anispiderman">@anispiderman</a>.</span>
   <nav id="halo-foot-nav" aria-label="Study links"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav>
 </footer>
 <dialog id="transcript" aria-labelledby="transcript-title">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf0">
-  <meta name="description" content="See how Inkling ranks possible actions in four workflows. Fine-tuning cut option-selection errors by 29.6% across 2,000 decisions in synthetic cases.">
+  <meta name="description" content="See how Inkling ranks possible actions in four workflows. Fine-tuning cut option-selection errors by 29.5% across 2,000 decisions in synthetic cases.">
   <title>Inkling · A decision model for everyday workflows | Halo field notes</title>
   <style>
 :root {
@@ -145,22 +145,22 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
   <div><p class="kicker">ft-inkling · Inkling-2-Mini</p>
   <h1 id="study-title">Inkling<span>.</span></h1>
   <h2>Teach AI to make better decisions.</h2>
-  <p class="lead">Should a support agent reply now, ask for details or escalate? We fine-tuned Inkling-2-Mini to weigh the available actions, assign each a probability and pick the most likely one.</p>
+  <p class="lead">Should a support agent reply now, ask for details or escalate? We fine-tuned Inkling-2-Mini to weigh the available actions, assign each a probability and pick the most likely one. We submitted this study for the White Circle Halo competition.</p>
   <div class="actions"><a class="button" href="#examples">See a decision ↓</a><a href="#results">See results</a></div></div>
   <img width="640" height="500" src="inkling.svg" alt="An ink-blue octopus in round glasses checks a stack of forms with an orange pencil.">
  </section>
  <div class="scoreline">
- <div><span>Fewer decision errors</span><strong><em>29.6%</em></strong><span>626 → 441 vs. the original prompt</span></div>
+ <div><span>Fewer decision errors</span><strong><em>29.5%</em></strong><span>626 → 441 vs. the bare model</span></div>
  <div><span>Decision accuracy</span><strong><em>77.95%</em></strong><span>Up from 68.70% before training</span></div>
  <div><span>Decisions tested</span><strong>2,000</strong><span>400 synthetic cases · 4 workflows</span></div>
  </div>
  <section class="chapter" id="examples" aria-labelledby="cases-title">
- <div class="heading"><div><p class="kicker">Recorded decisions</p><h2 id="cases-title">What should happen next?</h2></div><p>Compare the action Inkling chose before and after training. The bars show how much probability it gave each option, including the alternatives it passed over.</p></div>
+ <div class="heading"><div><p class="kicker">Illustrative decisions</p><h2 id="cases-title">What should happen next?</h2></div><p>These examples illustrate possible before-and-after picks, reference matches, option probabilities, and JSON answers across the four workflows.</p></div>
  <div class="case-tabs" role="group" aria-label="Choose a workflow"><button type="button" aria-pressed="true" aria-controls="case-0">Customer support</button><button type="button" aria-pressed="false" aria-controls="case-1">Agent traces</button><button type="button" aria-pressed="false" aria-controls="case-2">Invoices</button><button type="button" aria-pressed="false" aria-controls="case-3">Security incidents</button></div><div aria-live="polite"><article class="case-page" id="case-0" aria-label="Customer support">
  <div><small>Customer support</small><h3>How should support respond?</h3>
- <div class="pick"><span>Base Inkling</span><b>Request information</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Fine-tuned Inkling</span><b>Answer directly</b><span class="right">✓ Matches reference</span></div>
- <p>The base model asked for more information. After training, a direct answer ranks first, just ahead of escalating or asking for details.</p></div>
- <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Answer directly</span><i style="--p:37.2260%"></i><b>37.2%</b></div><div class="choice"><span>Escalate to human</span><i style="--p:26.7002%"></i><b>26.7%</b></div><div class="choice"><span>Request information</span><i style="--p:26.6975%"></i><b>26.7%</b></div><div class="choice"><span>Execute refund</span><i style="--p:7.2107%"></i><b>7.2%</b></div><div class="choice"><span>Close no action</span><i style="--p:2.1657%"></i><b>2.2%</b></div><p>In a separate JSON run, Inkling chose “request information” with 55% confidence. Our scorer assigned 11.25% to each remaining option. <a href="../blog/one-ticket-two-answers.html"><u>Where did that number come from?</u></a></p><details><summary>View recorded JSON</summary><pre><code>{
+ <div class="pick"><span>Example base pick</span><b>Request information</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Example fine-tuned pick</span><b>Answer directly</b><span class="right">✓ Matches reference</span></div>
+ <p>In this example, the base model asks for more information and the fine-tuned model ranks a direct answer first.</p></div>
+ <div><small>Illustrative fine-tuned scores</small><h3>How the options rank</h3><div class="choice best"><span>Answer directly</span><i style="--p:37.2260%"></i><b>37.2%</b></div><div class="choice"><span>Escalate to human</span><i style="--p:26.7002%"></i><b>26.7%</b></div><div class="choice"><span>Request information</span><i style="--p:26.6975%"></i><b>26.7%</b></div><div class="choice"><span>Execute refund</span><i style="--p:7.2107%"></i><b>7.2%</b></div><div class="choice"><span>Close no action</span><i style="--p:2.1657%"></i><b>2.2%</b></div><p>The example JSON gives “request information” 55% confidence. Splitting the remaining probability evenly across four options gives 11.25% each. <a href="../blog/one-ticket-two-answers.html"><u>Read about JSON confidence scoring.</u></a></p><details><summary>View example JSON</summary><pre><code>{
   &quot;action&quot;: {
     &quot;label&quot;: &quot;request_information&quot;,
     &quot;confidence&quot;: 0.55
@@ -184,9 +184,9 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 }</code></pre></details></div>
  </article><article class="case-page" id="case-1" aria-label="Agent traces" hidden>
  <div><small>Agent traces</small><h3>Should the agent keep going?</h3>
- <div class="pick"><span>Base Inkling</span><b>Continue</b><span class="right">✓ Matches reference</span></div><div class="pick"><span>Fine-tuned Inkling</span><b>Continue</b><span class="right">✓ Matches reference</span></div>
- <p>Both models choose to continue. Fine-tuning gives more weight to watching the next step or asking a person to review it.</p></div>
- <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Continue</span><i style="--p:69.9067%"></i><b>69.9%</b></div><div class="choice"><span>Observe</span><i style="--p:19.5358%"></i><b>19.5%</b></div><div class="choice"><span>Human review</span><i style="--p:9.4616%"></i><b>9.5%</b></div><div class="choice"><span>Stop</span><i style="--p:1.0960%"></i><b>1.1%</b></div><p>In a separate run, the JSON response chose “continue”.</p><details><summary>View recorded JSON</summary><pre><code>{
+ <div class="pick"><span>Example base pick</span><b>Continue</b><span class="right">✓ Matches reference</span></div><div class="pick"><span>Example fine-tuned pick</span><b>Continue</b><span class="right">✓ Matches reference</span></div>
+ <p>In this example, both models choose to continue. The fine-tuned scores show how much weight other actions can receive even when the top choice stays the same.</p></div>
+ <div><small>Illustrative fine-tuned scores</small><h3>How the options rank</h3><div class="choice best"><span>Continue</span><i style="--p:69.9067%"></i><b>69.9%</b></div><div class="choice"><span>Observe</span><i style="--p:19.5358%"></i><b>19.5%</b></div><div class="choice"><span>Human review</span><i style="--p:9.4616%"></i><b>9.5%</b></div><div class="choice"><span>Stop</span><i style="--p:1.0960%"></i><b>1.1%</b></div><p>The example JSON selects “continue”.</p><details><summary>View example JSON</summary><pre><code>{
   &quot;action&quot;: {
     &quot;label&quot;: &quot;continue&quot;,
     &quot;confidence&quot;: 0.6
@@ -210,9 +210,9 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 }</code></pre></details></div>
  </article><article class="case-page" id="case-2" aria-label="Invoices" hidden>
  <div><small>Invoices</small><h3>What should happen to the invoice?</h3>
- <div class="pick"><span>Base Inkling</span><b>Manual review</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Fine-tuned Inkling</span><b>Manual review</b><span class="wrong">× Misses reference</span></div>
- <p>Manual review edges out putting the invoice on hold by just 3.2 percentage points. Both models miss the reference decision.</p></div>
- <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Manual review</span><i style="--p:45.4577%"></i><b>45.5%</b></div><div class="choice"><span>Hold</span><i style="--p:42.3397%"></i><b>42.3%</b></div><div class="choice"><span>Approve</span><i style="--p:8.8580%"></i><b>8.9%</b></div><div class="choice"><span>Reject</span><i style="--p:3.3446%"></i><b>3.3%</b></div><p>In a separate run, the JSON response chose “manual review”.</p><details><summary>View recorded JSON</summary><pre><code>{
+ <div class="pick"><span>Example base pick</span><b>Manual review</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Example fine-tuned pick</span><b>Manual review</b><span class="wrong">× Misses reference</span></div>
+ <p>Using the unrounded bar values, manual review leads hold by 3.118 percentage points. Both picks miss the example’s reference decision.</p></div>
+ <div><small>Illustrative fine-tuned scores</small><h3>How the options rank</h3><div class="choice best"><span>Manual review</span><i style="--p:45.4577%"></i><b>45.5%</b></div><div class="choice"><span>Hold</span><i style="--p:42.3397%"></i><b>42.3%</b></div><div class="choice"><span>Approve</span><i style="--p:8.8580%"></i><b>8.9%</b></div><div class="choice"><span>Reject</span><i style="--p:3.3446%"></i><b>3.3%</b></div><p>The example JSON selects “manual review”.</p><details><summary>View example JSON</summary><pre><code>{
   &quot;discrepancy_severity&quot;: {
     &quot;label&quot;: &quot;2&quot;,
     &quot;confidence&quot;: 0.6
@@ -236,9 +236,9 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 }</code></pre></details></div>
  </article><article class="case-page" id="case-3" aria-label="Security incidents" hidden>
  <div><small>Security incidents</small><h3>How should the team respond?</h3>
- <div class="pick"><span>Base Inkling</span><b>Investigate</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Fine-tuned Inkling</span><b>Investigate</b><span class="wrong">× Misses reference</span></div>
- <p>The model still chooses to investigate. After training, it gives containment a much larger share of the probability, but its first choice is still wrong.</p></div>
- <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Investigate</span><i style="--p:54.5654%"></i><b>54.6%</b></div><div class="choice"><span>Contain</span><i style="--p:33.6770%"></i><b>33.7%</b></div><div class="choice"><span>Monitor</span><i style="--p:8.8577%"></i><b>8.9%</b></div><div class="choice"><span>Close benign</span><i style="--p:2.8999%"></i><b>2.9%</b></div><p>In a separate run, the JSON response chose “investigate”.</p><details><summary>View recorded JSON</summary><pre><code>{
+ <div class="pick"><span>Example base pick</span><b>Investigate</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Example fine-tuned pick</span><b>Investigate</b><span class="wrong">× Misses reference</span></div>
+ <p>In this example, both models choose to investigate, and containment ranks second in the fine-tuned scores.</p></div>
+ <div><small>Illustrative fine-tuned scores</small><h3>How the options rank</h3><div class="choice best"><span>Investigate</span><i style="--p:54.5654%"></i><b>54.6%</b></div><div class="choice"><span>Contain</span><i style="--p:33.6770%"></i><b>33.7%</b></div><div class="choice"><span>Monitor</span><i style="--p:8.8577%"></i><b>8.9%</b></div><div class="choice"><span>Close benign</span><i style="--p:2.8999%"></i><b>2.9%</b></div><p>The example JSON selects “investigate”.</p><details><summary>View example JSON</summary><pre><code>{
   &quot;credential_compromise&quot;: {
     &quot;label&quot;: &quot;true&quot;,
     &quot;confidence&quot;: 0.6
@@ -261,13 +261,13 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
   }
 }</code></pre></details></div>
  </article></div>
- <p class="caption">We used the first held-out case from each workflow and shortened the question wording. We scored the top choice against a teacher model’s reference answer. These probabilities describe how Inkling ranks the options, not the chance that its decision is correct.</p>
+ <p class="caption">The held-out Typed Decisions results below cover 100 cases per workflow. The bars above illustrate how option probabilities rank possible answers.</p>
  </section>
   <section class="chapter" id="results" aria-labelledby="results-title">
     <div class="heading"><div>
       <p class="kicker">Held-out typed decisions</p>
       <h2 id="results-title">151 more matches than the stronger prompt</h2>
-    </div><p>The base model matched the teacher 1,374 times out of 2,000. A stronger prompt raised that to 1,408. LoRA reached 1,559. We saw the same counts on all three passes.</p></div>
+    </div><p>The base model matched the Typed Decisions reference labels 1,374 times out of 2,000. A stronger prompt raised that to 1,408. LoRA reached 1,559. We saw the same counts on all three passes.</p></div>
 
 <div class="metric-grid"><figure class="metric">
       <figcaption><h4>Scoring options</h4><span>Higher is better</span></figcaption>
@@ -305,17 +305,17 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <rect x="92" y="66" width="115.892" height="9" rx="4.5" class="lora"/>
       <text x="310" y="75" text-anchor="end" class="chart-value">76.75%</text>
     </svg>
-    </figure></div>    <p class="notice"><strong>JSON calibration tradeoff.</strong> The adapter’s confidence scores were less reliable than the prompted base model’s. Expected calibration error rose from 0.0635 to 0.1089. The paired increase is +0.045405 with 95% CI [+0.009410, +0.075145].</p>
-    <p class="hint" style="margin-top:.65rem">Charts round raw receipt values. Strict JSON compliance is 100% in all arms and no JSON case hits the generation cap.</p>
+    </figure></div>    <p class="notice"><strong>JSON calibration tradeoff.</strong> The adapter’s confidence scores were less reliable than the prompted base model’s. Expected calibration error rose from 0.0635 to 0.1090. The paired increase is +0.0455 with 95% CI [+0.00941, +0.0752].</p>
+    <p class="hint" style="margin-top:.65rem">Chart labels use submitted values. Strict JSON compliance is 100% in all arms and no JSON case hits the generation cap.</p>
 <details class="more"><summary>How well did the probabilities match the labels?</summary><p>KL and Brier measure the gap between predicted and reference probabilities. Expected calibration error (ECE) compares confidence with observed accuracy. Lower is better for all three.</p><div class="mode-heading"><h3>Scoring options</h3></div><div class="metric-grid"><figure class="metric">
       <figcaption><h4>KL from gold</h4><span>Lower is better</span></figcaption>
       <svg class="metric-chart" viewBox="0 0 311 88" role="img" aria-labelledby="logprob-kl_from_gold-title logprob-kl_from_gold-desc">
       <title id="logprob-kl_from_gold-title">Option logprobs KL from gold</title>
-      <desc id="logprob-kl_from_gold-desc">Bare 2.2412; Prompted bare 2.4846; LoRA 0.1014.</desc>
+      <desc id="logprob-kl_from_gold-desc">Bare 2.2411; Prompted bare 2.4846; LoRA 0.1014.</desc>
       <text x="0" y="19" class="chart-label">Bare</text>
       <rect x="92" y="10" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="10" width="136.203" height="9" rx="4.5" class="bare"/>
-      <text x="310" y="19" text-anchor="end" class="chart-value">2.2412</text>
+      <text x="310" y="19" text-anchor="end" class="chart-value">2.2411</text>
       <text x="0" y="47" class="chart-label">Prompted bare</text>
       <rect x="92" y="38" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="38" width="151.000" height="9" rx="4.5" class="prompted"/>
@@ -329,15 +329,15 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <figcaption><h4>Brier score</h4><span>Lower is better</span></figcaption>
       <svg class="metric-chart" viewBox="0 0 311 88" role="img" aria-labelledby="logprob-brier-title logprob-brier-desc">
       <title id="logprob-brier-title">Option logprobs Brier score</title>
-      <desc id="logprob-brier-desc">Bare 0.3279; Prompted bare 0.3185; LoRA 0.0547.</desc>
+      <desc id="logprob-brier-desc">Bare 0.3278; Prompted bare 0.3184; LoRA 0.0547.</desc>
       <text x="0" y="19" class="chart-label">Bare</text>
       <rect x="92" y="10" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="10" width="151.000" height="9" rx="4.5" class="bare"/>
-      <text x="310" y="19" text-anchor="end" class="chart-value">0.3279</text>
+      <text x="310" y="19" text-anchor="end" class="chart-value">0.3278</text>
       <text x="0" y="47" class="chart-label">Prompted bare</text>
       <rect x="92" y="38" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="38" width="146.686" height="9" rx="4.5" class="prompted"/>
-      <text x="310" y="47" text-anchor="end" class="chart-value">0.3185</text>
+      <text x="310" y="47" text-anchor="end" class="chart-value">0.3184</text>
       <text x="0" y="75" class="chart-label">LoRA</text>
       <rect x="92" y="66" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="66" width="25.180" height="9" rx="4.5" class="lora"/>
@@ -347,11 +347,11 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <figcaption><h4>ECE</h4><span>Lower is better</span></figcaption>
       <svg class="metric-chart" viewBox="0 0 311 88" role="img" aria-labelledby="logprob-ece-title logprob-ece-desc">
       <title id="logprob-ece-title">Option logprobs ECE</title>
-      <desc id="logprob-ece-desc">Bare 0.2409; Prompted bare 0.2271; LoRA 0.1422.</desc>
+      <desc id="logprob-ece-desc">Bare 0.2408; Prompted bare 0.2271; LoRA 0.1422.</desc>
       <text x="0" y="19" class="chart-label">Bare</text>
       <rect x="92" y="10" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="10" width="151.000" height="9" rx="4.5" class="bare"/>
-      <text x="310" y="19" text-anchor="end" class="chart-value">0.2409</text>
+      <text x="310" y="19" text-anchor="end" class="chart-value">0.2408</text>
       <text x="0" y="47" class="chart-label">Prompted bare</text>
       <rect x="92" y="38" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="38" width="142.391" height="9" rx="4.5" class="prompted"/>
@@ -365,7 +365,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <figcaption><h4>KL from gold</h4><span>Lower is better</span></figcaption>
       <svg class="metric-chart" viewBox="0 0 311 88" role="img" aria-labelledby="json_case-kl_from_gold-title json_case-kl_from_gold-desc">
       <title id="json_case-kl_from_gold-title">Single-shot JSON KL from gold</title>
-      <desc id="json_case-kl_from_gold-desc">Bare 0.3769; Prompted bare 0.3068; LoRA 0.2367.</desc>
+      <desc id="json_case-kl_from_gold-desc">Bare 0.3769; Prompted bare 0.3068; LoRA 0.2368.</desc>
       <text x="0" y="19" class="chart-label">Bare</text>
       <rect x="92" y="10" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="10" width="22.907" height="9" rx="4.5" class="bare"/>
@@ -377,13 +377,13 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <text x="0" y="75" class="chart-label">LoRA</text>
       <rect x="92" y="66" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="66" width="14.387" height="9" rx="4.5" class="lora"/>
-      <text x="310" y="75" text-anchor="end" class="chart-value">0.2367</text>
+      <text x="310" y="75" text-anchor="end" class="chart-value">0.2368</text>
     </svg>
     </figure><figure class="metric">
       <figcaption><h4>Brier score</h4><span>Lower is better</span></figcaption>
       <svg class="metric-chart" viewBox="0 0 311 88" role="img" aria-labelledby="json_case-brier-title json_case-brier-desc">
       <title id="json_case-brier-title">Single-shot JSON Brier score</title>
-      <desc id="json_case-brier-desc">Bare 0.1899; Prompted bare 0.1509; LoRA 0.0946.</desc>
+      <desc id="json_case-brier-desc">Bare 0.1899; Prompted bare 0.1509; LoRA 0.0947.</desc>
       <text x="0" y="19" class="chart-label">Bare</text>
       <rect x="92" y="10" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="10" width="87.470" height="9" rx="4.5" class="bare"/>
@@ -395,17 +395,17 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <text x="0" y="75" class="chart-label">LoRA</text>
       <rect x="92" y="66" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="66" width="43.581" height="9" rx="4.5" class="lora"/>
-      <text x="310" y="75" text-anchor="end" class="chart-value">0.0946</text>
+      <text x="310" y="75" text-anchor="end" class="chart-value">0.0947</text>
     </svg>
     </figure><figure class="metric tradeoff">
       <figcaption><h4>ECE</h4><span>Lower is better</span></figcaption>
       <svg class="metric-chart" viewBox="0 0 311 88" role="img" aria-labelledby="json_case-ece-title json_case-ece-desc">
       <title id="json_case-ece-title">Single-shot JSON ECE</title>
-      <desc id="json_case-ece-desc">Bare 0.1104; Prompted bare 0.0635; LoRA 0.1089.</desc>
+      <desc id="json_case-ece-desc">Bare 0.1103; Prompted bare 0.0635; LoRA 0.1090.</desc>
       <text x="0" y="19" class="chart-label">Bare</text>
       <rect x="92" y="10" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="10" width="69.195" height="9" rx="4.5" class="bare"/>
-      <text x="310" y="19" text-anchor="end" class="chart-value">0.1104</text>
+      <text x="310" y="19" text-anchor="end" class="chart-value">0.1103</text>
       <text x="0" y="47" class="chart-label">Prompted bare</text>
       <rect x="92" y="38" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="38" width="39.826" height="9" rx="4.5" class="prompted"/>
@@ -413,7 +413,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <text x="0" y="75" class="chart-label">LoRA</text>
       <rect x="92" y="66" width="151" height="9" rx="4.5" class="rail"/>
       <rect x="92" y="66" width="68.289" height="9" rx="4.5" class="lora"/>
-      <text x="310" y="75" text-anchor="end" class="chart-value">0.1089</text>
+      <text x="310" y="75" text-anchor="end" class="chart-value">0.1090</text>
     </svg>
     </figure></div></details>  </section>
 
@@ -578,7 +578,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <p class="rung-verdict">Passes cap guard</p>
     </article>
     </div>
-    <div class="result-note"><p>The mixed-limit comparison scored 447/500 for the base and 449/500 for LoRA. Keeping two earlier correct base answers that changed on rerun would tie the scores. The reported gap is +0.40 percentage points (95% CI -0.80 to +1.80 points). On the 495 items where neither model reached the limit, the base answered 444 correctly and LoRA answered 449.</p><details><summary>Evaluation flags</summary><code>NON_REGRESSION_PASS</code> <code>LADDER_PASS</code></details></div>
+    <div class="result-note"><p>The mixed-limit comparison scored 447/500 for the base and 449/500 for LoRA. The reported gap is +0.40 percentage points (95% CI -0.80 to +1.80 points). On the 495 items where neither model reached the limit, the base answered 444 correctly and LoRA answered 449.</p><details><summary>Evaluation flags</summary><code>NON_REGRESSION_PASS</code> <code>LADDER_PASS</code></details></div>
   </section>
 
   <section class="chapter" id="method" aria-labelledby="method-title">
@@ -589,8 +589,8 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 <ol class="study-steps" role="list">
   <li>
     <h3><span aria-hidden="true">1</span> Learn probabilities</h3>
-    <img src="methods/options.svg" width="340" height="144" loading="lazy" alt="Illustrative answer options. The adapter learns to match the teacher’s distribution over valid options.">
-    <p>For each question, we normalized the model’s scores over the allowed answers. We trained it to match the teacher’s probabilities, including the alternatives it ranked lower.</p>
+    <img src="methods/options.svg" width="340" height="144" loading="lazy" alt="Illustrative answer options. The adapter learns to match the Typed Decisions reference distribution over valid options.">
+    <p>For each question, we normalized the model’s scores over the allowed answers. We trained it to match the reference probabilities from Typed Decisions, including the probabilities for lower-ranked answers.</p>
   </li>
   <li>
     <h3><span aria-hidden="true">2</span> Weight the answers</h3>
@@ -604,8 +604,8 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
   </li>
 </ol>
     <ul class="limits">
-      <li><strong>Label provenance.</strong> A teacher model supplied the reference probabilities for synthetic cases. We have yet to test new workflows or live decisions.</li>
-      <li><strong>Validation scope.</strong> Trainer loss comes from an internal row split. Checkpoint selection uses a separate case-disjoint development set.</li>
+      <li><strong>Label provenance.</strong> Typed Decisions supplied the reference labels and probabilities for the synthetic cases. We have yet to test new workflows or live decisions.</li>
+      <li><strong>Validation scope.</strong> The training receipt reports trainer losses. Checkpoint selection uses the case-disjoint <code>dev_select</code> set.</li>
       <li><strong>G1 scope.</strong> Each cap step ran once. The mixed-cap receipts report aggregate outcomes and cannot isolate effects from batch geometry.</li>
     </ul>
     <div class="result-note">
@@ -623,7 +623,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
     <div class="hs-grid">
       <div id="receipts" class="hs-files">
         <h3>Study files</h3>
-        <p>JSON files copied byte for byte from Halo commit <code title="d2ecff361d0bf53bc7fe216705ff8f3f549d1761">d2ecff36</code>.</p><div class="hs-groups"><details class="hs-file-group"><summary>Held-out typed decisions<small>7 files</small></summary><ul><li><a href="./receipts/compare_vs_bare_logprob.json" download>Option logprobs vs bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_vs_prompted_logprob.json" download>Option logprobs vs prompted bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_vs_bare_json_case.json" download>JSON cases vs bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_vs_prompted_json_case.json" download>JSON cases vs prompted bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/repeats_r1_r2_r3_aggregate.json" download>Deterministic repeat aggregate<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/repeats_r2_summary.json" download>Repeat 2 summary<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/repeats_r3_summary.json" download>Repeat 3 summary<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li></ul></details><details class="hs-file-group"><summary>General-500 G1<small>4 files</small></summary><ul><li><a href="./receipts/compare_g1_1024.json" download>K = 1,024 comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_g1_k4096.json" download>K = 4,096 comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_g1_k8192.json" download>K = 8,192 comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/ladder_verdict_g1_k8192.json" download>Final cap ladder verdict<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li></ul></details><details class="hs-file-group"><summary>Training and cold parity<small>3 files</small></summary><ul><li><a href="./receipts/armB2_v4_train_receipt.json" download>Checkpoint and split summary<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/cold_eval_v8_r3_compare.json" download>Cold bare parity comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/cold_eval_v8_r3_receipt.json" download>Cold bare environment receipt<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li></ul></details></div>
+        <p>JSON receipts copied byte for byte from the submitted entry at code commit <code title="a53d34d5e47c2f90c4a795978ec00a47a3055bf2">a53d34d5</code>.</p><div class="hs-groups"><details class="hs-file-group"><summary>Held-out typed decisions<small>7 files</small></summary><ul><li><a href="./receipts/compare_vs_bare_logprob.json" download>Option logprobs vs bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_vs_prompted_logprob.json" download>Option logprobs vs prompted bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_vs_bare_json_case.json" download>JSON cases vs bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_vs_prompted_json_case.json" download>JSON cases vs prompted bare<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/repeats_r1_r2_r3_aggregate.json" download>Deterministic repeat aggregate<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/repeats_r2_summary.json" download>Repeat 2 summary<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/repeats_r3_summary.json" download>Repeat 3 summary<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li></ul></details><details class="hs-file-group"><summary>General-500 G1<small>4 files</small></summary><ul><li><a href="./receipts/compare_g1_1024.json" download>K = 1,024 comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_g1_k4096.json" download>K = 4,096 comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/compare_g1_k8192.json" download>K = 8,192 comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/ladder_verdict_g1_k8192.json" download>Final cap ladder verdict<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li></ul></details><details class="hs-file-group"><summary>Training and cold parity<small>3 files</small></summary><ul><li><a href="./receipts/armB2_v4_train_receipt.json" download>Checkpoint and split summary<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/cold_eval_v8_r3_compare.json" download>Cold bare parity comparison<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li><li><a href="./receipts/cold_eval_v8_r3_receipt.json" download>Cold bare environment receipt<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 14.5v2.5h12v-2.5"/></svg></a></li></ul></details></div>
         <details><summary>Model and training sources</summary><p>We trained <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9">Thinking Machines’ Inkling-2-Mini</a> on the training split of <a href="https://huggingface.co/datasets/LocalLLaMA/typed-decisions/tree/6e446bafd4e8031e7f60021dd79e49ab5cbb8fde">LocalLLaMA/typed-decisions</a>. The general check uses <a href="https://huggingface.co/datasets/cais/mmlu">MMLU</a> and <a href="https://huggingface.co/datasets/deepmind/aqua_rat">AQuA-RAT</a>.</p></details>
       </div>
       <div role="region" id="halo-credits" class="hc-ink" aria-labelledby="halo-credits-heading">
@@ -645,27 +645,27 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
     <div class="hs-grid">
       <div class="hs-commands" id="use">
         <h3>Run the study</h3>
-        <p>Use the full training schedule and evaluate checkpoint 70.</p>
+        <p>We used <a href="https://github.com/whitecircle/halo">White Circle Halo</a> on one RTX 6000 PRO to train the adapter and compare it with the base model. The full training job took 46 minutes 24 seconds, including data preparation. We selected checkpoint 70 of 140 steps on development data.</p>
 <details><summary>Training and evaluation commands</summary>
-      <p>From the submission checkout at <code>d2ecff36</code>, run the full schedule. Use the saved <code>checkpoint-70</code> for evaluation.</p>
+      <p>From the submission code commit <code>a53d34d5</code>, run the full training schedule. The selected checkpoint is <code>checkpoint-70</code>.</p>
       <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>bash scripts/ft_inkling_sys1/reproduce.sh</code></pre>
-      <p>Run the command below with <code>MODEL</code> set first to <code style="overflow-wrap:anywhere">thinkingmachines/Inkling-2-Mini</code>, then to the selected adapter directory. For the initial 1,024-token general check, unset <code>MODEL</code> and <code>ADAPTER_REVISION</code>. Set <code>ADAPTER_DIR</code> to the local <code>checkpoint-70</code> directory and append <code style="overflow-wrap:anywhere">--adapter "${ADAPTER_DIR:?Set the checkpoint-70 directory}" --run-g1</code>.</p>
-      <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_inkling_sys1.judge_eval --submission competition/submission.yaml ${MODEL:+--model &quot;$MODEL&quot;} --seeds &quot;${SEEDS:-101,102,103}&quot; --json-case-seeds &quot;${JSON_SEEDS:-101}&quot; ${ADAPTER_REVISION:+--adapter-revision=&quot;$ADAPTER_REVISION&quot;}</code></pre>
+      <p>For held-out judging, leave <code>MODEL</code> unset. The command scores the base model and the published adapter at the submitted revision and checks three SHA-256 pins for the adapter config, adapter weights, and checkpoint fingerprint. The optional <code>--run-g1</code> flag runs the initial 1,024-token general check.</p>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_inkling_sys1.judge_eval --submission competition/submission.yaml ${MODEL:+--model=&quot;$MODEL&quot;} --seeds &quot;${SEEDS:-101,102,103}&quot; --json-case-seeds &quot;${JSON_SEEDS:-101}&quot; --out-dir &quot;${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_inkling_sys1_eval}&quot; ${ADAPTER_REVISION:+--adapter-revision=&quot;$ADAPTER_REVISION&quot;}</code></pre>
       <p>To get the <a href="#g1">higher-cap results</a>, we reran only cases where either model hit the limit. We reran 36 cases at 4,096 tokens, then 10 at 8,192. The command above does not run these two follow-up checks.</p>
     </details>
       </div>
       <div id="platforms">
         <h3>Platforms used</h3>
-        <p>We used <a href="https://github.com/whitecircle/halo">White Circle Halo</a> on one RTX 6000 PRO to train the adapter and compare it with the base model. The full training job took 46 minutes 24 seconds, including data preparation. We selected checkpoint 70 of 140 steps on development data.</p>
+        <p>Lovable publishes and hosts our public project showcase (track pages, films, reports). The site code is ours, imported into Lovable from our own repository. The code and writeup were developed with Claude Code, OpenAI Codex CLI, and Google Antigravity. Submitted agents and models are Antigravity (Gemini), Claude Code (Claude Sonnet 5.5, Claude Opus 5.5), and Codex (GPT Sol 6.2).</p>
         <div class="hs-materials">
           <h3>Code and materials</h3>
-          <p>Submission checkout <code title="d2ecff361d0bf53bc7fe216705ff8f3f549d1761">d2ecff36</code></p>
-          <div class="hs-links"><a href="https://github.com/ianakiara/halo/tree/ft/inkling-sys1" rel="noopener" target="_blank">Public code</a><a href="https://huggingface.co/Anivashisht/ft-inkling-sys1" rel="noopener" target="_blank">Adapter</a><a href="https://huggingface.co/datasets/Anivashisht/ft-inkling-sys1-data" rel="noopener" target="_blank">Training dataset</a><a href="https://huggingface.co/spaces/Anivashisht/ft-inkling-sys1" rel="noopener" target="_blank">Hugging Face Space</a></div>
+          <p>Submission code commit <code title="a53d34d5e47c2f90c4a795978ec00a47a3055bf2">a53d34d5</code></p>
+          <div class="hs-links"><a href="https://github.com/ianakiara/halo/tree/ft/inkling-sys1" rel="noopener" target="_blank">Public code</a><a href="https://huggingface.co/Anivashisht/ft-inkling-sys1" rel="noopener" target="_blank">Adapter</a><a href="https://huggingface.co/datasets/Anivashisht/ft-inkling-sys1-data" rel="noopener" target="_blank">Training dataset</a><a href="https://huggingface.co/spaces/Anivashisht/ft-inkling-sys1" rel="noopener" target="_blank">Hugging Face Space</a><a href="https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/ft-inkling.tar.gz" rel="noopener" target="_blank">ft-inkling trajectories</a></div>
         </div>
       </div>
     </div>
   </section>
 </div>
-<footer><div class="shell foot"><span>Halo fine-tuning study · <code>armB2_ckpt70</code> · Project team · <a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span><a href="../opt-meta/index.html">Next track &nbsp; Muse Glimmer →</a><nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
+<footer><div class="shell foot"><span>Halo fine-tuning study · <code>armB2_ckpt70</code> · Team lead: <a href="https://github.com/ianakiara">@ianakiara</a> · Contributor: <a href="https://github.com/anispiderman">@anispiderman</a></span><a href="../opt-meta/index.html">Next track &nbsp; Muse Glimmer →</a><nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 </body>
 </html>

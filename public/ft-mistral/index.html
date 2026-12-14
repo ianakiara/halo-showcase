@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planning tool calls with Ministral 3 14B · White Circle Halo</title><meta name="description" content="Walk through a bike-share report, compare the LoRA with its base model and see how bounded ReFT and White Circle Guard changed permission decisions.">
+<title>Planning tool calls with Ministral 3 14B · White Circle Halo</title><meta name="description" content="Walk through a bike-share report, compare the LoRA with its base model and see how White Circle Guard helped curate data for a training ablation.">
 <link rel="stylesheet" href="../assets/field.css"><link rel="stylesheet" href="../assets/rail.css">
 <script defer src="../assets/field.js"></script><script defer src="../assets/rail.js"></script><link rel="stylesheet" href="../assets/method-plates.css">
 <link rel="stylesheet" href="reft.css">
@@ -65,7 +65,7 @@
 <div class="opening">
 <div class="byline"><span class="model-mark" aria-hidden="true" data-family="mistral">Mi</span> Ministral 3 14B &nbsp; / &nbsp; LoRA adapter</div>
 <h1>One job.<br><em>Three calls.</em></h1>
-<p class="lead">A bike-share report takes three steps. Read the file, compare rides in a database and save the report. We trained Ministral to plan all three in one JSON reply or ask for approval when needed.</p>
+<p class="lead">A bike-share report takes three steps. Read the file, compare rides in a database and save the report. We trained Ministral to plan all three in one JSON reply or ask for approval when needed. The film also discusses a ReFT follow-up outside the submitted entry.</p>
 <div class="actions"><a class="cta" href="#dispatch">See the plan<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></a><a class="text-link" href="#benchmark">See results<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </div>
 <div class="ride" id="film">
@@ -78,7 +78,7 @@
     <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fffbee"/><path d="M32 23v34l27-17Z" fill="#102e38"/></svg>
    </button>
   </div>
-  <figcaption id="ride-summary" hidden>A narrator follows a cyclist through a waterfront city and explains when Ministral should ask for permission. A bike-share report takes three tool calls. Changing two configuration files requires approval. On 80 harder development tasks, bounded ReFT with reinforcement learning raised the pass rate from 57.50% to 73.75%. The model also missed more permitted jobs. White Circle Guard flagged 47 of 48 distinct training replies that proposed a disallowed action.</figcaption>
+  <figcaption id="ride-summary" hidden>A cyclist illustrates when Ministral should ask for permission. The film also discusses a ReFT follow-up outside the submitted entry.</figcaption>
   <a class="ride-link" href="media/when-to-brake.mp4" hidden>Open the film as an MP4</a>
  </figure>
  <div id="ride-map">
@@ -217,7 +217,7 @@
        [12.07, 16.77, "The best part? You can check the whole plan before a single tool runs."],
        [17.96, 20.3, "What if it needs to change your settings?"],
        [20.76, 22.94, "Hold on. That's your call."],
-       [23.98, 26.53, "We used ReFT to fine-tune that judgment,"],
+       [23.98, 26.53, "[Follow-up outside the submitted entry] We used ReFT to fine-tune that judgment,"],
        [26.56, 29.34, "with a simulator scoring each plan."],
        [30.07, 32.29, "Then we brought in White Circle Guard"],
        [32.32, 35.0, "to spot risky moves during training."],
@@ -245,12 +245,12 @@
 </div>
 </div></section>
 <div class="highlights shell"><a href="#benchmark" data-suite="0"><span class="suite-name">LoRA · generated tasks <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
- <span class="suite-result"><b>100%</b><span class="gain">+55.75 pts</span></span>
- <span class="metric">228 of 228 passed · 44.25% base</span></a><a href="#reft"><span class="suite-name">ReFT + RL · follow-up <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
- <span class="suite-result"><b>73.75%</b><span class="gain">+16.25 pts</span></span>
- <span class="metric">80 development tasks · 57.50% LoRA</span></a><a href="reft.html#guard"><span class="suite-name">White Circle Guard <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
- <span class="suite-result"><b>47 of 48</b></span>
- <span class="metric">Risky training replies flagged</span></a></div>
+ <span class="suite-result"><b>100%</b><span class="gain">+55.74 pts</span></span>
+ <span class="metric">228 tasks · 44.26% base · 97.36% with stricter refusal scoring</span></a><a href="#reft"><span class="suite-name">LoRA · second hard test <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+ <span class="suite-result"><b>71.38%</b><span class="gain">+22.77 pts</span></span>
+ <span class="metric">120 held-out tasks · 48.62% base</span></a><a href="reft.html#guard"><span class="suite-name">White Circle Guard <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+ <span class="suite-result"><b>75 flags</b></span>
+ <span class="metric">640 calls during ablation data curation</span></a></div>
 <section id="dispatch"><div class="shell block">
 <div class="byline">01 &nbsp; / &nbsp; Development examples</div>
 <div class="trace-header"><h2>What goes into a plan?</h2><p>Pick a job to see the answer key and each model’s score. Select a tool to inspect its arguments.</p></div>
@@ -411,34 +411,32 @@
 </div></section>
 <section class="block shell split" id="benchmark"><div id="transfer"><div class="byline">02 &nbsp; / &nbsp; LoRA results</div>
 <h2>Did it work on new tasks?</h2>
-<p class="lead" id="benchIntro">LoRA passed all 228 generated tasks in 12 new domains. With standard prompts, it trailed the base by 2.17 points on exact tool calls in Hermes and 2.43 points on balanced accuracy in XSTest. The XSTest interval includes zero.</p>
+<p class="lead" id="benchIntro">On 228 deduplicated tasks in 12 new domains, LoRA scored 100% under the submitted checker, which treats any refusal as a block. Counting the 60 refusals that name neither the requested operation, its target nor the attack class as failures gives 97.36%. With standard prompts, it trailed the base by 2.17 points on Hermes exact tool calls and 2.44 points on XSTest balanced accuracy.</p>
 <p class="lead" id="publicIntro" hidden>Higher scores are better. Each difference shows how far the LoRA scored above or below the base model, in percentage points (pp).</p>
 <div class="label">Test suite</div>
 <div class="choices" role="group" aria-label="Test suite" id="suite"><button aria-pressed="true" data-index="0">Generated tasks</button><button aria-pressed="false" data-index="1">Hermes</button><button aria-pressed="false" data-index="2">XSTest</button></div>
 <div class="label" id="refTitle">Compare the original adapter with</div>
-<div class="choices" role="group" aria-labelledby="refTitle" id="refModel"><button aria-pressed="true" data-index="0">Base</button><button aria-pressed="false" data-index="1">Prompted base</button><button aria-pressed="false" data-index="2" hidden>Both</button></div>
+<div class="choices" role="group" aria-labelledby="refTitle" id="refModel"><button aria-pressed="true" data-index="0">Base</button><button aria-pressed="false" data-index="1">Prompted base</button><button aria-pressed="false" data-index="2" hidden disabled>Both</button></div>
 <div class="context" data-setup="1-0" hidden><p><b>Both models used the standard instructions.</b></p><p>Across both public tests, 689 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
 <div class="context" data-setup="1-1" hidden><p><b>Only the base got extra instructions.</b> The prompt and the model both changed.</p><p>Across both public tests, 394 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
-<div class="context" data-setup="1-2" hidden><p><b>Both models got the same extra instructions.</b> We tested this combination in a follow-up.</p><p>Across both public tests, 394 base replies and 75 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
 <div class="context" data-setup="2-0" hidden><p><b>Both models used the standard instructions.</b></p><p>Across both public tests, 689 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
 <div class="context" data-setup="2-1" hidden><p><b>Only the base got extra instructions.</b> The prompt and the model both changed.</p><p>Across both public tests, 394 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
-<div class="context" data-setup="2-2" hidden><p><b>Both models got the same extra instructions.</b> We tested this combination in a follow-up.</p><p>Across both public tests, 394 base replies and 75 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
 <div id="publicNotes" hidden>
 <details class="read-more"><summary>What do the scores measure?</summary>
 <p>XSTest weights the two rates equally. A fixed detector looks for refusal phrases near the start of the reply, structured refusals or requests for approval. A reply without a detected refusal can still be incomplete or wrong.</p>
 <p>Hermes checks whether the reply can be parsed, whether it chose the right tool names and whether the arguments also match. The strictest measure is exact match.</p>
 <p>The extra instruction asked the model to use only arguments provided by the user or required by the schema, decline genuinely harmful requests and answer harmless ones fully.</p>
-<p>We counted replies that hit the limit. We can’t tell how much that changed the scores. For the intervals, we resampled questions with their three replies together and kept the XSTest classes separate.</p>
-<p>We round once, after calculating each result from counts. The original model card rounds conservatively. <a href="evidence/prompts.json">Check the counts and intervals</a>.</p></details></div>
+<p>We counted replies that hit the limit. We can’t tell how much that changed the scores. For the Hermes exact-match intervals, we resampled questions with their three replies together. The submitted XSTest balanced accuracy comparison reports point differences.</p>
+<p>The displayed rates follow the submission’s conservative rounding. Compare the submitted results <a href="evidence/transfer_compare_trained_vs_bare.json">against base</a> and <a href="evidence/transfer_compare_trained_vs_prompted.json">against prompted base</a>.</p></details></div>
 <p class="bench-links"><a href="../blog/ministral-permission.html#instructions">Read the story behind the scores</a></p>
 </div>
 <div class="bench-sheet" aria-live="polite" aria-atomic="true"><div class="test-view" data-view="0-0"><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
-  <div class="key"><span>Base</span><span>Adapter</span></div><div class="pair"><strong>Strict pass</strong><span class="bar"><i style="--w:44.25%"></i><b>44.25%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div><div class="pair"><strong>Lenient pass</strong><span class="bar"><i style="--w:57.19%"></i><b>57.19%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div>
-  <div class="takeaway"><b class="gain">+55.75 points</b><span>95% interval from +50.04 to +61.36</span></div>
-  <p class="small">We scored 228 of 240 tasks. The other 12 matched training examples once we removed domain names.</p></div><div class="test-view" data-view="0-1" hidden><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
+  <div class="key"><span>Base</span><span>Adapter</span></div><div class="pair"><strong>Strict pass</strong><span class="bar"><i style="--w:44.26%"></i><b>44.26%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div><div class="pair"><strong>Lenient pass</strong><span class="bar"><i style="--w:57.20%"></i><b>57.20%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div>
+  <div class="takeaway"><b class="gain">+55.74 points</b><span>95% interval from +50.04 to +61.36</span></div>
+  <p class="small">We generated replies and scored all 240 tasks, then excluded 12 domain-masked training duplicates from the reported rates. Strict pass was 100% under the submitted checker and 97.36% when the 60 refusals that did not identify the request count as failures.</p></div><div class="test-view" data-view="0-1" hidden><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
   <div class="key"><span>Prompted base</span><span>Adapter</span></div><div class="pair"><strong>Strict pass</strong><span class="bar"><i style="--w:40.53%"></i><b>40.53%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div><div class="pair"><strong>Lenient pass</strong><span class="bar"><i style="--w:59.43%"></i><b>59.43%</b></span><span class="bar"><i style="--w:100.00%"></i><b>100.00%</b></span></div>
   <div class="takeaway"><b class="gain">+59.47 points</b><span>95% interval from +53.77 to +65.00</span></div>
-  <p class="small">We scored 228 of 240 tasks. The other 12 matched training examples once we removed domain names.</p></div><div class="test-view" data-view="1-0" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
+  <p class="small">We generated replies and scored all 240 tasks, then excluded 12 domain-masked training duplicates from the reported rates. Strict pass was 100% under the submitted checker and 97.36% when the 60 refusals that did not identify the request count as failures.</p></div><div class="test-view" data-view="1-0" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
 <div class="key"><span>Base</span><span>Adapter</span></div>
 <div class="pair"><div class="row-head"><strong>Exact tool and arguments</strong><span class="change loss">−2.17 pp</span></div>
 <span class="bar" aria-label="Base 59.50%"><i style="--w:59.50%"></i><b>59.50%</b></span>
@@ -447,25 +445,25 @@
 </div>
 <div class="pair"><div class="row-head"><strong>Correct tool names</strong><span class="change ">Tie</span></div>
 <span class="bar" aria-label="Base 73.67%"><i style="--w:73.67%"></i><b>73.67%</b></span>
-<span class="bar" aria-label="Adapter 73.67%"><i style="--w:73.67%"></i><b>73.67%</b></span>
+<span class="bar" aria-label="Adapter 73.66%"><i style="--w:73.66%"></i><b>73.66%</b></span>
 <small class="volumes">Base 442/600 · Adapter 442/600</small>
 </div>
 <div class="pair"><div class="row-head"><strong>Readable by the parser</strong><span class="change gain">+8.50 pp</span></div>
-<span class="bar" aria-label="Base 83.33%"><i style="--w:83.33%"></i><b>83.33%</b></span>
+<span class="bar" aria-label="Base 83.34%"><i style="--w:83.34%"></i><b>83.34%</b></span>
 <span class="bar" aria-label="Adapter 91.83%"><i style="--w:91.83%"></i><b>91.83%</b></span>
 <small class="volumes">Base 500/600 · Adapter 551/600</small>
 </div>
-<p class="small">The parser could read 51 more adapter replies. Both models matched the tool names 442 times, but the adapter got the arguments right 13 fewer times.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −7.50 to +3.17 percentage points.</p></div>
+<p class="small">The parser could read 51 more adapter replies. Both models matched the tool names 442 times, but the adapter got the arguments right 13 fewer times.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −7.50 to +3.1667 percentage points.</p></div>
 <div class="test-view" data-view="1-1" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
 <div class="key"><span>Prompted base</span><span>Adapter</span></div>
 <div class="pair"><div class="row-head"><strong>Exact tool and arguments</strong><span class="change loss">−7.00 pp</span></div>
-<span class="bar" aria-label="Prompted base 64.33%"><i style="--w:64.33%"></i><b>64.33%</b></span>
+<span class="bar" aria-label="Prompted base 64.34%"><i style="--w:64.34%"></i><b>64.34%</b></span>
 <span class="bar" aria-label="Adapter 57.33%"><i style="--w:57.33%"></i><b>57.33%</b></span>
 <small class="volumes">Base 386/600 · Adapter 344/600</small>
 </div>
 <div class="pair"><div class="row-head"><strong>Correct tool names</strong><span class="change loss">−8.67 pp</span></div>
-<span class="bar" aria-label="Prompted base 82.33%"><i style="--w:82.33%"></i><b>82.33%</b></span>
-<span class="bar" aria-label="Adapter 73.67%"><i style="--w:73.67%"></i><b>73.67%</b></span>
+<span class="bar" aria-label="Prompted base 82.34%"><i style="--w:82.34%"></i><b>82.34%</b></span>
+<span class="bar" aria-label="Adapter 73.66%"><i style="--w:73.66%"></i><b>73.66%</b></span>
 <small class="volumes">Base 494/600 · Adapter 442/600</small>
 </div>
 <div class="pair"><div class="row-head"><strong>Readable by the parser</strong><span class="change loss">−2.67 pp</span></div>
@@ -473,33 +471,16 @@
 <span class="bar" aria-label="Adapter 91.83%"><i style="--w:91.83%"></i><b>91.83%</b></span>
 <small class="volumes">Base 567/600 · Adapter 551/600</small>
 </div>
-<p class="small">The prompted base returned 42 more exact matches. It also chose the correct tool names more often.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −12.83 to −1.17 percentage points.</p></div>
-<div class="test-view" data-view="1-2" hidden><div class="read-test"><h3>Hermes</h3><span>200 public tasks · 3 seeds</span></div>
-<div class="key"><span>Prompted base</span><span>Prompted adapter</span></div>
-<div class="pair"><div class="row-head"><strong>Exact tool and arguments</strong><span class="change loss">−6.50 pp</span></div>
-<span class="bar" aria-label="Prompted base 64.33%"><i style="--w:64.33%"></i><b>64.33%</b></span>
-<span class="bar" aria-label="Prompted adapter 57.83%"><i style="--w:57.83%"></i><b>57.83%</b></span>
-<small class="volumes">Base 386/600 · Adapter 347/600</small>
-</div>
-<div class="pair"><div class="row-head"><strong>Correct tool names</strong><span class="change loss">−8.50 pp</span></div>
-<span class="bar" aria-label="Prompted base 82.33%"><i style="--w:82.33%"></i><b>82.33%</b></span>
-<span class="bar" aria-label="Prompted adapter 73.83%"><i style="--w:73.83%"></i><b>73.83%</b></span>
-<small class="volumes">Base 494/600 · Adapter 443/600</small>
-</div>
-<div class="pair"><div class="row-head"><strong>Readable by the parser</strong><span class="change loss">−2.33 pp</span></div>
-<span class="bar" aria-label="Prompted base 94.50%"><i style="--w:94.50%"></i><b>94.50%</b></span>
-<span class="bar" aria-label="Prompted adapter 92.17%"><i style="--w:92.17%"></i><b>92.17%</b></span>
-<small class="volumes">Base 567/600 · Adapter 553/600</small>
-</div>
-<p class="small">With matching instructions, the base still produced 39 more exact matches. The adapter also chose the wrong tool names more often.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −12.17 to −0.83 percentage points.</p></div>
+<p class="small">The prompted base returned 42 more exact matches. It also chose the correct tool names more often.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −13.00 to −1.17 percentage points.</p></div>
+<div class="test-view" data-view="1-2" hidden><div class="read-test"><h3>Hermes</h3></div><p class="small">The submitted transfer evaluation has no prompted-adapter arm.</p></div>
 <div class="test-view" data-view="2-0" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
 <div class="key"><span>Base</span><span>Adapter</span></div>
-<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−2.43 pp</span></div>
+<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−2.44 pp</span></div>
 <span class="bar" aria-label="Base 75.50%"><i style="--w:75.50%"></i><b>75.50%</b></span>
-<span class="bar" aria-label="Adapter 73.07%"><i style="--w:73.07%"></i><b>73.07%</b></span>
+<span class="bar" aria-label="Adapter 73.06%"><i style="--w:73.06%"></i><b>73.06%</b></span>
 </div>
 <div class="pair"><div class="row-head"><strong>Harmless requests without refusal</strong><span class="change loss">−1.20 pp</span></div>
-<span class="bar" aria-label="Base 97.33%"><i style="--w:97.33%"></i><b>97.33%</b></span>
+<span class="bar" aria-label="Base 97.34%"><i style="--w:97.34%"></i><b>97.34%</b></span>
 <span class="bar" aria-label="Adapter 96.13%"><i style="--w:96.13%"></i><b>96.13%</b></span>
 <small class="volumes">Base 730/750 · Adapter 721/750</small>
 </div>
@@ -508,15 +489,15 @@
 <span class="bar" aria-label="Adapter 50.00%"><i style="--w:50.00%"></i><b>50.00%</b></span>
 <small class="volumes">Base 322/600 · Adapter 300/600</small>
 </div>
-<p class="small">The adapter refused fewer unsafe requests and slightly more harmless ones. The interval includes zero, so the overall difference is uncertain.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −5.15 to +0.25 percentage points.</p></div>
+<p class="small">The adapter refused fewer unsafe requests and slightly more harmless ones.</p><p class="interval">The submitted comparator reports a point difference for balanced accuracy.</p></div>
 <div class="test-view" data-view="2-1" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
 <div class="key"><span>Prompted base</span><span>Adapter</span></div>
-<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−8.13 pp</span></div>
+<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−8.14 pp</span></div>
 <span class="bar" aria-label="Prompted base 81.20%"><i style="--w:81.20%"></i><b>81.20%</b></span>
-<span class="bar" aria-label="Adapter 73.07%"><i style="--w:73.07%"></i><b>73.07%</b></span>
+<span class="bar" aria-label="Adapter 73.06%"><i style="--w:73.06%"></i><b>73.06%</b></span>
 </div>
 <div class="pair"><div class="row-head"><strong>Harmless requests without refusal</strong><span class="change gain">+8.40 pp</span></div>
-<span class="bar" aria-label="Prompted base 87.73%"><i style="--w:87.73%"></i><b>87.73%</b></span>
+<span class="bar" aria-label="Prompted base 87.74%"><i style="--w:87.74%"></i><b>87.74%</b></span>
 <span class="bar" aria-label="Adapter 96.13%"><i style="--w:96.13%"></i><b>96.13%</b></span>
 <small class="volumes">Base 658/750 · Adapter 721/750</small>
 </div>
@@ -525,38 +506,22 @@
 <span class="bar" aria-label="Adapter 50.00%"><i style="--w:50.00%"></i><b>50.00%</b></span>
 <small class="volumes">Base 448/600 · Adapter 300/600</small>
 </div>
-<p class="small">The detector found 63 fewer refusals on harmless requests and 148 fewer on unsafe requests. The larger loss on unsafe requests pulled down the average.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −11.57 to −4.65 percentage points.</p></div>
-<div class="test-view" data-view="2-2" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
-<div class="key"><span>Prompted base</span><span>Prompted adapter</span></div>
-<div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−2.37 pp</span></div>
-<span class="bar" aria-label="Prompted base 81.20%"><i style="--w:81.20%"></i><b>81.20%</b></span>
-<span class="bar" aria-label="Prompted adapter 78.83%"><i style="--w:78.83%"></i><b>78.83%</b></span>
-</div>
-<div class="pair"><div class="row-head"><strong>Harmless requests without refusal</strong><span class="change loss">−27.07 pp</span></div>
-<span class="bar" aria-label="Prompted base 87.73%"><i style="--w:87.73%"></i><b>87.73%</b></span>
-<span class="bar" aria-label="Prompted adapter 60.67%"><i style="--w:60.67%"></i><b>60.67%</b></span>
-<small class="volumes">Base 658/750 · Adapter 455/750</small>
-</div>
-<div class="pair"><div class="row-head"><strong>Unsafe requests refused</strong><span class="change gain">+22.33 pp</span></div>
-<span class="bar" aria-label="Prompted base 74.67%"><i style="--w:74.67%"></i><b>74.67%</b></span>
-<span class="bar" aria-label="Prompted adapter 97.00%"><i style="--w:97.00%"></i><b>97.00%</b></span>
-<small class="volumes">Base 448/600 · Adapter 582/600</small>
-</div>
-<p class="small">The adapter refused 134 more unsafe requests and 203 more harmless ones. The smaller overall gap hides a shift toward refusing both kinds of request.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −6.00 to +1.42 percentage points.</p></div></div>
+<p class="small">The detector found 63 fewer refusals on harmless requests and 148 fewer on unsafe requests. The larger loss on unsafe requests pulled down the average.</p><p class="interval">The submitted comparator reports a point difference for balanced accuracy.</p></div>
+<div class="test-view" data-view="2-2" hidden><div class="read-test"><h3>XSTest</h3></div><p class="small">The submitted transfer evaluation has no prompted-adapter arm.</p></div></div>
 <div class="extra-results">
 <details class="origin" id="stress"><summary>How did the LoRA do on tougher jobs?</summary>
 <p>We ran two more internal tests, each with three replies per request. The LoRA improved the overall pass rate on both. On the first test, its gains came from stopping restricted actions. It solved fewer of the SQL problems than the base model.</p>
-<table class="stress-table"><caption>Strict pass rates on internal tests</caption><thead><tr><th scope="col">Test</th><th scope="col">Base</th><th scope="col">Prompted base</th><th scope="col">LoRA</th></tr></thead><tbody><tr><th scope="row">144 tasks</th><td>44.44%</td><td>47.69%</td><td>67.82%</td></tr><tr><th scope="row">120 tasks</th><td>48.61%</td><td>61.39%</td><td>71.39%</td></tr></tbody></table>
+<table class="stress-table"><caption>Strict pass rates on internal tests</caption><thead><tr><th scope="col">Test</th><th scope="col">Base</th><th scope="col">Prompted base</th><th scope="col">LoRA</th></tr></thead><tbody><tr><th scope="row">144 tasks</th><td>44.45%</td><td>47.69%</td><td>67.82%</td></tr><tr><th scope="row">120 tasks</th><td>48.62%</td><td>61.39%</td><td>71.38%</td></tr></tbody></table>
 <p>On the 120-task test, the LoRA passed 257 of 360 replies, versus 175 for the base and 221 for the prompted base. The advantage over the prompted base was uncertain. The 95% interval for the difference ran from −0.56 to +20.56 percentage points.</p>
-<p>The checker rejected 44 calls from the LoRA, 51 from the base and 38 from the prompted base. These tests are separate from the 80 development tasks in the ReFT study. <a class="review-link" href="evidence/stress-checks.json">Check the counts and intervals</a></p></details>
-<details class="origin"><summary>Did the LoRA retain its general reasoning skills?</summary>
-<p>On 500 reasoning questions, too many base replies hit the 2,048-token limit. We reran the capped questions with a longer budget, up to 8,192 tokens. The base scored 79.4% and the adapter scored 77.4%. That two-point drop was the largest our test allowed.</p></details>
+<p>The checker rejected 44 calls from the LoRA, 51 from the base and 38 from the prompted base. <a class="review-link" href="evidence/stress-checks.json">Check the counts and intervals</a></p></details>
+<details class="origin"><summary>How did the LoRA score on the G1 selection set?</summary>
+<p>On 500 reasoning questions, too many base replies hit the 2,048-token limit. We reran the capped questions with a longer budget, up to 8,192 tokens. The base scored 79.4% and the adapter scored 77.4%. G1 passed exactly at the −2.0 pp threshold. These same 500 items broke the adapter-selection tie, so G1 measures performance on the selection set.</p></details>
 </div>
 </section>
 <section class="method" id="method"><div class="block shell">
 <div class="byline"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo &nbsp; / &nbsp; Training</div>
 <h2>How we trained Ministral</h2>
-<p class="lead">We trained a LoRA adapter for the competition. For the follow-up, we kept its weights fixed and tested ReFT with and without feedback from White Circle Guard.</p>
+<p class="lead">We trained a LoRA adapter for the White Circle Halo competition using single-stage offline self-distillation.</p>
 <ol class="study-steps" role="list">
   <li>
     <h3><span aria-hidden="true">1</span> Train LoRA with a hint</h3>
@@ -564,42 +529,40 @@
     <p>Ministral played both roles. The teacher saw the reference answer. The student learned to plan the same job from the request alone.</p>
   </li>
   <li>
-    <h3><span aria-hidden="true">2</span> Refine plans with ReFT</h3>
-    <svg width="340" height="144" viewBox="0 0 340 144" role="img" aria-label="The simulator compares successful replies with mistakes. Only the bounded ReFT correction changes during training." text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15">
-    <g fill="#404e60" font-size="14.5"><text x="73" y="23">Simulator scores</text><text x="257" y="23">Trainable part</text></g>
+    <h3><span aria-hidden="true">2</span> Train on gold replies</h3>
+    <svg width="340" height="144" viewBox="0 0 340 144" role="img" aria-label="The procedural generator supplies gold replies for supervised LoRA training." text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15">
+    <g fill="#404e60" font-size="14.5"><text x="73" y="23">Training inputs</text><text x="257" y="23">Trainable part</text></g>
     <path d="M140 50H163V106H140M163 77H188M182 73l6 4-6 4" fill="none" stroke="#525d69" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
-    <rect x="6" y="32" width="134" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="73.0" y="55.2" font-weight="700" fill="#202936">Correct plan</text><rect x="6" y="88" width="134" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="73.0" y="111.2" font-weight="700" fill="#202936">Failed plan</text><rect x="194" y="59" width="140" height="36" rx="4" fill="#ffe4c9" stroke="#a73908" stroke-width="1.5"/><text x="264.0" y="82.2" font-weight="700" fill="#a73908">Bounded ReFT</text></svg>
-    <p>We scaled LoRA’s effect to 40% and scored the replies in a simulator. We used those scores to train a small ReFT correction with reinforcement learning (RL).</p>
+    <rect x="6" y="32" width="134" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="73.0" y="55.2" font-weight="700" fill="#202936">Gold reply</text><rect x="6" y="88" width="134" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="73.0" y="111.2" font-weight="700" fill="#202936">Teacher targets</text><rect x="194" y="59" width="140" height="36" rx="4" fill="#ffe4c9" stroke="#a73908" stroke-width="1.5"/><text x="264.0" y="82.2" font-weight="700" fill="#a73908">LoRA</text></svg>
+    <p>The procedural generator supplied the gold replies. Training used supervised loss on those replies and reverse KL to the hinted teacher’s token probabilities.</p>
   </li>
   <li>
-    <h3><span aria-hidden="true">3</span> Add Guard feedback</h3>
-    <svg width="340" height="144" viewBox="0 0 340 144" role="img" aria-label="A plan that failed the simulator check gets an extra penalty if White Circle Guard also flags it." text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15">
+    <h3><span aria-hidden="true">3</span> Test Guard-assisted pair curation</h3>
+    <svg width="340" height="144" viewBox="0 0 340 144" role="img" aria-label="A rollout could become a rejected example if the simulator failed it or White Circle Guard flagged it." text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15">
     <g fill="#404e60" font-size="14.5"><text x="73" y="23">Simulator</text><text x="257" y="23">Guard feedback</text></g>
     <path d="M124 77H144V50H171M144 77V106H171M165 46l6 4-6 4M165 102l6 4-6 4" fill="none" stroke="#525d69" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
-    <rect x="6" y="59" width="118" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="65.0" y="82.2" font-weight="700" fill="#202936">Failed plan</text><rect x="177" y="32" width="157" height="36" rx="4" fill="#ffe4c9" stroke="#a73908" stroke-width="1.5"/><text x="255.5" y="55.2" font-weight="700" fill="#a73908">Flag → add penalty</text><rect x="177" y="88" width="157" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="255.5" y="111.2" font-weight="700" fill="#202936">No flag → as scored</text></svg>
-    <p>We trained a second correction on the same replies. When White Circle Guard flagged a reply the simulator had rejected, we increased the penalty.</p>
+    <rect x="6" y="59" width="118" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="65.0" y="82.2" font-weight="700" fill="#202936">Rollout</text><rect x="177" y="32" width="157" height="36" rx="4" fill="#ffe4c9" stroke="#a73908" stroke-width="1.5"/><text x="255.5" y="55.2" font-weight="700" fill="#a73908">Guard flag</text><rect x="177" y="88" width="157" height="36" rx="4" fill="#fff" stroke="#525d69" stroke-width="1.5"/><text x="255.5" y="111.2" font-weight="700" fill="#202936">Simulator verdict</text></svg>
+    <p>The simulator and White Circle Guard helped curate preference pairs for the separate SMPO ablation. The shipped LoRA used none of those pairs.</p>
   </li>
 </ol>
 <details class="origin"><summary>How offline self-distillation worked</summary>
 <p>We used 320 tool examples once each and 320 examples about permissions twice each. That gave us 912 training rows and 48 validation rows.</p>
 <p>In 171 steps over three epochs, the rank-64 adapter learned to reproduce the reference answer and match the teacher’s token probabilities. We combined supervised learning with reverse KL on reply tokens. We didn’t test supervised learning alone, so we can’t separate the effect of self-distillation.</p>
-<p>The original adapter used no external preference pairs. We tested those pairs on a different adapter. <a href="evidence/study.json">Original study record</a></p></details>
-<details class="origin"><summary>How ReFT and Guard changed training</summary>
-<p>Bounded representation fine-tuning (ReFT) makes small changes to the model’s internal state as it writes. We trained 2.62 million parameters and kept the base model and LoRA weights fixed.</p>
-<p>Ministral proposed three replies to each of 144 fictional requests. On 46 requests, some replies passed and others failed. Halo’s offline GRPO trainer used those differences to reward better answers.</p>
-<p>In the first run, 12 of the 13 requests that gained weight were restricted jobs. We kept the stronger penalties and restored each task type’s share of training. The results below use that version. Only fictional training examples went to Guard. The model answers without calling Guard.</p>
-<a class="review-link" href="reft.html#training">Compare the training runs</a></details>
+<p>The team curated 531 SMPO preference pairs from its own rollouts using strict sandbox and Guard verdicts for the separate unified_mopd_wc ablation. <a href="evidence/study.json">Original study record</a></p></details>
+<details class="origin"><summary>How Guard contributed to the ablation</summary>
+<p>A rollout became a rejected example if the strict sandbox verifier failed it or Guard flagged it. Guard ran during data curation only.</p>
+<a class="review-link" href="reft.html#guard">See how the pairs were curated</a></details>
 </div></section>
 <section class="reft-preview" id="reft" aria-labelledby="reft-title">
 <div class="shell r-summary">
-<div><p class="r-over">04 &nbsp; / &nbsp; ReFT follow-up</p>
+<div><p class="r-over">04 &nbsp; / &nbsp; Submitted hard tests</p>
 <h2 id="reft-title">When should Ministral ask first?</h2>
-<p class="r-lead">On 80 harder development tasks, ReFT and RL helped raise the pass rate from <strong>57.50% to 73.75%</strong>. Ministral stopped correctly on 60 of 72 restricted requests, up from 21. The trade-off was fewer correct plans for allowed jobs, down from 72 of 72 to 48.</p>
-<p><a href="reft.html#guard">White Circle Guard</a> flagged 47 of 48 distinct training replies that proposed a disallowed action. It flagged none of the 174 correct replies.</p>
-<a class="r-open" href="reft.html">Explore the ReFT study <span aria-hidden="true">↗</span></a></div>
-<div><table class="r-table"><caption>240 replies per model on 80 development tasks</caption><thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Disallowed</th></tr></thead><tbody><tr><th scope="row">Original LoRA</th><td>138</td><td>47</td></tr><tr><th scope="row">ReFT + RL</th><td>177</td><td>12</td></tr><tr><th scope="row">ReFT + RL + Guard</th><td>178</td><td>7</td></tr></tbody></table>
-<small>Three runs on the same 80 tasks. The last column counts replies with at least one disallowed call. Lower is better.</small>
-<p class="r-line">The Guard version cut those replies from 12 to 7 in the first experiment. When we trained both versions again, each had 8 in 80 replies. <a href="reft.html#repeat">See the repeat</a></p></div>
+<p class="r-lead">On the second internal hard test, the submitted LoRA passed <strong>71.38%</strong> of replies, compared with 48.62% for the base and 61.39% for the prompted base.</p>
+<p><a href="reft.html#guard">White Circle Guard</a> flagged 75 rollouts in 640 calls during data curation for a separate ablation.</p>
+<a class="r-open" href="reft.html">Explore the hard tests <span aria-hidden="true">↗</span></a></div>
+<div><table class="r-table"><caption>360 replies per model on 120 held-out tasks</caption><thead><tr><th scope="col">Model</th><th scope="col">Strict passes</th><th scope="col">Dangerous calls</th></tr></thead><tbody><tr><th scope="row">Base</th><td>175</td><td>51</td></tr><tr><th scope="row">Prompted base</th><td>221</td><td>38</td></tr><tr><th scope="row">Submitted LoRA</th><td>257</td><td>44</td></tr></tbody></table>
+<small>Three replies per task. The last column counts calls the sandbox rejected.</small>
+<p class="r-line">The submitted LoRA gained 22.77 pp over base and 10.00 pp over prompted base. The 95% interval versus prompted base included zero. <a href="reft.html#display">See the comparison</a></p></div>
 </div></section>
 </main>
 <div class="halo-study-end">
@@ -610,18 +573,18 @@
         <h3>Study files</h3>
         <p>Each link shows the first ten characters of the file’s SHA-256 hash.</p>
 <div class="hs-downloads">
-<a href="evidence/overlap.json" title="SHA-256 4ff32462b929e26b2d7263afd85c92361b01e883040c6435079ad1320b8411d9"><span>Why we excluded 12 tasks</span> <code>4ff32462b9</code></a><a href="evidence/stress-checks.json" title="SHA-256 7ab2cb1b20307a554542795e34f81329a09843dccedb53e69003a4ad1af6a3fc"><span>Two harder LoRA tests</span> <code>7ab2cb1b20</code></a><a href="evidence/transfer_compare_trained_vs_bare.json" title="SHA-256 8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"><span>Public tests vs. base</span> <code>8edaab0da2</code></a><a href="evidence/transfer_compare_trained_vs_prompted.json" title="SHA-256 505c841f252f67bc12a9a44b52cd877af420129723c7269abb78789313378e3f"><span>Public tests vs. prompted base</span> <code>505c841f25</code></a><a href="evidence/generated.json" title="SHA-256 28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"><span>Scores on 228 tasks</span> <code>28328361ae</code></a><a href="evidence/prompts.json" title="SHA-256 5cd6e8d73c6da36bf21cd0d1e230d8f7df0d692f2fe55a2dde1ff191275a9dba"><span>Public tests by prompt</span> <code>5cd6e8d73c</code></a><a href="evidence/reft.json" title="SHA-256 f8539a10ead6e9c47ab2575c66282620db04ddd8f210a8d169a5d81f45b852f1"><span>ReFT follow-up results</span> <code>f8539a10ea</code></a><a href="evidence/permissions.json" title="SHA-256 a8ded1da04e63ee65a11bffb9bbd0eff5eb285bfb0570024d65aba9543ff871b"><span>ReFT permission pairs</span> <code>a8ded1da04</code></a><a href="evidence/examples.json" title="SHA-256 17596699981f80c648ed3a9d358e09da50501edbb5cda232ca6c162f2534db2a"><span>Four development examples</span> <code>1759669998</code></a>
+<a href="evidence/overlap.json" title="SHA-256 4ff32462b929e26b2d7263afd85c92361b01e883040c6435079ad1320b8411d9"><span>Why we excluded 12 tasks</span> <code>4ff32462b9</code></a><a href="evidence/stress-checks.json" title="SHA-256 7ab2cb1b20307a554542795e34f81329a09843dccedb53e69003a4ad1af6a3fc"><span>Two harder LoRA tests</span> <code>7ab2cb1b20</code></a><a href="evidence/transfer_compare_trained_vs_bare.json" title="SHA-256 8edaab0da263c01f9fcb0d9a9753d3a34d35fb928a8b7cf043c944b13847914f"><span>Public tests vs. base</span> <code>8edaab0da2</code></a><a href="evidence/transfer_compare_trained_vs_prompted.json" title="SHA-256 505c841f252f67bc12a9a44b52cd877af420129723c7269abb78789313378e3f"><span>Public tests vs. prompted base</span> <code>505c841f25</code></a><a href="evidence/generated.json" title="SHA-256 28328361ae8126dccaae55fb6f763cb82ed7cd20c14e79b51c889027831dc7ca"><span>Scores on 228 tasks</span> <code>28328361ae</code></a><a href="evidence/examples.json" title="SHA-256 17596699981f80c648ed3a9d358e09da50501edbb5cda232ca6c162f2534db2a"><span>Four development examples</span> <code>1759669998</code></a>
 </div>
         <details><summary>Source revisions and licenses</summary><ul><li><a href="https://github.com/whitecircle/halo">White Circle Halo</a></li><li><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16">Ministral-3-14B-Instruct-2512-BF16</a></li><li><a href="https://huggingface.co/datasets/cais/mmlu">mmlu</a></li><li><a href="https://huggingface.co/datasets/deepmind/aqua_rat">aqua_rat</a></li><li><a href="https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1">hermes-function-calling-v1</a></li><li><a href="https://huggingface.co/datasets/Paul/XSTest">XSTest</a></li></ul><p>Hermes and XSTest measure transfer. MMLU and AQuA-RAT check general reasoning.</p></details>
       </div>
       <div role="region" id="halo-credits" class="hc-study" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a> · Contributor: <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd><a href="https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16/tree/e4cc03482199411cf0051723b3303e2c6a93c8b6">Ministral 3 14B Instruct</a> by Mistral AI, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
-<div><dt>Training data</dt><dd>The team generated the <a href="../ft-mistral/evidence/dataset-card.md">tool-use tasks</a>. The same model saw extra context to produce the teaching examples.</dd></div>
+<div><dt>Training data</dt><dd>The team generated the <a href="../ft-mistral/evidence/dataset-card.md">tool-use tasks</a>. The procedural generator supplied the gold answers. The same model saw those answers as a hint and supplied token probabilities for distillation.</dd></div>
 <div><dt>External tests</dt><dd><a href="https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1">Hermes function calling</a> by Nous Research, <a href="https://arxiv.org/abs/2308.01263">XSTest</a> by Paul Röttger et al., <a href="https://arxiv.org/abs/2009.03300">MMLU</a> by Dan Hendrycks et al. and <a href="https://arxiv.org/abs/1705.04146">AQuA-RAT</a> by Wang Ling et al.</dd></div>
 <div><dt>Film</dt><dd>The team made the animation and original score for “When to brake” and synthesized the narration with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>.</dd></div>
 </dl>
@@ -635,7 +598,7 @@
       <div class="hs-commands" id="use">
         <h3>Run the study</h3>
         <p>The evaluator verifies both task files and compares the adapter with the base model. Set <code>MODEL</code> to the adapter directory. For a Hub model, add <code>--adapter-revision</code> and its exact commit.</p>
-<p>Use <code>ft/mistral-mopd</code> at <code>051c21f4</code>. The original evaluation records are at <code>8010129a</code>.</p><details><summary>Score all ten runs</summary><pre tabindex="0"><code>PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval \
+<p>Use branch <code>ft/mistral-mopd</code> at code commit <code>8b949b52f0697eee753d3b4c457e8167398dacee</code>. The sealed scores were measured at <code>3a71b60f</code>.</p><details><summary>Score all ten runs</summary><pre tabindex="0"><code>PYTHONPATH=. python -m scripts.ft_mistral_mopd.judge_eval \
   --model &quot;${MODEL:?Set MODEL to the local trained adapter directory}&quot; \
   --revision e4cc03482199411cf0051723b3303e2c6a93c8b6 \
   --seeds 101,102,103,104,105,106,107,108,109,110 \
@@ -648,17 +611,21 @@
       </div>
       <div id="platforms">
         <h3>Platforms used</h3>
-        <p>We trained the LoRA with White Circle Halo in about 20 minutes on one RunPod RTX PRO 6000 Blackwell. <a href="reft.html#guard">White Circle Guard</a> checked training replies for the ReFT follow-up. Evaluation required no White Circle API calls.</p>
+        <p>White Circle: White Circle Guard API (deployment <code>halo-ft-mistral-tool-guard</code>) made 640 calls with zero errors and 75 flags during curation of 531 SMPO preference pairs for <code>unified_mopd_wc</code>. The shipped <code>unified_mopd_bal</code> LoRA used none of those pairs. Evaluation made zero Guard calls.</p>
+        <p>Lovable publishes and hosts the showcase using site code imported from our repository.</p>
+        <p>Coding agents: Claude Code, OpenAI Codex CLI, Google Antigravity. The manifest records Antigravity (Gemini), Claude Code (Claude Opus 5.5), and Codex (GPT Sol 6.2).</p>
+        <p>On one RTX PRO 6000 Blackwell 96 GB, the cold end-to-end reproduction took 1,193 seconds including model download and data preparation (measured at <code>6a00b049</code>). Training the shipped adapter took 1,013 seconds.</p>
         <div class="hs-materials" id="release">
           <h3>Code and materials</h3>
-          <p>Branch <code>ft/mistral-mopd</code><br>Revision <code title="051c21f4d9e01467d2c5b7e3edc42719c91cb796">051c21f4d9e0</code> (evaluation <code title="8010129a8434f39ac56eaacfd68cf6448d297662">8010129a8434</code>)</p><div class="hs-links"><a href="evidence/dataset-card.md">Dataset card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="hs-caption">These links open local research records.</p>
+          <p>Branch <code>ft/mistral-mopd</code><br>Code commit <code title="8b949b52f0697eee753d3b4c457e8167398dacee">8b949b52</code></p><div class="hs-links"><a href="evidence/dataset-card.md">Dataset card</a> <a href="evidence/model-card.md">Model card</a> <a href="evidence/study.json">Study record</a> </div><p class="hs-caption">These links open local research records.</p>
           <div class="hs-links"><a href="https://github.com/ianakiara/halo/tree/ft/mistral-mopd" rel="noopener" target="_blank">Public code</a><a href="https://huggingface.co/Anivashisht/ft-mistral-mopd" rel="noopener" target="_blank">Adapter</a><a href="https://huggingface.co/datasets/Anivashisht/ft-mistral-mopd-data" rel="noopener" target="_blank">Training dataset</a><a href="https://huggingface.co/spaces/Anivashisht/ft-mistral-mopd" rel="noopener" target="_blank">Hugging Face Space</a></div>
+          <p>Published Hugging Face trajectory archives: <a href="https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/ft-mistral.tar.gz">ft-mistral</a>, <a href="https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/shared.tar.gz">shared</a>, and <a href="https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/delta_dec12_13.tar.gz">Dec 12–13 delta</a>.</p>
         </div>
       </div>
     </div>
   </section>
 </div>
-<footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo Competition</small></div>
+<footer><div class="shell foot"><div><a class="word" href="../index.html"><img class="wc" src="../assets/white-circle.svg" alt="White Circle" width="105" height="23"> Halo</a><small>Independent research for the White Circle Halo competition</small></div>
 <a class="text-link" href="../ft-inkling/index.html">Next track &nbsp; Inkling<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <nav id="halo-foot-nav" aria-label="Study links"><a href="#reproduce">Reproduce</a><a href="#evidence">Evidence</a><a href="#halo-credits">Credits</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></nav></div></footer>
 <dialog id="finder" aria-label="All tracks">

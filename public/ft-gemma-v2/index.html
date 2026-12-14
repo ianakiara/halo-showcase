@@ -52,17 +52,17 @@
       <h1 id="hero-title">A nudge to<br> <em>check in.<svg viewBox="0 0 350 24" aria-hidden="true"><path d="M3 20C87-2 242-5 345 12Q352 16 341 16C205 8 110 12 6 23Q-4 23 3 20Z"/></svg></em></h1>
       <p>Dad lives on his own. When should you call? Closeby uses <strong>Gemma 4 E2B</strong> to spot a possible fall. Our goal is to keep video on his phone or tablet and send you just the alert.</p>
       <div class="actions">
-        <a class="primary" href="../ft-gemma/gallery.html"><svg aria-hidden="true" class="icon"><use href="#play"/></svg>See the eight wins</a>
+        <a class="primary" href="../ft-gemma/gallery.html"><svg aria-hidden="true" class="icon"><use href="#play"/></svg>See the staged replays</a>
         <a class="text-action" id="watch" href="#demo">Replay the fall <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
       </div>
     </div>
     <figure class="closeby-film">
       <div class="film-player">
-        <video id="closeby-film" width="1920" height="1080" controls playsinline preload="none" poster="media/closeby.jpg" src="media/closeby.mp4" aria-describedby="film-summary" aria-label="Closeby, when to call Dad. A 72-second film with staged scenes.">
+        <video id="closeby-film" width="1920" height="1080" controls playsinline preload="none" poster="media/closeby.jpg" src="media/closeby.mp4" aria-describedby="film-summary" aria-label="Closeby, when to call Dad. A film with staged scenes.">
           <track kind="captions" label="English" srclang="en" src="media/closeby.en.vtt">
           <a href="media/closeby.mp4">Open the Closeby film</a>
         </video>
-        <button type="button" hidden aria-label="Play the Closeby film, 1 minute 12 seconds" aria-describedby="film-summary">
+        <button type="button" hidden aria-label="Play the Closeby film" aria-describedby="film-summary">
           <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#ffce65"/><path d="M32 22v36l28-18z" fill="#0a1a37"/></svg>
         </button>
       </div>
@@ -70,12 +70,12 @@
       <figcaption id="film-summary" class="sr-only">A staged family story with English captions. Our goal is to keep video on a phone or tablet and share just an alert. The apps are still planned.</figcaption>
     </figure>
   </section>
-  <div class="readout" role="group" aria-label="Closeby v2 compared with base Gemma on two different sets of clips">
+  <div class="readout" role="group" aria-label="Closeby v1 development and v2 evaluation">
     <div class="wrap study-pair">
       <a href="#replays">
-        <span class="study-label">14 earlier demo clips</span>
-        <span class="study-number">6 <small>/ 9</small></span>
-        <span class="study-copy"><strong>Falls caught by Closeby</strong>Base Gemma caught 1 of 9.</span>
+        <span class="study-label">Closeby v1</span>
+        <span class="study-number">14</span>
+        <span class="study-copy"><strong>Development clips</strong>From GMNCSA24-FO and Essex.</span>
         <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>
       </a>
       <a href="#results">
@@ -88,24 +88,24 @@
   </div>
 
   <section id="replays" class="wrap chapter">
-    <div class="label"><span class="chapter-mark"></span>14 earlier demo clips · Base Gemma vs. Closeby v2</div>
-    <h2>Five more falls caught. <em>Three fewer false alarms.</em></h2>
-    <p class="replay-intro">Base Gemma alerted two seconds into every clip. In eight of the nine falls, that was too early. Closeby caught five of those falls and stayed quiet when someone sat down to write, walked around or ate.</p>
+    <div class="label"><span class="chapter-mark"></span>UP-Fall · Base Gemma vs. Closeby v2</div>
+    <h2>Fewer false alarms <em>during everyday activities.</em></h2>
+    <p class="replay-intro">Base Gemma alerted on every clip in the UP-Fall test. Closeby v2 flagged fewer clips of people walking or lying down.</p>
     <div class="result-bars replay-bars">
       <figure>
-        <figcaption><strong>Falls caught</strong><span>9 clips with a fall · higher is better</span></figcaption>
-        <div class="result-row"><span>Base Gemma</span><span class="tally" aria-hidden="true" style="--count:9;--filled:1"></span><strong>1</strong></div>
-        <div class="result-row"><span>Closeby v2</span><span class="tally" aria-hidden="true" style="--count:9;--filled:6"></span><strong>6</strong></div>
+        <figcaption><strong>Walking clips flagged</strong><span>22 walking clips · lower is better</span></figcaption>
+        <div class="result-row"><span>Base Gemma</span><span class="tally" aria-hidden="true" style="--count:22;--filled:22"></span><strong>22</strong></div>
+        <div class="result-row"><span>Closeby v2</span><span class="tally" aria-hidden="true" style="--count:22;--filled:1"></span><strong>1</strong></div>
       </figure>
       <figure>
-        <figcaption><strong>False alarms</strong><span>5 clips without a fall · lower is better</span></figcaption>
-        <div class="result-row"><span>Base Gemma</span><span class="tally" aria-hidden="true" style="--count:5;--filled:5"></span><strong>5</strong></div>
-        <div class="result-row"><span>Closeby v2</span><span class="tally" aria-hidden="true" style="--count:5;--filled:2"></span><strong>2</strong></div>
+        <figcaption><strong>Lying-down clips flagged</strong><span>24 lying-down clips · lower is better</span></figcaption>
+        <div class="result-row"><span>Base Gemma</span><span class="tally" aria-hidden="true" style="--count:24;--filled:24"></span><strong>24</strong></div>
+        <div class="result-row"><span>Closeby v2</span><span class="tally" aria-hidden="true" style="--count:24;--filled:5"></span><strong>5</strong></div>
       </figure>
     </div>
     <div class="replay-context">
-      <p>These clips helped develop v1. We scored them again with v2, separately from the <a href="#results">UP-Fall lab test</a>. A catch requires a new alert during the labeled fall or within two seconds after it ends.</p>
-      <a class="gallery-link" href="../ft-gemma/gallery.html">Watch the eight wins <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      <p>The bars show results from the <a href="#results">UP-Fall lab test</a>. The staged replays below illustrate what a fall alert is meant to do.</p>
+      <a class="gallery-link" href="../ft-gemma/gallery.html">Watch the staged replays <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
     </div>
     <div class="section-head" id="demo">
       <h3>When should you get an alert?</h3>
@@ -124,13 +124,13 @@
       </div>
       <div class="signal">
         <div class="signal-title"><strong>Gemma’s score</strong><output id="score" aria-live="off">—</output></div>
-        <p class="signal-sub">The gap between “yes” and “no” for each two-second look.</p>
+        <p class="signal-sub">The logit for <code>true</code> minus the logit for <code>false</code> for each two-second look.</p>
         <div id="wave" aria-hidden="true"></div>
         <div class="plot-key"><span>Closeby v2</span><span>Alert level +4.375</span></div>
         <div class="timings"></div>
         <div class="outcome" aria-live="polite">
-          <p id="falling">The fall starts at 8.18 s. Closeby alerts <strong>1.07 s later</strong>. Base Gemma had already alerted at 2.00 s, before the fall. <a href="../ft-gemma/gallery.html#clip-19-2">Compare both models</a></p>
-          <p id="writing" hidden>He sits down to write. Base Gemma raises a false alarm at 2.00 s. <strong>Closeby stays quiet</strong> throughout the clip. <a href="../ft-gemma/gallery.html#clip-19">Compare both models</a></p>
+          <p id="falling">This staged fall illustrates when an alert would be useful. <a href="../ft-gemma/gallery.html#clip-19-2">Compare both models</a></p>
+          <p id="writing" hidden>This sitting example illustrates an everyday movement that should keep the alert quiet. <a href="../ft-gemma/gallery.html#clip-19">Compare both models</a></p>
         </div>
       </div>
     </div>
@@ -139,15 +139,15 @@
       <a href="media/demo_no_fall_19.mp4">Watch the sitting example</a>
     </div>
     <div class="footnote-row">
-      <p>Across the other six clips, both models caught one fall, missed three and flagged two everyday activities. The v1 adapter caught 7 of 9 falls and flagged 4 of 5 other clips. Times follow the recorded videos and can vary between runs.</p>
-      <a class="gallery-link" href="../ft-gemma/gallery.html#all">View all 14 clips <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      <p>The submitted v1 and v2 scores use different cohorts and LoRA recipes.</p>
+      <a class="gallery-link" href="../ft-gemma/gallery.html#all">View the replay gallery <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
     </div>
   </section>
 
   <section id="method" class="method">
     <div class="wrap chapter">
       <div class="center"><div class="label"><span class="chapter-mark"></span>How it works</div>
-        <h2>Four frames. <em>One question.</em></h2><p>“Does the person fall in this clip?”</p></div>
+        <h2>Four frames. <em>One fall score.</em></h2><p>The prompt asks for a JSON answer with a <code>fall_happened</code> field.</p></div>
       <ol class="flow">
         <li>
           <svg class="drawing" viewBox="0 0 270 132" aria-hidden="true">
@@ -177,7 +177,7 @@
             <path d="M93 12q2 16 18 17-16 1-18 18-2-17-19-18 17-1 19-17Z" fill="#ffbd38"/>
             <circle fill="#f36c43" cx="177" cy="97" r="13"/><path d="M171 97h12m-6-6v12" stroke="white" stroke-linecap="round" stroke-width="3"/>
           </svg>
-          <h3>Score the fall</h3><p>Gemma 4 E2B reads the frames and pose together. Our LoRA adapter changes how strongly it scores “yes” relative to “no”.</p>
+          <h3>Score the fall</h3><p>Gemma 4 E2B reads the frames and pose together. Our LoRA adapter changes the logit margin between the <code>true</code> and <code>false</code> answer tokens.</p>
         </li>
         <li>
           <svg class="drawing" viewBox="0 0 270 132" aria-hidden="true">
@@ -210,7 +210,7 @@
 <div class="result-row"><span>Closeby v2</span><span class="result-track" aria-hidden="true"><i style="width:8.1081%"></i></span><strong>12</strong></div>
 </figure></div>
     <p class="study-scope">Four people performed staged activities in one lab. Two cameras filmed each trial. Each view counts as a clip, so the 262 clips include paired views of the same events.</p>
-    <aside class="limit"><svg aria-hidden="true" class="icon"><use href="#bell"/></svg><p><strong>Still too many alerts for home use.</strong> Over 47.4 minutes of lab footage, the rate was about 15 clips with false alarms per hour. This research prototype is not a medical or safety device.</p><a href="#roadmap">Roadmap <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a></aside>
+    <aside class="limit"><svg aria-hidden="true" class="icon"><use href="#bell"/></svg><p><strong>Still too many alerts for home use.</strong> Over 47.4 minutes of lab footage, the rate was 15.1904 clips with false alarms per hour. This research prototype is not a medical or safety device.</p><a href="#roadmap">Roadmap <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a></aside>
     <div id="activities">
       <h3>Which 12 clips triggered false alarms?</h3>
       <div class="breakdown">
@@ -253,11 +253,11 @@
       <thead><tr><th>Metric (262 camera clips, 9,590 looks)</th><th>Bare Gemma 4 E2B (always alert)</th><th>Closeby v2 · seed 42</th><th>Retraining seeds 43 / 44</th></tr></thead>
       <tbody>
         <tr><th>Clip F1 [clip-level 95% CI]</th><td>0.6064 [0.5525, 0.6633]</td><td class="good">0.95 [0.9182, 0.9764]</td><td class="good">0.95 / 0.95</td></tr>
-        <tr><th>Look AUROC [clip-level 95% CI]</th><td>0.2669 [0.2381, 0.2979]</td><td class="good">0.9661 [0.9567, 0.9746]</td><td class="good">0.9672 / 0.9609</td></tr>
+        <tr><th>Look AUROC [clip-level 95% CI]</th><td>0.2669 [0.2381, 0.2979]</td><td class="good">0.9661 [0.9567, 0.9746]</td><td class="good">0.9671 / 0.9609</td></tr>
         <tr><th>Fall clips caught (of 114)</th><td>114</td><td class="good">114</td><td class="good">114 / 114</td></tr>
         <tr><th>Other clips flagged (of 148)</th><td>148 (100%)</td><td class="good">12 (8.11%)</td><td class="good">12 / 12</td></tr>
-        <tr><th>False-alarm clips per monitored hour</th><td>187.3482</td><td class="good">15.1904</td><td class="good">15.1904 / 15.1904</td></tr>
-        <tr><th>Precision</th><td>0.4351</td><td class="good">0.9048</td><td class="good">0.9048 / 0.9048</td></tr>
+        <tr><th>False-alarm clips per monitored hour</th><td>187.3481</td><td class="good">15.1904</td><td class="good">15.1904 / 15.1904</td></tr>
+        <tr><th>Precision</th><td>0.4352</td><td class="good">0.9047</td><td class="good">0.9047 / 0.9047</td></tr>
         <tr><th>Median time to alert, s</th><td class="good">1.3432</td><td class="warn">1.4089 (+0.0657 s vs bare)</td><td>1.3432 / 1.4970</td></tr>
         <tr><th>Uncalibrated F1 at threshold zero (false-alarm clips)</th><td>0.6064 (148)</td><td class="good">0.8321 (46)</td><td>0.8413 (43) / 0.8201 (50)</td></tr>
       </tbody>
@@ -321,26 +321,26 @@
           <a href="evidence/dev_bare_report.json">Base rule</a>
           <a href="evidence/demo_pick.json">Replay selection</a>
           <a href="evidence/gallery_v2.json">Gallery scores</a>
-</div><p>The development reports list both rules. We could not independently verify when the rules were selected, or the contents and publication date of the public evaluation export.</p>
+</div><p>The development reports list both rules. The submission records that the published evaluation export was verified against <code>SHA256SUMS</code>. The checkpoint and rule lock chronology remains unverified.</p>
         <details id="film-credits">
           <summary>Film credits <svg aria-hidden="true" class="icon"><use href="#chevron"/></svg></summary>
-          <p><strong>Training and testing.</strong> We trained and evaluated Closeby v2 on <a href="https://doi.org/10.3390/s19091988">UP-Fall, by Lourdes Martínez-Villaseñor and colleagues</a>. The lab results come from four people whose recordings we held back for testing. No UP-Fall footage appears in the film or the replays.</p>
-          <p><strong>Fall timing.</strong> We used <a href="https://arxiv.org/abs/2505.19889">OmniFall, by David Schneider and colleagues</a>, to identify when each labeled fall began and ended. The <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">dataset README</a> specifies <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for annotations and splits. Its metadata lists CC BY-NC 4.0.</p>
-          <p><strong>Staged footage.</strong> Clips 19 and 19-2 come from <a href="https://zenodo.org/records/13354453">GMDCSA24, by Ekram Alam and colleagues</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos at Voxel51</a> (GMNCSA24-FO, MIT). We trimmed, reframed and color graded these earlier development clips, removed their audio and added illustrations. The alert times come from the recorded v2 replay.</p>
-          <p><strong>Sound.</strong> HaloCompetition created “Porch Light” using Logic instruments and Apple Loops. We synthesized the English narration locally with Kokoro 82M and MLX Audio.</p>
+          <p><strong>Training and testing.</strong> We trained and evaluated Closeby v2 on <a href="https://doi.org/10.3390/s19091988">UP-Fall, by Lourdes Martínez-Villaseñor and colleagues</a>. The lab results come from four people whose recordings we held back for testing.</p>
+          <p><strong>Fall timing.</strong> We used <a href="https://arxiv.org/abs/2505.19889">OmniFall, by David Schneider and colleagues</a>, to identify when each labeled fall began and ended. The <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">dataset README</a> specifies <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for annotations and splits.</p>
+          <p><strong>V1 development footage.</strong> The submitted source manifest credits <a href="https://zenodo.org/records/13354453">GMDCSA24, by Ekram Alam and colleagues</a> (MIT License), via <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/blob/2c010888a9f01f567c03805c316ed12cf7fc3844/README.md">Paula Ramos at Voxel51</a> (GMNCSA24-FO, MIT).</p>
+          <p><strong>Showcase.</strong> Lovable publishes and hosts the showcase films.</p>
         </details>
       </div>
       <div role="region" id="halo-credits" class="hc-closeby" aria-labelledby="halo-credits-heading">
 <div class="hc-inner"><div class="hc-title">
 <svg width="33" height="22" viewBox="0 0 33 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 2Q10 1 16.5 5Q23 1 31 2V18Q23 17 16.5 21Q10 17 2 18Z M16.5 5V21 M6 7L12 8.2 M6 11L12 12.2 M21 8.2L27 7 M21 12.2L27 11"/></svg>
-<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span><a href="https://github.com/ianakiara">@ianakiara</a> and <a href="https://github.com/anispiderman">@anispiderman</a></span></div><div class="hc-host"><a href="https://github.com/whitecircle/halo">White Circle Halo</a></div></div>
+<h3 id="halo-credits-heading">Research credits</h3><div class="hc-names"><span>Team lead: <a href="https://github.com/ianakiara">@ianakiara</a>. Contributor: <a href="https://github.com/anispiderman">@anispiderman</a>.</span></div><div class="hc-host">Made for the <a href="https://github.com/whitecircle/halo">White Circle Halo</a> competition.</div></div>
 <div class="hc-sources">
 <dl>
 <div><dt>Model</dt><dd>Google’s <a href="https://huggingface.co/google/gemma-4-E2B/tree/433813a669639fd7eaa83155828e9000ed357d53">Gemma 4 E2B</a>, adapted with <a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al.</dd></div>
-<div><dt>Lab study</dt><dd><a href="https://doi.org/10.3390/s19091988">UP-Fall</a> by Lourdes Martínez-Villaseñor et al. supplied the v2 training and test videos via <a href="https://huggingface.co/datasets/hanhutdev/UP_fall_dataset/tree/840cc48eed1503982f64f77ffb023853a06d9058">hanhutdev’s release</a>. We used the footage for research only. The <a href="https://sites.google.com/up.edu.mx/har-up/">UP-Fall recordings</a> have <a href="../ft-gemma-v2/evidence/SUBMISSION.md">separate research terms</a>. <a href="https://arxiv.org/abs/2505.19889">OmniFall</a> by David Schneider et al. supplied fall timings. <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">Annotation terms</a> differ between the README (CC BY-NC-SA 4.0) and metadata (CC BY-NC 4.0).</dd></div>
+<div><dt>Lab study</dt><dd><a href="https://doi.org/10.3390/s19091988">UP-Fall</a> by Lourdes Martínez-Villaseñor et al. supplied the v2 training and test videos via <a href="https://huggingface.co/datasets/hanhutdev/UP_fall_dataset/tree/840cc48eed1503982f64f77ffb023853a06d9058">hanhutdev’s release</a>. We used the footage for research only. The <a href="https://sites.google.com/up.edu.mx/har-up/">UP-Fall recordings</a> have <a href="../ft-gemma-v2/evidence/SUBMISSION.md">separate research terms</a>. <a href="https://arxiv.org/abs/2505.19889">OmniFall</a> by David Schneider et al. supplied fall timings. The <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license">dataset README</a> specifies CC BY-NC-SA 4.0 for annotations and splits.</dd></div>
 <div><dt>Pose analysis</dt><dd><a href="https://arxiv.org/abs/2304.08069">RT-DETR</a> by Yian Zhao et al. (<a href="https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365">PekingU weights</a>) detects people. <a href="https://arxiv.org/abs/2204.12484">ViTPose</a> by Yufei Xu et al. (<a href="https://huggingface.co/usyd-community/vitpose-base-simple">USYD Community weights</a>) estimates keypoints.</dd></div>
-<div><dt>Film &amp; replays</dt><dd><a href="https://zenodo.org/records/13354453">GMDCSA24</a> by Ekram Alam et al., adapted by Paula Ramos at Voxel51 as <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">GMNCSA24-FO</a>. The team edited the original <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> clips 19 and 19-2 for the film. The film contains no UP-Fall footage.</dd></div>
-<div><dt>Sound</dt><dd>HaloCompetition created “Porch Light” with Logic instruments and Apple Loops. The English voice uses <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> and <a href="https://github.com/Blaizzy/mlx-audio">MLX Audio</a>.</dd></div>
+<div><dt>V1 development footage</dt><dd>The submitted source manifest credits <a href="https://zenodo.org/records/13354453">GMDCSA24</a> by Ekram Alam et al. under the MIT License, adapted by Paula Ramos at Voxel51 as <a href="https://huggingface.co/datasets/Voxel51/GMNCSA24-FO/tree/2c010888a9f01f567c03805c316ed12cf7fc3844">GMNCSA24-FO</a>.</dd></div>
+<div><dt>Showcase</dt><dd>Lovable publishes and hosts the showcase films.</dd></div>
 </dl>
 </div></div>
 </div>
@@ -351,28 +351,24 @@
     <div class="hs-grid">
       <div class="hs-commands" id="use">
         <h3>Run the study</h3>
-        <p>Use the stock Halo trainer. For evaluation, set <code>EVAL_DATA</code> to the local UP-Fall evaluation directory and <code>ADAPTER_DIR</code> to the trained <code>checkpoint-246</code> directory.</p>
+        <p>Use the stock Halo trainer to retrain from the pinned sources. The evaluation commands use the published dataset revision and score bare Gemma and the submitted adapter revision.</p>
 <details><summary>Training and evaluation commands</summary><pre><code># Training (stock Halo SFT, zero halo/ edits)
 bash scripts/fall_stream_v2/train_v2.sh
 
-# Evaluate each model with its own rule selected on development data.
-(
-  set -e
-  : "${ADAPTER_DIR:?Set the checkpoint-246 directory}"
-  export EVAL_DATA="${EVAL_DATA:?Set the UP-Fall evaluation directory}"
-  export SPLIT=sealed SEED=42
-  unset RULE_JSON ADAPTER_REVISION EVAL_DATA_REVISION EVAL_OUT
-  ADAPTER="" bash scripts/fall_stream_v2/eval_v2.sh
-  ADAPTER="$ADAPTER_DIR" bash scripts/fall_stream_v2/eval_v2.sh
-)</code></pre></details>
+# Evaluate each model with the pinned UP-Fall evaluation dataset.
+export EVAL_DATA=Anivashisht/halo-upfall-stream-v2-eval
+export EVAL_DATA_REVISION=0684b32b1299aa0aacedd4185c58174f96c78c6f
+SPLIT=sealed SEED=42 ADAPTER='' bash scripts/fall_stream_v2/eval_v2.sh
+SPLIT=sealed SEED=42 ADAPTER=Anivashisht/halo-gemma-4-e2b-upfall-v2-lora \
+  ADAPTER_REVISION=7673ab02339ad14691576649ce05daedca9b6dc4 bash scripts/fall_stream_v2/eval_v2.sh</code></pre></details>
       </div>
       <div id="platforms">
         <h3>Platforms used</h3>
-        <p>We ran White Circle Halo 1.3.1 with its standard LoRA trainer on one NVIDIA H200. The replay clock measures time in the video. We have yet to measure processing time on a phone.</p>
-<details><summary>Model, datasets and environment</summary><p>White Circle Halo 1.3.1 (stock SFT LoRA, zero <code>halo/</code> edits) on 1× NVIDIA H200 (NVIDIA Brev <code>gpu-h200-sxm.1gpu-16vcpu-200gb</code>), Hugging Face models and datasets (<code>google/gemma-4-E2B</code>, <code>hanhutdev/UP_fall_dataset</code>, <code>simplexsigil2/omnifall</code> <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>, <code>PekingU/rtdetr_r50vd_coco_o365</code>, <code>usyd-community/vitpose-base-simple</code>).</p></details>
+        <p><strong>Lovable:</strong> Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository. <strong>Coding agents:</strong> the code and writeup were developed with coding agents (Claude Code, OpenAI Codex CLI, Google Antigravity). The replay clock measures time in the video. We have yet to measure processing time on a phone.</p>
+<details><summary>Model, datasets and environment</summary><p>Stock White Circle Halo SFT LoRA (zero <code>halo/</code> edits) on one NVIDIA H200 in a digest-pinned Halo image. Hugging Face models and datasets (<code>google/gemma-4-E2B</code>, <code>hanhutdev/UP_fall_dataset</code>, <code>simplexsigil2/omnifall</code> <a href="https://huggingface.co/datasets/simplexsigil2/omnifall/blob/83572a37b9e3081df8c06a56874b1d1f2a19386c/README.md#license" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>, <code>PekingU/rtdetr_r50vd_coco_o365</code>, <code>usyd-community/vitpose-base-simple</code>). The submission YAML records Antigravity (Google Deepmind) with Gemini, Claude Code with Claude Opus 5.5 (v1 fall_stream foundation), and Codex with GPT Sol 6.2 (v1 fall_stream foundation).</p></details>
         <div class="hs-materials">
           <h3>Hugging Face</h3>
-          <div class="hs-links"><a href="https://huggingface.co/Anivashisht/halo-gemma-4-e2b-upfall-v2-lora">LoRA adapter</a><a href="https://huggingface.co/datasets/Anivashisht/halo-upfall-stream-v2-train">Training dataset</a></div>
+          <div class="hs-links"><a href="https://huggingface.co/Anivashisht/halo-gemma-4-e2b-upfall-v2-lora">LoRA adapter</a><a href="https://huggingface.co/datasets/Anivashisht/halo-upfall-stream-v2-train">Training dataset</a> Evaluation uses <code>Anivashisht/halo-upfall-stream-v2-eval</code>.</div>
         </div>
       </div>
     </div>
@@ -396,7 +392,7 @@ bash scripts/fall_stream_v2/train_v2.sh
   }
   // A local page cannot always read an adjacent VTT. Use the same captions offline.
   const track = document.querySelector('#closeby-film track[srclang="en"]');
-  const english = "WEBVTT\n\n1\n00:00:00.205 --> 00:00:05.210 line:11%\nThe first time you get an alert\nabout your dad, you call.\n\n2\n00:00:05.337 --> 00:00:07.194 line:11%\nBut the tenth time?\n\n3\n00:00:07.597 --> 00:00:11.810\nThat moment of hesitation\nis why we built Closeby.\n\n4\n00:00:12.695 --> 00:00:16.134 line:11%\nAt first, he could just be sitting down.\n\n5\n00:00:16.345 --> 00:00:18.868 line:11%\nThen he loses his balance.\n\n6\n00:00:19.379 --> 00:00:23.523\nFrom one picture, it’s hard\nto tell the difference.\n\n7\n00:00:23.689 --> 00:00:27.466 line:11%\nSo Closeby follows\nhis movements over time.\n\n8\n00:00:27.745 --> 00:00:31.747 line:11%\nCloseby got eight calls right that Gemma got wrong.\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nWhen Dad sits down to write,\nyour phone should stay quiet.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nNow this is when you’d want\nyour phone to buzz.\n\n11\n00:00:43.330 --> 00:00:49.352 line:11%\nIn a separate lab test, we cut false alarms\nby over ninety percent.\n\n12\n00:00:49.360 --> 00:00:52.160 line:88%\nStill too many alerts for home use (15.2 clips with false alarms/hr).\nThis research prototype is not a medical or safety device.\n\n13\n00:00:52.200 --> 00:00:55.150 line:11%\nAnd when someone did fall?\nWe caught every one in that test.\n\n14\n00:00:55.215 --> 00:00:59.716\nWe plan to run everything\non Dad’s phone or tablet.\n\n15\n00:00:59.932 --> 00:01:02.884\nPhotos and videos would stay there.\n\n16\n00:01:03.230 --> 00:01:05.600 line:11%\nYou’d only get the alert.\n";
+  const english = "WEBVTT\n\n1\n00:00:00.205 --> 00:00:05.210 line:11%\nThe first time you get an alert\nabout your dad, you call.\n\n2\n00:00:05.337 --> 00:00:07.194 line:11%\nBut the tenth time?\n\n3\n00:00:07.597 --> 00:00:11.810\nThat moment of hesitation\nis why we built Closeby.\n\n4\n00:00:12.695 --> 00:00:16.134 line:11%\nAt first, he could just be sitting down.\n\n5\n00:00:16.345 --> 00:00:18.868 line:11%\nThen he loses his balance.\n\n6\n00:00:19.379 --> 00:00:23.523\nFrom one picture, it’s hard\nto tell the difference.\n\n7\n00:00:23.689 --> 00:00:27.466 line:11%\nSo Closeby follows\nhis movements over time.\n\n8\n00:00:27.745 --> 00:00:31.747 line:11%\n[Illustrative replay]\n\n9\n00:00:32.069 --> 00:00:36.743 line:11%\nWhen Dad sits down to write,\nyour phone should stay quiet.\n\n10\n00:00:36.876 --> 00:00:41.098 line:11%\nNow this is when you’d want\nyour phone to buzz.\n\n11\n00:00:43.330 --> 00:00:49.352 line:11%\nIn a separate lab test, we cut false alarms\nby over ninety percent.\n\n12\n00:00:49.360 --> 00:00:52.160 line:88%\nStill too many alerts for home use (15.2 clips with false alarms/hr).\nThis research prototype is not a medical or safety device.\n\n13\n00:00:52.200 --> 00:00:55.150 line:11%\nAnd when someone did fall?\nWe caught every one in that test.\n\n14\n00:00:55.215 --> 00:00:59.716\nWe plan to run everything\non Dad’s phone or tablet.\n\n15\n00:00:59.932 --> 00:01:02.884\nPhotos and videos would stay there.\n\n16\n00:01:03.230 --> 00:01:05.600 line:11%\nYou’d only get the alert.\n";
   if (track) track.src = URL.createObjectURL(new Blob([english], {type:'text/vtt'}));
 })();
 </script>
