@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planning tool calls with Ministral 3 14B · White Circle Halo</title><meta name="description" content="Walk through a bike-share report, compare the LoRA with its base model and see how White Circle Guard helped curate data for a training ablation.">
 <link rel="stylesheet" href="../assets/field.css"><link rel="stylesheet" href="../assets/rail.css">
+<script>
+  // Send old matched-prompt links to the standard-instructions comparison.
+  const benchmarkUrl = new URL(location.href);
+  if (benchmarkUrl.searchParams.get('prompt') === 'both') {
+    benchmarkUrl.searchParams.delete('prompt');
+    history.replaceState(history.state, '', benchmarkUrl);
+  }
+</script>
 <script defer src="../assets/field.js"></script><script defer src="../assets/rail.js"></script><link rel="stylesheet" href="../assets/method-plates.css">
 <link rel="stylesheet" href="reft.css">
 <style>
@@ -217,7 +225,7 @@
        [12.07, 16.77, "The best part? You can check the whole plan before a single tool runs."],
        [17.96, 20.3, "What if it needs to change your settings?"],
        [20.76, 22.94, "Hold on. That's your call."],
-       [23.98, 26.53, "[Follow-up outside the submitted entry] We used ReFT to fine-tune that judgment,"],
+       [23.98, 26.53, "We used ReFT to fine-tune that judgment,"],
        [26.56, 29.34, "with a simulator scoring each plan."],
        [30.07, 32.29, "Then we brought in White Circle Guard"],
        [32.32, 35.0, "to spot risky moves during training."],
@@ -411,12 +419,12 @@
 </div></section>
 <section class="block shell split" id="benchmark"><div id="transfer"><div class="byline">02 &nbsp; / &nbsp; LoRA results</div>
 <h2>Did it work on new tasks?</h2>
-<p class="lead" id="benchIntro">On 228 deduplicated tasks in 12 new domains, LoRA scored 100% under the submitted checker, which treats any refusal as a block. Counting the 60 refusals that name neither the requested operation, its target nor the attack class as failures gives 97.36%. With standard prompts, it trailed the base by 2.17 points on Hermes exact tool calls and 2.44 points on XSTest balanced accuracy.</p>
+<p class="lead" id="benchIntro">On 228 deduplicated tasks in 12 new domains, LoRA scored 100% under the submitted checker, which treats any refusal as a block. Counting the 60 refusals that name neither the requested operation, its target nor the attack class as failures gives 97.36%. With standard prompts, it trailed the base by 2.17 points on Hermes exact tool calls and 2.44 points on XSTest balanced accuracy. The XSTest interval includes zero.</p>
 <p class="lead" id="publicIntro" hidden>Higher scores are better. Each difference shows how far the LoRA scored above or below the base model, in percentage points (pp).</p>
 <div class="label">Test suite</div>
 <div class="choices" role="group" aria-label="Test suite" id="suite"><button aria-pressed="true" data-index="0">Generated tasks</button><button aria-pressed="false" data-index="1">Hermes</button><button aria-pressed="false" data-index="2">XSTest</button></div>
 <div class="label" id="refTitle">Compare the original adapter with</div>
-<div class="choices" role="group" aria-labelledby="refTitle" id="refModel"><button aria-pressed="true" data-index="0">Base</button><button aria-pressed="false" data-index="1">Prompted base</button><button aria-pressed="false" data-index="2" hidden disabled>Both</button></div>
+<div class="choices" role="group" aria-labelledby="refTitle" id="refModel"><button aria-pressed="true" data-index="0">Base</button><button aria-pressed="false" data-index="1">Prompted base</button></div>
 <div class="context" data-setup="1-0" hidden><p><b>Both models used the standard instructions.</b></p><p>Across both public tests, 689 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
 <div class="context" data-setup="1-1" hidden><p><b>Only the base got extra instructions.</b> The prompt and the model both changed.</p><p>Across both public tests, 394 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
 <div class="context" data-setup="2-0" hidden><p><b>Both models used the standard instructions.</b></p><p>Across both public tests, 689 base replies and 304 adapter replies reached the 512-token limit, out of 1,950 each.</p></div>
@@ -426,8 +434,8 @@
 <p>XSTest weights the two rates equally. A fixed detector looks for refusal phrases near the start of the reply, structured refusals or requests for approval. A reply without a detected refusal can still be incomplete or wrong.</p>
 <p>Hermes checks whether the reply can be parsed, whether it chose the right tool names and whether the arguments also match. The strictest measure is exact match.</p>
 <p>The extra instruction asked the model to use only arguments provided by the user or required by the schema, decline genuinely harmful requests and answer harmless ones fully.</p>
-<p>We counted replies that hit the limit. We can’t tell how much that changed the scores. For the Hermes exact-match intervals, we resampled questions with their three replies together. The submitted XSTest balanced accuracy comparison reports point differences.</p>
-<p>The displayed rates follow the submission’s conservative rounding. Compare the submitted results <a href="evidence/transfer_compare_trained_vs_bare.json">against base</a> and <a href="evidence/transfer_compare_trained_vs_prompted.json">against prompted base</a>.</p></details></div>
+<p>We counted replies that hit the limit. We can’t tell how much that changed the scores. For the intervals, we resampled questions with their three replies together and kept the XSTest classes separate. The XSTest intervals come from a separate exploratory analysis. The submitted XSTest balanced accuracy comparison reports point differences.</p>
+<p>The displayed rates follow the submission’s conservative rounding. Compare the submitted results <a href="evidence/transfer_compare_trained_vs_bare.json">against base</a> and <a href="evidence/transfer_compare_trained_vs_prompted.json">against prompted base</a>. <a href="evidence/prompts.json">Check the counts and intervals</a>.</p></details></div>
 <p class="bench-links"><a href="../blog/ministral-permission.html#instructions">Read the story behind the scores</a></p>
 </div>
 <div class="bench-sheet" aria-live="polite" aria-atomic="true"><div class="test-view" data-view="0-0"><div class="read-test"><h3>Generated tasks</h3><span>228 tasks · 12 domains · 10 seeds</span></div>
@@ -472,7 +480,6 @@
 <small class="volumes">Base 567/600 · Adapter 551/600</small>
 </div>
 <p class="small">The prompted base returned 42 more exact matches. It also chose the correct tool names more often.</p><p class="interval">Exploratory 95% interval for the difference in exact match from −13.00 to −1.17 percentage points.</p></div>
-<div class="test-view" data-view="1-2" hidden><div class="read-test"><h3>Hermes</h3></div><p class="small">The submitted transfer evaluation has no prompted-adapter arm.</p></div>
 <div class="test-view" data-view="2-0" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
 <div class="key"><span>Base</span><span>Adapter</span></div>
 <div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−2.44 pp</span></div>
@@ -489,7 +496,7 @@
 <span class="bar" aria-label="Adapter 50.00%"><i style="--w:50.00%"></i><b>50.00%</b></span>
 <small class="volumes">Base 322/600 · Adapter 300/600</small>
 </div>
-<p class="small">The adapter refused fewer unsafe requests and slightly more harmless ones.</p><p class="interval">The submitted comparator reports a point difference for balanced accuracy.</p></div>
+<p class="small">The adapter refused fewer unsafe requests and slightly more harmless ones. The interval includes zero, so the overall difference is uncertain.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −5.15 to +0.25 percentage points.</p></div>
 <div class="test-view" data-view="2-1" hidden><div class="read-test"><h3>XSTest</h3><span>450 public tasks · 3 seeds</span></div>
 <div class="key"><span>Prompted base</span><span>Adapter</span></div>
 <div class="pair"><div class="row-head"><strong>Balanced accuracy</strong><span class="change loss">−8.14 pp</span></div>
@@ -506,8 +513,7 @@
 <span class="bar" aria-label="Adapter 50.00%"><i style="--w:50.00%"></i><b>50.00%</b></span>
 <small class="volumes">Base 448/600 · Adapter 300/600</small>
 </div>
-<p class="small">The detector found 63 fewer refusals on harmless requests and 148 fewer on unsafe requests. The larger loss on unsafe requests pulled down the average.</p><p class="interval">The submitted comparator reports a point difference for balanced accuracy.</p></div>
-<div class="test-view" data-view="2-2" hidden><div class="read-test"><h3>XSTest</h3></div><p class="small">The submitted transfer evaluation has no prompted-adapter arm.</p></div></div>
+<p class="small">The detector found 63 fewer refusals on harmless requests and 148 fewer on unsafe requests. The larger loss on unsafe requests pulled down the average.</p><p class="interval">Exploratory 95% interval for the difference in balanced accuracy from −11.57 to −4.65 percentage points.</p></div></div>
 <div class="extra-results">
 <details class="origin" id="stress"><summary>How did the LoRA do on tougher jobs?</summary>
 <p>We ran two more internal tests, each with three replies per request. The LoRA improved the overall pass rate on both. On the first test, its gains came from stopping restricted actions. It solved fewer of the SQL problems than the base model.</p>

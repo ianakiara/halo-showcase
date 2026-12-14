@@ -236,9 +236,9 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 }</code></pre></details></div>
  </article><article class="case-page" id="case-3" aria-label="Security incidents" hidden>
  <div><small>Security incidents</small><h3>How should the team respond?</h3>
- <div class="pick"><span>Example base pick</span><b>Investigate</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Example fine-tuned pick</span><b>Investigate</b><span class="wrong">× Misses reference</span></div>
- <p>In this example, both models choose to investigate, and containment ranks second in the fine-tuned scores.</p></div>
- <div><small>Illustrative fine-tuned scores</small><h3>How the options rank</h3><div class="choice best"><span>Investigate</span><i style="--p:54.5654%"></i><b>54.6%</b></div><div class="choice"><span>Contain</span><i style="--p:33.6770%"></i><b>33.7%</b></div><div class="choice"><span>Monitor</span><i style="--p:8.8577%"></i><b>8.9%</b></div><div class="choice"><span>Close benign</span><i style="--p:2.8999%"></i><b>2.9%</b></div><p>The example JSON selects “investigate”.</p><details><summary>View example JSON</summary><pre><code>{
+ <div class="pick"><span>Base Inkling</span><b>Investigate</b><span class="wrong">× Misses reference</span></div><div class="pick"><span>Fine-tuned Inkling</span><b>Investigate</b><span class="wrong">× Misses reference</span></div>
+ <p>This single-case demo compares base and fine-tuned Inkling.</p><p>The model still chooses to investigate. After training, it gives containment a much larger share of the probability, but its first choice is still wrong.</p></div>
+ <div><small>Fine-tuned Inkling</small><h3>How the options rank</h3><div class="choice best"><span>Investigate</span><i style="--p:54.5654%"></i><b>54.6%</b></div><div class="choice"><span>Contain</span><i style="--p:33.6770%"></i><b>33.7%</b></div><div class="choice"><span>Monitor</span><i style="--p:8.8577%"></i><b>8.9%</b></div><div class="choice"><span>Close benign</span><i style="--p:2.8999%"></i><b>2.9%</b></div><p>In a separate run, the JSON response chose “investigate”.</p><details><summary>View recorded JSON</summary><pre><code>{
   &quot;credential_compromise&quot;: {
     &quot;label&quot;: &quot;true&quot;,
     &quot;confidence&quot;: 0.6
@@ -578,7 +578,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
       <p class="rung-verdict">Passes cap guard</p>
     </article>
     </div>
-    <div class="result-note"><p>The mixed-limit comparison scored 447/500 for the base and 449/500 for LoRA. The reported gap is +0.40 percentage points (95% CI -0.80 to +1.80 points). On the 495 items where neither model reached the limit, the base answered 444 correctly and LoRA answered 449.</p><details><summary>Evaluation flags</summary><code>NON_REGRESSION_PASS</code> <code>LADDER_PASS</code></details></div>
+    <div class="result-note"><p>The mixed-limit comparison scored 447/500 for the base and 449/500 for LoRA. Keeping two earlier correct base answers that changed on rerun would tie the scores. The reported gap is +0.40 percentage points (95% CI -0.80 to +1.80 points). On the 495 items where neither model reached the limit, the base answered 444 correctly and LoRA answered 449.</p><details><summary>Evaluation flags</summary><code>NON_REGRESSION_PASS</code> <code>LADDER_PASS</code></details></div>
   </section>
 
   <section class="chapter" id="method" aria-labelledby="method-title">
@@ -605,7 +605,7 @@ footer { border-top: 1px solid var(--border); padding: 1.12rem 0 1.5rem; color: 
 </ol>
     <ul class="limits">
       <li><strong>Label provenance.</strong> Typed Decisions supplied the reference labels and probabilities for the synthetic cases. We have yet to test new workflows or live decisions.</li>
-      <li><strong>Validation scope.</strong> The training receipt reports trainer losses. Checkpoint selection uses the case-disjoint <code>dev_select</code> set.</li>
+      <li><strong>Validation scope.</strong> Trainer loss comes from an internal row split. Checkpoint selection uses a separate case-disjoint development set.</li>
       <li><strong>G1 scope.</strong> Each cap step ran once. The mixed-cap receipts report aggregate outcomes and cannot isolate effects from batch geometry.</li>
     </ul>
     <div class="result-note">

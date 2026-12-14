@@ -302,7 +302,7 @@
 <div><dt>Methods</dt><dd><a href="https://arxiv.org/abs/2106.09685">LoRA</a> by Edward J. Hu et al. and <a href="https://arxiv.org/abs/2404.03592">ReFT</a> by Zhengxuan Wu et al.</dd></div>
 <div><dt>SQL repairs</dt><dd>The team adapted training examples from <a href="https://yale-lily.github.io/spider">Spider</a> by Tao Yu et al. and <a href="https://bird-bench.github.io/">BIRD</a> by Jinyang Li et al., then added generated tasks. <a href="../bounded-reft/assets/dataset-card.md">Training mix and attribution</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</dd></div>
 <div><dt>General tests</dt><dd><a href="https://arxiv.org/abs/2009.03300">MMLU</a> by Dan Hendrycks et al. and <a href="https://arxiv.org/abs/1705.04146">AQuA-RAT</a> by Wang Ling et al. were used only for evaluation.</dd></div>
-<div><dt>Film</dt><dd>Lovable hosts the Bounded ReFT film as part of the public showcase.</dd></div>
+<div><dt>Film</dt><dd>The HaloCompetition team created the animation and composed “Day Shift” with Logic instruments for the Bounded ReFT film. Lovable hosts the Bounded ReFT film as part of the public showcase.</dd></div>
 </dl>
 </div></div>
 </div>
@@ -319,7 +319,7 @@
       </div>
       <div id="platforms">
         <h3>Platforms used</h3>
-        <p>We used <b>White Circle Guard</b> in the US region to select SQL training examples and review development replies. No test items went to Guard. Lovable publishes and hosts the public showcase. The code and writeup were developed with Claude Code, OpenAI Codex CLI, and Google Antigravity. The submission lists Antigravity (Gemini), Codex (GPT-6.2 Sol), and Claude Code (Claude Opus 5.5).</p>
+        <p>We used <b>White Circle Guard</b> in the US region to select SQL training examples and review development replies. No test items went to Guard. One RunPod RTX PRO 6000 ran training and evaluation. Lovable publishes and hosts the public showcase. The code and writeup were developed with Claude Code, OpenAI Codex CLI, and Google Antigravity. The submission lists Antigravity (Gemini), Codex (GPT-6.2 Sol), and Claude Code (Claude Opus 5.5).</p>
         <details><summary>Guard checks and training time</summary><p>Four policies checked SQL flaws in 895 curation calls and 670 unique development completions across 1,000 checks. See <code style="overflow-wrap:anywhere">scripts/ft_nemotron_bounded_reft/wc_audit_disagreements.py</code> in the checkout.</p><p>Cold training took 2,279 seconds with the corpus already staged. Allow 39 minutes with a fetch under 60 seconds.</p></details>
         <div class="hs-materials" id="release">
           <h3>Code and materials</h3>
