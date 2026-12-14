@@ -6,10 +6,11 @@
 - Model: `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`
 - Category (optimization tracks): `data-processing`
 - Reference row (optimization tracks): `nemotron-3.5-lightning-data-processing-cpu16`
-- Best-use tracks: none
+- Best-use tracks: `lovable`
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-nemotron`
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/nemotron-3.5-lightning-data-processing-cpu16/receipts/source_trees.json)). This branch ships that tree unchanged. It ships exactly the `halo/` (`fca8e3a3`) and `tests/` (`05fd4338`) trees that [`result.json`](../results/nemotron-3.5-lightning-data-processing-cpu16/result.json) timed at `24b269df`. This entry reports the `nemotron-3.5-lightning-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -50,6 +51,11 @@ Only single-rank CPU text workloads qualify. Other splits use Halo’s standard 
 - Known issue, not fixed here: for local Parquet, the column hint narrows the lazy schema to the text column
   (`fast_text_prep.py:518-521`) before the image-column check runs (`preparation.py:100-110`, called at `:204`), so
   an image column can go unreported and the bake keeps only the text.
+
+## Platforms used
+
+- Lovable: Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository.
+- Coding agents: the code and writeup were developed with coding agents (Claude Code, OpenAI Codex CLI, Google Antigravity).
 
 ## Acknowledgment
 

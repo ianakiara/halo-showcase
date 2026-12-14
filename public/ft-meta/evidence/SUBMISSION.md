@@ -1,69 +1,55 @@
-# Submission
+# Forecast or abstain with Muse Glimmer
 
 ## Track
 
 - Track: `ft-meta`
-- Model: `meta-models/Muse-Glimmer-30B` (rev `1297fd7dfeac4598948a5d15886968435c81c2b7`, Apache 2.0)
+- Model: `meta-models/Muse-Glimmer-30B`
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: none
+- Best-use tracks: `lovable`
 - Team lead: @ianakiara
-- Halo base commit: `b9da225f323f6deb8153d9db6b7fc401abca8b73`
-- Adapter revision: `22c1fc78eb6a53a8cbea74d5079dc528e2b5327a`
+- Branch of the public fork that holds the final code: `ft/meta-ts-forecast`
 
 ## What changed and why
 
-We fine-tuned Muse-Glimmer-30B with anchored stock Halo LoRA to forecast with prediction intervals and abstain on synthetic unforecastable traps. The recipe is `configs/ft_meta_ts_forecast/muse_glimmer_30b_ts_lora_anchored_r64.yaml`. Method and ablation details are in `competition/SUBMISSION_DETAILS.md`.
+A forecasting service has to decide when it has enough history. We trained a rank-64 LoRA to return a forecast with bounds or a reason to abstain. An early checkpoint lost 7.8 points on our general check. We mixed 662 general examples into 2,880 time-series examples and changed several training settings. The selected checkpoint lost 0.6 points on that check.
 
 ## Result
 
-The aggregate receipt covers 450 items from six domains held out from fine-tuning, with three deterministic reads of those same items. The public evaluation export’s contents and publication order relative to checkpoint and rule lock remain unverified. A cold paired reproduction remains unverified.
+In the [original H200 evaluation](receipts/ft_meta_ts_forecast/sealed_r3_summary.json), the adapter passed **315 of 450** cases and the base passed **211**. Of the 104 additional passes, 85 came from forecasts and 19 from synthetic abstention cases. On 48 sparse but usable series, false abstentions fell from 27 to 4. The classical ensemble passed 194 of the 300 forecast cases, ahead of the adapter’s 166.
 
-| Benchmark metric (`450` items, `3` repeats) | Bare `Muse-Glimmer-30B` | Prompted Bare | Classical Ensemble | Trained (`arm_d_ckpt110`) |
-|---|---|---|---|---|
-| **Calibrated forecast passes** | 211/450 | 188/450 | 194/450 | **315/450 (+23.11 pp vs bare)** |
-| Forecast passes on forecastable items | 81/300 | 70/300 | **194/300** | 166/300 |
-| Median MASE (executed forecasts, lower better) | `0.9608` | `0.9006` | `0.8825` | **`0.8253`** |
-| 80% prediction interval coverage (nominal `0.80`) | `0.5470` | `0.5629` | `0.8374` | **`0.8242`** |
-| Abstention recall / F1 (`n=150` traps) | `0.8667` / `0.6807` | `0.7867` / `0.7841` | `0.0000` / `0.0000` | **`0.9933` / `0.9085`** |
-| Forecast emission on synthetic traps | 15/150 (`0.1000`) | 16/150 (`0.1066`) | 150/150 (`1.0000`) | **1/150 (`0.0067`)** |
-| False abstentions on forecastable hard negatives | 27/48 | 6/48 | 0/48 | **4/48** |
-| Strict JSON compliance | `0.9178` | `0.7200` | `1.0000` | **`1.0000`** |
-
-The trained pass rate is exactly 315/450 = 0.7000. The [aggregate receipt](sealed_r3_summary.json) floors the floating-point mean just below 0.7 to 0.6999 in its conservative headline. The public copy omits intervals that pooled deterministic reads of the same items.
-
-The gain over bare is calibrated abstention plus better forecasting. The classical ensemble leads on forecastable items (194/300 vs 166/300 trained). Executed-subset MASE uses different items per arm.
-
-- Every domain held out from fine-tuning improved on `calibrated_forecast_pass_rate`: `exchange_rate` (`0.6250->0.7361`), `monash_hospital` (`0.5770->0.7692`), `monash_kdd_cup_2018` (`0.3718->0.8333`), `monash_tourism_monthly` (`0.4872->0.5256`; median MASE `1.0062->1.0832` on different executed subsets), `taxi_1h` (`0.3889->0.7083`), and `wind_farms_daily` (`0.3612->0.6250`).
-- **General-500 selection gate passed at −0.60 pp** (449/500 → 446/500). See the [paired gate receipt](g1_locked_500_summary.json).
+The H200 comparison used one GPU, batch 64 and three greedy passes over the same cases with seeds 101–103. [A separate strict check](receipts/ft_meta_ts_forecast/matched_s101_b32.json) at batch 32 and seed 101 on one RTX PRO 6000 gave **194/450** for the base and **316/450** for the adapter. On the retrospective subset the counts were 142/355 and 248/355.
 
 ## How to reproduce
 
-The full training schedule took 2,667 s (44.45 min). [Training receipt](train_receipt.json)
+In the Halo image, with the model cache and one H200, run from the repository root.
 
 ```bash
-# Training (submitted run.command)
 bash scripts/ft_meta_ts_forecast/reproduce.sh
-
-# Cold Evaluation (finetune.eval_command)
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -B -m scripts.ft_meta_ts_forecast.judge_eval \
-  --submission competition/submission.yaml ${MODEL:+--model="$MODEL"} --split sealed \
-  --seeds "${SEEDS:-101,102,103}" --out-dir "${OUT_DIR:-${HALO_DATA_ROOT:-${TMPDIR:-/tmp}}/ft_meta_ts_eval}" \
-  ${ADAPTER_REVISION:+--adapter-revision="$ADAPTER_REVISION"}
+python -B -m scripts.ft_meta_ts_forecast.judge_eval --paired --split sealed --seeds 101,102,103 --batch-size 64
 ```
+
+The original test contained 450 cases. We share 378 directly. The evaluator rebuilds the other 72 locally from a pinned Chronos source and verifies the full file before scoring. Training and development contain no exchange-rate series.
+
+The first command trains on one H200 with seed 42, a 1,536-token limit and 32 examples per optimizer step. The second scores the pinned [step 110 adapter](https://huggingface.co/Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora) alongside the base. [The manifest](submission.yaml) includes the portable trainer command for both revisions. [Details](SUBMISSION_DETAILS.md) cover retraining, inputs, checks and the supplemental evaluation.
+
+Judges score the published adapter by running `finetune.eval_command` with `MODEL=Anivashisht/halo-muse-glimmer-30b-ts-forecast-lora`, which the evaluator pins to `extra.adapter_revision` (`22c1fc78`) and checks against the adapter digests; with `MODEL` unset it scores base and adapter on identical batches (`--paired`), and `MODEL=base` scores the base model alone.
 
 ## What it builds on
 
-- `whitecircle/halo` (`b9da225f323f6deb8153d9db6b7fc401abca8b73`)
-- `meta-models/Muse-Glimmer-30B` (rev `1297fd7dfeac4598948a5d15886968435c81c2b7`, Apache 2.0)
-- `autogluon/chronos_datasets` (rev `eeecad0b82a8c237e212ce6f8d1abecb513e2cec`)
-- `HuggingFaceH4/ultrachat_200k` & GSM8K (on-policy general anchor replay)
-- `cais/mmlu` (MIT) & `deepmind/aqua_rat` (Apache 2.0) for G1 non-regression evaluation
+Stock [White Circle Halo](https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73), Chronos, UltraChat, GSM8K, MMLU and AQuA. See [source notices](cards/ft_meta_ts_forecast/SOURCES.md).
 
 ## Limits
 
-- Forecast horizons vary by item. Conformal calibration claims apply only to horizons with fitted calibration. The trap-emission metric counts forecasts on synthetic unforecastable series.
+Among the checkpoints that passed the recorded general probe, step 110 led step 222 by 158 to 156. One M1 development window repeats a scaled M3 training pattern with a three-month shift. A short-history case came from the same series. Both checkpoints passed all 20 short-history cases. Removing both linked cases leaves 156–157 passes versus 154–155 on the remaining 238. These are bounds from saved counts. [Check the bounds](receipts/ft_meta_ts_forecast/selection_bound.json).
+
+One training seed. The three greedy passes reused the same 450 cases. The wider audit flagged 17 short cross-domain similarities in the test. [The screened subset](receipts/ft_meta_ts_forecast/full_id_audit.json) retains 355 test cases after removing full flagged groups and withholding a source pending attribution. General-500 informed selection. We cannot independently date the original choice relative to first scoring. Horizons are 5, 7, 8 and 12. The interval table covers only 7, 8 and 12.
+
+## Platforms used
+
+- Lovable: Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository.
+- Coding agents: the code and writeup were developed with coding agents (OpenAI Codex CLI, Google Antigravity).
 
 ## Acknowledgment
 
-- Rules read and accepted by: @anispiderman, 2026-12-12 (team lead @ianakiara to add handle/date before final review)
+- Rules read and accepted by: @ianakiara, 2026-12-13; @anispiderman, 2026-12-12

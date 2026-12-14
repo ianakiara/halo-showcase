@@ -1,6 +1,6 @@
 schema: 1
 track: "opt-nemotron"
-partner_tracks: []
+partner_tracks: ["lovable"]
 title: "Nemotron text preparation on 16 CPUs cuts median launch-to-exit time from 28.00 to 9.15 seconds (43.1307x rows/s in the kit clock)"
 description: "Halo’s fast_text_prep.py uses parallel C99 workers to tokenize local Parquet text and pack Arrow batches in one process. On the pinned FineWeb-Edu sample, measured on this branch’s head 24b269df, throughput in the kit clock (the whole bake; imports and config parse run before it) rose from 5,181.1 to 223,463.9 rows per second (43.1307×). From process launch to exit, the whole job ran 3.06× faster. The reference checks passed on every measured run."
 base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
@@ -32,7 +32,7 @@ result:
 optimization:
   category: data-processing
   dataset: HuggingFaceFW/fineweb-edu
-  subset: sample-10BT, revision 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9, as the reference row pins it
+  subset: "sample-10BT"
   dataset_reason: ''
   post: ''
 finetune:
@@ -46,15 +46,20 @@ finetune:
   eval_data: ''
   post: ''
 partner:
-  used: ''
-  url: ''
-  video: ''
+  used: "Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository."
+  url: ""
+  video: ""
 final_review: false
-trajectories: ["https://huggingface.co/datasets/ianakiaradavid/halo-competition-trajectories/resolve/main/opt-nemotron.tar.gz", "https://huggingface.co/datasets/ianakiaradavid/halo-competition-trajectories/resolve/main/shared.tar.gz", "https://huggingface.co/datasets/ianakiaradavid/halo-competition-trajectories/resolve/main/delta_dec12_13.tar.gz"]
+trajectories: ["https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/opt-nemotron.tar.gz", "https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/shared.tar.gz", "https://huggingface.co/datasets/Anivashisht/halo-competition-trajectories/resolve/main/delta_dec12_13.tar.gz"]
 builds_on:
 - https://github.com/whitecircle/halo
 - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
-writeup: "https://huggingface.co/spaces/ianakiaradavid/opt-nemotron-cpu16"
+- https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/blob/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet
+- https://www.unicode.org/Public/16.0.0/ucd/
+- https://pypi.org/project/trl/1.14.2/
+- https://pypi.org/project/tokenizers/0.23.1/
+- https://pypi.org/project/pyarrow/24.0.0/
+writeup: "https://huggingface.co/spaces/Anivashisht/opt-nemotron-cpu16"
 artifacts:
 - results/nemotron-3.5-lightning-data-processing-cpu16/result.json
 - results/nemotron-3.5-lightning-data-processing-cpu16/ab_vs_lock_33d4e983.json
@@ -89,3 +94,4 @@ limitations: CPU text data processing only; result measured on an x86_64 host (A
 extra:
   model: "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
   reference_row: "nemotron-3.5-lightning-data-processing-cpu16"
+  dataset_revision: "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"

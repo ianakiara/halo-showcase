@@ -118,7 +118,7 @@
         {
           "path": "ft-gpt-oss/evidence/SUBMISSION_DETAILS.md",
           "label": "Protocol",
-          "sha256": "e53f84a608fb83b4607375f2bf798f8ab737b6a3a67821492113d5fc55f0c7fd"
+          "sha256": "b0ec968cfe5760570a49b3c490a111f1f2251df6e11d86c890c5e0dff8336b83"
         },
         {
           "path": "ft-gpt-oss/training/training-run.json",
@@ -549,22 +549,22 @@
         {
           "path": "ft-gemma-v2/evidence/sealed_r3_aggregate.json",
           "label": "v2 sealed UP-Fall camera-clip aggregate",
-          "sha256": "d5d28efc964d973f63beb60083ba531d8958210d5fe7ef306dbef5d099f19221"
+          "sha256": "5df31e4c8dc1eccc290544ce6929433564ff2f6397815bde6f665bdd55ebba41"
         },
         {
           "path": "ft-gemma-v2/evidence/submission.yaml",
           "label": "v2 submission",
-          "sha256": "09a82ea4e98100bcff777fb327cdd47157ec5acc3ca33a691247885f5ce6ce03"
+          "sha256": "f29b2598c6a907844a23c54487a40537de427a540267e5b3f25b8e156bad1e54"
         },
         {
           "path": "ft-gemma-v2/evidence/SUBMISSION.md",
           "label": "v2 submission notes",
-          "sha256": "d961bdab96092d112143d9a8705618f29a57339f7e78d1e6e9931886c3fd2039"
+          "sha256": "3624d60f3ac79b5b24edaab10eed8be84f5831da928f6233231d3104ef792f59"
         },
         {
           "path": "ft-gemma-v2/evidence/manifest.json",
           "label": "v2 UP-Fall split counts and overlap audit",
-          "sha256": "98fd3c68031118933bb0941612e45e33f6726bf761f97a7d418ae823b5db5934"
+          "sha256": "0ff4a0a613ac1077587d59f806870f36ab1953c6b3415994e1135f3fb8a0bca6"
         },
         {
           "path": "ft-gemma-v2/evidence/dev_bare_report.json",
@@ -574,7 +574,7 @@
         {
           "path": "ft-gemma-v2/evidence/dev_g1_ckpt246_report.json",
           "label": "v2 DEV selected adapter evaluation",
-          "sha256": "f1f53199b8267a4f720aa14a0320017f9d60669bb0e4fb4838fd5a6d736cb914"
+          "sha256": "80c2dc7def0e58fdb57f25a85537263210861e9c9f0d6cbd0ff2855f80a42b98"
         },
         {
           "path": "ft-gemma-v2/evidence/pick_v2.json",
@@ -584,22 +584,22 @@
         {
           "path": "ft-gemma-v2/evidence/sealed_trained_s42_r1_receipt.json",
           "label": "v2 selected adapter evaluation timing, pass 1",
-          "sha256": "6a5709de4e10cfc62e972b59e480031a169050f0275b5380637ee4f4877edff4"
+          "sha256": "1f6312d2de811c532f6b9368044a62db4bf15308e8f1b90b4d6af6f87e0275a4"
         },
         {
           "path": "ft-gemma-v2/evidence/sealed_trained_s42_r2_receipt.json",
           "label": "v2 selected adapter evaluation timing, pass 2",
-          "sha256": "e85aefe6b4e1aee836f399c11557fb569b0e5bbcf63a997275928e0f1c8d508c"
+          "sha256": "8c4051d0a8c1dc1ccdef8c7779667d8cf3f36ae6ab5c45e1b0366f0af913b02f"
         },
         {
           "path": "ft-gemma-v2/evidence/sealed_trained_s42_r3_receipt.json",
           "label": "v2 selected adapter evaluation timing, pass 3",
-          "sha256": "1b344d038ea71be643bb200c51873a289d0b3cc85256f7f2e0665230c8642b98"
+          "sha256": "11cc122c75bbc13d7101c4d2cd2937235fb0b1ca44673a97e96102768e9d8945"
         },
         {
           "path": "ft-gemma-v2/evidence/pose_pin.json",
           "label": "v2 pose model revisions",
-          "sha256": "5fbd0f20be32b8e694f70cd057a9778ec012f8ffd188bcf09b865b844570896b"
+          "sha256": "500fdfbb1cbe9e96709be755df53ee4e1d1ec2c35113756499bdf6d0c4805b00"
         },
         {
           "path": "ft-gemma-v2/evidence/run_env.txt",
@@ -719,7 +719,7 @@
         {
           "path": "ft-meta/evidence/sealed_r3_summary.json",
           "label": "Sealed forecasting summary",
-          "sha256": "08efba6d80a4c27fe92e4a013c87eabd156bd7243a5fad79e9aead4d1971530a"
+          "sha256": "0a3c9772485eccddc16a1d05e5ecb74a70a623a9d64f332354887cde511d5c2f"
         },
         {
           "path": "ft-meta/evidence/g1_locked_500_summary.json",
@@ -729,12 +729,12 @@
         {
           "path": "ft-meta/evidence/submission.yaml",
           "label": "Submission",
-          "sha256": "2e8b4cfa21ac871a216fd0f75b97a57d8f689ff1b7d6abaafb999e0363dcd755"
+          "sha256": "8cc9879701f69bdc48c7490e66df53a974e316188d87484772d478d34d4a005a"
         },
         {
           "path": "ft-meta/evidence/SUBMISSION.md",
           "label": "Submission notes",
-          "sha256": "3191ff2fd9ca61b52a0f2f59fa80a1740460beddfeb5972f089b719ef6a933dc"
+          "sha256": "5cb46fedb160f6fec025e3dd2bd1a5a8303321bbb71984d4852531093a817abd"
         },
         {
           "path": "ft-meta/evidence/train_receipt.json",
@@ -842,7 +842,7 @@
         {
           "path": "opt-meta/evidence/SUBMISSION_DETAILS.md",
           "label": "SUBMISSION DETAILS",
-          "sha256": "888dd53f815c1b1cdd81f478fefadf235bc75aad7e0d8dad251d2a152a58d082"
+          "sha256": "79acba99d814bd832c8962005c4a13aa4cab860d17777dd9b8f39a760a61c5c7"
         }
       ],
       "implementation": [

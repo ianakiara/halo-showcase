@@ -740,7 +740,7 @@
     "kind": "vllm",
     "served_model": "datadoctor",
     "served_parent": "unsloth/gpt-oss-20b-BF16",
-    "served_root": "[local directory omitted]",
+    "served_root": "/workspace/ft_gpt_oss_datadoctor/runs/g1_sft_clean_34cb6daf/checkpoints/checkpoint-264",
     "server_version": "0.32.0"
   },
   "hf_counterpart": "rb1_1024_comparison_and_validity.json"

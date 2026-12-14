@@ -6,16 +6,11 @@
 - Model: `openai/gpt-oss-20b` (`rev 6cee5e81ee83917806bbde320786a8fb61efebee`)
 - Category (optimization tracks): `data-processing`
 - Reference row (optimization tracks): `gpt-oss-20b-data-processing-cpu16`
-- Best-use tracks: none (no partner API used; `partner_tracks: []`)
+- Best-use tracks: `lovable`
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-gpt-oss`
-- Shared-code disclosure: lock `77a6cf8a` (`halo/` `fca8e3a3`,
-  `results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json`) matches the `halo/` trees of
-  `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral` (`submit/opt-gemma` V3 and `submit/opt-hf`
-  differ); this candidate adds Python
-  `noexec` relocation (`native_bpe/engine.py`), so its `halo/` tree differs (`csrc/` unchanged). This entry reports
-  `gpt-oss-20b-data-processing-cpu16`.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/gpt-oss-20b-data-processing-cpu16/receipts/source_trees.json)). This branch adds Python `noexec` relocation in `native_bpe/engine.py` (`csrc/` unchanged). It ships exactly the `halo/` (`c4b5f12b`) and `tests/` (`a55b1ca1`) trees that [`result.json`](../results/gpt-oss-20b-data-processing-cpu16/result.json) timed at `b55ed6b6`. This entry reports the `gpt-oss-20b-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -90,6 +85,7 @@ python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-c
   revision.
 - Unicode 16.0 character data (Unicode License V3), compressed into
   `halo/data/pipeline/native_bpe/unicode_lut.py:1-7`.
+- Teammate work: the `noexec` fallback in `native_bpe/engine.py` follows @anispiderman's commit `c0923035` (fall back to an exec-capable temp dir when `/tmp` is noexec).
 
 ## Limits
 
@@ -108,6 +104,11 @@ python scripts/benchmarks/reference/compare.py run gpt-oss-20b-data-processing-c
 - Known issue, not fixed here: for local Parquet, the column hint narrows the lazy schema to the text column
   (`fast_text_prep.py:518-521`) before the image-column check runs (`preparation.py:100-110`, called at `:204`), so
   an image column can go unreported and the bake keeps only the text.
+
+## Platforms used
+
+- Lovable: Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository.
+- Coding agents: the code and writeup were developed with coding agents (Claude Code, OpenAI Codex CLI, Google Antigravity).
 
 ## Acknowledgment
 

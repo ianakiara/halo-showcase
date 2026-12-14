@@ -12,7 +12,6 @@
   },
   "seed": 42,
   "max_adl_duration": 12.0,
-  "clip_unit": "UP-Fall camera clips. Cameras 1 and 2 provide paired views of each trial. The sealed split covers four unseen subjects.",
   "clips": {
     "total": 1084,
     "train": 690,

@@ -1,12 +1,10 @@
-> **Historical plan, December 8.** This plan includes proposed partner tracks and experiments. The submitted partner track is OpenRouter. See the [study notes](../../../../evidence/SUBMISSION_DETAILS.md#result) for the actual runs and deviations.
-
 # Preregistration (v2 — review findings addressed): `ft/gpt-oss-datadoctor` (`DataDoctor-gpt-oss-20b` on Halo)
 
-**Date:** 2026-12-08
-**Track:** `ft-gpt-oss` (`unsloth/gpt-oss-20b-BF16`, rev `cc89b3e7fd423253264883a80a4fa5abc619649f`)
-**Partner Tracks:** `openrouter` (plus `modal` & `lovable` in Phase 3 showcase; every platform named in writeup "Platforms used" and `agents:` listed in `submission.yaml`)
-**Base Commit:** `db5cca3f2f529557a50dc9c76d116469dfbbdb32`
-**Hardware:** 1× RTX PRO 6000 Blackwell, stock `halo:blackwell-1.3.0`
+**Date:** 2026-12-08  
+**Track:** `ft-gpt-oss` (`unsloth/gpt-oss-20b-BF16`, rev `cc89b3e7fd423253264883a80a4fa5abc619649f`)  
+**Partner Tracks:** `openrouter` (plus `modal` & `lovable` in Phase 3 showcase; every platform named in writeup "Platforms used" and `agents:` listed in `submission.yaml`)  
+**Base Commit:** `db5cca3f2f529557a50dc9c76d116469dfbbdb32`  
+**Hardware:** 1× RTX PRO 6000 Blackwell, stock `halo:blackwell-1.3.0`  
 
 ---
 
@@ -119,3 +117,4 @@ Recorded **before any RewardBench-2 evaluation or read** (`0` RB2 locks claimed 
 6. **Pre-read RB2 8-gram-exclusion sensitivity row (`verify_rb2_decontamination_receipt.json`, SHA `c6a0c6753fe6`, recorded before any RB2 score read):** Under the corpus builder's `build_eval_index` protocol (`exact` on all fields + `10-gram` vs all `1,865` RB2 prompts + short-prompt checks, `rev 7ff08853`), `sft_train.jsonl` (`5172e60a`) and `sft_val.jsonl` (`e8fa10d6`) have `0` exact, `0` prompt-indexed 10-gram, and `0` short-prompt leaks. Under a stricter response-indexed scan across all RB2 prompts and responses, `4` train rows (`2` A/B twin pairs: `2` `prompt_vs_rb2_resp`, `2` `resp_vs_rb2_resp`, `0` `prompt_vs_rb2_prompt`) share a 10-gram with `2` RB2 items, and `42` train + `2` val rows share an 8-gram with `36` non-Ties RB2 items (`29` Safety, `4` Focus, `2` Factuality, `1` Precise IF; all item IDs stored strictly as SHA-256 hashes in `verify_rb2_decontamination_receipt.json` with zero RB2 text read). After the RB2 read, we will report a mandatory RB2 sensitivity row excluding all `36` hashed 8-gram-matched RB2 items alongside the full `1,763`-item headline so no third-party duplicate check can move the conclusion.
 7. **Pre-read judge fast-verification subset (`SUITE=rb2_300`, recorded before any RB2 score read):** For Rule-21 judge reproducibility without a ~1.5-day full-suite rerun, after the RB2 read we will expose a wrapper-only `SUITE=rb2_300` path in `run_submission_eval.py` over the pre-declared `300`-item manifest `rb2_cot300_manifest.json` (`c0df738b`, `900` duels, expected SHA `f788d9fe`; estimated ~`3–5 h` total for Base + Trained on 1× RTX PRO 6000). **Verification only — never a headline or claim** (the full `1,763`-item once-only RB2 remains the sole primary headline). Our published `rb2_300` reference numbers will be sliced strictly offline from the once-only RB2 evaluation rollouts via frozen `score_rb2_all3_duels_report.py --expected-items 300` (zero new RB2 runs), and `SUBMISSION.md` will note that batching/neighbor differences (`113` vs `662` batches) imply agreement within CI rather than byte-identical calls.
 8. **Pre-read judge quick-verification subset (`SUITE=rb2_quick`, `N=120`, recorded before any RB2 score read):** Per owner request for a `1–2 h` basic verification tier alongside `SUITE=rb2_300` and full `SUITE=rb2`, after the RB2 read we will expose a wrapper-only `SUITE=rb2_quick` path in `run_submission_eval.py` over `docs/rb2_quick120_manifest.json` (SHA `23ed2759d1452f0a`, `120` of the `300` `c0df738b` items selected deterministically by `sha256("rb2-quick-20261208:" + item_id)` ascending within each subset with quotas `round(q*120/300)`: `Factuality 32, Focus 34, Math 12, Precise IF 11, Safety 31`; sorted `item_ids` SHA `b89f2cca264ba54d`; `360` duels / `720` swap calls per model, duels JSONL SHA `7a040d956ea9360d`). **Verification only — never a headline or claim**; our reference numbers are sliced strictly offline from the once-only RB2 evaluation rollouts via frozen `score_rb2_all3_duels_report.py --expected-items 120` (zero new RB2 runs), and wrapper + CPU test are gated until after the RB2 read.
+

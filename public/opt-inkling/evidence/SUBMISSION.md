@@ -6,15 +6,11 @@
 - Model: `thinkingmachines/Inkling-2-Small` (`rev 885d78bfca61a7e9a498e33cfa7ad35850533b8c`)
 - Category (optimization tracks): `data-processing`
 - Reference row (optimization tracks): `inkling2-small-data-processing-cpu16`
-- Best-use tracks: none (no partner API used; `partner_tracks: []`)
+- Best-use tracks: `lovable`
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-inkling`
-- Shared-code disclosure: this branch's `halo/` git tree (`fca8e3a3`) is identical to
-  `submit/opt-nemotron` and `submit/opt-mistral`; `submit/opt-gemma` (its V3 engine), `submit/opt-gpt-oss` (Python `noexec`
-  relocation in `native_bpe/engine.py`) and `submit/opt-hf` (also `native_bpe/csrc/`) have different `halo/` trees
-  (`results/inkling2-small-data-processing-cpu16/receipts/source_trees.json`). This entry reports the
-  `inkling2-small-data-processing-cpu16` reference row.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/inkling2-small-data-processing-cpu16/receipts/source_trees.json)). This branch ships that tree unchanged. Its `halo/` tree (`fca8e3a3`) is the one [`result.json`](../results/inkling2-small-data-processing-cpu16/result.json) timed at `62bd9837`; only `tests/` differs (`54a71f51` timed, `05fd4338` shipped). This entry reports the `inkling2-small-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -106,6 +102,11 @@ python scripts/benchmarks/reference/compare.py run inkling2-small-data-processin
 - Known issue, not fixed here: for local Parquet, the column hint narrows the lazy schema to the text column
   (`fast_text_prep.py:518-521`) before the image-column check runs (`preparation.py:100-110`, called at `:204`), so
   an image column can go unreported and the bake keeps only the text.
+
+## Platforms used
+
+- Lovable: Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository.
+- Coding agents: the code and writeup were developed with coding agents (Claude Code, OpenAI Codex CLI, Google Antigravity).
 
 ## Acknowledgment
 

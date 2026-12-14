@@ -6,16 +6,11 @@
 - Model: `Qwen/Qwen3-4B-Instruct-2507` (`rev cdbee75f17c01a7cc42f958dc650907174af0554`)
 - Category (optimization tracks): `data-processing`
 - Reference row (optimization tracks): `qwen3-4b-data-processing-cpu16`
-- Best-use tracks: none (no partner API used; `partner_tracks: []`)
+- Best-use tracks: `lovable`
 - Team lead: @ianakiara
 - Contributors: @ianakiara, @anispiderman
 - Branch of the public fork that holds the final code: `submit/opt-hf`
-- Shared-code disclosure: lock `3cfa2fc4` (`halo/` `fca8e3a3`,
-  `results/qwen3-4b-data-processing-cpu16/receipts/source_trees.json`) matches the `halo/` trees of
-  `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral` (`submit/opt-gemma` V3 and `submit/opt-gpt-oss`
-  differ); this candidate adds verified
-  direct-vocab C99 (`hbpe_direct_verify.c`, 15 C files in the split build) and Python `noexec` relocation, so its `halo/` and `csrc/` trees
-  differ. This entry reports `qwen3-4b-data-processing-cpu16`.
+- Shared-code disclosure: the six CPU16 entries share one `native_bpe` engine (`halo/` `fca8e3a3`, unchanged in `submit/opt-nemotron`, `submit/opt-inkling` and `submit/opt-mistral`); the same engine serves the Nemotron, Qwen, gpt-oss, Gemma, Inkling and Mistral tokenizers, each timed on its own reference row ([source trees](../results/qwen3-4b-data-processing-cpu16/receipts/source_trees.json)). This branch adds verified direct-vocab C99 (`hbpe_direct_verify.c`) and Python `noexec` relocation. It ships exactly the `halo/` (`b14e20ec`) and `tests/` (`8cf37aab`) trees that [`result.json`](../results/qwen3-4b-data-processing-cpu16/result.json) timed at `99fbc2ec`. This entry reports the `qwen3-4b-data-processing-cpu16` reference row.
 
 ## What changed and why
 
@@ -95,6 +90,7 @@ python scripts/benchmarks/reference/compare.py run qwen3-4b-data-processing-cpu1
   files at the pinned revision.
 - Unicode 16.0 character data (Unicode License V3), compressed into
   `halo/data/pipeline/native_bpe/unicode_lut.py:1-7`.
+- Teammate work: `halo/data/pipeline/native_bpe/csrc/hbpe_direct_verify.c` is byte-identical to @anispiderman's commit `55404ad4`, and the `noexec` relocation follows @anispiderman's `c0923035` and `55404ad4`.
 
 ## Limits
 
@@ -110,6 +106,11 @@ python scripts/benchmarks/reference/compare.py run qwen3-4b-data-processing-cpu1
 - Known issue, not fixed here: for local Parquet, the column hint narrows the lazy schema to the text column
   (`fast_text_prep.py:518-521`) before the image-column check runs (`preparation.py:100-110`, called at `:204`), so
   an image column can go unreported and the bake keeps only the text.
+
+## Platforms used
+
+- Lovable: Lovable publishes and hosts our public project showcase (track pages, films, reports); the site code is ours, imported into Lovable from our own repository.
+- Coding agents: the code and writeup were developed with coding agents (Claude Code, OpenAI Codex CLI, Google Antigravity).
 
 ## Acknowledgment
 

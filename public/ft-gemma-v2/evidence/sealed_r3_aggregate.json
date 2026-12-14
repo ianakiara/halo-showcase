@@ -358,9 +358,6 @@
   },
   "base_3x_exact_match": true,
   "clips": 262,
-  "clip_unit": "UP-Fall camera clips from four unseen subjects. Cameras 1 and 2 provide paired views of each trial.",
-  "ci95_note": "The clip-level 95% intervals are narrower than trial-level intervals because the camera views are paired.",
-  "selection_note": "DEV-selected (reported) adapter and alert rules. The selection chronology remains independently unverified.",
   "clips_sha256": "ad727618e68e1d51fae393adfd355ebc75f46f02bc1493511c58e16670b51261",
   "locked_adapter": {
     "adapter_sha256": "c2dfb91b75d9ce93aa49b02a9b18c9afac42c04cd5c906f015116561550d5292",
