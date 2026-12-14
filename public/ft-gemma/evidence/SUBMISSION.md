@@ -22,7 +22,7 @@ A LoRA adapter on Gemma 4 E2B that detects falls in video: every 0.25 s it reads
 person's pose as text lines), answers "Does the person fall in this clip?", and a frozen rule turns the margin between
 the two answer tokens' logits into alerts. It adds `scripts/fall_stream/`: `train.sh` rebuilds frames and pose from
 pinned public videos and trains with stock Halo SFT (`configs/e2b_sft.yaml.tmpl`), and `eval.sh` is the eval command.
-Method detail and receipts: [DETAILS.md](DETAILS.md).
+Method detail and receipts: DETAILS.md.
 
 ## Result
 
@@ -52,7 +52,7 @@ does not separate them; the false-alarm counts do.
 Randomness: the training seed sets the trainer's `seed` and `data_seed`; the eval's SEED only names the run and is
 recorded: scoring uses no token sampling and fixed seed 0, as does the clip bootstrap. No exam generator. All results
 are measured outputs, receipts at `competition/receipts/`; the always-alert F1 is a reference, not a result:
-arithmetic on the clip counts. Seed values in [DETAILS.md](DETAILS.md).
+arithmetic on the clip counts. Seed values in DETAILS.md.
 
 ## How to reproduce
 
