@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { TRACKS, type TrackRecord } from "../data/tracks";
 import "../styles/workbench.css";
 
@@ -36,6 +37,7 @@ type PartnerFilter = "all" | "white-circle" | "openrouter";
 type TabMode = "recipes" | "compare";
 
 const fineTuningTracks = TRACKS.filter((track) => track.lane === "ft");
+const optimizationTracks = TRACKS.filter((track) => track.lane === "opt");
 
 function normalizeReceiptHref(rawPath: string): string {
   const clean = rawPath.replace(/^\.\.\/hf_space_bounded_reft_writeup\//, "bounded-reft/");
@@ -92,10 +94,28 @@ export function HaloWorkbench() {
 
   const launcherRef = useRef<HTMLButtonElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
+  // What to give back on close: the page hash (e.g. #writeups), scroll position and the element that opened us.
+  const returnRef = useRef<{ hash: string; scrollY: number; focus: HTMLElement | null }>({
+    hash: "",
+    scrollY: 0,
+    focus: null,
+  });
+  const openRef = useRef<boolean>(initial.open);
+  openRef.current = open;
+  const [launcherSlot] = useState<HTMLElement | null>(() => document.getElementById("hwb-launcher-slot"));
+
+  const rememberReturn = useCallback((hashBefore: string) => {
+    const active = document.activeElement;
+    returnRef.current = {
+      hash: hashBefore.startsWith("#workbench") ? "" : hashBefore,
+      scrollY: window.scrollY,
+      focus: active instanceof HTMLElement && active !== document.body ? active : null,
+    };
+  }, []);
 
   const syncHash = useCallback((nextOpen: boolean, nextTab: TabMode, nextId: string) => {
     const desired = !nextOpen
-      ? ""
+      ? returnRef.current.hash
       : nextTab === "compare"
         ? "#workbench=compare"
         : `#workbench=${encodeURIComponent(nextId)}`;
@@ -107,18 +127,24 @@ export function HaloWorkbench() {
 
   const openModal = useCallback(
     (nextTab: TabMode = tab, nextId: string = selectedId) => {
+      if (!openRef.current) rememberReturn(window.location.hash);
       setTab(nextTab);
       setSelectedId(nextId);
       setOpen(true);
       syncHash(true, nextTab, nextId);
     },
-    [selectedId, syncHash, tab],
+    [rememberReturn, selectedId, syncHash, tab],
   );
 
   const closeModal = useCallback(() => {
     setOpen(false);
     syncHash(false, tab, selectedId);
-    window.requestAnimationFrame(() => launcherRef.current?.focus());
+    const back = returnRef.current;
+    window.requestAnimationFrame(() => {
+      const target = back.focus && back.focus.isConnected ? back.focus : launcherRef.current;
+      target?.focus({ preventScroll: true });
+      if (Math.abs(window.scrollY - back.scrollY) > 1) window.scrollTo(0, back.scrollY);
+    });
   }, [selectedId, syncHash, tab]);
 
   // Listen to Cmd+K / Ctrl+K and Escape
@@ -139,8 +165,9 @@ export function HaloWorkbench() {
 
   // Sync on hashchange (back/forward navigation)
   useEffect(() => {
-    const onHash = () => {
+    const onHash = (ev: HashChangeEvent) => {
       const parsed = parseWorkbenchHash();
+      if (parsed.open && !openRef.current) rememberReturn(new URL(ev.oldURL).hash);
       setOpen(parsed.open);
       if (parsed.open) {
         setTab(parsed.tab);
@@ -149,7 +176,7 @@ export function HaloWorkbench() {
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  }, [rememberReturn]);
 
   // Load live /techreport/evidence.json once opened
   useEffect(() => {
@@ -171,11 +198,16 @@ export function HaloWorkbench() {
     };
   }, [evidence, evidenceError, open]);
 
-  // Focus search input when opening Recipes tab and keep active item visible
+  // Focus the search input once, when the dialog opens (not on every item change)
+  useEffect(() => {
+    if (!open) return;
+    window.requestAnimationFrame(() => searchRef.current?.focus({ preventScroll: true }));
+  }, [open]);
+
+  // Keep the active item visible in the list
   useEffect(() => {
     if (open && tab === "recipes") {
       window.requestAnimationFrame(() => {
-        searchRef.current?.focus();
         const active = document.querySelector<HTMLElement>('.hwb-item[aria-current="true"]');
         active?.scrollIntoView({ block: "nearest" });
       });
@@ -228,9 +260,8 @@ export function HaloWorkbench() {
     return Math.max(47.2, ...ratios);
   }, [evidence]);
 
-  return (
-    <>
-      <button
+  const launcher = (
+    <button
         ref={launcherRef}
         type="button"
         className="hwb-launcher"
@@ -249,6 +280,11 @@ export function HaloWorkbench() {
         <span className="hwb-launcher-short">Workbench</span>
         <span className="hwb-launcher-badge" aria-hidden="true">⌘K</span>
       </button>
+  );
+
+  return (
+    <>
+      {launcherSlot ? createPortal(launcher, launcherSlot) : launcher}
 
       {open && (
         <div
@@ -345,7 +381,7 @@ export function HaloWorkbench() {
                         aria-pressed={lane === "ft"}
                         onClick={() => setLane(lane === "ft" ? "all" : "ft")}
                       >
-                        Fine-tuning (6)
+                        Fine-tuning ({fineTuningTracks.length})
                       </button>
                       <button
                         type="button"
@@ -353,7 +389,7 @@ export function HaloWorkbench() {
                         aria-pressed={lane === "opt"}
                         onClick={() => setLane(lane === "opt" ? "all" : "opt")}
                       >
-                        Optimization (7)
+                        Optimization ({optimizationTracks.length})
                       </button>
                       <button
                         type="button"
@@ -574,7 +610,7 @@ export function HaloWorkbench() {
                     Optimization — 1 GPU LoRA + 6 native 16-CPU tokenizers (click any card to verify)
                   </p>
                   <div className="hwb-compare-grid">
-                    {TRACKS.filter((t) => t.lane === "opt").map((t) => {
+                    {optimizationTracks.map((t) => {
                       const ratio = evidence?.studies[t.id]?.preparation_ratio;
                       const launch = evidence?.studies[t.id]?.median_launch_seconds;
                       const pct =

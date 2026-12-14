@@ -1,9 +1,6 @@
 /* Scoped styles for Halo Workbench (.hwb-* prefix prevents any leak into static showcase styles) */
 .hwb-launcher {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 40;
+  position: static;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -524,8 +521,6 @@
 
 @media (max-width: 820px) {
   .hwb-launcher {
-    right: 12px;
-    bottom: 12px;
     padding: 8px 11px;
     gap: 7px;
     font-size: 12px;
