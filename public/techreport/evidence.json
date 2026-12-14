@@ -554,12 +554,12 @@
         {
           "path": "ft-gemma-v2/evidence/submission.yaml",
           "label": "v2 submission",
-          "sha256": "f29b2598c6a907844a23c54487a40537de427a540267e5b3f25b8e156bad1e54"
+          "sha256": "712303534205ff22a03ac48ad412466c2bcdb8e4970f2151d9a2a95cb44d4247"
         },
         {
           "path": "ft-gemma-v2/evidence/SUBMISSION.md",
           "label": "v2 submission notes",
-          "sha256": "3624d60f3ac79b5b24edaab10eed8be84f5831da928f6233231d3104ef792f59"
+          "sha256": "4161c323d65e3d76e6bd14329bfec7bf0e01db0bbcd928edf5502729c8612cbd"
         },
         {
           "path": "ft-gemma-v2/evidence/manifest.json",
@@ -729,12 +729,12 @@
         {
           "path": "ft-meta/evidence/submission.yaml",
           "label": "Submission",
-          "sha256": "8cc9879701f69bdc48c7490e66df53a974e316188d87484772d478d34d4a005a"
+          "sha256": "20e3b91f3af9b572b033c0f314b7048cb4d7a689d651c925e5cf07a14cc6b7c0"
         },
         {
           "path": "ft-meta/evidence/SUBMISSION.md",
           "label": "Submission notes",
-          "sha256": "5cb46fedb160f6fec025e3dd2bd1a5a8303321bbb71984d4852531093a817abd"
+          "sha256": "f681eecfea3369c44fbc007ff488f7b83cc2180ab8469d58a2874566f2f821b6"
         },
         {
           "path": "ft-meta/evidence/train_receipt.json",
