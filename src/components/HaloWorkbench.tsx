@@ -187,6 +187,13 @@ export function HaloWorkbench() {
       }
       setOpen(parsed.open);
       if (parsed.open) {
+        // A link to one track wins over the current filters, so it is not swapped for the first match.
+        if (window.location.hash.startsWith("#workbench=") && parsed.tab === "recipes") {
+          setQuery("");
+          setLane("all");
+          setHardware("all");
+          setPartner("all");
+        }
         setTab(parsed.tab);
         setSelectedId(parsed.trackId);
       }
